@@ -350,10 +350,11 @@ function walkable(a, b) {
   return Math.abs(y - b.y) < 0.06;
 }
 function buildNav() {
+  const t0 = performance.now();
   const S = 2;
   for (let x = -30; x <= 30; x += S) for (let z = -30; z <= 30; z += S) {
     const tops = [0];
-    for (const b of boxes) if (b.max.y > 0 && b.max.y < 20 && x > b.min.x && x < b.max.x && z > b.min.z && z < b.max.z) tops.push(b.max.y);
+    for (const b of boxes) if (b.max.y > 0 && b.max.y < 20 && x >= b.min.x - 1e-3 && x <= b.max.x + 1e-3 && z >= b.min.z - 1e-3 && z <= b.max.z + 1e-3) tops.push(b.max.y);
     const seen = new Set();
     for (const y of tops) {
       const key = Math.round(y * 100); if (seen.has(key)) continue; seen.add(key);
@@ -368,8 +369,9 @@ function buildNav() {
   }
   for (const a of NAV.nodes) {
     const ix = Math.round(a.x / S), iz = Math.round(a.z / S);
-    for (let ox = -1; ox <= 1; ox++) for (let oz = -1; oz <= 1; oz++) {
+    for (let ox = -2; ox <= 2; ox++) for (let oz = -2; oz <= 2; oz++) {
       if (!ox && !oz) continue;
+      if ((Math.abs(ox) === 2 || Math.abs(oz) === 2) && ox && oz) continue; // 2-es lépés csak egyenesen
       const list = NAV.cell.get(navKey(ix + ox, iz + oz)); if (!list) continue;
       for (const b of list) if (walkable(a, b)) a.edges.push({ to: b.id, cost: Math.hypot(b.x - a.x, (b.y - a.y) * 0.5, b.z - a.z) });
     }
@@ -381,6 +383,7 @@ function buildNav() {
   while (st.length) { const i = st.pop(); for (const e of NAV.nodes[i].edges) if (!reach[e.to]) { reach[e.to] = 1; st.push(e.to); } }
   for (const n of NAV.nodes) n.ok = !!reach[n.id];
   NAV.good = NAV.nodes.filter((n) => n.ok);
+  NAV.ms = Math.round(performance.now() - t0);
 }
 buildNav();
 function nearestNode(x, y, z) {
@@ -1554,7 +1557,7 @@ window.__game = {
   aimAt(f, head) { const o = { x: player.pos.x, y: player.viewY + EYE, z: player.pos.z }; const dx = f.pos.x - o.x, dy = f.pos.y + (head ? 1.62 : 1.0) - o.y, dz = f.pos.z - o.z; player.yaw = Math.atan2(-dx, -dz); player.pitch = Math.atan2(dy, Math.hypot(dx, dz)); },
   los: (a, b) => los(a.pos.x, a.pos.y + EYE, a.pos.z, b.pos.x, b.pos.y + 1.2, b.pos.z),
   switchWeapon, startReload, pause: pauseGame, resume: resumeGame, endMatch: (r) => endMatch(r || 'time'), toMenu: () => setMode('menu'),
-  info() { return { mode, fps: Math.round(fps), pr: pixelRatio, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, nav: NAV.nodes.length, navOk: NAV.good.length, boxes: boxes.length }; },
+  info() { return { mode, fps: Math.round(fps), pr: pixelRatio, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, nav: NAV.nodes.length, navOk: NAV.good.length, navMs: NAV.ms, boxes: boxes.length }; },
 };
 
 // ================= Indítás =================

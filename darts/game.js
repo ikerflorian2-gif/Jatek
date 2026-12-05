@@ -560,10 +560,8 @@
     const vx = stopped ? 0 : (last.x - S[j].x) / dt;
     const p = curP();
     // a pöccintés kezdete: visszafelé, amíg a pöccintés csúcssebességéhez képest gyorsan mozgott felfelé
-    const segV = (k) => { const a = S[k - 1], b = S[k]; return (a.y - b.y) / Math.max(0.004, (b.t - a.t) / 1000); };
-    let peak = 0;
-    for (let k = S.length - 1; k > 0 && last.t - S[k].t < 200; k--) peak = Math.max(peak, segV(k));
-    const thr = Math.max(260, peak * 0.4);
+    const segV = (k) => { const a = S[k - 1], b = S[k]; return (a.y - b.y) / Math.max(0.012, (b.t - a.t) / 1000); };
+    const thr = Math.max(260, vy * 0.3);
     let k = S.length - 1;
     while (k > 0 && segV(k) > thr) k--;
     const fs = S[k];
