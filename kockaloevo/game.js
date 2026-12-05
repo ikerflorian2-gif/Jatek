@@ -342,12 +342,12 @@ function walkable(a, b) {
   let y = a.y;
   for (let i = 1; i <= n; i++) {
     const t = i / n; const x = a.x + dx * t, z = a.z + dz * t;
-    const g = groundAt(x, z, y + STEP - 0.05, 0.05);
+    const g = groundAt(x, z, y + STEP - 0.05, NAV_R - 0.02);
     if (g < y - 3.6 || g < -1) return false;
     if (!bodyFree(x, g + 0.02, z, NAV_R, H - 0.05)) return false;
     y = g;
   }
-  return Math.abs(y - b.y) < 0.06;
+  return Math.abs(y - b.y) <= STEP - 0.04;
 }
 function buildNav() {
   const t0 = performance.now();
@@ -1549,7 +1549,7 @@ function frame(now) {
 
 // ================= Teszt-hook =================
 window.__game = {
-  get mode() { return mode; }, player, bots, fighters, match, NAV, boxes, input, settings, WEAPONS, SPAWNS,
+  get mode() { return mode; }, player, bots, fighters, match, NAV, boxes, walkable, groundAt, bodyFree, input, settings, WEAPONS, SPAWNS,
   get fps() { return fps; }, get simTime() { return simTime; },
   start(diff) { if (diff != null) settings.difficulty = diff; startMatch(); },
   step(sec, dt = 1 / 60) { const n = Math.round(sec / dt); for (let i = 0; i < n; i++) { if (mode === 'ending') { match.endT += dt; if (match.endT > 1.6) { showEnd(); break; } } update(dt); } updateVisuals(dt, performance.now()); },

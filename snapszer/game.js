@@ -203,7 +203,7 @@
     for (const [id, el] of handEls) if (!ids.has(id)) { el.remove(); handEls.delete(id); }
     const W = handEl.clientWidth, cw = cssW('--w');
     const n = cards.length;
-    const step = n > 1 ? Math.min(cw * 1.06, (W - 20 - cw) / (n - 1)) : 0;
+    const step = n > 1 ? Math.min(cw * 1.04, (W - 30 - cw) / (n - 1)) : 0;
     const start = (W - (cw + step * Math.max(0, n - 1))) / 2;
     const my = myTurnNow();
     const legal = my ? E.legalCards(S, 0) : [];
@@ -470,6 +470,7 @@
       $('next-deal').textContent = 'Következő leosztás';
       $('deal-back').hidden = true;
     }
+    reason = reason.charAt(0).toUpperCase() + reason.slice(1);
     $('deal-sub').textContent = reason + ' ' + (won ? 'Te kapsz ' : 'A gép kap ') + R.gp + ' játékpontot' + gpName + '.';
     const annSum = (p) => S.annList.filter((a) => a.p === p).reduce((s, a) => s + a.v, 0);
     $('deal-grid').innerHTML = '<span class="h"></span><span class="h n">Te</span><span class="h n">Gép</span>' +

@@ -41,16 +41,16 @@ button { font: inherit; color: inherit; }
 
 /* asztal */
 .table { flex: 1 1 auto; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; }
-.talon { position: absolute; left: max(12px, 4vw); top: 50%; transform: translateY(-58%); width: calc(var(--tw) * 1.25); height: calc(var(--tw) * 1.55); }
+.talon { position: absolute; left: max(10px, 3vw); top: 50%; transform: translateY(-58%); width: calc(var(--tw) * 1.78); height: calc(var(--tw) * 1.55); }
 .talon .card { --w: var(--tw); }
-.trump-slot { position: absolute; left: 0; top: calc(var(--tw) * .28); transform: rotate(-90deg); transform-origin: 50% 50%; }
+.trump-slot { position: absolute; left: calc(var(--tw) * .275); top: 0; transform: rotate(-90deg); transform-origin: 50% 50%; }
 .trump-slot .card { box-shadow: 0 4px 12px rgba(0,0,0,.5); }
-.talon-stack { position: absolute; left: calc(var(--tw) * .3); top: 0; }
+.talon-stack { position: absolute; left: calc(var(--tw) * .78); top: 0; }
 .talon-stack .card { position: absolute; left: 0; top: 0; }
-.talon-n { position: absolute; left: calc(var(--tw) * .3 + var(--tw) / 2); bottom: -14px; transform: translateX(-50%); background: #25252E; color: #D4D4D8; font-size: 11px; font-weight: 700; border-radius: 8px; padding: 2px 7px; z-index: 5; white-space: nowrap; }
-.closed-tag { position: absolute; left: calc(var(--tw) * .3); top: 50%; transform: translateY(-50%) rotate(-12deg); background: var(--acc); color: #2A1702; font-weight: 900; font-size: 12px; letter-spacing: .06em; padding: 4px 8px; border-radius: 8px; z-index: 6; text-transform: uppercase; }
+.talon-n { position: absolute; left: calc(var(--tw) * 1.28); bottom: -14px; transform: translateX(-50%); background: #25252E; color: #D4D4D8; font-size: 11px; font-weight: 700; border-radius: 8px; padding: 2px 7px; z-index: 5; white-space: nowrap; }
+.closed-tag { position: absolute; left: calc(var(--tw) * .78); top: 50%; transform: translateY(-50%) rotate(-12deg); background: var(--acc); color: #2A1702; font-weight: 900; font-size: 12px; letter-spacing: .06em; padding: 4px 8px; border-radius: 8px; z-index: 6; text-transform: uppercase; }
 .closed-tag[hidden] { display: none; }
-.trick { position: relative; width: calc(var(--tw) * 1.7); height: calc(var(--tw) * 2.05); margin-left: calc(var(--tw) * 1.1); }
+.trick { position: relative; width: calc(var(--tw) * 1.7); height: calc(var(--tw) * 2.05); margin-left: calc(var(--tw) * 1.45); }
 .tslot { position: absolute; }
 .tslot .card { --w: var(--tw); box-shadow: 0 8px 22px rgba(0,0,0,.5); }
 .t-opp { left: 0; top: 0; transform: rotate(-7deg); }
@@ -142,7 +142,7 @@ button { font: inherit; color: inherit; }
 .tgl.on { background: #D97706; }
 .tgl.on i { transform: translateX(20px); }
 .opt + .btn { margin-top: 16px; }
-.logo { display: flex; justify-content: center; height: 86px; position: relative; margin-bottom: 4px; }
+.logo { display: flex; justify-content: center; height: 92px; position: relative; margin-bottom: 4px; }
 .logo .card { --w: 50px; position: absolute; top: 4px; }
 .rules { text-align: left; }
 .rules .big { text-align: center; }
@@ -172,8 +172,9 @@ button { font: inherit; color: inherit; }
 @keyframes toast { 0% { opacity: 0; transform: translateY(10px) scale(.9); } 10% { opacity: 1; transform: none; } 82% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
 
 @media (max-height: 700px) {
-  :root { --w: clamp(58px, 18vw, 84px); --tw: clamp(58px, 17vw, 80px); --ow: clamp(32px, 9.5vw, 44px); }
-  .logo { height: 64px; transform: scale(.8); margin-bottom: -6px; }
+  :root { --tw: clamp(56px, 16vw, 78px); --ow: clamp(32px, 9.5vw, 44px); }
+  .logo { height: 76px; }
+  .logo .card { --w: 42px; }
   .brand { font-size: 34px; }
   .sub { margin: 4px 0 12px; }
   .panel { padding: 18px 18px 12px; }
