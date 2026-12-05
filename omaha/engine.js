@@ -210,7 +210,7 @@
   const PERSONAS = [
     { key: 'szikla', label: 'Szikla', desc: 'szoros, passzív', tight: 0.85, aggr: 0.2, bluff: 0.03 },
     { key: 'capa', label: 'Cápa', desc: 'szoros, agresszív', tight: 0.72, aggr: 0.8, bluff: 0.1 },
-    { key: 'kaloz', label: 'Kalóz', desc: 'laza, agresszív', tight: 0.25, aggr: 0.85, bluff: 0.22 },
+    { key: 'kaloz', label: 'Kalóz', desc: 'laza, agresszív', tight: 0.25, aggr: 0.78, bluff: 0.2 },
     { key: 'horgasz', label: 'Horgász', desc: 'laza, passzív', tight: 0.18, aggr: 0.18, bluff: 0.04 },
     { key: 'roka', label: 'Róka', desc: 'kiegyensúlyozott, trükkös', tight: 0.55, aggr: 0.55, bluff: 0.15 }
   ];
@@ -521,7 +521,7 @@
     for (const pt of pots) {
       if (pt.eligible.length === 0) {
         // Biztonsági ág: senki sem jogosult (nem fordulhat elő) – visszajár a befizetőknek arányosan.
-        throw new Error('Kassza jogosult nélkül');
+        throw new Error('Kassza jogosult nélkül ' + JSON.stringify(g.players.map(p => [p.committed, p.folded ? 'F' : p.allIn ? 'A' : '', p.chips])) + ' log:' + JSON.stringify(g.log.map(l => l.text)));
       }
       let best = -1;
       for (const id of pt.eligible) best = Math.max(best, hands[id].score);
