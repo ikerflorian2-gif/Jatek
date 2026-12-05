@@ -1,7 +1,7 @@
 {
-  "name": "Think it · Play it",
-  "short_name": "Think it",
-  "description": "Rajzolj, magyarázz, mutogass — társasjáték a telefonodon.",
+  "name": "Játékok — Active! · Anaconda",
+  "short_name": "Játékok",
+  "description": "Active! társasjáték és Anaconda kígyós játék a telefonodon.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

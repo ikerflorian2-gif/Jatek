@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=15';
-import { Net, newer } from './net.js?v=15';
+import { WORDS, CATS, PATTERN } from './words.js?v=16';
+import { Net, newer } from './net.js?v=16';
 
 /* ───────────── Alapok ───────────── */
 
@@ -437,7 +437,7 @@ const actions = {
   copyLink() {
     const url = joinUrl(S.code);
     const done = () => { const b = document.querySelector('[data-action="copyLink"]'); if (b) b.textContent = 'Másolva ✓'; };
-    if (navigator.share) navigator.share({ title: 'Think it · Play it', text: `Csatlakozz a játékhoz! Kód: ${S.code}`, url }).catch(() => {});
+    if (navigator.share) navigator.share({ title: 'Active!', text: `Csatlakozz a játékhoz! Kód: ${S.code}`, url }).catch(() => {});
     else navigator.clipboard?.writeText(url).then(done, done);
   },
   rulesFromMenu() { closeModal(); openRules(); },
@@ -647,13 +647,14 @@ function viewHome() {
   const canContinue = lastGame && lastGame.game.phase !== 'over';
   return `
   <main class="home">
+    <a class="hub-back" href="../">${ICON.back}Játékok</a>
     <div class="home-hero">
       <div class="logo-mark">
         <span class="lm lm-draw">${ICON.draw}</span>
         <span class="lm lm-mime">${ICON.mime}</span>
         <span class="lm lm-talk">${ICON.talk}</span>
       </div>
-      <h1 class="logo">Think it<span class="dot">·</span>Play it</h1>
+      <h1 class="logo">Active<span class="dot bang">!</span></h1>
       <p class="tagline">Rajzold le. Mondd el. Mutasd meg.</p>
     </div>
     <div class="home-actions">
@@ -1132,7 +1133,7 @@ function viewCard(g) {
   const c = g.card;
   return `<div class="card">
     <div class="card-head">
-      <span class="card-brand">Think it<span class="dot">·</span>Play it</span>
+      <span class="card-brand">Active<span class="dot bang">!</span></span>
       <span class="card-hint">${c.row + 1}. sor</span>
     </div>
     <div class="card-rows">
@@ -1314,5 +1315,5 @@ if (startCode.length === 5) enterGame(startCode);
 else render();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('../sw.js').catch(() => {});
 }

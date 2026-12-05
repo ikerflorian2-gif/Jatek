@@ -1,9 +1,15 @@
-# Think it · Play it
+# Játékok — Active! és Anaconda
 
-Activity-szerű társasjáték telefonra: a tábla és a kártyák a weboldalon vannak,
-a rajzolás, a magyarázás és a mutogatás pedig ott, az asztalnál történik.
+**Oldal:** https://ikerflorian2-gif.github.io/Jatek/ — a nyitóoldalon választod ki, melyik játékkal játszol.
 
-**Játék:** https://ikerflorian2-gif.github.io/Jatek/
+- **Active!** (`active/`) — Activity-szerű társasjáték telefonra: a tábla és a kártyák a weboldalon vannak,
+  a rajzolás, a magyarázás és a mutogatás pedig ott, az asztalnál történik.
+- **Anaconda** (`anaconda/`) — kígyós ügyességi játék egy nagy kör alakú arénában: egyél színes pöttyöket,
+  nőj nagyra, és ne menj neki más kígyó testének (különben meghalsz, és a tested étellé válik).
+  A többi kígyót a gép irányítja. Irányítás: bal alsó kör (húzd arra, amerre a fej menjen), jobb lent ⚡ gyorsítás.
+  Számítógépen egérrel / nyilakkal és szóközzel is megy.
+
+# Active!
 
 ## Hogyan működik
 

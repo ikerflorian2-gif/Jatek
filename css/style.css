@@ -80,6 +80,7 @@ svg { display: block; }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 .logo { font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -.04em; margin: 0; }
 .dot { color: var(--ink-3); margin: 0 .12em; }
+.dot.bang { margin: 0 0 0 .02em; color: var(--talk); }
 .tagline { margin: 12px 0 0; color: var(--ink-2); font-size: 17px; }
 .home-actions { display: flex; flex-direction: column; gap: 12px; }
 
@@ -370,3 +371,8 @@ body.peeking .peek-layer { display: flex; }
 .free-text { display: flex !important; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
 .free-text b { font-size: calc(var(--sz) * .34); line-height: .9; color: var(--cat); font-weight: 800; }
 .free-text small { font-size: clamp(14px, 4.4vw, 19px); font-weight: 700; color: var(--ink-2); letter-spacing: 0; line-height: 1.25; }
+
+/* vissza a játékválasztóhoz */
+.hub-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 10px 6px 2px; margin: -4px 0 0 -6px; border-radius: 10px; }
+.hub-back svg { width: 20px; height: 20px; }
+.hub-back:active { background: var(--surface); }
