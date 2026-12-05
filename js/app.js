@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=13';
-import { Net, newer } from './net.js?v=13';
+import { WORDS, CATS, PATTERN } from './words.js?v=14';
+import { Net, newer } from './net.js?v=14';
 
 /* ───────────── Alapok ───────────── */
 
@@ -98,7 +98,6 @@ const sectionOf = (g, i) => Math.min(5, Math.max(0, Math.floor((i - 1) / g.setti
 const fieldCat = (g, i) => PATTERN[sectionOf(g, i)];
 // 6 pontos feladatnál nincs idő: az elejétől bárki tippelhet
 const noTimer = (g) => !!(g.card && g.card.rows[g.card.row].pts === 6);
-const isStar = (g, i) => i > 0 && i < finishOf(g) && i % 10 === 0;
 
 /* ───────────── Játékosok ───────────── */
 
@@ -725,9 +724,8 @@ function rulesHtml() {
       <li><b>Ki jön?</b> A csapatok felváltva jönnek, a csapaton belül pedig minden körben más játékos a soron — sorban, körbe. A játék kiírja, kinek kell teljesíteni.</li>
       <li><b>Kártya.</b> A soron lévő játékos húz a saját telefonján — csak ő látja. A kártyán 6 sor van, ugyanabban a sorrendben, mint a pálya szakaszai. Azt a sort kell teljesíteni, amelyik szakaszon a csapat bábuja áll.</li>
       <li><b>Hogyan?</b><br><span class="chip c-draw">Rajz</span> papírra rajzolod — betű, szám, jel nélkül.<br><span class="chip c-talk">Beszéd</span> körülírod — a szót és a szótövét nem mondhatod ki.<br><span class="chip c-mime">Mutogatás</span> hang nélkül, csak mozdulatokkal.</li>
-      <li><b>Idő.</b> Az idő indítása után a csapatod tippel. Ha kitalálják, annyi mezőt léptek, amennyi pont a soron áll (<b>3–6</b>, a nehézségtől függően). Ha lejár az idő, röviden megszól a hajókürt — onnantól bárki tippelhet, és az a csapat lép, amelyik kitalálja. A végén a „Sikerült” gomb után az app megkérdezi, melyik csapat volt az.</li>
-      <li><b>${ICON.star.replace('<svg', '<svg class="inline-star"')} Mindenki játszik.</b> Csillagos mezőn minden csapat tippelhet — aki először kitalálja, az a csapat lép.</li>
-      <li><b>6 pontos feladat.</b> Nincs idő: az elejétől bárki tippelhet, és az a csapat lép, amelyik kitalálja.</li>
+      <li><b>Idő (3–5 pont).</b> Az idő indítása után csak a saját csapatod tippelhet. Ha időn belül kitalálják, annyi mezőt léptek, amennyi pont a soron áll. Ha lejár az idő, röviden megszól a hajókürt — a kör véget ér, nem léptek.</li>
+      <li><b>6 pontos feladat — nyílt kör.</b> Nincs idő: az elejétől bárki tippelhet, és az a csapat lép 6-ot, amelyik kitalálja. A „Sikerült” gomb után az app megkérdezi, melyik csapat volt az.</li>
       <li><b>Csere.</b> Körönként egyszer cserélhetsz kártyát.</li>
       <li><b>Győzelem.</b> Aki elsőként beér a FINISH-be, nyer.</li>
     </ol>
@@ -962,7 +960,6 @@ function viewBoard(g) {
       <rect class="cell-bg" x="${x + 0.6}" y="${y + 0.6}" width="${U - 1.2}" height="${U - 1.2}" rx="1.3"/>
       <g transform="translate(${x + U / 2 - 2.5} ${y + U / 2 - 2.2}) scale(${(5 / 24).toFixed(4)})" class="cell-ico">${iconBody(cat)}</g>
       <text class="cell-num" x="${x + 1.5}" y="${y + 3.1}">${i}</text>
-      ${isStar(g, i) ? `<g transform="translate(${x + U - 3.9} ${y + 1.1}) scale(${(2.8 / 24).toFixed(4)})" class="cell-star">${iconBody('star')}</g>` : ''}
     </g>`;
     if (i === activePos) active = `<rect class="active-box is-active" x="${x + 0.1}" y="${y + 0.1}" width="${U - 0.2}" height="${U - 0.2}" rx="1.8"/>`;
     pawns += svgPawns(pawnsAt(i), x + U / 2, y + U / 2 + 0.6, U - 1.5);
@@ -1032,7 +1029,6 @@ function viewPanel(g) {
   const fin = finishOf(g);
   const p0 = g.pos[g.turn];
   const cat = fieldCat(g, p0);
-  const star = isStar(g, p0);
   const perf = currentPerformer(g);
   const mine = iControl(perf);
   const host = isHost();
@@ -1057,7 +1053,7 @@ function viewPanel(g) {
       ${lastLine}
       <div class="panel-row">
         <div><div class="eyebrow">${g.round}. kör · Soron</div>${performerLine(g, perf)}</div>
-        <div class="panel-cat">${catBadge(cat)}${star ? `<span class="star-badge">${ICON.star}Mindenki játszik</span>` : ''}</div>
+        <div class="panel-cat">${catBadge(cat)}</div>
       </div>
       ${mine
         ? `<button class="btn btn-primary btn-xl" data-action="draw">${perf.manual ? 'Kártyahúzás' + forOther : 'Te jössz — Kártyahúzás'}</button>`
@@ -1074,7 +1070,6 @@ function viewFocus(g) {
   const perf = currentPerformer(g);
   const mine = iControl(perf);
   const host = isHost();
-  const star = isStar(g, g.pos[g.turn]);
   const row = g.card.rows[g.card.row];
   const timing = g.phase === 'timing';
   const free = noTimer(g);
@@ -1091,28 +1086,33 @@ function viewFocus(g) {
   } else {
     const canResult = mine || host;
     const resultBtns = canResult
-      ? `<button class="btn btn-ok btn-xl" data-action="askTeam">${ICON.check}Sikerült</button>`
+      ? (free
+          ? `<button class="btn btn-ok btn-xl" data-action="askTeam">${ICON.check}Sikerült</button>`
+          : `<div class="btn-row">
+               <button class="btn btn-fail btn-xl" data-action="result" data-team="">Nem sikerült</button>
+               <button class="btn btn-ok btn-xl" data-action="result" data-team="${g.turn}">${ICON.check}Sikerült</button>
+             </div>`)
       : `<div class="focus-note">Az eredményt <b>${esc(perf?.name || '')}</b> rögzíti.</div>`;
     actions = `${mine ? `<button class="btn btn-peek" data-peek>${ICON.eye}Tartsd nyomva a kártyához</button>` : ''}${resultBtns}`;
   }
   return `<div class="focus c-${row.cat}">
     ${gameTop()}
     <div class="focus-who">
-      <div class="eyebrow" id="timing-label">${timing ? (free ? 'Nincs idő — bárki tippelhet!' : star ? 'Mindenki játszik' : 'Játszik') : 'Kártya húzva'}</div>
+      <div class="eyebrow" id="timing-label">${timing ? (free ? 'Nyílt kör — bárki tippelhet!' : 'A csapat tippel') : 'Kártya húzva'}</div>
       ${performerLine(g, perf)}
     </div>
     <div class="focus-main">
       ${free
         ? `<div class="timer focus-timer no-timer">
             <svg viewBox="0 0 100 100"><circle class="timer-ring" cx="50" cy="50" r="45" pathLength="100"/></svg>
-            <span class="free-text"><b>∞</b><small>nincs idő<br>bárki tippelhet</small></span>
+            <span class="free-text"><b>∞</b><small>nyílt kör<br>bárki tippelhet</small></span>
           </div>`
         : `<div class="timer focus-timer" id="timer">
             <svg viewBox="0 0 100 100"><circle class="timer-track" cx="50" cy="50" r="45"/><circle id="timer-ring" class="timer-ring" cx="50" cy="50" r="45" pathLength="100"/></svg>
             <span id="timer-num">${g.settings.timer}</span>
           </div>`}
       <div class="focus-pts"><b>${row.pts}</b><span>pont</span></div>
-      <div class="focus-cat">${catBadge(row.cat)}${star ? `<span class="star-badge">${ICON.star}Mindenki játszik</span>` : ''}</div>
+      <div class="focus-cat">${catBadge(row.cat)}</div>
     </div>
     <div class="focus-actions">${actions}</div>
   </div>`;
@@ -1252,7 +1252,7 @@ function tick() {
   const loud = iControl(currentPerformer(g)) || isHost();
   if (left <= 0) {
     const lbl = document.getElementById('timing-label');
-    if (lbl) lbl.textContent = 'Lejárt az idő — most bárki tippelhet!';
+    if (lbl) lbl.textContent = 'Lejárt az idő!';
     if (S.beeped !== g.timerStart) {
       S.beeped = g.timerStart;
       // csak akkor szól, ha élőben láttuk lejárni (nem régi állapot betöltésekor)
