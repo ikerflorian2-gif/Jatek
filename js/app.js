@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=14';
-import { Net, newer } from './net.js?v=14';
+import { WORDS, CATS, PATTERN } from './words.js?v=15';
+import { Net, newer } from './net.js?v=15';
 
 /* ───────────── Alapok ───────────── */
 
@@ -16,8 +16,8 @@ const TEAM_PRESETS = [
 ];
 // szakaszhossz: ennyi mező jut egy-egy részre (6 rész: rajz, beszéd, mutogatás, beszéd, mutogatás, rajz)
 const SECTIONS = [
-  { sec: 6, label: 'Rövid' },
-  { sec: 12, label: 'Normál' },
+  { sec: 5, label: 'Rövid' },
+  { sec: 10, label: 'Normál' },
 ];
 const TIMERS = [45, 60, 90, 120];
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -280,6 +280,14 @@ const actions = {
       nextTurn(g);
     });
   },
+  // Időn belül a soron lévő csapat kapja a pontot; lejárat után (és 6 pontnál) az app megkérdezi, ki találta ki.
+  success() {
+    const g = S.game;
+    if (!g || g.phase !== 'timing' || !g.card) return;
+    const up = noTimer(g) || (g.timerStart && Date.now() - g.timerStart >= g.settings.timer * 1000);
+    if (up) actions.askTeam();
+    else actions.result({ dataset: { team: String(g.turn) } });
+  },
   askTeam() {
     const g = S.game;
     if (!g || g.phase !== 'timing') return;
@@ -397,7 +405,7 @@ const actions = {
   /* — navigáció — */
   goHome() { leaveGame(); S.screen = 'home'; render(); },
   goSetup() {
-    S.setup = S.setup || { teams: TEAM_PRESETS.slice(0, 2).map((t) => ({ name: t.name, color: t.color })), sec: 12, timer: 60 };
+    S.setup = S.setup || { teams: TEAM_PRESETS.slice(0, 2).map((t) => ({ name: t.name, color: t.color })), sec: 10, timer: 60 };
     S.screen = 'setup'; render();
   },
   goJoin() { S.joinError = ''; S.screen = 'join'; render(); setTimeout(() => document.getElementById('join-code')?.focus(), 50); },
@@ -720,11 +728,11 @@ function rulesHtml() {
   return `
     <ol class="rules">
       <li><b>Csapatok.</b> Mindenki a saját telefonjával lép be a kóddal, és csapatot választ. A csapatok létszáma között legfeljebb 1 fő lehet a különbség — üres vagy kisebb csapat mellett nagyobbikba nem lehet belépni.</li>
-      <li><b>Pálya.</b> Kis kockák, kígyózva: a bal felső sarokból 6 kocka lefelé, aztán a következő oszlopban fel, majd megint le… 6 egyforma szakaszból áll (Normál pályán 12-12 kocka, azaz 2-2 oszlop): <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span> <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span></li>
+      <li><b>Pálya.</b> Kis kockák, kígyózva: a bal felső sarokból 5 kocka lefelé, aztán a következő oszlopban fel, majd megint le… 6 egyforma szakaszból áll (Normál pályán 10-10 kocka, azaz 2-2 oszlop): <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span> <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span></li>
       <li><b>Ki jön?</b> A csapatok felváltva jönnek, a csapaton belül pedig minden körben más játékos a soron — sorban, körbe. A játék kiírja, kinek kell teljesíteni.</li>
       <li><b>Kártya.</b> A soron lévő játékos húz a saját telefonján — csak ő látja. A kártyán 6 sor van, ugyanabban a sorrendben, mint a pálya szakaszai. Azt a sort kell teljesíteni, amelyik szakaszon a csapat bábuja áll.</li>
       <li><b>Hogyan?</b><br><span class="chip c-draw">Rajz</span> papírra rajzolod — betű, szám, jel nélkül.<br><span class="chip c-talk">Beszéd</span> körülírod — a szót és a szótövét nem mondhatod ki.<br><span class="chip c-mime">Mutogatás</span> hang nélkül, csak mozdulatokkal.</li>
-      <li><b>Idő (3–5 pont).</b> Az idő indítása után csak a saját csapatod tippelhet. Ha időn belül kitalálják, annyi mezőt léptek, amennyi pont a soron áll. Ha lejár az idő, röviden megszól a hajókürt — a kör véget ér, nem léptek.</li>
+      <li><b>Idő (3–5 pont).</b> Az idő indítása után a saját csapatod tippel. Ha időn belül kitalálják, a „Sikerült” gombra a soron lévő csapat automatikusan lép annyit, amennyi pont a soron áll. Ha lejár az idő, röviden megszól a hajókürt — onnantól bárki tippelhet, és a „Sikerült” után az app megkérdezi, melyik csapat találta ki.</li>
       <li><b>6 pontos feladat — nyílt kör.</b> Nincs idő: az elejétől bárki tippelhet, és az a csapat lép 6-ot, amelyik kitalálja. A „Sikerült” gomb után az app megkérdezi, melyik csapat volt az.</li>
       <li><b>Csere.</b> Körönként egyszer cserélhetsz kártyát.</li>
       <li><b>Győzelem.</b> Aki elsőként beér a FINISH-be, nyer.</li>
@@ -898,10 +906,11 @@ function netText() {
   return st.online ? 'Online · a telefonok szinkronban vannak' : 'Kapcsolódás…';
 }
 
-/* ───── Tábla: 6 kocka magas oszlopok, kígyózva (1. oszlop le, 2. fel, 3. le …) ─────
-   Az egész tábla egyetlen SVG, így minden telefonon pontosan illeszkedik. */
+/* ───── Tábla: 5 kocka magas oszlopok, kígyózva (1. oszlop le, 2. fel, 3. le …) ─────
+   Az egész tábla egyetlen SVG, így minden telefonon pontosan illeszkedik.
+   Egy szakasz = 2 oszlop (10 kocka). Régi, 6/12-es mentett játékoknál 6 magas oszlop. */
 
-const H = 6;
+const colH = (g) => (g.settings.sec % 5 === 0 ? 5 : 6);
 const U = 10; // egy kocka mérete (SVG egység)
 const iconBody = (name) => ICON[name].replace(/<\/?svg[^>]*>/g, '');
 
@@ -929,6 +938,7 @@ function svgPawns(list, cx, cy, maxW) {
 
 function viewBoard(g) {
   const fin = finishOf(g);
+  const H = colH(g);
   const cols = Math.ceil((fin - 1) / H);
   const finishTop = cols % 2 === 0;
   const activePos = g.phase !== 'over' ? Math.min(g.pos[g.turn], fin) : -1;
@@ -978,7 +988,7 @@ function viewBoard(g) {
   arrow(0.5, 0, 0);
   for (let c = 0; c < cols; c++) {
     const down = c % 2 === 0;
-    arrow(c + 0.5, H / 2, down ? 0 : 180);
+    if (H % 2 === 0) arrow(c + 0.5, H / 2, down ? 0 : 180); // páratlan magasságnál a kockára esne
     if (c < cols - 1) arrow(c + 1, down ? H - 0.5 : 0.5, -90);
   }
   arrow(cols - 0.5, finishTop ? 0 : H, finishTop ? 180 : 0);
@@ -1087,10 +1097,10 @@ function viewFocus(g) {
     const canResult = mine || host;
     const resultBtns = canResult
       ? (free
-          ? `<button class="btn btn-ok btn-xl" data-action="askTeam">${ICON.check}Sikerült</button>`
+          ? `<button class="btn btn-ok btn-xl" data-action="success">${ICON.check}Sikerült</button>`
           : `<div class="btn-row">
                <button class="btn btn-fail btn-xl" data-action="result" data-team="">Nem sikerült</button>
-               <button class="btn btn-ok btn-xl" data-action="result" data-team="${g.turn}">${ICON.check}Sikerült</button>
+               <button class="btn btn-ok btn-xl" data-action="success">${ICON.check}Sikerült</button>
              </div>`)
       : `<div class="focus-note">Az eredményt <b>${esc(perf?.name || '')}</b> rögzíti.</div>`;
     actions = `${mine ? `<button class="btn btn-peek" data-peek>${ICON.eye}Tartsd nyomva a kártyához</button>` : ''}${resultBtns}`;
@@ -1252,7 +1262,7 @@ function tick() {
   const loud = iControl(currentPerformer(g)) || isHost();
   if (left <= 0) {
     const lbl = document.getElementById('timing-label');
-    if (lbl) lbl.textContent = 'Lejárt az idő!';
+    if (lbl) lbl.textContent = 'Lejárt az idő — bárki tippelhet!';
     if (S.beeped !== g.timerStart) {
       S.beeped = g.timerStart;
       // csak akkor szól, ha élőben láttuk lejárni (nem régi állapot betöltésekor)
