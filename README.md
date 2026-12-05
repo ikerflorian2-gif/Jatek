@@ -7,15 +7,16 @@ a rajzolás, a magyarázás és a mutogatás pedig ott, az asztalnál történik
 
 ## Hogyan működik
 
-- **Új játék** — csapatok (2–6), tábla hossza, idő körönként. Kapsz egy 5 karakteres kódot és egy QR-kódot.
-- **Csatlakozás** — a többi telefon a kóddal (vagy a QR-kóddal) lép be, és mindenki ugyanazt a táblát látja élőben.
-  Egy telefonnal is lehet játszani, körbeadva.
-- **Kártyák** — minden kártyán 6 feladat, mindig ebben a sorrendben:
-  1. Rajz · 2. Beszéd · 3. Mutogatás · 4. Beszéd · 5. Mutogatás · 6. Rajz.
-  Minden szó 3–6 pontot ér a nehézségétől függően; a kártyák véletlenszerűen állnak össze kb. 500 szóból.
-- **Tábla** — a mezők ugyanebben a 6-os ritmusban ismétlődnek; a bábu mezője dönti el, melyik sort kell eljátszani.
-  ★ mezőn mindenki játszik. Aki elsőként beér a CÉL-ba, nyer.
-- A kártyát csak az a telefon mutatja, amelyik húzta. Időzítő indítása után nyomva tartással lehet belenézni.
+- **Új játék** — csapatok (2–6), pálya hossza (6 × 6 / 6 × 9 / 6 × 12 mező), idő körönként. Kapsz egy 5 karakteres kódot és QR-kódot.
+- **Csatlakozás és csapatválasztás** — mindenki a saját telefonjával lép be a kóddal, beírja a nevét és csapatot választ.
+  A csapatok létszáma között legfeljebb 1 fő lehet a különbség (pl. 2-2-2, 3-2-2-2, 1-1-2-1): mindig csak a legkisebb csapat(ok)ba lehet belépni.
+  Akinek nincs telefonja, azt a házigazda „Új játékos”-ként felveheti — neki a házigazda telefonja mutatja a kártyát.
+- **Ki jön?** — a csapatok felváltva jönnek, a csapaton belül minden körben a következő játékos (belépési sorrendben, körbe).
+  A játék kiírja, kinek kell teljesíteni, és csak az ő telefonján jelenik meg a kártyahúzás.
+- **Pálya** — kígyós pálya 6 egyforma szakasszal: 1–12 Rajz, 13–24 Beszéd, 25–36 Mutogatás, 37–48 Beszéd, 49–60 Mutogatás, 61–72 Rajz (Normál hossznál).
+  A bábu szakasza dönti el, a kártya melyik sorát kell teljesíteni. ★ mezőn mindenki játszik. Aki elsőként eléri a kígyó fejét (CÉL), nyer.
+- **Kártyák** — 6 sor, ugyanebben a sorrendben: Rajz · Beszéd · Mutogatás · Beszéd · Mutogatás · Rajz. Minden szó 3–6 pontot ér a nehézsége szerint.
+- **Idő** — ha lejár, hajókürt szól (a soron lévő játékos és a házigazda telefonján).
 
 ## Technika
 

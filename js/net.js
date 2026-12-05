@@ -1,7 +1,12 @@
 // Valós idejű szinkron ingyenes, nyilvános MQTT relékkel (WebSocket-en).
-// Nincs saját szerver: a játékállapot "retained" üzenetként a reléken marad,
-// így bárki, aki csatlakozik a kóddal, azonnal megkapja a legfrissebb állást.
-// Egyszerre több relére is kapcsolódunk — ha az egyik nem elérhető, a többi viszi.
+// Nincs saját szerver: a játékállapot és a játékosok "retained" üzenetként a reléken
+// maradnak, így aki a kóddal csatlakozik, azonnal megkapja a legfrissebb állást.
+// Egyszerre több relére kapcsolódunk — ha az egyik nem elérhető, a többi viszi.
+//
+// Témák:
+//   <NS>/<KÓD>/state      — a közös játékállapot (verziózott, a frissebb nyer)
+//   <NS>/<KÓD>/p/<id>     — egy-egy játékos adatlapja (név, csapat) — mindenki a sajátját írja,
+//                           így egyszerre csatlakozók sem írják felül egymást
 
 const DEFAULT_BROKERS = [
   'wss://broker.emqx.io:8084/mqtt',
@@ -26,14 +31,15 @@ export function newer(a, b) {
 }
 
 export class Net {
-  constructor(code, { onState, onStatus, getLocal }) {
+  constructor(code, { onState, onPlayer, onStatus, getLocal, getPlayers }) {
     this.code = code;
-    this.topic = `${NS}/${code}/state`;
+    this.base = `${NS}/${code}`;
     this.onState = onState;
+    this.onPlayer = onPlayer;
     this.onStatus = onStatus || (() => {});
     this.getLocal = getLocal;
+    this.getPlayers = getPlayers;
     this.clients = [];
-    this.closed = false;
   }
 
   start() {
@@ -42,7 +48,7 @@ export class Net {
       return;
     }
     for (const url of brokers()) {
-      const entry = { url, seen: null, ok: false, client: null, timer: null };
+      const entry = { url, seen: null, seenP: {}, ok: false, client: null, timer: null };
       try {
         const client = mqtt.connect(url, {
           clientId: 'tipi_' + Math.random().toString(36).slice(2, 12),
@@ -56,22 +62,32 @@ export class Net {
         client.on('connect', () => {
           entry.ok = true;
           entry.seen = null;
-          client.subscribe(this.topic, { qos: 1 });
+          entry.seenP = {};
+          client.subscribe(this.base + '/#', { qos: 1 });
           this.status();
-          // Ha ez a relé nem ismeri a legfrissebb állapotot, feltöltjük rá.
+          // Ha ez a relé nem ismeri a legfrissebb adatokat, feltöltjük rá.
           clearTimeout(entry.timer);
           entry.timer = setTimeout(() => {
             const local = this.getLocal();
             if (local && newer(local, entry.seen)) this.sendTo(entry, local);
+            for (const p of Object.values(this.getPlayers() || {})) {
+              if (!entry.seenP[p.id] || entry.seenP[p.id] < p.ts) this.sendPlayerTo(entry, p);
+            }
           }, 2500);
         });
         client.on('message', (topic, payload) => {
-          if (topic !== this.topic) return;
           let s;
           try { s = JSON.parse(new TextDecoder().decode(payload)); } catch { return; }
-          if (!s || typeof s.v !== 'number') return;
-          if (newer(s, entry.seen)) entry.seen = s;
-          this.onState(s);
+          if (!s) return;
+          if (topic === this.base + '/state') {
+            if (typeof s.v !== 'number') return;
+            if (newer(s, entry.seen)) entry.seen = s;
+            this.onState(s);
+          } else if (topic.startsWith(this.base + '/p/')) {
+            if (!s.id || typeof s.ts !== 'number') return;
+            if (!entry.seenP[s.id] || entry.seenP[s.id] < s.ts) entry.seenP[s.id] = s.ts;
+            this.onPlayer(s);
+          }
         });
         const down = () => { if (entry.ok) { entry.ok = false; this.status(); } };
         client.on('close', down);
@@ -89,22 +105,27 @@ export class Net {
     this.onStatus({ online: this.clients.filter((c) => c.ok).length, total: this.clients.length });
   }
 
-  get online() {
-    return this.clients.some((c) => c.ok);
-  }
-
   sendTo(entry, state) {
     if (!entry.client || !entry.ok) return;
-    entry.client.publish(this.topic, JSON.stringify(state), { qos: 1, retain: true });
+    entry.client.publish(this.base + '/state', JSON.stringify(state), { qos: 1, retain: true });
     if (newer(state, entry.seen)) entry.seen = state;
+  }
+
+  sendPlayerTo(entry, p) {
+    if (!entry.client || !entry.ok) return;
+    entry.client.publish(`${this.base}/p/${p.id}`, JSON.stringify(p), { qos: 1, retain: true });
+    if (!entry.seenP[p.id] || entry.seenP[p.id] < p.ts) entry.seenP[p.id] = p.ts;
   }
 
   publish(state) {
     for (const e of this.clients) this.sendTo(e, state);
   }
 
+  publishPlayer(p) {
+    for (const e of this.clients) this.sendPlayerTo(e, p);
+  }
+
   stop() {
-    this.closed = true;
     for (const e of this.clients) {
       clearTimeout(e.timer);
       try { e.client && e.client.end(true); } catch {}
