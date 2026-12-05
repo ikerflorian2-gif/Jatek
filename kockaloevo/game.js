@@ -342,7 +342,7 @@ function walkable(a, b) {
   let y = a.y;
   for (let i = 1; i <= n; i++) {
     const t = i / n; const x = a.x + dx * t, z = a.z + dz * t;
-    const g = groundAt(x, z, y + STEP - 0.05, NAV_R - 0.02);
+    const g = groundAt(x, z, y + STEP - 0.05, NAV_R + 0.01);
     if (g < y - 3.6 || g < -1) return false;
     if (!bodyFree(x, g + 0.02, z, NAV_R, H - 0.05)) return false;
     y = g;
