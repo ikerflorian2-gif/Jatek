@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <title>Játékok</title>
-  <meta name="description" content="Válassz játékot: Active!, Anaconda vagy Amőba.">
+  <meta name="description" content="Társas-, ügyességi és kártyajátékok a telefonodon.">
   <meta name="theme-color" content="#0F0F13">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,35 +26,31 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; background: #0F0F13; color: #F4F4F5; min-height: 100%; }
     body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-    .hub { min-height: 100dvh; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; padding: calc(28px + var(--safe-t)) 20px calc(28px + var(--safe-b)); }
-    .hub-head { margin: 8px 4px 20px; }
+    .hub { max-width: 760px; margin: 0 auto; padding: calc(26px + var(--safe-t)) 16px calc(28px + var(--safe-b)); }
+    .hub-head { margin: 6px 4px 18px; }
     .hub-head small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6E6E78; }
-    .hub-head h1 { margin: 6px 0 0; font-size: 34px; font-weight: 800; letter-spacing: -.035em; }
-    .games { display: flex; flex-direction: column; gap: 16px; }
-    .tile { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 28px; overflow: hidden; background: #1A1A21; box-shadow: inset 0 0 0 1px #2E2E38; transition: transform .15s ease; }
-    .tile:active { transform: scale(.98); }
-    .tile-art { height: 150px; position: relative; display: grid; place-items: center; overflow: hidden; }
-    .tile-body { padding: 14px 18px 16px; display: flex; align-items: center; gap: 14px; }
-    .tile-text { flex: 1; min-width: 0; }
-    .tile-text b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
-    .tile-text span { display: block; margin-top: 3px; color: #A1A1AA; font-size: 15px; line-height: 1.35; }
-    .tile-go { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #F4F4F5; color: #0F0F13; flex: none; }
-    .tile-go svg { width: 22px; height: 22px; }
-
-    .art-active { background: radial-gradient(120% 90% at 50% 0%, #22265A 0%, #15151C 70%); }
-    .art-active .marks { display: flex; gap: 12px; margin-top: 30px; }
-    .art-active .m { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); animation: float 4s ease-in-out infinite; }
-    .art-active .m svg { width: 28px; height: 28px; }
-    .m-draw { background: #2F6BFF; transform: rotate(-8deg); }
-    .m-mime { background: #E5484D; animation-delay: -1.3s !important; }
-    .m-talk { background: #1FA855; transform: rotate(8deg); animation-delay: -2.6s !important; }
-    .art-active .bang { position: absolute; right: 22px; top: 14px; font-size: 64px; font-weight: 900; color: rgba(255,255,255,.08); letter-spacing: -.05em; }
-    @keyframes float { 50% { translate: 0 -6px; } }
-
-    .art-ana { background: radial-gradient(110% 100% at 30% 10%, #0F3B2A 0%, #08150F 75%); }
-    .art-ana svg, .art-amo svg { width: 100%; height: 100%; }
-    .art-amo { background: radial-gradient(110% 100% at 40% 10%, #18214A 0%, #0A0E1F 75%); }
-    .tag { position: absolute; z-index: 2; left: 14px; top: 14px; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.35); color: #D4D4D8; backdrop-filter: blur(6px); }
+    .hub-head h1 { margin: 6px 0 0; font-size: 32px; font-weight: 800; letter-spacing: -.035em; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 14px; padding: 0 16px 2px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat { flex: none; border: 0; font: inherit; font-weight: 700; font-size: 14px; padding: 9px 14px; border-radius: 999px; background: #1A1A21; color: #A1A1AA; box-shadow: inset 0 0 0 1px #2E2E38; }
+    .cat.on { background: #F4F4F5; color: #0F0F13; box-shadow: none; }
+    .sec-title { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6E6E78; margin: 18px 4px 10px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tile { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 22px; overflow: hidden; background: #1A1A21; box-shadow: inset 0 0 0 1px #2E2E38; transition: transform .15s ease; }
+    .tile:active { transform: scale(.97); }
+    .tile.wide { grid-column: 1 / -1; flex-direction: row; }
+    .tile-art { aspect-ratio: 8 / 5; background: #15151C center / cover no-repeat; position: relative; }
+    .tile.wide .tile-art { aspect-ratio: auto; width: 46%; min-height: 120px; }
+    .tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile-body { padding: 10px 12px 13px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .tile.wide .tile-body { padding: 14px 16px; }
+    .tile b { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+    .tile.wide b { font-size: 22px; }
+    .tile span { display: block; margin-top: 3px; color: #A1A1AA; font-size: 12.5px; line-height: 1.35; }
+    .tile.wide span { font-size: 14px; }
+    .badge { position: absolute; left: 8px; top: 8px; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,.45); color: #E4E4E7; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .foot { margin: 26px 4px 0; color: #6E6E78; font-size: 12.5px; text-align: center; }
   </style>
 </head>
 <body>
@@ -63,67 +59,54 @@
       <small>Játékok</small>
       <h1>Mivel játszunk?</h1>
     </header>
-    <div class="games">
-      <a class="tile" href="active/">
-        <div class="tile-art art-active">
-          <span class="tag">Társasjáték · csapatban</span>
-          <span class="bang">!</span>
-          <div class="marks">
-            <span class="m m-draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></span>
-            <span class="m m-mime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg></span>
-            <span class="m m-talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.6-3.4 5.4-5 7.4-5 1.1 0 1.9.5 2.6 1.2.7-.7 1.5-1.2 2.6-1.2 2 0 4.8 1.6 7.4 5-2.6 3.6-6 5.5-10 5.5S4.6 15.6 2 12Z"/><path d="M5 12c2.2.9 4.6 1.3 7 1.3s4.8-.4 7-1.3"/></svg></span>
-          </div>
-        </div>
-        <div class="tile-body">
-          <div class="tile-text"><b>Active!</b><span>Rajzolj, mutogass, magyarázz — a tábla és a kártyák a telefonon.</span></div>
-          <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
-        </div>
-      </a>
-      <a class="tile" href="anaconda/">
-        <div class="tile-art art-ana">
-          <span class="tag">Egyedül vagy barátokkal</span>
-          <svg viewBox="0 0 400 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <pattern id="hx" width="28" height="24" patternUnits="userSpaceOnUse"><path d="M7 0h14l7 12-7 12H7L0 12z" fill="none" stroke="#1B4D38" stroke-width="1"/></pattern>
-            </defs>
-            <rect width="400" height="168" fill="url(#hx)" opacity=".55"/>
-            <g fill="#FACC15"><circle cx="300" cy="40" r="4"/><circle cx="70" cy="128" r="3.5" fill="#F472B6"/><circle cx="350" cy="120" r="4" fill="#60A5FA"/><circle cx="210" cy="30" r="3" fill="#F97316"/><circle cx="120" cy="40" r="3.5" fill="#A78BFA"/></g>
-            <path d="M40 120 C 90 60, 140 150, 200 100 S 300 50, 330 84" fill="none" stroke="#14532D" stroke-width="30" stroke-linecap="round"/>
-            <path d="M40 120 C 90 60, 140 150, 200 100 S 300 50, 330 84" fill="none" stroke="#22C55E" stroke-width="24" stroke-linecap="round"/>
-            <path d="M40 120 C 90 60, 140 150, 200 100 S 300 50, 330 84" fill="none" stroke="#14532D" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 22" opacity=".9"/>
-            <circle cx="330" cy="84" r="15" fill="#22C55E" stroke="#14532D" stroke-width="3"/>
-            <circle cx="336" cy="77" r="5" fill="#fff"/><circle cx="338" cy="77" r="2.5" fill="#111"/>
-            <circle cx="338" cy="90" r="5" fill="#fff"/><circle cx="340" cy="90" r="2.5" fill="#111"/>
-          </svg>
-        </div>
-        <div class="tile-body">
-          <div class="tile-text"><b>Anaconda</b><span>Egyél, nőj nagyra — és ne menj neki más kígyó oldalának.</span></div>
-          <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
-        </div>
-      </a>
-      <a class="tile" href="amoeba/">
-        <div class="tile-art art-amo">
-          <span class="tag">Egyedül vagy barátokkal</span>
-          <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><pattern id="gr" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1E2A4D" stroke-width="1"/></pattern></defs>
-            <rect width="400" height="150" fill="url(#gr)"/>
-            <g><circle cx="60" cy="40" r="3.5" fill="#F472B6"/><circle cx="120" cy="120" r="3.5" fill="#A3E635"/><circle cx="350" cy="30" r="3.5" fill="#FACC15"/><circle cx="300" cy="125" r="3.5" fill="#38BDF8"/><circle cx="190" cy="25" r="3" fill="#FB923C"/><circle cx="240" cy="135" r="3" fill="#C084FC"/></g>
-            <g transform="translate(330 92)"><path d="M0-30 L4-26 L9-29 L11-24 L17-25 L17-19 L23-18 L21-13 L27-10 L23-6 L28-1 L23 3 L26 8 L21 11 L22 17 L16 17 L15 23 L10 21 L6 27 L2 22 L-3 27 L-6 22 L-11 25 L-13 19 L-19 20 L-18 14 L-24 12 L-21 7 L-27 3 L-22-1 L-26-6 L-21-9 L-23-15 L-17-16 L-17-22 L-11-21 L-9-27 L-4-24Z" fill="rgba(217,70,239,.55)" stroke="#F0ABFC" stroke-width="2.5"/></g>
-            <circle cx="175" cy="80" r="46" fill="#38BDF8" stroke="#0369A1" stroke-width="5"/>
-            <circle cx="160" cy="66" r="13" fill="#BAE6FD" opacity=".35"/>
-            <text x="175" y="87" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-weight="800" font-size="19" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="3" paint-order="stroke">Te</text>
-            <circle cx="255" cy="58" r="19" fill="#F472B6" stroke="#9D174D" stroke-width="3.5"/>
-            <circle cx="95" cy="98" r="14" fill="#A3E635" stroke="#3F6212" stroke-width="3"/>
-          </svg>
-        </div>
-        <div class="tile-body">
-          <div class="tile-text"><b>Amőba</b><span>Egyél, hízz meg — és nyeld le a nálad kisebbeket.</span></div>
-          <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
-        </div>
-      </a>
-    </div>
+    <nav class="cats" id="cats"></nav>
+    <div id="list"></div>
+    <p class="foot">Minden játék a telefonon fut — tedd ki a kezdőképernyőre: Megosztás → Főképernyőhöz adás.</p>
   </main>
   <script>
+    var CATS = [
+      { id: 'all', label: 'Mind' },
+      { id: 'tars', label: 'Társas' },
+      { id: 'arcade', label: 'Ügyességi' },
+      { id: 'shoot', label: 'Lövöldözős' },
+      { id: 'strat', label: 'Stratégia' },
+      { id: 'card', label: 'Kártya' },
+    ];
+    // badge: "barátokkal" = kóddal közösen is; "2 fő" = két játékos egy telefonon
+    var GAMES = [
+      { dir: 'active', name: 'Active!', desc: 'Rajzolj, mutogass, magyarázz — a tábla és a kártyák a telefonon.', cat: 'tars', badge: 'Csapatban', wide: true },
+      { dir: 'anaconda', name: 'Anaconda', desc: 'Egyél, nőj nagyra, és ne menj neki más kígyónak.', cat: 'arcade', badge: 'Barátokkal is' },
+      { dir: 'amoeba', name: 'Amőba', desc: 'Hízz meg, és nyeld le a nálad kisebbeket.', cat: 'arcade', badge: 'Barátokkal is' },
+    ];
+    var cur = localStorage.getItem('hub:cat') || 'all';
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function tile(g, wide) {
+      return '<a class="tile' + (wide ? ' wide' : '') + '" href="' + g.dir + '/">' +
+        '<div class="tile-art"><img src="' + g.dir + '/tile.svg" alt="" loading="lazy">' + (g.badge ? '<span class="badge">' + esc(g.badge) + '</span>' : '') + '</div>' +
+        '<div class="tile-body"><b>' + esc(g.name) + '</b><span>' + esc(g.desc) + '</span></div></a>';
+    }
+    function render() {
+      document.getElementById('cats').innerHTML = CATS.filter(function (c) { return c.id === 'all' || GAMES.some(function (g) { return g.cat === c.id; }); })
+        .map(function (c) { return '<button class="cat' + (c.id === cur ? ' on' : '') + '" data-c="' + c.id + '">' + c.label + '</button>'; }).join('');
+      var html = '';
+      CATS.forEach(function (c) {
+        if (c.id === 'all') return;
+        if (cur !== 'all' && cur !== c.id) return;
+        var list = GAMES.filter(function (g) { return g.cat === c.id; });
+        if (!list.length) return;
+        if (cur === 'all') html += '<div class="sec-title">' + c.label + '</div>';
+        html += '<div class="grid">' + list.map(function (g) { return tile(g, g.wide || list.length === 1); }).join('') + '</div>';
+      });
+      document.getElementById('list').innerHTML = html;
+    }
+    document.getElementById('cats').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]');
+      if (!b) return;
+      cur = b.getAttribute('data-c');
+      localStorage.setItem('hub:cat', cur);
+      render();
+    });
+    render();
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
   </script>
 </body>

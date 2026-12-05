@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs><radialGradient id="g" cx="50%" cy="0%" r="120%"><stop offset="0" stop-color="#22265A"/><stop offset=".7" stop-color="#15151C"/></radialGradient></defs>
+  <rect width="400" height="150" fill="url(#g)"/>
+  <text x="352" y="70" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-weight="900" font-size="72" fill="#fff" opacity=".07">!</text>
+  <g transform="translate(110 47) rotate(-8 28 28)"><rect width="56" height="56" rx="18" fill="#2F6BFF"/><g transform="translate(14 14) scale(1.17)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></g></g>
+  <g transform="translate(172 45)"><rect width="56" height="56" rx="18" fill="#E5484D"/><g transform="translate(14 14) scale(1.17)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></g></g>
+  <g transform="translate(234 47) rotate(8 28 28)"><rect width="56" height="56" rx="18" fill="#1FA855"/><g transform="translate(14 14) scale(1.17)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.6-3.4 5.4-5 7.4-5 1.1 0 1.9.5 2.6 1.2.7-.7 1.5-1.2 2.6-1.2 2 0 4.8 1.6 7.4 5-2.6 3.6-6 5.5-10 5.5S4.6 15.6 2 12Z"/><path d="M5 12c2.2.9 4.6 1.3 7 1.3s4.8-.4 7-1.3"/></g></g>
+</svg>
