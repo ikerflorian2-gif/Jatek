@@ -109,6 +109,7 @@
     const TH = ta.clientHeight, TW = ta.clientWidth;
     root.setProperty('--cw', Math.min(TW * 0.13, TH * 0.155, 62).toFixed(1) + 'px');
     root.setProperty('--mw', Math.min(TW * 0.068, TH * 0.075, 30).toFixed(1) + 'px');
+    root.setProperty('--potw', Math.max(140, TW - 2 * (W < 360 ? 74 : 84) - 14) + 'px');
     layoutSeats();
   }
   function layoutSeats() {
@@ -146,6 +147,7 @@
       seatEls.push(el);
     }
     $('hand').classList.toggle('nlhe', g.variant === 'nlhe');
+    $('table-area').className = 'table-area k' + n;
     setSizes();
   }
 
@@ -178,7 +180,7 @@
     let bl = `Vakok ${g.sb}/${g.bb}`;
     if (g.blindEvery && g.level < E.BLIND_LEVELS.length - 1) {
       const left = g.blindEvery - ((g.handNo - 1) % g.blindEvery) - 1;
-      bl += left === 0 ? ' · <span class="up">emelés jön</span>' : ` · emelés ${left} múlva`;
+      bl += left === 0 ? ' · <span class="up">emelés jön</span>' : ` · <span class="long">emelés ${left} leosztás múlva</span><span class="short">↑ ${left} múlva</span>`;
     }
     $('tb-blinds').innerHTML = bl;
 

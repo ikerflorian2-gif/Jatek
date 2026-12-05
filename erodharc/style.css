@@ -136,3 +136,4 @@ button { font: inherit; color: inherit; }
 .ages { display: flex; justify-content: center; gap: 4px; margin: 8px 0 14px; flex-wrap: wrap; }
 .ages span { font-size: 11px; font-weight: 700; color: #A1A1AA; background: rgba(255,255,255,.06); border-radius: 10px; padding: 4px 8px; }
 @media (max-height: 430px) { .diff { padding: 8px 12px; } .diffs { gap: 6px; } }
+.queue i[class=""], .queue i:not([class]) { opacity: .35; }

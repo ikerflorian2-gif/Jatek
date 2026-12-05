@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="dbg" cx="62%" cy="45%" r="80%"><stop offset="0" stop-color="#2A1F28"/><stop offset=".55" stop-color="#141218"/><stop offset="1" stop-color="#0B0B0E"/></radialGradient>
+    <clipPath id="dc"><circle cx="250" cy="75" r="62"/></clipPath>
+  </defs>
+  <rect width="400" height="150" fill="url(#dbg)"/>
+  <circle cx="250" cy="78" r="76" fill="#000" opacity=".45"/>
+  <circle cx="250" cy="75" r="73" fill="#141419"/>
+  <g clip-path="url(#dc)">
+    <g transform="translate(250 75)">
+      <g id="w">
+        <path d="M0 0 L-9.8 -61.9 A62.7 62.7 0 0 1 9.8 -61.9 Z" fill="#1C1C22"/>
+        <path d="M0 0 L9.8 -61.9 A62.7 62.7 0 0 1 28.5 -55.9 Z" fill="#CDBF9E"/>
+      </g>
+      <use href="#w" transform="rotate(36)"/><use href="#w" transform="rotate(72)"/><use href="#w" transform="rotate(108)"/><use href="#w" transform="rotate(144)"/>
+      <use href="#w" transform="rotate(180)"/><use href="#w" transform="rotate(216)"/><use href="#w" transform="rotate(252)"/><use href="#w" transform="rotate(288)"/><use href="#w" transform="rotate(324)"/>
+      <circle r="58.5" fill="none" stroke="#D42A45" stroke-width="5" stroke-dasharray="18.4 18.4" stroke-dashoffset="9.2" transform="rotate(-90)"/>
+      <circle r="58.5" fill="none" stroke="#17955C" stroke-width="5" stroke-dasharray="18.4 18.4" stroke-dashoffset="-9.2" transform="rotate(-90)"/>
+      <circle r="37" fill="none" stroke="#D42A45" stroke-width="4" stroke-dasharray="11.62 11.62" stroke-dashoffset="5.81" transform="rotate(-90)"/>
+      <circle r="37" fill="none" stroke="#17955C" stroke-width="4" stroke-dasharray="11.62 11.62" stroke-dashoffset="-5.81" transform="rotate(-90)"/>
+      <circle r="6" fill="#17955C"/><circle r="2.6" fill="#D42A45"/>
+    </g>
+  </g>
+  <g fill="#E4E4E7" font-family="Arial, sans-serif" font-weight="800" font-size="9" text-anchor="middle">
+    <text x="250" y="9.5">20</text><text x="250" y="148">3</text><text x="179" y="78">11</text><text x="321" y="78">6</text>
+  </g>
+  <!-- beállt nyilak -->
+  <g stroke-linecap="round">
+    <g transform="translate(250 40)"><line x1="0" y1="0" x2="5" y2="24" stroke="#000" stroke-opacity=".35" stroke-width="3"/><line x1="0" y1="0" x2="2" y2="8" stroke="#D4D4D8" stroke-width="1.4"/><line x1="2" y1="8" x2="3.4" y2="15" stroke="#8B8B95" stroke-width="4"/><line x1="3.4" y1="15" x2="4.4" y2="21" stroke="#27272A" stroke-width="2.2"/><path d="M4 19 L-3 28 L5 26 Z M4 19 L11 25 L5 26 Z" fill="#F43F5E"/></g>
+    <g transform="translate(262 42)"><line x1="0" y1="0" x2="2" y2="8" stroke="#D4D4D8" stroke-width="1.4"/><line x1="2" y1="8" x2="3.4" y2="15" stroke="#8B8B95" stroke-width="4"/><line x1="3.4" y1="15" x2="4.4" y2="21" stroke="#27272A" stroke-width="2.2"/><path d="M4 19 L-3 28 L5 26 Z M4 19 L11 25 L5 26 Z" fill="#F43F5E"/></g>
+    <g transform="translate(251 74)"><line x1="0" y1="0" x2="2" y2="8" stroke="#D4D4D8" stroke-width="1.4"/><line x1="2" y1="8" x2="3.4" y2="15" stroke="#8B8B95" stroke-width="4"/><line x1="3.4" y1="15" x2="4.4" y2="21" stroke="#27272A" stroke-width="2.2"/><path d="M4 19 L-3 28 L5 26 Z M4 19 L11 25 L5 26 Z" fill="#38BDF8"/></g>
+  </g>
+  <!-- repülő nyíl -->
+  <g transform="translate(92 104) rotate(-28)" stroke-linecap="round">
+    <line x1="0" y1="0" x2="70" y2="0" stroke="#F43F5E" stroke-opacity=".18" stroke-width="10"/>
+    <line x1="58" y1="0" x2="74" y2="0" stroke="#D4D4D8" stroke-width="2"/>
+    <line x1="34" y1="0" x2="58" y2="0" stroke="#8B8B95" stroke-width="6"/>
+    <line x1="14" y1="0" x2="34" y2="0" stroke="#3F3F46" stroke-width="3"/>
+    <path d="M18 0 L0 -10 L4 0 Z M18 0 L0 10 L4 0 Z" fill="#FBBF24"/>
+  </g>
+  <text x="34" y="44" font-family="Arial, sans-serif" font-weight="900" font-size="30" fill="#FBBF24" opacity=".9">180</text>
+</svg>

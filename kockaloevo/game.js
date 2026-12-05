@@ -33,7 +33,7 @@ const DIFFS = [
 ];
 
 const WEAPONS = [
-  { id: 'rifle', name: 'Zivatar', mag: 30, interval: 0.095, dmg: 20, head: 1.6, pellets: 1, spread: 0.014, adsSpread: 0.004, moveSpread: 0.02, airSpread: 0.05, bloom: 0.005, bloomMax: 0.03, recoil: 0.011, reload: 1.5, range: 160, adsFov: 0.72, fall: [45, 100, 0.65] },
+  { id: 'rifle', name: 'Zivatar', mag: 30, interval: 0.095, dmg: 20, head: 1.6, pellets: 1, spread: 0.014, adsSpread: 0.004, moveSpread: 0.02, airSpread: 0.05, bloom: 0.004, bloomMax: 0.025, recoil: 0.0065, reload: 1.5, range: 160, adsFov: 0.72, fall: [45, 100, 0.65] },
   { id: 'shotgun', name: 'Seprű', mag: 6, interval: 0.8, dmg: 12, head: 1.5, pellets: 9, spread: 0.075, adsSpread: 0.055, moveSpread: 0.01, airSpread: 0.02, bloom: 0, bloomMax: 0, recoil: 0.06, reload: 2.0, range: 45, adsFov: 0.85, fall: [9, 26, 0.3] },
   { id: 'sniper', name: 'Sas', mag: 5, interval: 1.15, dmg: 90, head: 2.2, pellets: 1, spread: 0.07, adsSpread: 0.0006, moveSpread: 0.05, airSpread: 0.1, bloom: 0, bloomMax: 0, recoil: 0.075, reload: 2.3, range: 260, adsFov: 0.3, scope: true, fall: null },
 ];
@@ -383,6 +383,8 @@ function buildNav() {
   while (st.length) { const i = st.pop(); for (const e of NAV.nodes[i].edges) if (!reach[e.to]) { reach[e.to] = 1; st.push(e.to); } }
   for (const n of NAV.nodes) n.ok = !!reach[n.id];
   NAV.good = NAV.nodes.filter((n) => n.ok);
+  NAV.upper = NAV.good.filter((n) => n.y > 2.5);
+  if (!NAV.upper.length) NAV.upper = NAV.good;
   NAV.ms = Math.round(performance.now() - t0);
 }
 buildNav();
@@ -886,7 +888,7 @@ function botChooseGoal(b) {
     const others = fighters.filter((f) => f !== b && f.alive);
     if (others.length) { const o = others[Math.floor(Math.random() * others.length)]; goal = nearestNode(o.pos.x + rand(-4, 4), o.pos.y + 0.5, o.pos.z + rand(-4, 4)); }
   }
-  if (!goal) goal = NAV.good[Math.floor(Math.random() * NAV.good.length)];
+  if (!goal) { const list = Math.random() < 0.35 ? NAV.upper : NAV.good; goal = list[Math.floor(Math.random() * list.length)]; }
   const s = nearestNode(b.pos.x, b.pos.y + 0.3, b.pos.z);
   b.path = astar(s, goal); b.pathI = b.path && b.path.length > 1 ? 1 : 0; b.repathT = rand(3.5, 7);
 }
@@ -1029,7 +1031,15 @@ function chooseSpawn(f) {
 function respawn(f) {
   const s = chooseSpawn(f);
   f.pos.set(s.x, s.y, s.z); f.vel.set(0, 0, 0); f.hp = MAX_HP; f.alive = true; f.spawnProt = SPAWN_PROT; f.hurtT = 99; f.viewY = s.y;
-  f.yaw = Math.atan2(s.x, s.z); f.pitch = 0; f.onGround = true;
+  // a legnyitottabb irányba nézzen (a közép felé hajolva)
+  const toC = Math.atan2(s.x, s.z); let bestYaw = toC, bestD = -1;
+  for (let i = 0; i < 16; i++) {
+    const yw = toC + (i / 16) * TAU; const dx = -Math.sin(yw), dz = -Math.cos(yw);
+    let d = raycastMap(s.x, s.y + EYE, s.z, dx, 0, dz, 40); if (d < 0) d = 40;
+    d -= Math.abs(angDiff(yw, toC)) * 3;
+    if (d > bestD) { bestD = d; bestYaw = yw; }
+  }
+  f.yaw = bestYaw; f.pitch = 0; f.onGround = true;
   if (f.isPlayer) {
     f.mags = WEAPONS.map((w) => w.mag); f.reloadT = 0; f.switchT = 0.3; f.fireCd = 0.2; f.adsT = 0; f.bloom = 0; f.recoilAcc = 0; f.killer = null;
     hud.center.innerHTML = ''; if (mode === 'play') Snd.spawn();
@@ -1084,7 +1094,7 @@ function updatePlayer(dt) {
   p.fireCd -= dt; p.bloom = Math.max(0, p.bloom - dt * 0.08);
   if (p.switchT > 0) p.switchT -= dt;
   if (p.reloadT > 0) { p.reloadT -= dt; if (p.reloadT <= 0) { p.mags[p.weapon] = w.mag; Snd.reloadEnd(); } }
-  if (p.recoilAcc > 0) { const r = Math.min(p.recoilAcc, (p.recoilAcc * 7 + 0.01) * dt * (wantFire() && w.id === 'rifle' ? 0.35 : 1)); p.pitch -= r; p.recoilAcc -= r; }
+  if (p.recoilAcc > 0) { const r = Math.min(p.recoilAcc, (p.recoilAcc * 7 + 0.01) * dt * (wantFire() && w.id === 'rifle' ? 0.6 : 1)); p.pitch -= r; p.recoilAcc -= r; }
   if (wantFire()) {
     if (p.mags[p.weapon] <= 0 && p.reloadT <= 0 && p.switchT <= 0 && p.fireCd <= 0) { Snd.empty(); p.fireCd = 0.25; startReload(); }
     else playerFire();

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="felt" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#1F6B4E"/>
+      <stop offset="0.6" stop-color="#13503A"/>
+      <stop offset="1" stop-color="#0C3A2A"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A3526"/>
+      <stop offset="1" stop-color="#2A1D14"/>
+    </linearGradient>
+    <g id="sp"><path d="M50 5C38 24 8 38 8 60c0 15 11 24 23 24 8 0 14-4 17-10-1 9-5 16-13 22h30c-8-6-12-13-13-22 3 6 9 10 17 10 12 0 23-9 23-24C92 38 62 24 50 5z"/></g>
+    <g id="he"><path d="M50 92C46 86 6 62 6 33 6 16 18 6 31 6c9 0 16 6 19 14 3-8 10-14 19-14 13 0 25 10 25 27 0 29-40 53-44 59z"/></g>
+    <g id="di"><path d="M50 3c10 17 24 33 40 47-16 14-30 30-40 47-10-17-24-33-40-47C26 36 40 20 50 3z"/></g>
+    <g id="cl"><circle cx="50" cy="29" r="21"/><circle cx="27" cy="59" r="21"/><circle cx="73" cy="59" r="21"/><path d="M40 44h20v20H40z"/><path d="M45 60c0 18-5 28-13 36h36c-8-8-13-18-13-36z"/></g>
+  </defs>
+  <rect width="400" height="150" fill="#0F0F13"/>
+  <ellipse cx="200" cy="150" rx="250" ry="105" fill="url(#rim)"/>
+  <ellipse cx="200" cy="152" rx="238" ry="96" fill="url(#felt)"/>
+  <ellipse cx="200" cy="152" rx="190" ry="70" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/>
+
+  <!-- zsetonok -->
+  <g transform="translate(92 96)">
+    <ellipse cx="0" cy="22" rx="20" ry="6" fill="#000" opacity=".35"/>
+    <g fill="#E11D48" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"><ellipse cx="0" cy="16" rx="17" ry="6"/><ellipse cx="0" cy="10" rx="17" ry="6"/><ellipse cx="0" cy="4" rx="17" ry="6"/></g>
+    <g fill="#F5B544" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"><ellipse cx="0" cy="-2" rx="17" ry="6"/><ellipse cx="0" cy="-8" rx="17" ry="6"/></g>
+  </g>
+  <g transform="translate(312 104)">
+    <ellipse cx="0" cy="16" rx="20" ry="6" fill="#000" opacity=".35"/>
+    <g fill="#3B82F6" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"><ellipse cx="0" cy="10" rx="17" ry="6"/><ellipse cx="0" cy="4" rx="17" ry="6"/><ellipse cx="0" cy="-2" rx="17" ry="6"/></g>
+  </g>
+
+  <!-- négy lap legyezőben -->
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif" font-weight="800">
+    <g transform="rotate(-21 200 210)">
+      <rect x="171" y="30" width="58" height="82" rx="6" fill="#FBFAF6" stroke="#C9C9CF" stroke-width="1.5"/>
+      <text x="176" y="53" font-size="22" fill="#1C1C22">A</text>
+      <use href="#sp" transform="translate(177 57) scale(.12)" fill="#1C1C22"/>
+      <use href="#sp" transform="translate(194 72) scale(.3)" fill="#1C1C22"/>
+    </g>
+    <g transform="rotate(-7 200 210)">
+      <rect x="171" y="26" width="58" height="82" rx="6" fill="#FBFAF6" stroke="#C9C9CF" stroke-width="1.5"/>
+      <text x="176" y="49" font-size="22" fill="#D61F45">K</text>
+      <use href="#he" transform="translate(177 53) scale(.12)" fill="#D61F45"/>
+      <use href="#he" transform="translate(194 68) scale(.3)" fill="#D61F45"/>
+    </g>
+    <g transform="rotate(7 200 210)">
+      <rect x="171" y="26" width="58" height="82" rx="6" fill="#FBFAF6" stroke="#C9C9CF" stroke-width="1.5"/>
+      <text x="176" y="49" font-size="22" fill="#D61F45">Q</text>
+      <use href="#di" transform="translate(177 53) scale(.12)" fill="#D61F45"/>
+      <use href="#di" transform="translate(194 68) scale(.3)" fill="#D61F45"/>
+    </g>
+    <g transform="rotate(21 200 210)">
+      <rect x="171" y="30" width="58" height="82" rx="6" fill="#FBFAF6" stroke="#C9C9CF" stroke-width="1.5"/>
+      <text x="176" y="53" font-size="22" fill="#1C1C22">J</text>
+      <use href="#cl" transform="translate(177 57) scale(.12)" fill="#1C1C22"/>
+      <use href="#cl" transform="translate(194 72) scale(.3)" fill="#1C1C22"/>
+    </g>
+  </g>
+</svg>

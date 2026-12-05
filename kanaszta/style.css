@@ -157,6 +157,11 @@ table.sum .neg { color: var(--red); }
 .overlay.scroll { align-items: flex-start; }
 
 @media (max-height: 700px) {
+  .fan { height: 72px; width: 170px; }
+  .fan .card { width: 46px; }
+  .brand { font-size: 34px; }
+  .sub { margin-bottom: 12px; }
+  .btn { padding: 12px; }
   .app { gap: 5px; }
   .msg { min-height: 64px; font-size: 13px; padding: 6px 9px; }
   .act { height: 40px; }

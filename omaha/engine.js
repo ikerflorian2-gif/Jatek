@@ -256,7 +256,10 @@
     return -1;
   }
   function activeCount(g) { return g.players.filter(p => p.chips > 0).length; }
-  function isGameOver(g) { return g.players[0].chips <= 0 || activeCount(g) <= 1; }
+  function isGameOver(g) {
+    if (g.phase === 'bet' || g.phase === 'deal') return false; // csak leosztások között értelmezett
+    return g.players[0].chips <= 0 || activeCount(g) <= 1;
+  }
   function potTotal(g) { let s = 0; for (const p of g.players) s += p.committed; return s; }
 
   function addLog(g, text, pid) { g.log.push({ street: g.street, text, pid: pid === undefined ? -1 : pid }); }

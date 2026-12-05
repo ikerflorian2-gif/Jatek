@@ -157,6 +157,11 @@ table.sum .neg { color: var(--red); }
 .overlay.scroll { align-items: flex-start; }
 
 @media (max-height: 700px) {
+  .fan { height: 72px; width: 170px; }
+  .fan .card { width: 46px; }
+  .brand { font-size: 34px; }
+  .sub { margin-bottom: 12px; }
+  .btn { padding: 12px; }
   .app { gap: 5px; }
   .msg { min-height: 64px; font-size: 13px; padding: 6px 9px; }
   .act { height: 40px; }
@@ -185,9 +190,11 @@ table.sum .neg { color: var(--red); }
 .info b { color: var(--tx); font-variant-numeric: tabular-nums; }
 .info .me b { color: var(--acc); font-size: 17px; }
 .oppbar { display: flex; gap: 6px; flex: none; }
-.oppbar .pl { flex: 1 1 0; min-width: 0; justify-content: flex-start; max-width: 50%; }
-.oppbar .pl .nm { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
-.oppbar .pl .cnt { margin-left: auto; }
+.oppbar .pl { flex: 1 1 0; min-width: 0; max-width: 50%; border-radius: 14px; padding: 4px 8px 4px 4px; gap: 7px; }
+.oppbar .pl .av { width: 26px; height: 26px; font-size: 13px; flex: none; }
+.oppbar .pl .txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.oppbar .pl .nm { overflow: hidden; text-overflow: ellipsis; color: var(--tx); font-size: 13px; }
+.oppbar .pl .sub2 { display: flex; gap: 7px; align-items: center; font-size: 11.5px; }
 .pl.opened .av { box-shadow: 0 0 0 2px #0F0F13, 0 0 0 3.5px var(--green); }
 .msg { overflow: hidden; }
 .selinfo { font-size: 12.5px; margin-top: 4px; font-weight: 600; }

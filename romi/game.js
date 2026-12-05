@@ -69,8 +69,8 @@
   const live = () => st && (st.phase === 'draw' || st.phase === 'play');
   function oppChip(p) {
     const turn = live() && st.turn === p;
-    return `<div class="pl${turn ? ' turn think' : ''}${st.opened[p] ? ' opened' : ''}" title="${st.opened[p] ? 'Már lerakott' : 'Még nem rakott le'}"><span class="av" style="background:${AV_COLORS[p]}">${esc(nm(p)[0])}</span><span class="nm">${esc(nm(p))}</span>` +
-      `<span class="cnt"><i></i>${st.hands[p].length}</span><span class="scr">${st.scores[p]}p</span></div>`;
+    return `<div class="pl opp${turn ? ' turn think' : ''}${st.opened[p] ? ' opened' : ''}" title="${st.opened[p] ? 'Már lerakott' : 'Még nem rakott le'}"><span class="av" style="background:${AV_COLORS[p]}">${esc(nm(p)[0])}</span>` +
+      `<span class="txt"><span class="nm">${esc(nm(p))}</span><span class="sub2"><span class="cnt"><i></i>${st.hands[p].length}</span><span class="scr">${st.scores[p]} p</span></span></span></div>`;
   }
   function selCards() { return [...sel].map((id) => st.hands[0].find((c) => c.id === id)).filter(Boolean); }
   function renderTable() {

@@ -77,6 +77,7 @@ button { font: inherit; color: inherit; }
 .hp.low .hp-fill { background: linear-gradient(90deg, #EF4444, #F87171); }
 .hp.low .hp-ico { color: #F87171; }
 .hp b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 30px; text-align: right; }
+.ammo { white-space: nowrap; }
 .ammo b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .ammo b.empty { color: #F87171; }
 .ammo small { font-size: 12px; color: var(--tx2); font-weight: 700; margin-left: -4px; }
@@ -182,6 +183,7 @@ tr.me td { color: var(--acc2); font-weight: 800; }
 
 #loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--tx2); font-weight: 700; z-index: 50; background: var(--bg); }
 
+@media (orientation: portrait) and (max-width: 360px) { .hp-bar { width: 56px; } .hp, .ammo { padding: 0 9px; gap: 6px; } }
 /* Fekvő telefon: kompakt menü */
 @media (orientation: landscape) and (max-height: 540px) {
   .panel-menu { max-width: 720px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; text-align: left; padding: 20px 22px; }
@@ -206,6 +208,7 @@ tr.me td { color: var(--acc2); font-weight: 800; }
 @media (orientation: portrait) {
   #status { bottom: auto; top: calc(var(--st) + 60px); }
   .hp-bar { width: 80px; }
+  #status { gap: 6px; }
   #feed { top: calc(var(--st) + 108px); max-width: 60vw; }
   #rotate-hint { top: calc(var(--st) + 112px); }
   .tb-jump { right: calc(var(--sr) + 16px); bottom: calc(var(--sb) + 20px); width: calc(60px * var(--bs)); height: calc(60px * var(--bs)); }

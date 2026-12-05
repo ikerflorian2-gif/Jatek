@@ -23,6 +23,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tb-info b { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
 .tb-info small { display: block; font-size: 12px; color: var(--mu); font-variant-numeric: tabular-nums; }
 .tb-info small .up { color: var(--ac); font-weight: 700; }
+.tb-info small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-info .short { display: none; }
+@media (max-width: 374px) { .tb-info .long { display: none; } .tb-info .short { display: inline; } }
 
 /* asztal */
 .table-area { position: relative; flex: 1 1 auto; min-height: 0; }
@@ -35,7 +38,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .center { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
 .board { display: flex; gap: calc(var(--cw) * .1); height: calc(var(--cw) * 1.4); }
 .board .slot { width: var(--cw); height: calc(var(--cw) * 1.4); border-radius: calc(var(--cw) * .1); border: 1.5px dashed rgba(255,255,255,.12); }
-.pots { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 24px; max-width: 74vw; }
+.pots { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 24px; max-width: var(--potw, 60vw); }
 .pot { display: inline-flex; align-items: center; gap: 5px; background: rgba(0,0,0,.38); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pot small { font-weight: 600; color: #C9D6CF; font-size: 11px; }
 .pot.side { font-size: 12px; padding: 2px 8px 2px 3px; }
@@ -94,6 +97,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .banner .bt { font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
 .banner .bh { font-size: 14px; font-weight: 700; color: var(--ac); }
 .banner .bl { font-size: 12px; color: var(--mu); margin-top: 2px; }
+.k4 .banner, .k5 .banner { max-width: calc(100% - 2 * var(--sw, 84px) - 14px); padding: 8px 10px; }
+.k4 .banner .bl, .k5 .banner .bl { font-size: 11.5px; }
+.k4 .banner .bt, .k5 .banner .bt { font-size: 16px; }
 .banner.good .bt { color: var(--ac2); }
 @keyframes pop { from { transform: translateX(-50%) translateY(10px) scale(.9); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 

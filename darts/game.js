@@ -429,7 +429,7 @@
         title.textContent = winner.name + ' nyert!';
         sub.textContent = 'Elsőként ért körbe ' + winner.darts + ' nyílból.';
       }
-      rows = '<div class="tr th"><span>Játékos</span><span>Nyíl</span><span>Célpont</span><span>Talál.%</span></div>';
+      rows = '<div class="tr th"><span>Játékos</span><span>Nyíl</span><span>Cél</span><span>Talál.</span></div>';
       for (const p of G.players) {
         const hits = Math.min(21, p.target - 1);
         rows += '<div class="tr' + (p === winner ? ' win' : '') + '"><span>' + esc(p.name) + '</span><span>' + p.darts + '</span><span>' + (p.target > 21 ? 'kész' : p.target === 21 ? 'Bull' : p.target) + '</span><span>' + (p.darts ? Math.round((hits / p.darts) * 100) : 0) + '%</span></div>';
@@ -508,7 +508,7 @@
 
   function swayAmp(holdMs) {
     const h = holdMs / 1000;
-    return Math.min(12, 3.6 * (1 + Math.max(0, h - 2.2) * 0.5));
+    return Math.min(13, 5 * (1 + Math.max(0, h - 2.2) * 0.45));
   }
   function swayAt(tMs, holdMs) {
     const t = tMs / 1000, A = swayAmp(holdMs);
@@ -580,8 +580,8 @@
     let ey = 0;
     if (vy < 900) ey = -((900 - vy) / 480) * 20;
     else if (vy > 4200) ey = Math.min(18, ((vy - 4200) / 2000) * 14);
-    const x = aimX + sw.x + ex + gauss() * 1.6;
-    const y = aimY + sw.y + ey + gauss() * 1.6;
+    const x = aimX + sw.x + ex + gauss() * 1.8;
+    const y = aimY + sw.y + ey + gauss() * 1.8;
     if (vy < 900) addPopup('Gyenge pöccintés', W / 2, restY - 20, '#A1A1AA');
     else if (Math.abs(vx / vy) > 0.35) addPopup('Ferde pöccintés', W / 2, restY - 20, '#A1A1AA');
     if (!store.get('hinted', false)) { store.set('hinted', true); }

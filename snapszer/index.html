@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div id="app">
@@ -45,8 +45,8 @@
 
     <section class="info">
       <div class="chip trump-chip" id="trump-chip"><span class="suit-i"></span><span>Adu: –</span></div>
-      <div class="chip" id="pts-chip"><small>Pontjaid</small><b id="my-pts">0</b><em id="my-pend"></em></div>
-      <div class="chip" id="tricks-chip"><small>Ütéseid</small><b id="my-tricks">0</b></div>
+      <div class="chip" id="pts-chip"><small>Pont</small><b id="my-pts">0</b><em id="my-pend"></em></div>
+      <div class="chip" id="tricks-chip"><small>Ütés</small><b id="my-tricks">0</b></div>
     </section>
 
     <section class="actions" id="actions">
@@ -126,8 +126,8 @@
     </div>
   </div>
 
-  <script src="engine.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="game.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

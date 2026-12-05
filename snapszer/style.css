@@ -24,7 +24,7 @@ button { font: inherit; color: inherit; }
 
 /* ellenfél */
 .opp { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 12px; flex: none; min-height: calc(var(--ow) * 1.55 + 14px); }
-.who { display: flex; align-items: center; gap: 8px; flex: none; width: 82px; }
+.who { display: flex; align-items: center; gap: 8px; flex: none; min-width: 70px; white-space: nowrap; }
 .who .ava { width: 32px; height: 32px; border-radius: 11px; background: linear-gradient(160deg, #FCD34D, #D97706); color: #2A1702; display: grid; place-items: center; font-weight: 900; }
 .who b { display: block; font-size: 14px; line-height: 1.1; }
 .who small { font-size: 11.5px; color: #A1A1AA; }
@@ -60,10 +60,10 @@ button { font: inherit; color: inherit; }
 
 /* infó sáv */
 .info { display: flex; gap: 6px; justify-content: center; padding: 4px 10px; flex: none; }
-.chip { display: flex; align-items: center; gap: 6px; background: #1A1A21; border-radius: 14px; padding: 6px 10px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); font-size: 13px; font-weight: 700; min-height: 36px; }
+.chip { display: flex; align-items: center; gap: 6px; white-space: nowrap; background: #1A1A21; border-radius: 14px; padding: 6px 10px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); font-size: 13px; font-weight: 700; min-height: 36px; }
 .chip small { color: #A1A1AA; font-size: 11px; font-weight: 600; }
 .chip b { font-size: 16px; font-variant-numeric: tabular-nums; }
-.chip em { font-style: normal; color: #FCD34D; font-size: 11.5px; }
+.chip em { font-style: normal; color: #FCD34D; font-size: 11px; font-weight: 800; }
 .chip.hidden-pts b { letter-spacing: .1em; }
 .suit-i { width: 20px; height: 20px; display: inline-block; flex: none; }
 .suit-i svg, .si svg { width: 100%; height: 100%; display: block; }
@@ -71,7 +71,7 @@ button { font: inherit; color: inherit; }
 
 /* akciók */
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 6px 10px; min-height: 54px; align-items: center; flex: none; }
-.act { border: 0; border-radius: 15px; padding: 0 14px; height: 42px; font-weight: 800; font-size: 15px; cursor: pointer; background: #25252E; color: #F4F4F5; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); display: inline-flex; align-items: center; gap: 6px; }
+.act { border: 0; border-radius: 15px; padding: 0 12px; height: 42px; font-weight: 800; font-size: 14.5px; white-space: nowrap; cursor: pointer; background: #25252E; color: #F4F4F5; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); display: inline-flex; align-items: center; gap: 6px; }
 .act:active { transform: scale(.95); }
 .act[hidden] { display: none; }
 .act .suit-i { width: 18px; height: 18px; }
@@ -163,7 +163,7 @@ button { font: inherit; color: inherit; }
 .history { font-size: 13px; color: #A1A1AA; margin: 0 0 14px; max-height: 120px; overflow-y: auto; }
 .history div { padding: 3px 0; }
 
-.toast-layer { position: fixed; left: 0; right: 0; top: 42%; display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 60; }
+.toast-layer { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--w) * 1.55 + 96px); display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 60; }
 .toast { background: rgba(244,244,245,.96); color: #0F0F13; font-weight: 800; font-size: 16px; padding: 10px 16px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.45); animation: toast 1.8s ease forwards; margin-top: 6px; max-width: 90vw; text-align: center; }
 .toast.gold { background: var(--acc); color: #2A1702; }
 .toast.bad { background: #EF4444; color: #fff; }
@@ -182,4 +182,10 @@ button { font: inherit; color: inherit; }
 }
 @media (min-width: 700px) {
   :root { --w: 92px; --tw: 96px; --ow: 50px; }
+}
+@media (max-width: 360px) {
+  .actions { gap: 6px; padding: 6px 6px; }
+  .act { padding: 0 9px; font-size: 13.5px; gap: 4px; height: 40px; }
+  .chip { padding: 6px 8px; font-size: 12.5px; gap: 5px; }
+  .who { gap: 6px; }
 }

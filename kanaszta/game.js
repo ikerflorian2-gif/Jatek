@@ -173,6 +173,8 @@
 
   function render() {
     if (!st) return;
+    document.querySelector('.sc.us small').textContent = st.mode === 2 ? 'Te' : 'Mi';
+    document.querySelector('.sc.them small').textContent = st.mode === 2 ? nm(1) : 'Ők';
     $('sc-us').textContent = st.scores[0];
     $('sc-them').textContent = st.scores[1];
     const opp = st.mode === 4 ? [1, 3] : [1];
@@ -349,11 +351,11 @@
       : 'Elfogyott a pakli';
     $('hand-title').textContent = title;
     const diff = s.rows[0].total - s.rows[1].total;
-    $('hand-sub').textContent = `${s.handNo}. leosztás · ` + (diff > 0 ? `${diff} ponttal jobbak voltatok.` : diff < 0 ? `${-diff} ponttal jobbak voltak.` : 'Döntetlen leosztás.');
+    $('hand-sub').textContent = `${s.handNo}. leosztás · ` + (diff === 0 ? 'Döntetlen leosztás.' : st.mode === 2 ? (diff > 0 ? `${diff} ponttal jobb voltál.` : `${-diff} ponttal jobb volt ${nm(1)}.`) : diff > 0 ? `${diff} ponttal jobbak voltatok.` : `${-diff} ponttal jobbak voltak.`);
     const f = (v) => `<span class="${v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}</span>`;
     const r = s.rows;
     const row = (label, a, b, cls) => `<tr class="${cls || ''}"><td>${label}</td><td class="us">${a}</td><td>${b}</td></tr>`;
-    let h = `<tr><th></th><th>Mi</th><th>Ők</th></tr>`;
+    let h = st.mode === 2 ? `<tr><th></th><th>Te</th><th>${esc(nm(1))}</th></tr>` : `<tr><th></th><th>Mi</th><th>Ők</th></tr>`;
     const canTxt = (x) => (x.nat || x.mix ? `${f(x.canasta)}<br><small>${x.nat ? x.nat + ' tiszta' : ''}${x.nat && x.mix ? ', ' : ''}${x.mix ? x.mix + ' vegyes' : ''}</small>` : '0');
     h += row('Kanászták', canTxt(r[0]), canTxt(r[1]));
     h += row('Piros hármasok', f(r[0].r3), f(r[1].r3));
@@ -385,6 +387,8 @@
     }
     $('end-title').textContent = w === 0 ? 'Győzelem!' : w === 1 ? 'Vereség' : 'Döntetlen';
     $('end-sub').textContent = w === 0 ? (st.mode === 4 ? 'Panni és te nyertétek a játszmát.' : 'Megverted a gépet!') : w === 1 ? 'Most az ellenfél volt jobb — visszavágó?' : 'Hajszálpontosan egyforma!';
+    $('end-us-l').textContent = st.mode === 2 ? 'Te' : 'Mi';
+    $('end-them-l').textContent = st.mode === 2 ? nm(1) : 'Ők';
     $('end-us').textContent = st.scores[0];
     $('end-them').textContent = st.scores[1];
     $('end-record').textContent = `Győzelmeid: ${stats.wins} / ${stats.games} játszma`;
@@ -413,7 +417,7 @@
   }
 
   function scoresTable() {
-    let h = '<tr><th>#</th><th>Mi</th><th>Ők</th></tr>';
+    let h = st.mode === 2 ? `<tr><th>#</th><th>Te</th><th>${esc(nm(1))}</th></tr>` : '<tr><th>#</th><th>Mi</th><th>Ők</th></tr>';
     st.history.forEach((x, i) => { h += `<tr><td>${i + 1}.</td><td class="us">${x[0]}</td><td>${x[1]}</td></tr>`; });
     h += `<tr class="grand"><td>Össz.</td><td>${st.scores[0]}</td><td>${st.scores[1]}</td></tr>`;
     if (!st.history.length) h += '<tr><td colspan="3" style="text-align:center;color:#A1A1AA">Még nincs lezárt leosztás.</td></tr>';

@@ -159,7 +159,7 @@
     const pc = $('pts-chip');
     pc.classList.toggle('hidden-pts', !opts.showPts);
     $('my-pts').textContent = opts.showPts ? E.credited(S, 0) : '??';
-    $('my-pend').textContent = opts.showPts && S.tricks[0] === 0 && S.ann[0] ? '+' + S.ann[0] + ' függő' : '';
+    $('my-pend').textContent = opts.showPts && S.tricks[0] === 0 && S.ann[0] ? '(+' + S.ann[0] + ')' : '';
     $('my-tricks').textContent = S.tricks[0];
     $('match-score').textContent = M.gp[0] + ' : ' + M.gp[1];
     $('deal-info').textContent = M.dealNo + '. leosztás · ' + M.opts.target + ' pontig';
