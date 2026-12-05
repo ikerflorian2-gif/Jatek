@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=9';
-import { Net, newer } from './net.js?v=9';
+import { WORDS, CATS, PATTERN } from './words.js?v=10';
+import { Net, newer } from './net.js?v=10';
 
 /* ───────────── Alapok ───────────── */
 
@@ -840,6 +840,11 @@ function viewLobby() {
 function viewGame() {
   const g = S.game;
   const t = g.settings.teams;
+  if ((g.phase === 'card' || g.phase === 'timing') && g.card) {
+    return `${viewFocus(g)}
+  ${g.phase === 'card' && canSeeCard(g) ? viewCardSheet(g) : ''}
+  ${g.phase === 'timing' && iControl(currentPerformer(g)) ? viewPeekLayer(g) : ''}`;
+  }
   return `
   <div class="game">
     ${gameTop()}
@@ -1011,30 +1016,32 @@ function viewPanel(g) {
     </section>`;
   }
 
-  if (g.phase === 'card') {
-    const seen = canSeeCard(g);
-    return `<section class="panel">
-      <div class="panel-row">
-        <div><div class="eyebrow">Kártya húzva</div>${performerLine(g, perf)}</div>
-        <div class="panel-cat">${catBadge(g.card.rows[g.card.row].cat)}</div>
-      </div>
-      <div class="waiting">
-        <div class="card-back">${ICON.eye}</div>
-        <div>${mine ? 'Elrejtetted a kártyát.' : `<b>${esc(perf?.name || '')}</b> nézi a kártyát. Mindjárt indul az idő…`}</div>
-      </div>
-      <div class="btn-row">
-        ${mine && !seen ? '<button class="btn btn-secondary" data-action="showMyCard">Kártya mutatása</button>' : ''}
-        ${mine ? '<button class="btn btn-primary" data-action="startTimer">Idő indítása</button>' : ''}
-        ${!mine && host ? '<button class="btn btn-ghost" data-action="cancelCard">Kártya visszavonása</button>' : ''}
-      </div>
-    </section>`;
-  }
+  return '<section class="panel"></section>';
+}
 
-  if (g.phase === 'timing') {
-    const row = g.card.rows[g.card.row];
+/* ───── Teljes képernyős óra (kártyahúzás után) ───── */
+
+function viewFocus(g) {
+  const perf = currentPerformer(g);
+  const mine = iControl(perf);
+  const host = isHost();
+  const star = isStar(g, g.pos[g.turn]);
+  const row = g.card.rows[g.card.row];
+  const timing = g.phase === 'timing';
+  let actions = '';
+  if (!timing) {
+    const seen = canSeeCard(g);
+    actions = mine
+      ? `<div class="btn-row">
+           ${!seen ? '<button class="btn btn-secondary" data-action="showMyCard">Kártya mutatása</button>' : ''}
+           <button class="btn btn-primary btn-xl" data-action="startTimer">Idő indítása</button>
+         </div>`
+      : `<div class="focus-note"><b>${esc(perf?.name || '')}</b> nézi a kártyát. Mindjárt indul az idő…</div>
+         ${host ? '<button class="btn btn-link" data-action="cancelCard">Kártya visszavonása</button>' : ''}`;
+  } else {
     const canResult = mine || host;
     const resultBtns = !canResult
-      ? `<div class="waiting-host small">Az eredményt <b>${esc(perf?.name || '')}</b> rögzíti.</div>`
+      ? `<div class="focus-note">Az eredményt <b>${esc(perf?.name || '')}</b> rögzíti.</div>`
       : star
         ? `<div class="eyebrow center">Ki találta ki?</div>
            <div class="team-grid">
@@ -1042,27 +1049,27 @@ function viewPanel(g) {
              <button class="btn btn-ghost team-btn" data-action="result" data-team="">Senki</button>
            </div>`
         : `<div class="btn-row">
-             <button class="btn btn-fail" data-action="result" data-team="">Nem sikerült</button>
-             <button class="btn btn-ok" data-action="result" data-team="${g.turn}">${ICON.check}Sikerült</button>
+             <button class="btn btn-fail btn-xl" data-action="result" data-team="">Nem sikerült</button>
+             <button class="btn btn-ok btn-xl" data-action="result" data-team="${g.turn}">${ICON.check}Sikerült</button>
            </div>`;
-    return `<section class="panel panel-timing">
-      <div class="timing-head">
-        <div>
-          <div class="eyebrow" id="timing-label">${star ? 'Mindenki játszik' : 'Játszik'}</div>
-          ${performerLine(g, perf)}
-          <div class="timing-meta">${catBadge(row.cat)}<span class="pts-badge">${row.pts} pont</span></div>
-        </div>
-        <div class="timer" id="timer">
-          <svg viewBox="0 0 100 100"><circle class="timer-track" cx="50" cy="50" r="44"/><circle id="timer-ring" class="timer-ring" cx="50" cy="50" r="44" pathLength="100"/></svg>
-          <span id="timer-num">${g.settings.timer}</span>
-        </div>
-      </div>
-      ${mine ? `<button class="btn btn-peek" data-peek>${ICON.eye}Tartsd nyomva a kártyához</button>` : ''}
-      ${resultBtns}
-    </section>`;
+    actions = `${mine ? `<button class="btn btn-peek" data-peek>${ICON.eye}Tartsd nyomva a kártyához</button>` : ''}${resultBtns}`;
   }
-
-  return '<section class="panel"></section>';
+  return `<div class="focus c-${row.cat}">
+    ${gameTop()}
+    <div class="focus-who">
+      <div class="eyebrow" id="timing-label">${timing ? (star ? 'Mindenki játszik' : 'Játszik') : 'Kártya húzva'}</div>
+      ${performerLine(g, perf)}
+    </div>
+    <div class="focus-main">
+      <div class="timer focus-timer" id="timer">
+        <svg viewBox="0 0 100 100"><circle class="timer-track" cx="50" cy="50" r="45"/><circle id="timer-ring" class="timer-ring" cx="50" cy="50" r="45" pathLength="100"/></svg>
+        <span id="timer-num">${g.settings.timer}</span>
+      </div>
+      <div class="focus-pts"><b>${row.pts}</b><span>pont</span></div>
+      <div class="focus-cat">${catBadge(row.cat)}${star ? `<span class="star-badge">${ICON.star}Mindenki játszik</span>` : ''}</div>
+    </div>
+    <div class="focus-actions">${actions}</div>
+  </div>`;
 }
 
 function viewCard(g) {
