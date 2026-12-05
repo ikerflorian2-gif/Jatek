@@ -400,14 +400,17 @@
     return g;
   }
 
+  // Megadatlan tét visszajár: amennyivel valaki (akár már dobott játékos, pl. kis vak egy rövid all-in
+  // nagy vak ellen) többet tett be, mint bárki más, azt senki sem adta meg, így visszakapja.
   function refundUncalled(g) {
-    let top = null, topBet = -1, second = 0;
+    let top = null, topC = -1, second = 0;
     for (const p of g.players) {
-      if (p.bet > topBet) { second = Math.max(second, topBet); topBet = p.bet; top = p; }
-      else second = Math.max(second, p.bet);
+      if (p.committed > topC) { second = Math.max(second, topC); topC = p.committed; top = p; }
+      else second = Math.max(second, p.committed);
     }
-    if (top && !top.folded && topBet > second) {
-      const r = topBet - second;
+    if (top && topC > second) {
+      const r = Math.min(topC - second, top.bet);
+      if (r <= 0) return 0;
       top.bet -= r; top.committed -= r; top.chips += r;
       if (top.chips > 0) top.allIn = false;
       addLog(g, top.name + ' visszakap ' + r + ' (megadatlan tét)', top.id);
@@ -520,8 +523,8 @@
     const resPots = [];
     for (const pt of pots) {
       if (pt.eligible.length === 0) {
-        // Biztonsági ág: senki sem jogosult (nem fordulhat elő) – visszajár a befizetőknek arányosan.
-        throw new Error('Kassza jogosult nélkül ' + JSON.stringify(g.players.map(p => [p.committed, p.folded ? 'F' : p.allIn ? 'A' : '', p.chips])) + ' log:' + JSON.stringify(g.log.map(l => l.text)));
+        // A megadatlan tétek visszajárnak (refundUncalled), így ez nem fordulhat elő.
+        throw new Error('Kassza jogosult nélkül');
       }
       let best = -1;
       for (const id of pt.eligible) best = Math.max(best, hands[id].score);

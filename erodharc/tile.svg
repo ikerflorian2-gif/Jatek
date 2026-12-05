@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14172A"/><stop offset=".65" stop-color="#2A2440"/><stop offset="1" stop-color="#4A3550"/></linearGradient>
+  </defs>
+  <rect width="400" height="150" fill="url(#sky)"/>
+  <g fill="#E4E4E7" opacity=".45"><circle cx="60" cy="16" r=".9"/><circle cx="140" cy="28" r=".8"/><circle cx="200" cy="12" r="1"/><circle cx="250" cy="34" r=".8"/><circle cx="320" cy="18" r="1"/><circle cx="110" cy="50" r=".7"/></g>
+  <path d="M0 92 Q70 74 140 88 T280 84 T400 88 V150 H0Z" fill="rgba(10,10,20,.45)"/>
+  <path d="M0 106 Q90 96 180 104 T400 102 V150 H0Z" fill="rgba(10,14,16,.55)"/>
+  <rect y="118" width="400" height="4" fill="#26332A"/>
+  <rect y="121" width="400" height="29" fill="#2A231C"/>
+  <!-- bal erőd: középkori kő -->
+  <g transform="translate(36 121)">
+    <rect x="-30" y="-44" width="28" height="44" fill="#4B5563"/>
+    <rect x="-12" y="-84" width="26" height="84" fill="#6B7280"/>
+    <rect x="-20" y="-30" width="50" height="30" fill="#6B7280"/>
+    <g fill="#6B7280"><rect x="-12" y="-90" width="4" height="6"/><rect x="-4" y="-90" width="4" height="6"/><rect x="4" y="-90" width="4" height="6"/><rect x="11" y="-90" width="3" height="6"/><rect x="-20" y="-35" width="4" height="5"/><rect x="-12" y="-35" width="4" height="5"/><rect x="18" y="-35" width="4" height="5"/><rect x="26" y="-35" width="4" height="5"/></g>
+    <path d="M15 0 V-12 A5 5 0 0 1 25 -12 V0Z" fill="#18181B"/>
+    <path d="M-4 -90 V-106" stroke="#D4D4D8" stroke-width="1.4"/><path d="M-4 -106 Q4 -104 10 -100 L-4 -96Z" fill="#60A5FA"/>
+    <rect x="14" y="-40" width="13" height="3" rx="1" fill="#3F3F46"/><path d="M18 -40 L12 -48" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="-49" r="1.8" fill="#F97316"/>
+  </g>
+  <!-- jobb erőd: jövő -->
+  <g transform="translate(364 121) scale(-1 1)">
+    <rect x="-34" y="-52" width="30" height="52" rx="5" fill="#1E293B"/>
+    <rect x="-14" y="-86" width="28" height="86" rx="6" fill="#334155"/>
+    <rect x="-22" y="-30" width="52" height="30" fill="#334155"/>
+    <path d="M-12 -86 A12 12 0 0 1 12 -86Z" fill="#475569"/><circle cx="0" cy="-91" r="2.6" fill="#FDBA74"/>
+    <g fill="#FDBA74" opacity=".85"><rect x="-9" y="-80" width="1.6" height="66"/><rect x="7.4" y="-80" width="1.6" height="66"/><rect x="-20" y="-22" width="48" height="1.6"/></g>
+    <path d="M16 0 V-12 A5 5 0 0 1 26 -12 V0Z" fill="#0B0B12"/>
+    <rect x="12" y="-44" width="14" height="5" rx="2" fill="#374151"/><rect x="16" y="-49" width="12" height="3.5" rx="1.5" fill="#4B5563"/><rect x="19" y="-48" width="8" height="1.4" fill="#FDBA74"/>
+  </g>
+  <!-- katonák -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(120 121)">
+      <ellipse cx="0" cy="1" rx="11" ry="2.4" fill="rgba(96,165,250,.45)"/>
+      <path d="M0 -10 L-4 0 M0 -10 L4 0" stroke="#4B5563" stroke-width="3"/>
+      <rect x="-4" y="-21" width="8" height="12" rx="3" fill="#9CA3AF"/><rect x="-2.5" y="-20" width="5" height="10" rx="1.5" fill="#60A5FA"/>
+      <circle cx="1" cy="-25" r="4.5" fill="#E8C39E"/><path d="M-4 -26 A5 5 0 0 1 6 -26 L6 -24 L-4 -24Z" fill="#6B7280"/>
+      <path d="M1 -19 L7 -16" stroke="#6B7280" stroke-width="2.4"/><path d="M7 -16 L19 -23" stroke="#F4F4F5" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(150 121)">
+      <ellipse cx="0" cy="1" rx="18" ry="2.6" fill="rgba(96,165,250,.45)"/>
+      <path d="M-18 -13 H14" stroke="#3F2A1B" stroke-width="4.5"/><rect x="13" y="-17" width="6" height="7" rx="2" fill="#4B5563"/>
+      <rect x="-18" y="-19" width="30" height="10" rx="2" fill="#7C4A23"/>
+      <path d="M-21 -18 L-11 -31 H5 L15 -18Z" fill="#60A5FA"/>
+      <circle cx="-10" cy="-5" r="5" fill="#3F2A1B"/><circle cx="7" cy="-5" r="5" fill="#3F2A1B"/>
+    </g>
+    <g transform="translate(96 121)">
+      <ellipse cx="0" cy="1" rx="11" ry="2.4" fill="rgba(96,165,250,.45)"/>
+      <path d="M0 -10 L-4 0 M0 -10 L4 0" stroke="#4B5563" stroke-width="3"/>
+      <rect x="-4" y="-21" width="8" height="12" rx="3" fill="#9CA3AF"/><rect x="-2.5" y="-20" width="5" height="10" rx="1.5" fill="#60A5FA"/>
+      <circle cx="1" cy="-25" r="4.5" fill="#E8C39E"/><path d="M-4 -26 A5 5 0 0 1 6 -26 L6 -24 L-4 -24Z" fill="#6B7280"/>
+      <path d="M1 -19 L10 -19" stroke="#6B7280" stroke-width="2.4"/><path d="M6 -19 H16" stroke="#78350F" stroke-width="2"/><path d="M12 -24 Q9 -19 12 -14" fill="none" stroke="#52525B" stroke-width="1.4"/>
+    </g>
+    <!-- narancs: jövő -->
+    <g transform="translate(236 121) scale(-1 1)">
+      <ellipse cx="0" cy="1" rx="11" ry="2.4" fill="rgba(251,146,60,.45)"/>
+      <path d="M0 -10 L-4 0 M0 -10 L4 0" stroke="#334155" stroke-width="3"/>
+      <rect x="-4" y="-21" width="8" height="12" rx="3" fill="#64748B"/><rect x="-3" y="-20" width="6" height="5" rx="1.5" fill="#FB923C"/>
+      <circle cx="1" cy="-25" r="4.5" fill="#94A3B8"/><rect x="1.5" y="-27" width="5" height="2.6" rx="1.2" fill="#FDBA74"/>
+      <path d="M1 -19 L6 -12" stroke="#94A3B8" stroke-width="2.4"/><path d="M6 -12 L14 -26" stroke="#FDBA74" stroke-width="3" opacity=".5"/><path d="M6 -12 L14 -26" stroke="#fff" stroke-width="1"/>
+    </g>
+    <g transform="translate(266 121) scale(-1 1)">
+      <ellipse cx="0" cy="1" rx="18" ry="2.6" fill="rgba(251,146,60,.45)"/>
+      <path d="M0 -19 L8 -10 L4 0 M0 -19 L-6 -10 L-10 0" fill="none" stroke="#64748B" stroke-width="3.6"/>
+      <rect x="-11" y="-36" width="22" height="18" rx="5" fill="#94A3B8"/><rect x="2" y="-33" width="7" height="6" rx="2" fill="#FDBA74"/>
+      <rect x="-10" y="-22" width="20" height="2" fill="#FB923C"/><rect x="4" y="-25" width="16" height="5" rx="2" fill="#1F2937"/>
+    </g>
+  </g>
+  <!-- lövedékek, nyílzápor -->
+  <path d="M190 112 L272 104" stroke="#FDBA74" stroke-width="1.8" opacity=".85"/>
+  <g stroke="#E5E7EB" stroke-width="1.3" stroke-linecap="round"><path d="M226 56 l-4 8"/><path d="M246 44 l-4 8"/><path d="M262 64 l-4 8"/><path d="M212 72 l-4 8"/><path d="M280 50 l-4 8"/></g>
+  <g font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-weight="800" font-size="10"><text x="200" y="96" fill="#A7F3D0">42</text><text x="164" y="84" fill="#FDBA74">157</text></g>
+</svg>

@@ -563,7 +563,7 @@
       bottom = bi.getBoundingClientRect().top + 2;
     }
     cam.top = top; cam.bottom = bottom;
-    cam.s = Math.min((bottom - top) / VIEW_H, W / (W < H ? 440 : 560));
+    cam.s = Math.min((bottom - top) / VIEW_H, W / (W < H ? 400 : 560));
     if (!playing) cam.s = Math.min(H / VIEW_H * 0.75, W / 600);
     cam.oy = bottom - VIEW_H * cam.s;
     joy.r = clamp(Math.min(W, H) * 0.13, 42, 60);

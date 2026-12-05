@@ -459,7 +459,7 @@
       bottom = bi.getBoundingClientRect().top + 2;
     }
     cam.top = top; cam.bottom = bottom;
-    cam.s = Math.min((bottom - top) / VIEW_H, W / (W < H ? 440 : 560));
+    cam.s = Math.min((bottom - top) / VIEW_H, W / (W < H ? 400 : 560));
     if (!playing) cam.s = Math.min(H / VIEW_H * 0.75, W / 600);
     cam.oy = bottom - VIEW_H * cam.s;
     clampCam();
@@ -1134,6 +1134,7 @@
     get cam() { return cam; }, UNITS, TURRETS, AGES,
     start(d, playerAi) { play(d); if (playerAi) sides[0].ai = Object.assign({ t: 1 }, playerAi); },
     sim(sec, step = 1 / 30) { const n = Math.ceil(sec / step); for (let i = 0; i < n && winner < 0; i++) update(step); return { winner, time, units: units.length }; },
+    benchSplit(n = 200) { let a = 0, b = 0; for (let i = 0; i < n; i++) { const t0 = performance.now(); update(1 / 60); const t1 = performance.now(); draw(); a += t1 - t0; b += performance.now() - t1; } return { update: a / n, draw: b / n }; },
     bench(n = 300) { const t0 = performance.now(); for (let i = 0; i < n; i++) { update(1 / 60); draw(); } return (performance.now() - t0) / n; },
     spawn(side, age, ri, n = 1) { for (let i = 0; i < n; i++) { const u = spawn(sides[side], UNITS[age][ri]); u.x += DIR[side] * i * 4; } },
     press: pressBtn, evolve: (s) => evolve(sides[s]), buildTurret: (s) => buildTurret(sides[s]), useSpecial: (s) => useSpecial(sides[s]),
