@@ -56,6 +56,26 @@
     .btn-link { background: none; color: #A7B8AF; font-weight: 600; font-size: 15px; padding: 10px; }
     .help { margin: 16px 0 0; font-size: 13px; color: #8FA89C; line-height: 1.5; }
     .best { font-size: 13px; color: #8FA89C; margin-top: 10px; }
+    .or { display: flex; align-items: center; gap: 10px; color: #6B8278; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 16px 0 12px; }
+    .or::before, .or::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.1); }
+    .row2 { display: flex; gap: 10px; }
+    .row2 .btn { margin-top: 0 !important; }
+    .code-input { font-size: 30px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; padding: 12px; }
+    .err { color: #FCA5A5; font-size: 14px; min-height: 20px; margin: -2px 0 10px; }
+    .code-chip { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px; border: 0; border-radius: 14px; background: rgba(10,25,19,.7); color: #fff; font: inherit; font-weight: 800; letter-spacing: .14em; font-size: 15px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+    .code-chip[hidden] { display: none; }
+    .code-n { font-size: 11px; font-weight: 700; letter-spacing: 0; color: #8FA89C; }
+    .net-dot { width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; }
+    .net-dot.on { background: #22C55E; }
+    .net-dot.off { background: #F59E0B; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+    .big-code { font-size: 44px; font-weight: 900; letter-spacing: .22em; margin: 6px 0 14px; padding-left: .22em; }
+    .qr { width: 170px; height: 170px; margin: 0 auto 10px; background: #fff; padding: 10px; border-radius: 16px; }
+    .qr svg { width: 100%; height: 100%; display: block; }
+    .url { font-size: 12px; color: #8FA89C; word-break: break-all; margin-bottom: 16px; user-select: text; -webkit-user-select: text; }
+    .spinner { width: 42px; height: 42px; margin: 6px auto 16px; border-radius: 50%; border: 4px solid rgba(255,255,255,.12); border-top-color: #4ADE80; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .lb-row.hum .nm { color: #fff; }
   </style>
 </head>
 <body>
@@ -66,6 +86,7 @@
     <div class="hud-left">
       <button class="pause-btn" id="pause" aria-label="Szünet"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
       <div class="score"><small>Hossz</small><b id="score">10</b></div>
+      <button class="code-chip" id="code-chip" hidden aria-label="Játékkód megosztása"><span class="net-dot" id="code-dot"></span><span id="code-txt"></span><small id="code-n" class="code-n"></small></button>
     </div>
     <div class="lb" id="lb"></div>
   </div>
@@ -74,10 +95,15 @@
     <div class="panel">
       <h1 class="brand">Anaconda</h1>
       <p class="sub">Egyél, nőj nagyra — és ne menj neki<br>más kígyó oldalának!</p>
-      <input id="name" maxlength="14" placeholder="A kígyód neve" autocomplete="off" enterkeyhint="go">
-      <button class="btn btn-primary" id="play">Játék</button>
+      <input id="name" maxlength="14" placeholder="A kígyód neve" autocomplete="off" enterkeyhint="done">
+      <button class="btn btn-primary" id="solo">Egyedül játszom</button>
+      <div class="or">Barátokkal</div>
+      <div class="row2">
+        <button class="btn btn-secondary" id="host">Új játék</button>
+        <button class="btn btn-secondary" id="join">Csatlakozás</button>
+      </div>
       <a class="btn btn-link" href="../">‹ Vissza a játékokhoz</a>
-      <p class="help">Irányítás: a bal alsó körben húzd az ujjad arra, amerre a fej menjen. Jobb lent a ⚡ gombot nyomva tartva gyorsítasz (kicsit fogysz közben).</p>
+      <p class="help">Irányítás: a bal alsó körben húzd az ujjad arra, amerre a fej menjen. Jobb lent a ⚡ gombot nyomva tartva gyorsítasz (kicsit fogysz közben). Közös játéknál a házigazda kap egy kódot — a többiek a Csatlakozás gombbal lépnek be.</p>
       <div class="best" id="best"></div>
     </div>
   </div>
@@ -92,21 +118,57 @@
         <div class="stat"><small>Rekord</small><b id="dead-best">0</b></div>
       </div>
       <button class="btn btn-primary" id="again">Újra</button>
+      <button class="btn btn-secondary" id="dead-leave" hidden>Kilépés a közös játékból</button>
       <a class="btn btn-link" href="../">‹ Vissza a játékokhoz</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-join" hidden>
+    <div class="panel">
+      <p class="big">Csatlakozás</p>
+      <p class="sub">Írd be a házigazdától kapott kódot.</p>
+      <input id="join-name" maxlength="14" placeholder="A kígyód neve" autocomplete="off">
+      <input id="join-code" class="code-input" maxlength="5" placeholder="KÓD" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+      <div class="err" id="join-err"></div>
+      <button class="btn btn-primary" id="join-go">Belépés</button>
+      <button class="btn btn-link" id="join-back">‹ Vissza</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-wait" hidden>
+    <div class="panel">
+      <div class="spinner"></div>
+      <p class="sub" id="wait-txt">Kapcsolódás…</p>
+      <button class="btn btn-link" id="wait-cancel">Mégse</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-share" hidden>
+    <div class="panel">
+      <p class="sub" style="margin:0">Játékkód — ezzel csatlakozhatnak a többiek</p>
+      <div class="big-code" id="share-code"></div>
+      <div class="qr" id="share-qr"></div>
+      <div class="url" id="share-url"></div>
+      <button class="btn btn-secondary" id="share-native">Link megosztása</button>
+      <button class="btn btn-primary" id="share-close">Játék!</button>
     </div>
   </div>
 
   <div class="overlay" id="ov-pause" hidden>
     <div class="panel">
-      <p class="big">Szünet</p>
-      <p class="sub">A többi kígyó is megállt.</p>
+      <p class="big" id="pause-title">Szünet</p>
+      <p class="sub" id="pause-sub">A többi kígyó is megállt.</p>
       <button class="btn btn-primary" id="resume">Folytatás</button>
+      <button class="btn btn-secondary" id="share-btn" hidden>Kód megosztása</button>
       <button class="btn btn-secondary" id="restart">Új kígyó</button>
       <a class="btn btn-link" href="../">‹ Vissza a játékokhoz</a>
     </div>
   </div>
 
-  <script src="game.js?v=1"></script>
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="net.js?v=2"></script>
+  <script src="game.js?v=3"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

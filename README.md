@@ -6,7 +6,10 @@
   a rajzolás, a magyarázás és a mutogatás pedig ott, az asztalnál történik.
 - **Anaconda** (`anaconda/`) — kígyós ügyességi játék egy nagy kör alakú arénában: egyél színes pöttyöket,
   nőj nagyra, és ne menj neki más kígyó testének (különben meghalsz, és a tested étellé válik).
-  A többi kígyót a gép irányítja. Irányítás: bal alsó kör (húzd arra, amerre a fej menjen), jobb lent ⚡ gyorsítás.
+  Játszható egyedül (gépi kígyók ellen) vagy barátokkal: az „Új játék” kódot és QR-kódot ad, a többiek a „Csatlakozás”
+  gombbal lépnek be. Mindenki a saját kígyóját küldi a nyilvános MQTT reléken át, a gépi kígyókat a házigazda futtatja
+  (ha kilép, valaki más automatikusan átveszi), az étel helye közös magból számolódik.
+  Irányítás: bal alsó kör (húzd arra, amerre a fej menjen), jobb lent ⚡ gyorsítás.
   Számítógépen egérrel / nyilakkal és szóközzel is megy.
 
 # Active!

@@ -1,17 +1,30 @@
 // Anaconda — kígyós ügyességi játék egy nagy kör alakú arénában.
 // Egyél színes pöttyöket, nőj nagyra; ha a fejed egy másik kígyó testének megy, meghalsz.
-// A többi kígyót a gép irányítja. Irányítás: bal alsó kör (joystick), jobb lent gyorsítás.
+//
+// Módok:
+//   • Egyedül — gépi kígyók ellen, minden a telefonodon fut.
+//   • Közös játék — kóddal: a házigazda létrehozza, a többiek csatlakoznak.
+//     Mindenki a saját kígyóját irányítja és küldi (kb. 12×/mp); a gépi kígyókat a házigazda
+//     telefonja futtatja. Az étel helye egy közös "magból" számolódik, így mindenkinél ugyanott van;
+//     ha valaki megesz egyet, azt elküldi, és mindenkinél eltűnik / máshol újranő.
+//     Ha a házigazda kilép, a többiek közül valaki automatikusan átveszi a gépi kígyókat.
 'use strict';
 
 (() => {
   const TAU = Math.PI * 2;
   const R = 2300;               // aréna sugara
-  const FOOD_MAX = 760;         // ennyi "természetes" étel van egyszerre
-  const FOOD_HARD_MAX = 1900;
-  const BOT_COUNT = 14;
+  const FOOD_N = 760;           // természetes étel (mindig ennyi van)
+  const DROP_MAX = 1400;        // elhullott étel felső korlátja
+  const DROP_TTL = 90000;       // ennyi idő után eltűnik az elhullott étel
+  const BOT_SOLO = 14;
   const SPEED = 165;
   const BOOST = 330;
   const MIN_BOOST_MASS = 14;
+  const LAT = 0.1;              // becsült hálózati késés (mp) — ennyivel előre jelezzük a távoli fejeket
+  const SEND_MS = 80;
+  const BOT_SEND_MS = 100;
+  const REC_KEEP = 1500;        // az evéseket ennyi ideig ismételjük az üzenetekben (biztonság kedvéért)
+  const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
   const PALETTE = [
     ['#22C55E', '#14532D', '#86EFAC'],
@@ -42,41 +55,85 @@
   const pick = (arr) => arr[(Math.random() * arr.length) | 0];
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const wrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; };
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const now = () => performance.now();
+  function hr(a, b, c, k) {
+    // determinisztikus álvéletlen [0,1) — mindenkinél ugyanazt adja
+    let x = (a | 0) ^ Math.imul(b + 1, 0x9E3779B1) ^ Math.imul(c + 7, 0x85EBCA77) ^ Math.imul(k + 13, 0xC2B2AE3D);
+    x = Math.imul(x ^ (x >>> 16), 0x45D9F3B);
+    x = Math.imul(x ^ (x >>> 16), 0x45D9F3B);
+    x ^= x >>> 16;
+    return (x >>> 0) / 4294967296;
+  }
+  const strHash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+
+  const PID = (() => {
+    let id = sessionStorage.getItem('ana:pid');
+    if (!id) { id = 'p' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('ana:pid', id); }
+    return id;
+  })();
 
   /* ───── Kígyó ───── */
 
-  const radiusFor = (m) => Math.min(34, 9 + Math.sqrt(m) * 0.62);
+  const radiusFor = (m) => Math.min(34, 9 + Math.sqrt(Math.max(1, m)) * 0.62);
   const segCountFor = (m) => Math.min(420, Math.floor(12 + m * 0.6));
 
-  let nextId = 1;
+  // kind: 'me' (a sajátod), 'bot' (nálunk futó gépi), 'remote' (más játékos), 'rbot' (a házigazdánál futó gépi)
   class Snake {
-    constructor(x, y, ang, mass, colors, name, isPlayer) {
-      this.id = nextId++;
-      this.mass = mass;
-      this.r = radiusFor(mass);
-      this.ang = ang;
-      this.target = ang;
-      this.colors = colors;
-      this.name = name;
-      this.player = !!isPlayer;
+    constructor(o) {
+      this.id = o.id;
+      this.kind = o.kind;
+      this.mass = o.mass;
+      this.r = radiusFor(o.mass);
+      this.ang = o.ang;
+      this.target = o.ang;
+      this.ci = o.ci;
+      this.colors = PALETTE[o.ci % PALETTE.length];
+      this.name = o.name;
       this.alive = true;
       this.boost = false;
       this.boosting = false;
       this.dropAcc = 0;
+      this.dropN = 0;
       this.think = 0;
       this.aggro = Math.random() < 0.3;
-      this.wander = ang;
-      this.age = 0;
-      // A pálya: régebbi pontok elöl, a fej a végén. A testrészek ezen a nyomvonalon ülnek.
-      this.path = [];
-      const len = segCountFor(mass) * this.spacing() + 40;
-      for (let d = len; d >= 0; d -= 3) this.path.push({ x: x - Math.cos(ang) * d, y: y - Math.sin(ang) * d });
+      this.wander = o.ang;
+      this.err = { x: 0, y: 0 };
+      this.netT = now();
+      this.born = now();
       this.segs = [];
       this.box = { x0: 0, y0: 0, x1: 0, y1: 0 };
-      this.layout();
+      if (o.pts && o.pts.length > 1) this.fromPts(o.pts);
+      else this.straight(o.x, o.y, o.ang);
     }
+    get local() { return this.kind === 'me' || this.kind === 'bot'; }
+    get human() { return this.kind === 'me' || this.kind === 'remote'; }
     spacing() { return this.r * 0.5; }
     get head() { return this.segs[0]; }
+
+    straight(x, y, ang) {
+      this.path = [];
+      const len = segCountFor(this.mass) * this.spacing() + 40;
+      for (let d = len; d >= 0; d -= 3) this.path.push({ x: x - Math.cos(ang) * d, y: y - Math.sin(ang) * d });
+      this.err.x = this.err.y = 0;
+      this.layout();
+    }
+    fromPts(pts) {
+      // pts: [x0,y0,x1,y1,…] a fejtől a farok felé
+      this.path = [];
+      for (let k = pts.length - 2; k >= 0; k -= 2) this.path.push({ x: pts[k], y: pts[k + 1] });
+      this.err.x = this.err.y = 0;
+      this.layout();
+    }
+    bodyPts(maxN) {
+      const n = this.segs.length, step = Math.max(1, Math.ceil(n / maxN)), out = [];
+      for (let k = 0; k < n; k += step) out.push(Math.round(this.segs[k].x), Math.round(this.segs[k].y));
+      const t = this.segs[n - 1];
+      if ((n - 1) % step) out.push(Math.round(t.x), Math.round(t.y));
+      return out;
+    }
 
     layout() {
       const p = this.path, d = this.spacing(), n = segCountFor(this.mass), segs = this.segs;
@@ -103,7 +160,6 @@
       while (k < n) put(cx, cy);           // növekedéskor a farok "kitekeredik"
       segs.length = n;
       if (j > 40) p.splice(0, j - 20);     // a régi nyomvonalat eldobjuk
-      // befoglaló doboz (ütközésvizsgálathoz)
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (let q = 0; q < n; q++) {
         const s = segs[q];
@@ -114,7 +170,6 @@
     }
 
     update(dt) {
-      this.age += dt;
       const turnRate = 5.4 / (1 + (this.r - 9) / 28);
       const diff = wrap(this.target - this.ang);
       const mx = turnRate * dt;
@@ -122,47 +177,124 @@
       this.boosting = this.boost && this.mass > MIN_BOOST_MASS;
       const sp = this.boosting ? BOOST : SPEED;
       const h = this.path[this.path.length - 1];
-      this.path.push({ x: h.x + Math.cos(this.ang) * sp * dt, y: h.y + Math.sin(this.ang) * sp * dt });
-      if (this.boosting) {
+      const np = { x: h.x + Math.cos(this.ang) * sp * dt, y: h.y + Math.sin(this.ang) * sp * dt };
+      if (!this.local) {
+        // a távoli kígyót finoman a kapott helyzet felé húzzuk
+        const k = Math.min(1, dt * 8);
+        const cx = this.err.x * k, cy = this.err.y * k;
+        np.x += cx; np.y += cy; this.err.x -= cx; this.err.y -= cy;
+      }
+      this.path.push(np);
+      if (this.local && this.boosting) {
         const loss = 5.5 * dt;
         this.mass -= loss;
         this.dropAcc += loss;
         if (this.dropAcc >= 1.4) {
           const t = this.segs[this.segs.length - 1];
-          addFood(t.x + rand(-4, 4), t.y + rand(-4, 4), this.dropAcc * 0.75, this.colors[0]);
+          const id = `${this.id}:b${this.dropN++}`;
+          const v = r1(this.dropAcc * 0.75);
+          const x = Math.round(t.x + rand(-4, 4)), y = Math.round(t.y + rand(-4, 4));
+          addDrop(id, x, y, v, this.colors[0]);
+          recFor(this).nd.push([id, x, y, v, this.colors[0], now()]);
           this.dropAcc = 0;
         }
       }
       this.r += (radiusFor(this.mass) - this.r) * Math.min(1, dt * 3);
       this.layout();
     }
+
+    applyNet(x, y, a, ta, b, m, pts) {
+      this.netT = now();
+      this.target = ta;
+      this.boost = !!b;
+      this.boosting = !!b;
+      this.mass = m;
+      const sp = b ? BOOST : SPEED;
+      const px = x + Math.cos(a) * sp * LAT, py = y + Math.sin(a) * sp * LAT;
+      const h = this.head;
+      const ex = px - h.x, ey = py - h.y;
+      if (ex * ex + ey * ey > 260 * 260) {
+        this.ang = a; this.target = ta;
+        if (pts && pts.length > 1) this.fromPts(pts); else this.straight(px, py, a);
+        return;
+      }
+      this.err.x = ex; this.err.y = ey;
+      this.ang = wrap(this.ang + wrap(a - this.ang) * 0.6);
+    }
   }
 
   /* ───── Világ ───── */
 
   let snakes = [];
-  let foods = [];
-  let natural = 0;
+  const byId = new Map();
   let me = null;
   let state = 'menu';           // menu | play | dead | pause
+  let mode = 'solo';            // solo | multi
   let cam = { x: 0, y: 0, z: 1 };
   let deadInfo = null;
   let respawnQueue = [];
   let best = +localStorage.getItem('ana:best') || 0;
+  let life = 0;
+  let botN = 0;
 
-  function addFood(x, y, v, color, isNatural) {
-    if (foods.length >= FOOD_HARD_MAX && !isNatural) return;
-    const r = Math.min(13, 3.6 + Math.sqrt(v) * 2.1);
-    foods.push({ x, y, v, r, c: color || pick(FOOD_COLORS), ph: Math.random() * TAU, nat: !!isNatural });
-    if (isNatural) natural++;
+  function addSnake(s) { snakes.push(s); byId.set(s.id, s); return s; }
+  function removeSnake(s) { s.alive = false; byId.delete(s.id); snakes = snakes.filter((x) => x !== s); }
+
+  /* ───── Étel ───── */
+
+  let seed = (Math.random() * 2 ** 31) | 0;
+  const nat = {
+    x: new Float32Array(FOOD_N), y: new Float32Array(FOOD_N), ox: new Float32Array(FOOD_N), oy: new Float32Array(FOOD_N),
+    r: new Float32Array(FOOD_N), v: new Float32Array(FOOD_N), g: new Int32Array(FOOD_N), c: new Array(FOOD_N), ph: new Float32Array(FOOD_N),
+  };
+  const drops = new Map();
+  const deadIds = new Set();
+
+  function natPos(i) {
+    const g = nat.g[i];
+    const a = hr(seed, i, g, 1) * TAU, d = Math.sqrt(hr(seed, i, g, 2)) * (R - 30);
+    nat.x[i] = Math.cos(a) * d; nat.y[i] = Math.sin(a) * d;
+    nat.v[i] = hr(seed, i, g, 3) < 0.12 ? 2 : 1;
+    nat.r[i] = Math.min(13, 3.6 + Math.sqrt(nat.v[i]) * 2.1) + hr(seed, i, g, 5) * 1.2;
+    nat.c[i] = FOOD_COLORS[(hr(seed, i, g, 4) * FOOD_COLORS.length) | 0];
+    nat.ph[i] = hr(seed, i, g, 6) * TAU;
+    nat.ox[i] = 0; nat.oy[i] = 0;
   }
-  function spawnNatural() {
-    const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * (R - 30);
-    addFood(Math.cos(a) * d, Math.sin(a) * d, Math.random() < 0.12 ? 2 : 1, null, true);
+  function initFood(s) {
+    seed = s | 0;
+    nat.g.fill(0);
+    for (let i = 0; i < FOOD_N; i++) natPos(i);
+    drops.clear();
+  }
+  function natEaten(i, g) {
+    // valaki megette az i. ételt a g. "generációban" → máshol újranő
+    if (i < 0 || i >= FOOD_N || nat.g[i] > g) return false;
+    nat.g[i] = g + 1;
+    natPos(i);
+    return true;
+  }
+  function addDrop(id, x, y, v, c) {
+    if (drops.has(id) || drops.size >= DROP_MAX) return;
+    drops.set(id, { x, y, v, r: Math.min(13, 3.6 + Math.sqrt(v) * 2.1), c, ph: Math.random() * TAU, born: now() });
+  }
+
+  // a nálunk futó kígyók evései — ezeket küldjük el
+  const myRec = { e: [], d: [], nd: [] };
+  const botRec = { e: [], d: [], nd: [] };
+  const recFor = (s) => (s.kind === 'me' ? myRec : botRec);
+  function recent(list) {
+    const t = now() - REC_KEEP;
+    while (list.length && list[0][list[0].length - 1] < t) list.shift();
+    return list.map((x) => x.slice(0, -1));
+  }
+  function applyItems(o) {
+    if (Array.isArray(o.e)) for (const [i, g] of o.e) natEaten(i, g);
+    if (Array.isArray(o.d)) for (const [id] of o.d) drops.delete(id);
+    if (Array.isArray(o.nd)) for (const [id, x, y, v, c] of o.nd) addDrop(id, x, y, v, c);
   }
 
   function safeSpot(minFromMe) {
-    let bestP = null, bestScore = -1;
+    let bestP = null, bestScore = -Infinity;
     for (let t = 0; t < 40; t++) {
       const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * R * 0.82;
       const x = Math.cos(a) * d, y = Math.sin(a) * d;
@@ -189,34 +321,54 @@
     const used = new Set(snakes.filter((s) => s.alive).map((s) => s.name));
     let name = pick(NAMES);
     for (let t = 0; t < 10 && used.has(name); t++) name = pick(NAMES);
-    const b = new Snake(p.x, p.y, Math.atan2(-p.y, -p.x) + rand(-1.2, 1.2), mass, pick(PALETTE), name, false);
-    snakes.push(b);
-    return b;
+    const id = `B${PID.slice(1, 5)}.${botN++}`;
+    return addSnake(new Snake({ id, kind: 'bot', x: p.x, y: p.y, ang: Math.atan2(-p.y, -p.x) + rand(-1.2, 1.2), mass, ci: (Math.random() * PALETTE.length) | 0, name }));
   }
 
-  function initWorld() {
-    snakes = []; foods = []; natural = 0; respawnQueue = [];
-    for (let i = 0; i < FOOD_MAX; i++) spawnNatural();
-    for (let i = 0; i < BOT_COUNT; i++) spawnBot();
+  function botTarget() {
+    if (mode === 'solo') return BOT_SOLO;
+    const humans = snakes.filter((s) => s.human).length + (me && me.alive ? 0 : 1);
+    return clamp(12 - humans * 2, 4, 10);
+  }
+
+  function resetWorld(s) {
+    snakes = []; byId.clear(); respawnQueue = []; deadIds.clear();
+    myRec.e = []; myRec.d = []; myRec.nd = [];
+    botRec.e = []; botRec.d = []; botRec.nd = [];
+    me = null;
+    initFood(s);
+  }
+
+  // A kígyó testéből étel lesz. Visszaadja a darabokat (hogy el lehessen küldeni).
+  function bodyToFood(s, did) {
+    const total = s.mass * 0.8;
+    const pieces = clamp(Math.floor(s.mass / 2.2), 6, Math.min(70, s.segs.length));
+    const step = s.segs.length / pieces;
+    const v = total / pieces;
+    const out = [];
+    for (let i = 0; i < pieces; i++) {
+      const q = s.segs[Math.floor(i * step)];
+      out.push([Math.round(q.x + rand(-s.r, s.r) * 0.7), Math.round(q.y + rand(-s.r, s.r) * 0.7), r1(v * rand(0.7, 1.3)), Math.random() < 0.7 ? 0 : 2]);
+    }
+    placePieces(did, out, s.colors);
+    return out;
+  }
+  function placePieces(did, pieces, colors) {
+    pieces.forEach(([x, y, v, ci], k) => addDrop(`${did}:${k}`, x, y, v, colors[ci] || colors[0]));
   }
 
   function kill(s, reason, killer) {
     if (!s.alive) return;
-    s.alive = false;
-    // A teste étellé válik
-    const total = s.mass * 0.8;
-    const pieces = clamp(Math.floor(s.mass / 2.2), 6, s.segs.length);
-    const step = s.segs.length / pieces;
-    const v = total / pieces;
-    for (let i = 0; i < pieces; i++) {
-      const q = s.segs[Math.floor(i * step)];
-      addFood(q.x + rand(-s.r, s.r) * 0.7, q.y + rand(-s.r, s.r) * 0.7, v * rand(0.7, 1.3), Math.random() < 0.7 ? s.colors[0] : s.colors[2]);
-    }
-    if (s.player) {
-      deadInfo = { reason, killer: killer ? killer.name : null, len: Math.floor(s.mass), rank: rankOf(s), at: performance.now() };
+    const did = `${s.id}~${Math.random().toString(36).slice(2, 7)}`;
+    const pieces = bodyToFood(s, did);
+    deadIds.add(s.id);
+    if (net && s.local) net.pub('x', { id: s.id, did, p: pieces, ci: s.ci, k: killer ? killer.name : null, by: PID }, { qos: 1 });
+    if (s.kind === 'me') {
+      deadInfo = { reason, killer: killer ? killer.name : null, len: Math.floor(s.mass), rank: rankOf(s), at: now() };
+      s.alive = false;
       if (navigator.vibrate) try { navigator.vibrate(180); } catch (e) {}
     } else {
-      respawnQueue.push(performance.now() + rand(1500, 5000));
+      removeSnake(s);
     }
   }
 
@@ -270,38 +422,42 @@
       return;
     }
 
-    // 2) Támadás: a nagyobb, "agresszív" kígyó a játékos feje elé vág.
-    if (b.aggro && me && me.alive && b.mass > me.mass * 1.1) {
-      const mh = me.head;
-      const d = Math.hypot(mh.x - h.x, mh.y - h.y);
-      if (d < 420) {
-        const tx = mh.x + Math.cos(me.ang) * (90 + me.r * 3);
-        const ty = mh.y + Math.sin(me.ang) * (90 + me.r * 3);
+    // 2) Támadás: a nagyobb, "agresszív" kígyó egy játékos feje elé vág.
+    if (b.aggro) {
+      let prey = null, pd = 420;
+      for (const s of snakes) {
+        if (!s.alive || !s.human || b.mass < s.mass * 1.1) continue;
+        const d = Math.hypot(s.head.x - h.x, s.head.y - h.y);
+        if (d < pd) { pd = d; prey = s; }
+      }
+      if (prey) {
+        const tx = prey.head.x + Math.cos(prey.ang) * (90 + prey.r * 3);
+        const ty = prey.head.y + Math.sin(prey.ang) * (90 + prey.r * 3);
         b.target = Math.atan2(ty - h.y, tx - h.x);
-        b.boost = d < 260 && b.mass > 30;
+        b.boost = pd < 260 && b.mass > 30;
         return;
       }
     }
 
     // 3) Étel keresése (érték / távolság)
-    let bestF = null, bestS = 0;
+    let bx = 0, by = 0, bv = 0, bestS = 0;
     const range = 380 + b.r * 3;
-    for (let i = 0; i < foods.length; i++) {
-      const f = foods[i];
-      const dx = f.x - h.x, dy = f.y - h.y;
-      if (dx > range || dx < -range || dy > range || dy < -range) continue;
+    const consider = (fx, fy, v) => {
+      const dx = fx - h.x, dy = fy - h.y;
+      if (dx > range || dx < -range || dy > range || dy < -range) return;
       const d = Math.sqrt(dx * dx + dy * dy) + 20;
-      if (d > range) continue;
+      if (d > range) return;
       const turn = Math.abs(wrap(Math.atan2(dy, dx) - b.ang));
-      const s = f.v / (d * (1 + turn * 0.8));
-      if (s > bestS) { bestS = s; bestF = f; }
-    }
-    if (bestF) {
-      b.target = Math.atan2(bestF.y - h.y, bestF.x - h.x);
-      b.boost = bestF.v > 3 && b.mass > 30 && Math.random() < 0.25;
+      const s = v / (d * (1 + turn * 0.8));
+      if (s > bestS) { bestS = s; bx = fx; by = fy; bv = v; }
+    };
+    for (let i = 0; i < FOOD_N; i++) consider(nat.x[i], nat.y[i], nat.v[i]);
+    for (const f of drops.values()) consider(f.x, f.y, f.v);
+    if (bestS > 0) {
+      b.target = Math.atan2(by - h.y, bx - h.x);
+      b.boost = bv > 3 && b.mass > 30 && Math.random() < 0.25;
     } else {
       b.wander += rand(-0.6, 0.6);
-      // ne kószáljon a fal felé
       if (Math.hypot(h.x, h.y) > R * 0.7) b.wander = Math.atan2(-h.y, -h.x) + rand(-0.6, 0.6);
       b.target = b.wander;
       b.boost = false;
@@ -310,57 +466,251 @@
 
   /* ───── Ütközés, evés ───── */
 
-  function collide() {
-    for (const a of snakes) {
-      if (!a.alive) continue;
-      const h = a.head;
-      if (Math.hypot(h.x, h.y) > R - a.r * 0.6) { kill(a, 'wall'); continue; }
-      for (const b of snakes) {
-        if (b === a || !b.alive) continue;
-        const bx = b.box, m = a.r;
-        if (h.x < bx.x0 - m || h.x > bx.x1 + m || h.y < bx.y0 - m || h.y > bx.y1 + m) continue;
-        // fej a fejnek: a kisebbik hal meg
-        const bh = b.head;
-        const hr = a.r + b.r;
-        if ((bh.x - h.x) ** 2 + (bh.y - h.y) ** 2 < hr * hr * 0.6) {
-          if (a.mass <= b.mass) { kill(a, 'snake', b); break; }
-          continue;
-        }
-        const lim = (a.r * 0.65 + b.r * 0.85) ** 2;
-        let hit = false;
-        for (let k = 2; k < b.segs.length; k++) {
-          const q = b.segs[k];
-          const dx = q.x - h.x, dy = q.y - h.y;
-          if (dx * dx + dy * dy < lim) { hit = true; break; }
-        }
-        if (hit) { kill(a, 'snake', b); break; }
+  // Igaz, ha "a" feje nekiment valaminek. Csak a nálunk futó kígyókat vizsgáljuk —
+  // a többiek a saját telefonjukon döntenek.
+  const SPAWN_SAFE = 2000;
+  function checkHit(a) {
+    const h = a.head;
+    if (Math.hypot(h.x, h.y) > R - a.r * 0.6) return { reason: 'wall' };
+    if (a.kind === 'me' && now() - a.born < SPAWN_SAFE) return null;   // születés utáni védelem
+    for (const b of snakes) {
+      if (b === a || !b.alive) continue;
+      const bx = b.box, m = a.r;
+      if (h.x < bx.x0 - m || h.x > bx.x1 + m || h.y < bx.y0 - m || h.y > bx.y1 + m) continue;
+      const bh = b.head;
+      const hr2 = (a.r + b.r) ** 2;
+      if ((bh.x - h.x) ** 2 + (bh.y - h.y) ** 2 < hr2 * 0.6) {
+        if (a.mass <= b.mass) return { reason: 'snake', killer: b };
+        continue;
       }
+      const lim = (a.r * 0.65 + b.r * 0.85) ** 2;
+      for (let k = 2; k < b.segs.length; k++) {
+        const q = b.segs[k];
+        const dx = q.x - h.x, dy = q.y - h.y;
+        if (dx * dx + dy * dy < lim) return { reason: 'snake', killer: b };
+      }
+    }
+    return null;
+  }
+
+  function collide() {
+    for (const s of snakes.slice()) {
+      if (!s.alive || !s.local) continue;
+      if (s.kind === 'bot' && !hosting()) continue;
+      const hit = checkHit(s);
+      if (hit) kill(s, hit.reason, hit.killer);
     }
   }
 
   function eat(dt) {
+    const t = now();
     for (const s of snakes) {
-      if (!s.alive) continue;
+      if (!s.alive || !s.local) continue;
+      const rec = recFor(s);
       const h = s.head;
       const mag = s.r * 2.6 + 26;
       const mag2 = mag * mag;
-      for (let i = foods.length - 1; i >= 0; i--) {
-        const f = foods[i];
+      const pull = Math.min(1, dt * 7);
+      for (let i = 0; i < FOOD_N; i++) {
+        const fx = nat.x[i] + nat.ox[i], fy = nat.y[i] + nat.oy[i];
+        const dx = h.x - fx, dy = h.y - fy;
+        if (dx > mag || dx < -mag || dy > mag || dy < -mag) continue;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > mag2) continue;
+        if (Math.sqrt(d2) < s.r + nat.r[i] * 0.5) {
+          s.mass += nat.v[i];
+          rec.e.push([i, nat.g[i], t]);
+          natEaten(i, nat.g[i]);
+        } else { nat.ox[i] += dx * pull; nat.oy[i] += dy * pull; }   // mágnes
+      }
+      for (const [id, f] of drops) {
         const dx = h.x - f.x, dy = h.y - f.y;
         if (dx > mag || dx < -mag || dy > mag || dy < -mag) continue;
         const d2 = dx * dx + dy * dy;
         if (d2 > mag2) continue;
-        const d = Math.sqrt(d2);
-        if (d < s.r + f.r * 0.5) {
+        if (Math.sqrt(d2) < s.r + f.r * 0.5) {
           s.mass += f.v;
-          if (f.nat) natural--;
-          foods[i] = foods[foods.length - 1];
-          foods.pop();
-        } else {
-          const pull = Math.min(1, dt * 7);   // mágnes: a közeli étel a fej felé úszik
-          f.x += dx * pull; f.y += dy * pull;
-        }
+          rec.d.push([id, t]);
+          drops.delete(id);
+        } else { f.x += dx * pull; f.y += dy * pull; }
       }
+    }
+  }
+
+  /* ───── Hálózat (közös játék) ───── */
+
+  let net = null;
+  let room = null;              // { code, host, hostTs }
+  let isHost = false;
+  let netOnline = 0;
+  let seq = 0, botSeq = 0;
+  let lastSend = 0, lastBotSend = 0, lastFull = 0, lastFoodSnap = 0, lastPresence = 0;
+  let lastBotMsg = 0, joinedAt = 0;
+  const lastSeq = new Map();
+  const peers = new Map();      // pid → utolsó üzenet ideje
+  let botFullIdx = 0;
+  let pendingFood = null;
+  let metaWait = null;
+  let joinReady = false;
+
+  const hosting = () => mode === 'solo' || isHost;
+
+  function startNet(code, asHost) {
+    stopNet();
+    room = { code, host: asHost ? PID : null, hostTs: 0 };
+    isHost = false;
+    lastSeq.clear(); peers.clear();
+    lastBotMsg = 0; joinedAt = now();
+    net = new AnaNet(code, {
+      onMsg,
+      onStatus: (n) => { netOnline = n; updateCode(); },
+      onConnect: (e) => {
+        if (isHost) {
+          net.pubTo(e, 'm', { host: PID, seed, ts: room.hostTs }, { retain: true, qos: 1 });
+          net.pubTo(e, 'f', { s: seed, g: Array.from(nat.g) }, { retain: true, qos: 1 });
+        }
+      },
+    });
+    net.start();
+  }
+  function stopNet() {
+    if (net) { const n = net; setTimeout(() => n.stop(), 400); }
+    net = null; room = null; isHost = false;
+    clearTimeout(metaWait);
+  }
+
+  function becomeHost() {
+    isHost = true;
+    room.host = PID;
+    room.hostTs = Date.now();
+    lastBotMsg = now();
+    for (const s of snakes) if (s.kind === 'rbot') { s.kind = 'bot'; s.err.x = s.err.y = 0; }
+    net.pub('m', { host: PID, seed, ts: room.hostTs }, { retain: true, qos: 1 });
+    net.pub('f', { s: seed, g: Array.from(nat.g) }, { retain: true, qos: 1 });
+  }
+  function resignHost() {
+    if (!isHost) return;
+    isHost = false;
+    for (const s of snakes.slice()) if (s.kind === 'bot') removeSnake(s);
+    respawnQueue = [];
+  }
+
+  function onMsg(topic, o) {
+    const t = now();
+    if (topic === 'm') {
+      if (!room || typeof o.seed !== 'number') return;
+      if (state === 'joining') {
+        if (joinReady) return;
+        clearTimeout(metaWait);
+        initFood(o.seed);
+        if (pendingFood && pendingFood.s === o.seed) mergeFood(pendingFood);
+        room.host = o.host; room.hostTs = o.ts || 0;
+        lastBotMsg = t;
+        joinReady = true;
+        // egy pillanatig csak figyelünk, hogy lássuk a többi kígyót, és szabad helyen szülessünk
+        setTimeout(() => { if (state === 'joining' && room) enterPlay(); }, 1300);
+        return;
+      }
+      if (o.seed !== seed) return;
+      if (o.host !== PID && isHost && (o.ts || 0) > room.hostTs) resignHost();
+      if ((o.ts || 0) >= room.hostTs) { room.host = o.host; room.hostTs = o.ts || 0; }
+      return;
+    }
+    if (topic === 'f') {
+      if (typeof o.s !== 'number' || !Array.isArray(o.g)) return;
+      if (state === 'joining') { pendingFood = o; return; }
+      if (o.s === seed && !isHost) mergeFood(o);
+      return;
+    }
+    if ((state === 'joining' && !joinReady) || state === 'menu' || mode !== 'multi') return;
+    if (topic.startsWith('s/')) {
+      const pid = topic.slice(2);
+      if (pid === PID) return;
+      peers.set(pid, t);
+      applyItems(o);
+      if (!o.id || deadIds.has(o.id)) return;
+      if ((lastSeq.get(o.id) || 0) >= o.q) return;
+      lastSeq.set(o.id, o.q);
+      let s = byId.get(o.id);
+      if (!s) {
+        s = addSnake(new Snake({ id: o.id, kind: 'remote', x: o.x, y: o.y, ang: o.a, mass: o.m, ci: o.c | 0, name: String(o.n || 'Játékos').slice(0, 14), pts: o.f }));
+      }
+      s.name = String(o.n || s.name).slice(0, 14);
+      s.applyNet(o.x, o.y, o.a, o.ta, o.b, o.m, o.f);
+      return;
+    }
+    if (topic === 'b') {
+      if (o.h === PID) return;
+      if (isHost) {
+        if (o.h < PID) resignHost(); else return;
+      }
+      peers.set(o.h, t);
+      lastBotMsg = t;
+      if (room) room.host = o.h;
+      applyItems(o);
+      if ((lastSeq.get('b:' + o.h) || 0) >= o.q) return;
+      lastSeq.set('b:' + o.h, o.q);
+      const full = o.f || {};
+      for (const [id, x, y, a, ta, b, m, ci, name] of o.l || []) {
+        if (deadIds.has(id)) continue;
+        let s = byId.get(id);
+        if (!s) s = addSnake(new Snake({ id, kind: 'rbot', x, y, ang: a, mass: m, ci, name, pts: full[id] }));
+        if (s.kind !== 'rbot') continue;
+        s.applyNet(x, y, a, ta, b, m, full[id]);
+      }
+      return;
+    }
+    if (topic === 'x') {
+      if (o.by === PID || !o.id || !o.did) return;
+      if (deadIds.has(o.id)) return;
+      deadIds.add(o.id);
+      const s = byId.get(o.id);
+      const colors = s ? s.colors : PALETTE[(o.ci | 0) % PALETTE.length];
+      placePieces(o.did, o.p || [], colors);
+      if (s) removeSnake(s);
+    }
+  }
+
+  function mergeFood(o) {
+    const n = Math.min(FOOD_N, o.g.length);
+    for (let i = 0; i < n; i++) if (o.g[i] > nat.g[i]) { nat.g[i] = o.g[i]; natPos(i); }
+  }
+
+  function netTick() {
+    if (!net || mode !== 'multi') return;
+    const t = now();
+    // saját kígyó
+    if (me && me.alive && t - lastSend >= SEND_MS) {
+      lastSend = t;
+      const h = me.head;
+      const msg = { id: me.id, n: me.name, c: me.ci, x: r1(h.x), y: r1(h.y), a: r3(me.ang), ta: r3(me.target), b: me.boosting ? 1 : 0, m: r1(me.mass), q: ++seq,
+        e: recent(myRec.e), d: recent(myRec.d), nd: recent(myRec.nd) };
+      if (t - lastFull > 900) { lastFull = t; msg.f = me.bodyPts(32); }
+      net.pub('s/' + PID, msg);
+    } else if ((!me || !me.alive) && t - lastPresence > 500) {
+      lastPresence = t;
+      net.pub('s/' + PID, { id: null, q: ++seq, e: recent(myRec.e), d: recent(myRec.d), nd: recent(myRec.nd) });
+    }
+    // gépi kígyók (házigazda)
+    if (isHost && t - lastBotSend >= BOT_SEND_MS) {
+      lastBotSend = t;
+      const bots = snakes.filter((s) => s.alive && s.kind === 'bot');
+      const l = bots.map((s) => [s.id, r1(s.head.x), r1(s.head.y), r3(s.ang), r3(s.target), s.boosting ? 1 : 0, r1(s.mass), s.ci, s.name]);
+      const f = {};
+      for (let k = 0; k < 2 && bots.length; k++) { const s = bots[botFullIdx++ % bots.length]; f[s.id] = s.bodyPts(28); }
+      net.pub('b', { h: PID, q: ++botSeq, l, f, e: recent(botRec.e), d: recent(botRec.d), nd: recent(botRec.nd) });
+      if (t - lastFoodSnap > 5000) { lastFoodSnap = t; net.pub('f', { s: seed, g: Array.from(nat.g) }, { retain: true }); }
+    }
+    // házigazda-csere: ha a gépi kígyók már nem jönnek, a legkisebb azonosítójú átveszi
+    if (!isHost && room && t - Math.max(lastBotMsg, joinedAt) > 5000) {
+      const alive = [PID, ...[...peers].filter(([, at]) => t - at < 3000).map(([p]) => p)].sort();
+      if (alive[0] === PID) becomeHost();
+      else lastBotMsg = t - 2500;   // adjunk még egy kis időt a másiknak
+    }
+    // eltűnt játékosok és gépi kígyók
+    for (const s of snakes.slice()) {
+      if (s.kind === 'remote' && t - s.netT > 3000) removeSnake(s);
+      else if (s.kind === 'rbot' && t - s.netT > 2000) removeSnake(s);
     }
   }
 
@@ -434,7 +784,7 @@
     if (e.target && e.target.tagName === 'INPUT') return;
     keys[e.key] = true;
     if (e.key === ' ' && me) { me.boost = true; e.preventDefault(); }
-    if (e.key === 'Escape' && state === 'play') pause();
+    if (e.key === 'Escape' && state === 'play') openMenu();
   });
   window.addEventListener('keyup', (e) => {
     keys[e.key] = false;
@@ -469,7 +819,6 @@
       }
       g.closePath(); g.stroke();
     };
-    // méhsejt, ami ismétlődve hézagmentesen illeszkedik (84 × 72-es csempe)
     hex(0, 0); hex(84, 0); hex(0, 72); hex(84, 72); hex(42, 36);
     hex(42, -36); hex(42, 108);
     return ctx.createPattern(c, 'repeat');
@@ -480,6 +829,8 @@
     if (b.x1 < vx0 || b.x0 > vx1 || b.y1 < vy0 || b.y0 > vy1) return;
     const segs = s.segs, n = segs.length, r = s.r;
     const [main, dark, light] = s.colors;
+    const prot = s.kind === 'me' && now() - s.born < SPAWN_SAFE;
+    if (prot) ctx.globalAlpha = 0.45 + 0.35 * Math.sin(now() / 90);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     const trace = () => {
       ctx.beginPath();
@@ -487,14 +838,15 @@
       for (let k = n - 2; k >= 0; k--) ctx.lineTo(segs[k].x, segs[k].y);
     };
     trace();
+    const baseA = ctx.globalAlpha;
     if (s.boosting) {
-      ctx.strokeStyle = main; ctx.globalAlpha = 0.22; ctx.lineWidth = r * 2 + 16; ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = main; ctx.globalAlpha = 0.22 * baseA; ctx.lineWidth = r * 2 + 16; ctx.stroke(); ctx.globalAlpha = baseA;
     }
     ctx.strokeStyle = dark; ctx.lineWidth = r * 2 + 4; ctx.stroke();
     ctx.strokeStyle = main; ctx.lineWidth = r * 2; ctx.stroke();
     // anakonda-foltok
     ctx.fillStyle = dark;
-    ctx.globalAlpha = 0.75;
+    ctx.globalAlpha = 0.75 * baseA;
     const every = 4;
     for (let k = n - 1 - ((n - 1) % every); k >= every; k -= every) {
       const q = segs[k], p = segs[k - 1];
@@ -505,15 +857,14 @@
       ctx.arc(q.x + Math.cos(a) * r * 0.42 * side, q.y + Math.sin(a) * r * 0.42 * side, r * 0.34, 0, TAU);
       ctx.fill();
     }
-    ctx.globalAlpha = 1;
-    // fényes gerinc
+    ctx.globalAlpha = baseA;
     trace();
-    ctx.strokeStyle = light; ctx.globalAlpha = 0.22; ctx.lineWidth = r * 0.55; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = light; ctx.globalAlpha = 0.22 * baseA; ctx.lineWidth = r * 0.55; ctx.stroke(); ctx.globalAlpha = baseA;
     // fej
     const h = segs[0];
     ctx.fillStyle = main; ctx.strokeStyle = dark; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(h.x, h.y, r * 1.08, 0, TAU); ctx.fill(); ctx.stroke();
-    const look = s.player ? s.target : s.ang;
+    const look = s.target;
     for (const side of [-1, 1]) {
       const a = s.ang + side * 0.62;
       const ex = h.x + Math.cos(a) * r * 0.55, ey = h.y + Math.sin(a) * r * 0.55;
@@ -522,16 +873,26 @@
       ctx.fillStyle = '#0B0B0F';
       ctx.beginPath(); ctx.arc(ex + Math.cos(look) * r * 0.15, ey + Math.sin(look) * r * 0.15, r * 0.19, 0, TAU); ctx.fill();
     }
-    // név
-    if (!s.player || state !== 'play') {
-      ctx.font = `600 ${Math.round(12 / cam.z)}px -apple-system, Segoe UI, Roboto, sans-serif`;
+    // név (a játékosoké hangsúlyosabb)
+    if (s !== me || state !== 'play') {
+      ctx.font = `${s.human ? 700 : 600} ${Math.round((s.human ? 14 : 12) / cam.z)}px -apple-system, Segoe UI, Roboto, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(255,255,255,.7)';
+      ctx.fillStyle = s.human ? '#FFFFFF' : 'rgba(255,255,255,.65)';
       ctx.fillText(s.name, h.x, h.y - r - 10 / cam.z);
     }
+    ctx.globalAlpha = 1;
   }
 
-  function draw(now) {
+  function drawFood(x, y, r, c, ph, t) {
+    const pr = r * (1 + Math.sin(t * 3 + ph) * 0.12);
+    ctx.fillStyle = c;
+    ctx.globalAlpha = 0.18;
+    ctx.beginPath(); ctx.arc(x, y, pr * 2.1, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(x, y, pr, 0, TAU); ctx.fill();
+  }
+
+  function draw(tm) {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.fillStyle = '#1A0A0D';
     ctx.fillRect(0, 0, W, H);
@@ -543,26 +904,22 @@
     ctx.translate(-cam.x, -cam.y);
     const vx0 = cam.x - W / 2 / z, vx1 = cam.x + W / 2 / z, vy0 = cam.y - H / 2 / z, vy1 = cam.y + H / 2 / z;
 
-    // aréna
     ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU);
     ctx.fillStyle = bgPattern; ctx.fill();
     ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(239,68,68,.55)'; ctx.stroke();
     ctx.lineWidth = 3; ctx.strokeStyle = '#F87171'; ctx.stroke();
 
-    // étel
-    const t = now / 1000;
-    for (let i = 0; i < foods.length; i++) {
-      const f = foods[i];
+    const t = tm / 1000;
+    for (let i = 0; i < FOOD_N; i++) {
+      const x = nat.x[i] + nat.ox[i], y = nat.y[i] + nat.oy[i];
+      if (x < vx0 - 20 || x > vx1 + 20 || y < vy0 - 20 || y > vy1 + 20) continue;
+      drawFood(x, y, nat.r[i], nat.c[i], nat.ph[i], t);
+    }
+    for (const f of drops.values()) {
       if (f.x < vx0 - 20 || f.x > vx1 + 20 || f.y < vy0 - 20 || f.y > vy1 + 20) continue;
-      const pr = f.r * (1 + Math.sin(t * 3 + f.ph) * 0.12);
-      ctx.fillStyle = f.c;
-      ctx.globalAlpha = 0.18;
-      ctx.beginPath(); ctx.arc(f.x, f.y, pr * 2.1, 0, TAU); ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.beginPath(); ctx.arc(f.x, f.y, pr, 0, TAU); ctx.fill();
+      drawFood(f.x, f.y, f.r, f.c, f.ph, t);
     }
 
-    // kígyók (a játékos legfelül)
     for (const s of snakes) if (s.alive && s !== me) drawSnake(s, vx0, vy0, vx1, vy1);
     if (me && me.alive) drawSnake(me, vx0, vy0, vx1, vy1);
     ctx.restore();
@@ -572,12 +929,10 @@
   }
 
   function drawControls() {
-    // joystick
     ctx.fillStyle = 'rgba(255,255,255,.07)';
     ctx.strokeStyle = 'rgba(255,255,255,.22)';
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(joy.cx, joy.cy, joy.r, 0, TAU); ctx.fill(); ctx.stroke();
-    // irányjelző pöttyök
     ctx.fillStyle = 'rgba(255,255,255,.25)';
     for (let i = 0; i < 4; i++) {
       const a = i * Math.PI / 2;
@@ -588,7 +943,6 @@
     ctx.fillStyle = joy.active ? 'rgba(74,222,128,.9)' : 'rgba(255,255,255,.55)';
     ctx.beginPath(); ctx.arc(joy.cx + kx, joy.cy + ky, joy.r * 0.42, 0, TAU); ctx.fill();
 
-    // gyorsítás
     const on = boostBtn.on || (me && me.boost);
     const can = me && me.mass > MIN_BOOST_MASS;
     ctx.fillStyle = on && can ? 'rgba(250,204,21,.9)' : 'rgba(255,255,255,.09)';
@@ -616,9 +970,9 @@
     const k = mr / R;
     for (const s of snakes) {
       if (!s.alive || s === me) continue;
-      if (s.mass < 60) continue;
-      ctx.fillStyle = s.colors[0]; ctx.globalAlpha = 0.6;
-      ctx.beginPath(); ctx.arc(cx + s.head.x * k, cy + s.head.y * k, clamp(s.r * k * 4, 1.5, 3.5), 0, TAU); ctx.fill();
+      if (!s.human && s.mass < 60) continue;
+      ctx.fillStyle = s.colors[0]; ctx.globalAlpha = s.human ? 1 : 0.55;
+      ctx.beginPath(); ctx.arc(cx + s.head.x * k, cy + s.head.y * k, s.human ? 2.6 : clamp(s.r * k * 4, 1.5, 3.5), 0, TAU); ctx.fill();
     }
     ctx.globalAlpha = 1;
     if (me && me.alive) {
@@ -637,100 +991,245 @@
     if (me) $('score').textContent = Math.floor(me.mass);
     const alive = snakes.filter((s) => s.alive).sort((a, b) => b.mass - a.mass);
     const top = alive.slice(0, 6);
-    const row = (s, i) => `<div class="lb-row ${s === me ? 'me' : ''}"><span class="n">${i + 1}</span><span class="dot" style="background:${s.colors[0]}"></span><span class="nm">${esc(s.name)}</span><span class="v">${Math.floor(s.mass)}</span></div>`;
+    const row = (s, i) => `<div class="lb-row ${s === me ? 'me' : ''} ${s.human ? 'hum' : ''}"><span class="n">${i + 1}</span><span class="dot" style="background:${s.colors[0]}"></span><span class="nm">${esc(s.name)}</span><span class="v">${Math.floor(s.mass)}</span></div>`;
     let html = '<div class="lb-title">Ranglista</div>' + top.map(row).join('');
+    if (mode === 'multi') $('code-n').textContent = `${new Set([PID, ...[...peers].filter(([, at]) => now() - at < 3000).map(([p]) => p)]).size} fő`;
     if (me && me.alive && !top.includes(me)) html += '<div class="lb-sep"></div>' + row(me, alive.indexOf(me));
     $('lb').innerHTML = html;
   }
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function updateCode() {
+    const chip = $('code-chip');
+    if (!chip) return;
+    chip.hidden = mode !== 'multi' || !room;
+    if (room) {
+      $('code-txt').textContent = room.code;
+      $('code-dot').className = 'net-dot ' + (netOnline > 0 ? 'on' : 'off');
+    }
+  }
 
   /* ───── Képernyők ───── */
 
   const show = (id, on) => { $(id).hidden = !on; };
+  const OVERLAYS = ['ov-start', 'ov-join', 'ov-wait', 'ov-dead', 'ov-pause', 'ov-share'];
+  const only = (id) => { for (const o of OVERLAYS) show(o, o === id); };
 
-  function start() {
-    const name = ($('name').value || '').trim() || 'Te';
+  function myName() {
+    const el = $('ov-join').hidden ? $('name') : $('join-name');
+    const name = (el.value || '').trim().slice(0, 14) || 'Te';
     localStorage.setItem('ana:name', name);
+    $('name').value = $('join-name').value = name;
+    return name;
+  }
+
+  function spawnMe() {
+    const name = myName();
     if (me && me.alive) kill(me, 'restart');
-    snakes = snakes.filter((s) => s.alive);
+    if (me) { byId.delete(me.id); snakes = snakes.filter((s) => s !== me); }
     const p = safeSpot(0);
-    me = new Snake(p.x, p.y, Math.atan2(-p.y, -p.x), 10, PALETTE[0], name, true);
-    snakes.push(me);
+    life++;
+    const ci = mode === 'multi' ? strHash(PID) % PALETTE.length : 0;
+    me = addSnake(new Snake({ id: `${PID}.${life}`, kind: 'me', x: p.x, y: p.y, ang: Math.atan2(-p.y, -p.x), mass: 10, ci, name }));
     cam.x = p.x; cam.y = p.y;
     deadInfo = null;
     state = 'play';
-    show('ov-start', false); show('ov-dead', false); show('ov-pause', false); show('hud', true);
+    only(null);
+    show('hud', true);
     hudT = 0;
-    lastT = performance.now();
+    lastT = now();
+    updateCode();
   }
 
-  function pause() {
+  function playSolo() {
+    stopNet();
+    mode = 'solo';
+    history.replaceState(null, '', location.pathname + brokerQuery(''));
+    resetWorld((Math.random() * 2 ** 31) | 0);
+    for (let i = 0; i < BOT_SOLO; i++) spawnBot();
+    spawnMe();
+  }
+
+  function brokerQuery(prefix) {
+    const b = new URLSearchParams(location.search).getAll('broker');
+    const q = new URLSearchParams();
+    b.forEach((x) => q.append('broker', x));
+    if (prefix) q.set('r', prefix);
+    const s = q.toString();
+    return s ? '?' + s : '';
+  }
+  function roomUrl(code) { return location.origin + location.pathname + brokerQuery(code); }
+
+  function hostGame() {
+    myName();
+    let code = '';
+    for (let i = 0; i < 5; i++) code += CODE_CHARS[(Math.random() * CODE_CHARS.length) | 0];
+    mode = 'multi';
+    resetWorld((Math.random() * 2 ** 31) | 0);
+    startNet(code, true);
+    isHost = true;
+    room.host = PID;
+    room.hostTs = Date.now();
+    history.replaceState(null, '', location.pathname + brokerQuery(code));
+    for (let i = 0; i < botTarget(); i++) spawnBot();
+    spawnMe();
+    setTimeout(() => { if (room && room.code === code) openShare(); }, 300);
+  }
+
+  function joinGame(code) {
+    myName();
+    code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+    if (code.length !== 5) { $('join-err').textContent = 'A kód 5 karakter.'; return; }
+    $('join-err').textContent = '';
+    mode = 'multi';
+    resetWorld(0);
+    pendingFood = null;
+    joinReady = false;
+    startNet(code, false);
+    state = 'joining';
+    history.replaceState(null, '', location.pathname + brokerQuery(code));
+    $('wait-txt').textContent = `Kapcsolódás a(z) ${code} játékhoz…`;
+    only('ov-wait');
+    metaWait = setTimeout(() => {
+      if (state !== 'joining') return;
+      stopNet();
+      mode = 'solo';
+      state = 'menu';
+      history.replaceState(null, '', location.pathname + brokerQuery(''));
+      resetWorld((Math.random() * 2 ** 31) | 0);
+      for (let i = 0; i < BOT_SOLO; i++) spawnBot();
+      $('join-code').value = code;
+      $('join-err').textContent = netOnline ? 'Nem találtunk játékot ezzel a kóddal.' : 'Nem sikerült kapcsolódni. Ellenőrizd az internetet.';
+      only('ov-join');
+    }, 9000);
+  }
+
+  function enterPlay() {
+    joinedAt = now();
+    spawnMe();
+  }
+
+  function leaveGame() {
+    if (me && me.alive) kill(me, 'left');
+    stopNet();
+    mode = 'solo';
+    state = 'menu';
+    me = null;
+    history.replaceState(null, '', location.pathname + brokerQuery(''));
+    resetWorld((Math.random() * 2 ** 31) | 0);
+    for (let i = 0; i < BOT_SOLO; i++) spawnBot();
+    show('hud', false);
+    only('ov-start');
+    updateCode();
+  }
+
+  function openMenu() {
     if (state !== 'play') return;
-    state = 'pause';
-    show('ov-pause', true);
+    if (mode === 'solo') { state = 'pause'; $('pause-title').textContent = 'Szünet'; $('pause-sub').textContent = 'A többi kígyó is megállt.'; }
+    else { $('pause-title').textContent = 'Menü'; $('pause-sub').textContent = 'Közös játékban nincs szünet — a kígyód közben is megy!'; }
+    $('share-btn').hidden = mode !== 'multi';
+    $('restart').textContent = mode === 'multi' ? 'Kilépés a közös játékból' : 'Új kígyó';
+    only('ov-pause');
   }
   function resume() {
-    state = 'play';
-    show('ov-pause', false);
-    lastT = performance.now();
+    if (state === 'pause') state = 'play';
+    only(null);
+    lastT = now();
+  }
+
+  function openShare() {
+    if (!room) return;
+    const url = roomUrl(room.code);
+    $('share-code').textContent = room.code;
+    $('share-url').textContent = url.replace(/^https?:\/\//, '');
+    let svg = '';
+    try { const q = qrcode(0, 'M'); q.addData(url); q.make(); svg = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
+    $('share-qr').innerHTML = svg;
+    $('share-native').hidden = !navigator.share;
+    if (state === 'play' && mode === 'solo') state = 'pause';
+    only('ov-share');
   }
 
   function showDead() {
     state = 'dead';
     const d = deadInfo;
     if (d.len > best) { best = d.len; localStorage.setItem('ana:best', String(best)); }
-    $('dead-title').textContent = d.reason === 'wall' ? 'A falnak mentél!' : 'Megettek!';
-    $('dead-sub').textContent = d.reason === 'wall' ? 'Az aréna széle halálos — figyelj a piros vonalra.' : d.killer ? `${d.killer} testének mentél neki.` : 'Egy másik kígyónak mentél neki.';
+    $('dead-title').textContent = d.reason === 'wall' ? 'A falnak mentél!' : d.reason === 'left' ? 'Kiléptél' : 'Megettek!';
+    $('dead-sub').textContent = d.reason === 'wall' ? 'Az aréna széle halálos — figyelj a piros vonalra.'
+      : d.reason === 'left' ? 'Közös játékban, ha elhagyod az oldalt, a kígyód elpusztul.'
+      : d.killer ? `${d.killer} testének mentél neki.` : 'Egy másik kígyónak mentél neki.';
     $('dead-len').textContent = d.len;
     $('dead-rank').textContent = '#' + d.rank;
     $('dead-best').textContent = best;
+    $('dead-leave').hidden = mode !== 'multi';
     show('hud', false);
-    show('ov-dead', true);
+    only('ov-dead');
   }
 
-  $('play').addEventListener('click', start);
-  $('again').addEventListener('click', start);
+  $('solo').addEventListener('click', playSolo);
+  $('host').addEventListener('click', hostGame);
+  $('join').addEventListener('click', () => { only('ov-join'); setTimeout(() => $('join-code').focus(), 50); });
+  $('join-go').addEventListener('click', () => joinGame($('join-code').value));
+  $('join-back').addEventListener('click', () => { history.replaceState(null, '', location.pathname + brokerQuery('')); only('ov-start'); });
+  $('join-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('join-code').blur(); joinGame($('join-code').value); } });
+  $('join-code').addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); });
+  $('wait-cancel').addEventListener('click', leaveGame);
+  $('again').addEventListener('click', spawnMe);
+  $('dead-leave').addEventListener('click', leaveGame);
   $('resume').addEventListener('click', resume);
-  $('restart').addEventListener('click', start);
-  $('pause').addEventListener('click', pause);
-  $('name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('name').blur(); start(); } });
-  $('name').value = localStorage.getItem('ana:name') || localStorage.getItem('tipi:name') || '';
+  $('restart').addEventListener('click', () => (mode === 'multi' ? leaveGame() : spawnMe()));
+  $('share-btn').addEventListener('click', openShare);
+  $('pause').addEventListener('click', openMenu);
+  $('code-chip').addEventListener('click', openShare);
+  $('share-close').addEventListener('click', () => { if (state === 'dead') only('ov-dead'); else resume(); });
+  $('share-native').addEventListener('click', () => {
+    if (!room || !navigator.share) return;
+    navigator.share({ title: 'Anaconda', text: `Gyere kígyózni! Kód: ${room.code}`, url: roomUrl(room.code) }).catch(() => {});
+  });
+  $('name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('name').blur(); } });
+  $('name').value = $('join-name').value = localStorage.getItem('ana:name') || localStorage.getItem('tipi:name') || '';
+  $('name').addEventListener('input', () => { $('join-name').value = $('name').value; });
   if (best) $('best').textContent = `Rekordod: ${best}`;
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { lastT = now(); return; }
+    if (mode === 'solo') { if (state === 'play') openMenu(); return; }
+    // közös játékban: ha elhagyod az oldalt, a kígyód elpusztul, és átadod a házigazdaságot
+    if (me && me.alive) { kill(me, 'left'); }
+    resignHost();
+  });
 
   /* ───── Fő ciklus ───── */
 
-  let lastT = performance.now();
+  let lastT = now();
   let follow = null;
 
-  function step(dt, now) {
-    while (natural < FOOD_MAX) spawnNatural();
-    for (const s of snakes) {
-      if (!s.alive) continue;
-      if (!s.player) botThink(s, dt);
-    }
+  function step(dt) {
+    const t = now();
+    for (const s of snakes) if (s.alive && s.kind === 'bot') botThink(s, dt);
     playerInput();
     for (const s of snakes) if (s.alive) s.update(dt);
     collide();
     eat(dt);
-    // halott kígyók eltávolítása, gépiek pótlása
-    if (snakes.some((s) => !s.alive && s !== me)) snakes = snakes.filter((s) => s.alive || s === me);
-    for (let i = respawnQueue.length - 1; i >= 0; i--) {
-      if (now >= respawnQueue[i]) { respawnQueue.splice(i, 1); spawnBot(); }
+    if (hosting()) {
+      for (let i = respawnQueue.length - 1; i >= 0; i--) {
+        if (t >= respawnQueue[i]) { respawnQueue.splice(i, 1); spawnBot(); }
+      }
+      const bots = snakes.filter((s) => s.alive && s.kind === 'bot').length;
+      if (bots + respawnQueue.length < botTarget()) respawnQueue.push(t + rand(1500, 4000));
+      if (bots > botTarget() + 1) { const extra = snakes.find((s) => s.kind === 'bot' && s.alive); if (extra) kill(extra, 'trim'); }
     }
-    const bots = snakes.filter((s) => s.alive && !s.player).length;
-    if (bots + respawnQueue.length < BOT_COUNT) respawnQueue.push(now + rand(1500, 4000));
+    for (const [id, f] of drops) if (t - f.born > DROP_TTL) drops.delete(id);
+    if (!net) { myRec.e.length = myRec.d.length = myRec.nd.length = 0; botRec.e.length = botRec.d.length = botRec.nd.length = 0; }
+    netTick();
   }
 
-  function frame(now) {
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-    if (state !== 'pause') step(dt, now);
+  function frame(tm) {
+    const t = now();
+    const dt = Math.min(0.05, (t - lastT) / 1000);
+    lastT = t;
+    if (state !== 'pause' && (state !== 'joining' || joinReady)) step(dt);
 
-    // kamera
     let target = null;
     if (me && me.alive) target = me;
-    else if (state === 'menu') {
+    else if (state === 'menu' || state === 'joining') {
       if (!follow || !follow.alive) follow = snakes.filter((s) => s.alive).sort((a, b) => b.mass - a.mass)[0];
       target = follow;
     }
@@ -743,13 +1242,18 @@
       cam.z += (zWant - cam.z) * Math.min(1, dt * 1.5);
     } else if (cam.z === 1) cam.z = baseZ;
 
-    if (state === 'play' && me && !me.alive && deadInfo && now - deadInfo.at > 1100) showDead();
+    if ((state === 'play' || state === 'pause') && me && !me.alive && deadInfo && t - deadInfo.at > 1100) showDead();
     if (state === 'play') updateHud(dt);
-    draw(now);
+    draw(tm);
     requestAnimationFrame(frame);
   }
 
   resize();
-  initWorld();
+  resetWorld(seed);
+  for (let i = 0; i < BOT_SOLO; i++) spawnBot();
+  const startRoom = (new URLSearchParams(location.search).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (startRoom.length === 5) { $('join-code').value = startRoom; only('ov-join'); }
+  // hibakereséshez / tesztekhez
+  window.__ana = { get state() { return state; }, get mode() { return mode; }, get me() { return me; }, get snakes() { return snakes; }, get isHost() { return isHost; }, get seed() { return seed; }, nat, drops, get room() { return room; }, get deadInfo() { return deadInfo; } };
   requestAnimationFrame(frame);
 })();
