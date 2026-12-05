@@ -18,7 +18,7 @@ a rajzolás, a magyarázás és a mutogatás pedig ott, az asztalnál történik
   kék Rajz (ceruza), piros Mutogatás (kéz), zöld Beszéd (száj), Rajz, Mutogatás, Beszéd.
   Bal felül a START, a kígyó végén (jobb felül) a FINISH, két összevont kockában. A bábuk fekete körök a csapat színével körbe.
   A bábu szakasza dönti el, a kártya melyik sorát kell teljesíteni. ★ kockán mindenki játszik. Aki elsőként beér a FINISH-be, nyer.
-- **Kártyák** — 6 sor, ugyanebben a sorrendben: Rajz · Mutogatás · Beszéd · Rajz · Mutogatás · Beszéd. Minden szó 3–6 pontot ér a nehézsége szerint.
+- **Kártyák** — 6 sor, ugyanebben a sorrendben: Rajz · Mutogatás · Beszéd · Rajz · Mutogatás · Beszéd. Minden szó 3–6 pontot ér a nehézsége szerint; a kártyák véletlenszerűen állnak össze 1500 szóból (kategóriánként 500).
 - **Idő** — ha lejár, hajókürt szól (a soron lévő játékos és a házigazda telefonján).
 
 ## Technika

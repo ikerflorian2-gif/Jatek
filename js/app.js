@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=8';
-import { Net, newer } from './net.js?v=8';
+import { WORDS, CATS, PATTERN } from './words.js?v=9';
+import { Net, newer } from './net.js?v=9';
 
 /* ───────────── Alapok ───────────── */
 
