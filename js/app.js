@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=11';
-import { Net, newer } from './net.js?v=11';
+import { WORDS, CATS, PATTERN } from './words.js?v=12';
+import { Net, newer } from './net.js?v=12';
 
 /* ───────────── Alapok ───────────── */
 
@@ -7,12 +7,12 @@ const $app = document.getElementById('app');
 const $modal = document.getElementById('modal-root');
 
 const TEAM_PRESETS = [
-  { name: 'Lila', color: '#7C3AED' },
-  { name: 'Zöld', color: '#0E9F6E' },
-  { name: 'Pink', color: '#DB2777' },
-  { name: 'Türkiz', color: '#0891B2' },
-  { name: 'Fekete', color: '#27272A' },
-  { name: 'Barna', color: '#A16207' },
+  { name: 'Lila', color: '#8B5CF6' },
+  { name: 'Zöld', color: '#10B981' },
+  { name: 'Pink', color: '#EC4899' },
+  { name: 'Türkiz', color: '#06B6D4' },
+  { name: 'Fehér', color: '#E4E4E7' },
+  { name: 'Narancs', color: '#F59E0B' },
 ];
 // szakaszhossz: ennyi mező jut egy-egy részre (6 rész: rajz, beszéd, mutogatás, beszéd, mutogatás, rajz)
 const SECTIONS = [
@@ -897,82 +897,111 @@ function netText() {
   return st.online ? 'Online · a telefonok szinkronban vannak' : 'Kapcsolódás…';
 }
 
-/* ───── Tábla: 6 kocka magas oszlopok, kígyózva (1. oszlop le, 2. fel, 3. le …) ───── */
+/* ───── Tábla: 6 kocka magas oszlopok, kígyózva (1. oszlop le, 2. fel, 3. le …) ─────
+   Az egész tábla egyetlen SVG, így minden telefonon pontosan illeszkedik. */
 
 const H = 6;
+const U = 10; // egy kocka mérete (SVG egység)
+const iconBody = (name) => ICON[name].replace(/<\/?svg[^>]*>/g, '');
 
-// Az útvonal körvonala és az irányjelző nyilak (SVG, 1 egység = 1 kocka)
-function trackOverlay(cols) {
-  const lines = [];
-  // falak az oszlopok között — csak ott van rés, ahol a kígyó átfordul
-  for (let c = 0; c < cols - 1; c++) {
-    const x = c + 1;
-    lines.push(c % 2 === 0 ? `M${x} 0V${H - 1}` : `M${x} 1V${H}`);
-  }
-  // külső keret, bejárattal a START és kijárattal a FINISH felé
-  const R = 0.28;
-  const exitTop = cols % 2 === 0;
-  lines.push(exitTop ? `M1 0H${cols - 1}` : `M1 0H${cols - R}Q${cols} 0 ${cols} ${R}`);
-  lines.push(exitTop
-    ? `M${cols} 0V${H - R}Q${cols} ${H} ${cols - R} ${H}H${R}Q0 ${H} 0 ${H - R}V0`
-    : `M${cols} ${R}V${H}M${cols - 1} ${H}H${R}Q0 ${H} 0 ${H - R}V0`);
-  // nyilak: oszloponként egy a közepén, és egy-egy minden fordulóban
-  const arrows = [];
-  const arrow = (x, y, rot) => arrows.push(`<g class="trk-arrow" transform="translate(${x} ${y}) rotate(${rot})"><circle r=".2"/><path d="M-.075 -.035L0 .045L.075 -.035"/></g>`);
-  arrow(0.5, 0, 0); // be a START-ból
-  for (let c = 0; c < cols; c++) {
-    const down = c % 2 === 0;
-    arrow(c + 0.5, H / 2, down ? 0 : 180);
-    if (c < cols - 1) arrow(c + 1, down ? H - 0.5 : 0.5, -90);
-  }
-  arrow(cols - 0.5, exitTop ? 0 : H, exitTop ? 180 : 0); // ki a FINISH-be
-  return `<svg class="track-svg" viewBox="-.1 -.1 ${cols + 0.2} ${H + 0.2}" aria-hidden="true">
-    <path class="trk-wall" d="${lines.join('')}"/>
-    ${arrows.join('')}
-  </svg>`;
+function svgPawns(list, cx, cy, maxW) {
+  // list: [{ti, color, turn, moved}] — elrendezés a megadott középpont körül
+  const k = list.length;
+  if (!k) return '';
+  const r = k === 1 ? 2.3 : k <= 4 ? 1.9 : 1.5;
+  const perRow = k <= 2 ? k : k <= 4 ? 2 : 3;
+  const rowsN = Math.ceil(k / perRow);
+  const step = Math.min(r * 2.4, maxW / perRow);
+  return list.map((p, j) => {
+    const row = Math.floor(j / perRow);
+    const inRow = Math.min(perRow, k - row * perRow);
+    const col = j % perRow;
+    const x = cx + (col - (inRow - 1) / 2) * step;
+    const y = cy + (row - (rowsN - 1) / 2) * r * 2.4;
+    return `<g class="pawn-g ${p.turn ? 'pawn-turn' : ''} ${p.moved ? 'pawn-moved' : ''}" transform="translate(${x.toFixed(2)} ${y.toFixed(2)})">
+      <circle r="${(r + 0.45).toFixed(2)}" fill="#fff"/>
+      <circle r="${r.toFixed(2)}" fill="${p.color}"/>
+      <circle r="${(r * 0.55).toFixed(2)}" fill="#111114"/>
+    </g>`;
+  }).join('');
 }
 
 function viewBoard(g) {
   const fin = finishOf(g);
   const cols = Math.ceil((fin - 1) / H);
+  const finishTop = cols % 2 === 0;
   const activePos = g.phase !== 'over' ? Math.min(g.pos[g.turn], fin) : -1;
-  const pawnsAt = (i) => {
-    const list = g.pos.map((p, ti) => ({ p: Math.min(p, fin), ti })).filter((x) => x.p === i);
-    if (!list.length) return '';
-    return `<span class="pawns ${list.length > 1 && i > 0 && i < fin ? 'many' : ''}">${list.map(({ ti }) => {
-      const turn = ti === g.turn && g.phase !== 'over';
-      const moved = g.last && g.last.ok && g.last.team === ti && g.last.to === i;
-      return `<span class="pawn ${turn ? 'pawn-turn' : ''} ${moved ? 'pawn-moved' : ''}" style="--c:${g.settings.teams[ti].color}"></span>`;
-    }).join('')}</span>`;
-  };
+  const M = 2.5;                    // margó
+  const CORNER_H = U;               // START/FINISH doboz magassága
+  const X0 = M;
+  const Y0 = M + CORNER_H + 6;      // a pálya teteje
+  const W = cols * U + 2 * M;
+  const Hgt = Y0 + H * U + (finishTop ? M : 6 + CORNER_H + M);
+  const pawnsAt = (i) => g.pos.map((p, ti) => ({ p: Math.min(p, fin), ti })).filter((x) => x.p === i).map(({ ti }) => ({
+    ti,
+    color: g.settings.teams[ti].color,
+    turn: ti === g.turn && g.phase !== 'over',
+    moved: g.last && g.last.ok && g.last.team === ti && g.last.to === i,
+  }));
+
+  // kockák
   let cells = '';
+  let pawns = '';
+  let active = '';
   for (let i = 1; i < fin; i++) {
     const c = Math.floor((i - 1) / H);
     const k = (i - 1) % H;
     const r = c % 2 === 0 ? k : H - 1 - k;
+    const x = X0 + c * U;
+    const y = Y0 + r * U;
     const cat = fieldCat(g, i);
-    cells += `<div class="cell c-${cat} ${i === activePos ? 'is-active' : ''}" style="grid-row:${r + 1};grid-column:${c + 1}" title="${i}">
-      <div class="cell-in">
-        <span class="cell-num">${i}</span>
-        ${isStar(g, i) ? `<span class="cell-star">${ICON.star}</span>` : ''}
-        <span class="cell-ico">${ICON[cat]}</span>
-      </div>
-      ${pawnsAt(i)}
-    </div>`;
+    cells += `<g class="c-${cat}">
+      <rect class="cell-bg" x="${x + 0.6}" y="${y + 0.6}" width="${U - 1.2}" height="${U - 1.2}" rx="1.3"/>
+      <g transform="translate(${x + U / 2 - 2.5} ${y + U / 2 - 2.2}) scale(${(5 / 24).toFixed(4)})" class="cell-ico">${iconBody(cat)}</g>
+      <text class="cell-num" x="${x + 1.5}" y="${y + 3.1}">${i}</text>
+      ${isStar(g, i) ? `<g transform="translate(${x + U - 3.9} ${y + 1.1}) scale(${(2.8 / 24).toFixed(4)})" class="cell-star">${iconBody('star')}</g>` : ''}
+    </g>`;
+    if (i === activePos) active = `<rect class="active-box is-active" x="${x + 0.1}" y="${y + 0.1}" width="${U - 0.2}" height="${U - 0.2}" rx="1.8"/>`;
+    pawns += svgPawns(pawnsAt(i), x + U / 2, y + U / 2 + 0.6, U - 1.5);
   }
-  const corner = (cls, label, pos) => `<div class="corner ${cls}">
-      <div class="corner-box ${activePos === pos ? 'is-active' : ''}">${pawnsAt(pos)}</div>
-      <span class="corner-label">${label}</span>
-    </div>`;
-  const finishTop = cols % 2 === 0;
-  return `<div class="board" style="--cols:${cols}">
-    <div class="corners">${corner('corner-start', 'START', 0)}${finishTop ? corner('corner-finish', 'FINISH', fin) : ''}</div>
-    <div class="track" style="grid-template-columns:repeat(${cols}, 1fr)">
-      ${cells}
-      ${trackOverlay(cols)}
-    </div>
-    ${finishTop ? '' : `<div class="corners corners-bottom">${corner('corner-finish', 'FINISH', fin)}</div>`}
-  </div>`;
+
+  // körvonal (falak) és nyilak
+  const P = (x, y) => `${(X0 + x * U).toFixed(2)} ${(Y0 + y * U).toFixed(2)}`;
+  let d = '';
+  for (let c = 0; c < cols - 1; c++) d += c % 2 === 0 ? `M${P(c + 1, 0)}L${P(c + 1, H - 1)}` : `M${P(c + 1, 1)}L${P(c + 1, H)}`;
+  const R = 0.3;
+  d += finishTop
+    ? `M${P(1, 0)}L${P(cols - 1, 0)}M${P(cols, 0)}L${P(cols, H - R)}Q${P(cols, H)} ${P(cols - R, H)}L${P(R, H)}Q${P(0, H)} ${P(0, H - R)}L${P(0, 0)}`
+    : `M${P(1, 0)}L${P(cols - R, 0)}Q${P(cols, 0)} ${P(cols, R)}L${P(cols, H)}M${P(cols - 1, H)}L${P(R, H)}Q${P(0, H)} ${P(0, H - R)}L${P(0, 0)}`;
+  let arrows = '';
+  const arrow = (x, y, rot) => { arrows += `<g class="trk-arrow" transform="translate(${P(x, y)}) rotate(${rot})"><circle r="2"/><path d="M-.75 -.35L0 .45L.75 -.35"/></g>`; };
+  arrow(0.5, 0, 0);
+  for (let c = 0; c < cols; c++) {
+    const down = c % 2 === 0;
+    arrow(c + 0.5, H / 2, down ? 0 : 180);
+    if (c < cols - 1) arrow(c + 1, down ? H - 0.5 : 0.5, -90);
+  }
+  arrow(cols - 0.5, finishTop ? 0 : H, finishTop ? 180 : 0);
+
+  // START és FINISH
+  const corner = (label, x, y, pos, labelBelow) => {
+    const box = `<rect class="corner-box ${activePos === pos ? 'is-active' : ''}" x="${x}" y="${y}" width="${2 * U}" height="${CORNER_H}" rx="1.8"/>`;
+    const ty = labelBelow ? y + CORNER_H + 4.2 : y - 1.8;
+    return `${box}<text class="corner-label" x="${x + U}" y="${ty}">${label}</text>${svgPawns(pawnsAt(pos), x + U, y + CORNER_H / 2, 2 * U - 2)}`;
+  };
+  const start = corner('START', X0, M, 0, false);
+  const finish = finishTop
+    ? corner('FINISH', X0 + (cols - 2) * U, M, fin, false)
+    : corner('FINISH', X0 + (cols - 2) * U, Y0 + H * U + 6, fin, true);
+
+  return `<svg class="board" viewBox="0 -4 ${W} ${Hgt + 4}" style="--cols:${cols}">
+    ${cells}
+    <path class="trk-wall" d="${d}"/>
+    ${arrows}
+    ${active}
+    ${start}${finish}
+    ${pawns}
+  </svg>`;
 }
 
 /* ───── Panel ───── */
