@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Nyílzápor</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="safe"></div>
+
+  <div class="hud" id="hud" hidden>
+    <div class="hud-left">
+      <div class="hud-row">
+        <button class="pause-btn" id="pause" aria-label="Menü"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+        <div class="chip"><small>Pont</small><b id="score">0</b></div>
+      </div>
+      <div class="lvl"><div class="lvl-top"><span>Szint <b id="lvl">1</b></span><span class="kills"><span id="kills">0</span> kilövés</span></div><div class="xpbar"><i id="xpfill"></i></div></div>
+      <button class="code-chip" id="code-chip" hidden aria-label="Játékkód megosztása"><span class="net-dot" id="code-dot"></span><span id="code-txt"></span><small id="code-n" class="code-n"></small></button>
+    </div>
+    <div class="lb" id="lb"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <div class="pick" id="pick" hidden>
+    <div class="pick-box">
+      <p class="pick-title">Szintlépés! <span id="pick-more"></span></p>
+      <p class="pick-sub">Válassz egy fejlesztést</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <h1 class="brand">Nyílzápor</h1>
+      <p class="sub">Íjászaréna: lőj, gyűjts, fejlődj —<br>és bújj el a bokrokban!</p>
+      <input id="name" maxlength="14" placeholder="Az íjászod neve" autocomplete="off" enterkeyhint="done">
+      <button class="btn btn-primary" id="solo">Egyedül játszom</button>
+      <div class="or">Barátokkal</div>
+      <div class="row2">
+        <button class="btn btn-secondary" id="host">Új játék</button>
+        <button class="btn btn-secondary" id="join">Csatlakozás</button>
+      </div>
+      <button class="btn btn-link" id="help-btn">Hogyan kell játszani?</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <div class="best" id="best"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" hidden>
+    <div class="panel panel-help">
+      <p class="big">Hogyan kell játszani?</p>
+      <ul class="rules">
+        <li><b>Mozgás:</b> bal lent húzd az ujjad a körben.</li>
+        <li><b>Lövés:</b> jobb lent húzd az ujjad a célzáshoz, engedd el a lövéshez. Egy gyors koppintás a legközelebbi ellenfélre lő.</li>
+        <li>Két lövés között az íjat újra fel kell húzni — a gomb körüli ív mutatja, mikor kész.</li>
+        <li>A nyilak csak egy bizonyos távolságig repülnek, és a sziklák megállítják őket.</li>
+        <li><b>Bokrok:</b> ha belebújsz, mások nem látnak — amíg nem lősz, vagy közel nem jönnek.</li>
+        <li>Gyűjtsd a kék kristályokat és győzd le a többi íjászt: tapasztalatot kapsz. Minden szintlépésnél 3 fejlesztés közül választhatsz.</li>
+        <li>Billentyűzeten: WASD / nyilak a mozgás, egérrel célzol és kattintással lősz, szóköz = automatikus célzás.</li>
+      </ul>
+      <button class="btn btn-primary" id="help-close">Értem</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-dead" hidden>
+    <div class="panel">
+      <p class="big" id="dead-title">Eltaláltak!</p>
+      <p class="sub" id="dead-sub"></p>
+      <div class="stats">
+        <div class="stat"><small>Pont</small><b id="dead-score">0</b></div>
+        <div class="stat"><small>Kilövés</small><b id="dead-kills">0</b></div>
+        <div class="stat"><small>Rekord</small><b id="dead-best">0</b></div>
+      </div>
+      <p class="dead-extra" id="dead-extra"></p>
+      <button class="btn btn-primary" id="again">Újra</button>
+      <button class="btn btn-secondary" id="dead-leave" hidden>Kilépés a közös játékból</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-join" hidden>
+    <div class="panel">
+      <p class="big">Csatlakozás</p>
+      <p class="sub">Írd be a házigazdától kapott kódot.</p>
+      <input id="join-name" maxlength="14" placeholder="Az íjászod neve" autocomplete="off">
+      <input id="join-code" class="code-input" maxlength="5" placeholder="KÓD" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+      <div class="err" id="join-err"></div>
+      <button class="btn btn-primary" id="join-go">Belépés</button>
+      <button class="btn btn-link" id="join-back">‹ Vissza</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-wait" hidden>
+    <div class="panel">
+      <div class="spinner"></div>
+      <p class="sub" id="wait-txt">Kapcsolódás…</p>
+      <button class="btn btn-link" id="wait-cancel">Mégse</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-share" hidden>
+    <div class="panel">
+      <p class="sub" style="margin:0">Játékkód — ezzel csatlakozhatnak a többiek</p>
+      <div class="big-code" id="share-code"></div>
+      <div class="qr" id="share-qr"></div>
+      <div class="url" id="share-url"></div>
+      <button class="btn btn-secondary" id="share-native">Link megosztása</button>
+      <button class="btn btn-primary" id="share-close">Játék!</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-pause" hidden>
+    <div class="panel">
+      <p class="big" id="pause-title">Szünet</p>
+      <p class="sub" id="pause-sub">A többi íjász is megállt.</p>
+      <div class="ups" id="pause-ups"></div>
+      <button class="btn btn-primary" id="resume">Folytatás</button>
+      <button class="btn btn-secondary" id="share-btn" hidden>Kód megosztása</button>
+      <button class="btn btn-secondary" id="restart">Új íjász</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

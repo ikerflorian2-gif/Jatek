@@ -1,6 +1,6 @@
 // Egyszerű, hálózat-először service worker: online mindig a friss verzió,
 // offline a legutóbb betöltött fájlok.
-const CACHE = 'tipi-v11';
+const CACHE = 'tipi-v12';
 self.addEventListener('install', (e) => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
