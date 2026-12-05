@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Aranyháború</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="safe"></div>
+
+  <div class="hud" id="hud" hidden>
+    <button class="icon-btn" id="pause" aria-label="Szünet"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    <div class="chip"><span class="coin"></span><b id="gold">0</b></div>
+    <div class="chip"><small>Sereg</small><b id="pop">0/30</b></div>
+    <div class="hpwrap">
+      <div class="hprow"><span class="tag me">Te</span><div class="hpbar"><i id="hp0"></i></div></div>
+      <div class="hprow"><span class="tag foe">Ell.</span><div class="hpbar foe"><i id="hp1"></i></div></div>
+    </div>
+  </div>
+  <button class="release" id="release" hidden>✕ Elengedés</button>
+  <div class="toast" id="toast"></div>
+
+  <div class="bar" id="bar" hidden>
+   <div class="bar-in" id="bar-in">
+    <div class="units" id="units"></div>
+    <div class="cmds" id="cmds">
+      <button class="cmd" data-cmd="defend"><svg viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z" fill="currentColor"/></svg><span>Védekezés</span></button>
+      <button class="cmd" data-cmd="attack"><svg viewBox="0 0 24 24"><path d="M4 20 15 9M14 4h6v6M20 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 14.5l3 3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Támadás</span></button>
+      <button class="cmd" data-cmd="garrison"><svg viewBox="0 0 24 24"><path d="M4 21V8l3 2V6l3 2V4h4v4l3-2v4l3-2v13h-6v-5a2 2 0 0 0-4 0v5z" fill="currentColor"/></svg><span>Visszavonulás</span></button>
+    </div>
+   </div>
+  </div>
+
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <h1 class="brand">Aranyháború</h1>
+      <p class="sub">Bányássz aranyat, képezz sereget, és döntsd le az ellenség szobrát!</p>
+      <button class="btn btn-primary" id="b-campaign">Hadjárat</button>
+      <button class="btn btn-secondary" id="b-help">Hogyan kell játszani?</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <div class="best" id="progress"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-levels" hidden>
+    <div class="panel wide">
+      <p class="big">Hadjárat</p>
+      <p class="sub">Válassz pályát — minden győzelem újat nyit meg.</p>
+      <div class="levels" id="levels"></div>
+      <button class="btn btn-link" id="levels-back">‹ Vissza</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" hidden>
+    <div class="panel wide">
+      <p class="big">Hogyan kell játszani?</p>
+      <ul class="rules">
+        <li><b>Cél:</b> bal oldalon a te szobrod áll, jobbra az ellenségé. Rombold le az ellenséges szobrot, mielőtt ők a tiédet!</li>
+        <li><b>Arany:</b> a <b>bányászok</b> maguktól gyűjtik az aranyat a szobor melletti bányákból. Több bányász = gyorsabb fejlődés.</li>
+        <li><b>Kiképzés:</b> alul a gombokkal képezhetsz egységeket. Mindegyiknek ára és kiképzési ideje van; a sereg létszáma legfeljebb 30 hely.</li>
+        <li><b>Parancsok:</b> <b>Védekezés</b> – a sereg a bányák előtt tart vonalat. <b>Támadás</b> – előre az ellenséges szoborig. <b>Visszavonulás</b> – mindenki behúzódik a szoborba: ott gyógyulnak, a szobor pedig sűrűbben lő.</li>
+        <li><b>Közvetlen irányítás:</b> koppints egy harcosodra! Bal oldalt húzva mozgatod, a jobb alsó gombbal támadsz (+50% sebzés).</li>
+        <li><b>Görgetés:</b> húzd a csatateret, vagy koppints a felső térképsávra.</li>
+        <li><b>Billentyűk:</b> 1–6 kiképzés, Z/X/C parancsok, nyilak/WASD + szóköz irányításkor, Esc szünet.</li>
+      </ul>
+      <button class="btn btn-primary" id="help-close">Értem</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-intro" hidden>
+    <div class="panel">
+      <p class="kicker" id="intro-n">1. pálya</p>
+      <p class="big" id="intro-name"></p>
+      <p class="sub" id="intro-desc"></p>
+      <p class="unlock" id="intro-unlock" hidden></p>
+      <button class="btn btn-primary" id="intro-go">Csata!</button>
+      <button class="btn btn-link" id="intro-back">‹ Pályák</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-pause" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <p class="sub" id="pause-sub"></p>
+      <button class="btn btn-primary" id="resume">Folytatás</button>
+      <button class="btn btn-secondary" id="restart">Pálya újrakezdése</button>
+      <button class="btn btn-secondary" id="pause-help">Hogyan kell játszani?</button>
+      <button class="btn btn-secondary" id="pause-levels">Pályaválasztó</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-end" hidden>
+    <div class="panel">
+      <p class="big" id="end-title">Győzelem!</p>
+      <p class="sub" id="end-sub"></p>
+      <div class="stats">
+        <div class="stat"><small>Idő</small><b id="st-time">0:00</b></div>
+        <div class="stat"><small>Kiképzett</small><b id="st-trained">0</b></div>
+        <div class="stat"><small>Arany</small><b id="st-gold">0</b></div>
+      </div>
+      <button class="btn btn-primary" id="end-next">Következő pálya</button>
+      <button class="btn btn-secondary" id="end-retry">Újra</button>
+      <button class="btn btn-link" id="end-levels">‹ Pályák</button>
+    </div>
+  </div>
+
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

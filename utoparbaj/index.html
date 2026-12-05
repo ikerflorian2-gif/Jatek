@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Ütőpárbaj</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="safe"></div>
+
+  <div class="hud" id="hud" hidden>
+    <button class="hbtn" id="pause" aria-label="Szünet"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    <button class="hbtn" id="mute" aria-label="Hang ki/be"></button>
+  </div>
+
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <h1 class="brand">Ütőpárbaj</h1>
+      <p class="sub">Retró labdapárbaj két ütővel.<br>Ne engedd át a labdát!</p>
+      <button class="btn btn-primary" id="play-cpu">Gép ellen</button>
+      <button class="btn btn-secondary" id="play-duo">Ketten egy telefonon</button>
+      <div class="opt">
+        <div class="opt-label">Gép nehézsége</div>
+        <div class="seg" id="seg-diff">
+          <button data-v="0">Könnyű</button><button data-v="1">Közepes</button><button data-v="2">Nehéz</button>
+        </div>
+      </div>
+      <div class="opt">
+        <div class="opt-label">Győzelemig</div>
+        <div class="seg" id="seg-target">
+          <button data-v="5">5 pont</button><button data-v="7">7 pont</button><button data-v="11">11 pont</button>
+        </div>
+      </div>
+      <div class="links">
+        <button class="btn btn-link" id="help-btn">Hogyan kell játszani?</button>
+        <a class="btn btn-link" href="../">‹ Játékok</a>
+      </div>
+      <div class="best" id="stats"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" hidden>
+    <div class="panel">
+      <p class="big">Hogyan kell játszani?</p>
+      <ul class="rules">
+        <li>Húzd az ujjad balra-jobbra a <b>saját térfeleden</b> – az ütőd követi.</li>
+        <li>Ha a labda elsuhan melletted, az ellenfél kap pontot.</li>
+        <li>Ahol a labda az ütőt éri, arra pattan: az ütő széléről meredekebben megy vissza.</li>
+        <li>Minden ütéstől gyorsabb lesz a labda.</li>
+        <li>Aki előbb eléri a választott pontszámot (5, 7 vagy 11), nyer.</li>
+        <li><b>Ketten:</b> az alsó játékos a képernyő alsó, a felső a felső felén húzza az ujját – egyszerre is működik.</li>
+        <li><b>Számítógépen:</b> egér vagy ←/→ (alsó ütő), A/D (felső ütő), szóköz: szünet, M: hang.</li>
+      </ul>
+      <button class="btn btn-primary" id="help-close">Értem</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-pause" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <p class="sub" id="pause-score"></p>
+      <button class="btn btn-primary" id="resume">Folytatás</button>
+      <button class="btn btn-secondary" id="restart">Újrakezdés</button>
+      <button class="btn btn-link" id="to-menu">‹ Főmenü</button>
+    </div>
+  </div>
+
+  <div class="overlay end" id="ov-end" hidden>
+    <div class="flip-card" id="end-top" hidden>
+      <p class="big" id="end-top-title"></p>
+      <p class="sub" id="end-top-sub"></p>
+    </div>
+    <div class="panel">
+      <p class="big" id="end-title">Nyertél!</p>
+      <p class="sub" id="end-sub"></p>
+      <div class="final" id="end-score"></div>
+      <button class="btn btn-primary" id="again">Visszavágó</button>
+      <button class="btn btn-link" id="end-menu">‹ Főmenü</button>
+    </div>
+  </div>
+
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Darts</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="safe"></div>
+
+  <!-- Felső eredményjelző -->
+  <div class="hud" id="hud" hidden>
+    <button class="icon-btn" id="pause" aria-label="Menü"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    <div class="board-row" id="players"></div>
+  </div>
+
+  <!-- Alsó sáv: a kör nyilai, kiszálló -->
+  <div class="bottom" id="bottom" hidden>
+    <div class="turn">
+      <div class="slots" id="slots"><span class="slot"></span><span class="slot"></span><span class="slot"></span></div>
+      <div class="turn-sum" id="turn-sum">0</div>
+    </div>
+    <div class="info" id="info"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <div class="hint" id="hint" hidden>Húzással célozz, majd pöccints felfelé!</div>
+
+  <!-- Kezdőképernyő -->
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <a class="back-link" href="../">‹ Játékok</a>
+      <h1 class="brand">Darts</h1>
+      <p class="sub">Célozz, pöccints, és szállj ki duplával!</p>
+      <button class="btn btn-primary" id="m-ai">Gép ellen · 501</button>
+      <button class="btn btn-secondary" id="m-multi">Többen egy telefonon</button>
+      <button class="btn btn-secondary" id="m-clock">Körbe gyakorlás</button>
+      <button class="btn btn-link" id="m-help">Hogyan kell játszani?</button>
+      <div class="best" id="best"></div>
+    </div>
+  </div>
+
+  <!-- Gép elleni beállítás -->
+  <div class="overlay" id="ov-ai" hidden>
+    <div class="panel">
+      <p class="big">Gép ellen</p>
+      <div class="lbl">Nehézség</div>
+      <div class="chips" data-group="diff">
+        <button class="chip" data-v="0">Könnyű</button><button class="chip" data-v="1">Közepes</button><button class="chip" data-v="2">Nehéz</button><button class="chip" data-v="3">Profi</button>
+      </div>
+      <div class="lbl">Kezdő pontszám</div>
+      <div class="chips" data-group="start">
+        <button class="chip" data-v="501">501</button><button class="chip" data-v="301">301</button>
+      </div>
+      <div class="lbl">Győzelemhez kell</div>
+      <div class="chips" data-group="legs">
+        <button class="chip" data-v="1">1 leg</button><button class="chip" data-v="2">2 leg</button><button class="chip" data-v="3">3 leg</button>
+      </div>
+      <button class="btn btn-primary" id="ai-go">Játék!</button>
+      <button class="btn btn-link" data-back>‹ Vissza</button>
+    </div>
+  </div>
+
+  <!-- Többjátékos beállítás -->
+  <div class="overlay" id="ov-multi" hidden>
+    <div class="panel">
+      <p class="big">Többen</p>
+      <p class="sub small">Egy telefon, felváltva dobtok — kör után add tovább.</p>
+      <div class="lbl">Játékosok</div>
+      <div class="chips" data-group="np">
+        <button class="chip" data-v="2">2</button><button class="chip" data-v="3">3</button><button class="chip" data-v="4">4</button>
+      </div>
+      <div class="names" id="names"></div>
+      <div class="lbl">Játék</div>
+      <div class="chips" data-group="mgame">
+        <button class="chip" data-v="501">501</button><button class="chip" data-v="301">301</button><button class="chip" data-v="clock">Körbe</button>
+      </div>
+      <button class="btn btn-primary" id="multi-go">Játék!</button>
+      <button class="btn btn-link" data-back>‹ Vissza</button>
+    </div>
+  </div>
+
+  <!-- Szabályok -->
+  <div class="overlay" id="ov-help" hidden>
+    <div class="panel scroll">
+      <p class="big">Hogyan kell játszani?</p>
+      <div class="rules">
+        <p><b>Dobás:</b> érintsd meg a képernyőt (akár lent), és húzással vidd a célkeresztet oda, ahová dobni szeretnél. Utána egy gyors, <b>egyenes felfelé pöccintéssel</b> engedd el. Ha lassan engeded fel, nem dobsz — nyugodtan igazíthatsz.</p>
+        <p><b>Remegés:</b> a kezed kicsit mozog. Figyeld a célkeresztet, és akkor pöccints, amikor jó helyen jár. Sokáig tartva egyre jobban remeg. A ferde vagy gyenge pöccintés is elviszi a nyilat.</p>
+        <p><b>Pontozás:</b> a szelet száma ér pontot; a külső keskeny gyűrű <b>dupla</b>, a belső keskeny gyűrű <b>tripla</b>. A zöld belső kör (bull) 25, a piros közép (bullseye) 50 pont.</p>
+        <p><b>501 / 301:</b> körönként 3 nyíl, a pontszámod csökken. Pontosan nullára kell kiszállnod, és az utolsó nyílnak <b>duplának</b> (vagy bullseye-nak) kell lennie. Ha túldobod, 1 marad, vagy nem duplával érsz nullára: <b>besokallás</b> — a kör nem számít. Lent a kiszálló-tipp segít.</p>
+        <p><b>Körbe:</b> találd el sorban az 1–20 számokat, végül a bullt. Bármelyik része számít (szimpla, dupla, tripla). Minél kevesebb nyílból, annál jobb.</p>
+      </div>
+      <button class="btn btn-primary" data-back>Értem</button>
+    </div>
+  </div>
+
+  <!-- Szünet -->
+  <div class="overlay" id="ov-pause" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <p class="sub" id="pause-sub"></p>
+      <button class="btn btn-primary" id="resume">Folytatás</button>
+      <button class="btn btn-secondary" id="p-restart">Újrakezdés</button>
+      <button class="btn btn-secondary" id="p-menu">Főmenü</button>
+      <button class="btn btn-link" id="p-help">Szabályok</button>
+      <button class="btn btn-link" id="p-sound">Hang: be</button>
+    </div>
+  </div>
+
+  <!-- Telefon átadása / kör összegzés -->
+  <div class="overlay" id="ov-pass" hidden>
+    <div class="panel">
+      <div class="lbl" id="pass-who"></div>
+      <p class="sum-line" id="pass-sum"></p>
+      <div class="pass-next">Következik</div>
+      <p class="big" id="pass-next"></p>
+      <p class="sub" id="pass-sub"></p>
+      <button class="btn btn-primary" id="pass-go">Kész, dobok</button>
+    </div>
+  </div>
+
+  <!-- Vége -->
+  <div class="overlay" id="ov-end" hidden>
+    <div class="panel">
+      <p class="big" id="end-title">Vége</p>
+      <p class="sub" id="end-sub"></p>
+      <div class="table" id="end-table"></div>
+      <button class="btn btn-primary" id="end-again">Visszavágó</button>
+      <button class="btn btn-secondary" id="end-menu">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

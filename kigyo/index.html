@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Kígyó</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="safe"></div>
+
+  <div class="hud" id="hud" hidden>
+    <button class="hbtn" id="pause" aria-label="Szünet"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    <div class="chip"><small>Pont</small><b id="score">0</b></div>
+    <div class="chip dim"><small>Rekord</small><b id="hbest">0</b></div>
+    <span class="grow"></span>
+    <span class="mode-tag" id="mode-tag"></span>
+    <button class="hbtn" id="mute" aria-label="Hang be/ki"></button>
+  </div>
+
+  <div class="dpad" id="dpad" hidden>
+    <button class="dbtn up" data-dir="up" aria-label="Fel"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button class="dbtn left" data-dir="left" aria-label="Balra"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="dbtn right" data-dir="right" aria-label="Jobbra"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="dbtn down" data-dir="down" aria-label="Le"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <a class="back" href="../">‹ Játékok</a>
+      <h1 class="brand">Kígyó</h1>
+      <p class="sub">Egyél, nőj, és ne harapj a saját farkadba!</p>
+      <div class="seg" role="radiogroup" aria-label="Játékmód">
+        <button class="seg-btn" data-mode="fal" role="radio"><b>Fallal</b><small id="best-fal">Rekord: 0</small></button>
+        <button class="seg-btn" data-mode="wrap" role="radio"><b>Fal nélkül</b><small id="best-wrap">Rekord: 0</small></button>
+      </div>
+      <p class="mode-desc" id="mode-desc"></p>
+      <label class="switch-row">
+        <span>Irányítókereszt a képernyőn</span>
+        <input type="checkbox" id="dpad-toggle">
+        <span class="switch"></span>
+      </label>
+      <button class="btn btn-primary" id="start">Indítás</button>
+      <button class="btn btn-secondary" id="help-btn">Hogyan kell játszani?</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" hidden>
+    <div class="panel panel-help">
+      <p class="big">Hogyan kell játszani?</p>
+      <ul class="rules">
+        <li>A kígyó magától halad. <b>Húzd el az ujjad</b> bárhol a képernyőn abba az irányba, amerre fordulni szeretnél — vagy használd az irányítókeresztet.</li>
+        <li>Gépen: nyilak vagy W A S D, szünet: P / Esc / Szóköz.</li>
+        <li>Minden <span class="food-dot"></span> étel után hosszabb leszel és 10 pontot kapsz. Ahogy nősz, egyre gyorsabb leszel.</li>
+        <li>Néha feltűnik egy <span class="bonus-dot"></span> <b>bónuszfalat</b> — csak néhány másodpercig marad! Minél gyorsabban éred el, annál többet ér (max. 50).</li>
+        <li><b>Fallal:</b> a pálya széle és a saját tested is halálos. <b>Fal nélkül:</b> a szélen átbújsz a túloldalra, csak magadba ne harapj.</li>
+      </ul>
+      <button class="btn btn-primary" id="help-close">Értem</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-pause" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <p class="sub" id="pause-sub"></p>
+      <button class="btn btn-primary" id="resume">Folytatás</button>
+      <button class="btn btn-secondary" id="restart">Újrakezdés</button>
+      <button class="btn btn-secondary" id="to-menu">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-over" hidden>
+    <div class="panel">
+      <p class="big" id="over-title">Vége!</p>
+      <p class="sub" id="over-sub"></p>
+      <div class="stats">
+        <div class="stat"><small>Pont</small><b id="over-score">0</b></div>
+        <div class="stat"><small>Hossz</small><b id="over-len">0</b></div>
+        <div class="stat"><small>Rekord</small><b id="over-best">0</b></div>
+      </div>
+      <button class="btn btn-primary" id="again">Újra</button>
+      <button class="btn btn-secondary" id="over-menu">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

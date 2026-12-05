@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Utolsó lap</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <button class="icon-btn" id="menu-btn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      <div class="top-mid"><b>Utolsó lap</b><small id="round-info">1. kör · 500 pontig</small></div>
+      <button class="icon-btn score-chip" id="score-btn" aria-label="Pontok"><span id="my-score">0</span><small>pont</small></button>
+    </header>
+
+    <section class="opps" id="opps"></section>
+
+    <section class="table" id="table">
+      <div class="dir-ring" id="dir-ring"><svg viewBox="0 0 100 100"><path d="M50 8a42 42 0 1 1-29.7 12.3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 8"/><path d="M14 13l7 8-10 2z" fill="currentColor"/></svg></div>
+      <div class="piles">
+        <button class="pile draw-pile" id="draw-pile" aria-label="Húzás">
+          <div class="card back"><span class="emb"></span></div>
+          <div class="card back stack2"><span class="emb"></span></div>
+          <span class="pile-badge" id="deck-n">0</span>
+          <span class="pen-badge" id="pen-badge" hidden>+2</span>
+        </button>
+        <div class="pile discard-pile" id="discard"></div>
+      </div>
+      <div class="color-tag" id="color-tag"><i></i><span>piros</span></div>
+      <div class="status" id="status">&nbsp;</div>
+    </section>
+
+    <section class="actions">
+      <button class="act act-catch" id="catch-btn" hidden>Elkaptalak!</button>
+      <button class="act act-last" id="last-btn" disabled>Utolsó!</button>
+      <button class="act act-pass" id="pass-btn" hidden>Passz</button>
+      <button class="act act-pen" id="pen-btn" hidden>Felhúzom</button>
+    </section>
+
+    <section class="hand-wrap"><div class="hand" id="hand"></div></section>
+  </div>
+
+  <div class="toast-layer" id="toasts"></div>
+
+  <!-- Kezdőképernyő -->
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <div class="logo-cards"><span class="lc lc1"></span><span class="lc lc2"></span><span class="lc lc3"></span></div>
+      <h1 class="brand">Utolsó lap</h1>
+      <p class="sub">Színre színt, számra számot — és ne felejtsd el időben bemondani: <b>„Utolsó!”</b></p>
+      <div class="opt">
+        <label>Gépi ellenfelek</label>
+        <div class="seg" data-opt="nOpp"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div>
+      </div>
+      <div class="opt">
+        <label>Célpontszám</label>
+        <div class="seg" data-opt="target"><button data-v="200">200</button><button data-v="300">300</button><button data-v="500">500</button></div>
+      </div>
+      <div class="opt">
+        <label>+2 rárakható +2-re</label>
+        <button class="tgl" data-opt="stack" aria-label="+2 halmozás"><i></i></button>
+      </div>
+      <div class="opt">
+        <label>Csere lapok a pakliban</label>
+        <button class="tgl" data-opt="swap" aria-label="Csere lapok"><i></i></button>
+      </div>
+      <button class="btn btn-primary" id="start-btn">Játék</button>
+      <button class="btn btn-secondary" id="continue-btn" hidden>Folytatás</button>
+      <button class="btn btn-secondary rules-open">Hogyan kell játszani?</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <div class="best" id="best"></div>
+    </div>
+  </div>
+
+  <!-- Szabályok -->
+  <div class="overlay" id="ov-rules" hidden>
+    <div class="panel rules">
+      <p class="big">Hogyan kell játszani?</p>
+      <div class="rules-body">
+        <p><b>Cél:</b> elsőként megszabadulni az összes lapodtól. Mindenki 7 lapot kap.</p>
+        <p><b>Lerakás:</b> a dobópakli felső lapjára azonos <b>színű</b> vagy azonos <b>számú / jelű</b> lapot tehetsz. A színválasztó lapok bármikor lerakhatók.</p>
+        <p><b>Ha nem tudsz (vagy nem akarsz) rakni:</b> húzz egy lapot a húzópakliból. Ha a húzott lap illik, azonnal lerakhatod, különben passzolsz.</p>
+        <div class="legend">
+          <div><span class="mini" data-k="d2"></span><p><b>Húzz kettőt (+2):</b> a következő játékos húz 2 lapot és kimarad. Ha bekapcsolod, +2-re +2 rakható, ilyenkor a büntetés összeadódik.</p></div>
+          <div><span class="mini" data-k="skip"></span><p><b>Kimaradás:</b> a következő játékos kimarad.</p></div>
+          <div><span class="mini" data-k="rev"></span><p><b>Irányváltás:</b> megfordul a játék iránya (két játékosnál kimaradásként hat).</p></div>
+          <div><span class="mini" data-k="wild"></span><p><b>Színválasztó:</b> te döntöd el, milyen színnel folytatódjon a játék.</p></div>
+          <div><span class="mini" data-k="d4"></span><p><b>Színválasztó +4:</b> színt választasz, a következő játékos húz 4 lapot és kimarad.</p></div>
+          <div><span class="mini" data-k="swap"></span><p><b>Csere (opcionális):</b> színt választasz, és kezet cserélsz egy általad választott ellenféllel. Ha ez az utolsó lapod, egyszerűen nyertél.</p></div>
+        </div>
+        <p><b>„Utolsó!”</b> Amikor 2 lapod van és lerakod az egyiket, nyomd meg az <b>Utolsó!</b> gombot (lerakás előtt vagy közvetlenül utána), mielőtt a következő játékos lép. Ha elfelejted és rajtakapnak, 2 büntetőlapot húzol. A gépek is felejtenek — ilyenkor megjelenik az <b>Elkaptalak!</b> gomb.</p>
+        <p><b>Pontozás:</b> a kört megnyerő játékos megkapja a többiek kezében maradt lapok értékét: számlap = a száma, akciólap = 20, színválasztó = 50. Aki először éri el a kiválasztott pontszámot (200 / 300 / 500), megnyeri a meccset.</p>
+      </div>
+      <button class="btn btn-primary" id="rules-close">Értem</button>
+    </div>
+  </div>
+
+  <!-- Szín választás -->
+  <div class="overlay" id="ov-color" hidden>
+    <div class="panel">
+      <p class="big" id="color-title">Válassz színt</p>
+      <div class="target-list" id="target-list" hidden></div>
+      <div class="color-grid" id="color-grid">
+        <button data-c="r" class="cg cg-r">Piros</button>
+        <button data-c="y" class="cg cg-y">Sárga</button>
+        <button data-c="g" class="cg cg-g">Zöld</button>
+        <button data-c="b" class="cg cg-b">Kék</button>
+      </div>
+      <button class="btn btn-link" id="color-cancel">Mégse</button>
+    </div>
+  </div>
+
+  <!-- Kör vége -->
+  <div class="overlay" id="ov-round" hidden>
+    <div class="panel">
+      <p class="big" id="round-title">Kör vége</p>
+      <p class="sub" id="round-sub"></p>
+      <div class="score-table" id="round-table"></div>
+      <button class="btn btn-primary" id="next-round">Következő kör</button>
+      <a class="btn btn-link" href="../" id="round-back" hidden>‹ Játékok</a>
+    </div>
+  </div>
+
+  <!-- Menü -->
+  <div class="overlay" id="ov-menu" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <div class="score-table" id="menu-table"></div>
+      <button class="btn btn-primary" id="resume-btn">Folytatás</button>
+      <button class="btn btn-secondary rules-open">Szabályok</button>
+      <button class="btn btn-secondary" id="new-match-btn">Új meccs</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="engine.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

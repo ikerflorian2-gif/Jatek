@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Snapszer</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <button class="icon-btn" id="menu-btn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      <div class="top-mid"><b>Snapszer</b><small id="deal-info">1. leosztás · 7 pontig</small></div>
+      <button class="icon-btn match-chip" id="score-btn" aria-label="Állás"><span id="match-score">0 : 0</span><small>Te : Gép</small></button>
+    </header>
+
+    <section class="opp" id="opp">
+      <div class="who"><span class="ava">G</span><div><b>Gép</b><small id="opp-tricks">0 ütés</small></div></div>
+      <div class="opp-hand" id="opp-hand"></div>
+      <div class="pile-mini" id="opp-pile"></div>
+      <span class="bubble" id="opp-bubble"></span>
+    </section>
+
+    <section class="table" id="table">
+      <div class="talon" id="talon">
+        <div class="trump-slot" id="trump-slot"></div>
+        <div class="talon-stack" id="talon-stack"></div>
+        <span class="talon-n" id="talon-n"></span>
+        <span class="closed-tag" id="closed-tag" hidden>Takarva</span>
+      </div>
+      <div class="trick" id="trick">
+        <div class="tslot t-opp" id="t-opp"></div>
+        <div class="tslot t-me" id="t-me"></div>
+      </div>
+      <div class="status" id="status">&nbsp;</div>
+    </section>
+
+    <section class="info">
+      <div class="chip trump-chip" id="trump-chip"><span class="suit-i"></span><span>Adu: –</span></div>
+      <div class="chip" id="pts-chip"><small>Pontjaid</small><b id="my-pts">0</b><em id="my-pend"></em></div>
+      <div class="chip" id="tricks-chip"><small>Ütéseid</small><b id="my-tricks">0</b></div>
+    </section>
+
+    <section class="actions" id="actions">
+      <button class="act act-ann" data-s="" hidden></button>
+      <button class="act act-ann" data-s="" hidden></button>
+      <button class="act act-swap" id="swap-btn" hidden>Csere</button>
+      <button class="act act-close" id="close-btn" hidden>Takarás</button>
+    </section>
+
+    <section class="hand-wrap"><div class="hand" id="hand"></div><div class="pile-mini me" id="my-pile"></div></section>
+  </div>
+
+  <div class="toast-layer" id="toasts"></div>
+
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <div class="logo" id="logo"></div>
+      <h1 class="brand">Snapszer</h1>
+      <p class="sub">A klasszikus kétszemélyes magyar kártyajáték<br>a gép ellen — 66 pont, 20/40, takarás.</p>
+      <div class="opt">
+        <label>Pontjaim mutatása játék közben</label>
+        <button class="tgl" data-opt="showPts" aria-label="Pontok mutatása"><i></i></button>
+      </div>
+      <div class="opt">
+        <label>Gyors gép</label>
+        <button class="tgl" data-opt="quick" aria-label="Gyors gép"><i></i></button>
+      </div>
+      <button class="btn btn-primary" id="start-btn">Új parti</button>
+      <button class="btn btn-secondary" id="continue-btn" hidden>Folytatás</button>
+      <button class="btn btn-secondary rules-open">Hogyan kell játszani?</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <div class="best" id="best"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-rules" hidden>
+    <div class="panel rules">
+      <p class="big">A snapszer szabályai</p>
+      <div class="rules-body">
+        <p><b>Pakli:</b> 20 magyar kártya, négy szín: <span class="si" data-s="p"></span> piros, <span class="si" data-s="t"></span> tök, <span class="si" data-s="z"></span> zöld, <span class="si" data-s="m"></span> makk. Lapok értéke és erőssége: <b>Ász (Á) 11</b>, <b>Tízes (X) 10</b>, <b>Király (K) 4</b>, <b>Felső (F) 3</b>, <b>Alsó (A) 2</b>. Összesen 120 pont van a pakliban.</p>
+        <p><b>Osztás:</b> mindketten 3+2 lapot kaptok, a következő lap felfordítva a talon alá kerül — ennek színe az <b>adu</b>. Az osztó ellenfele hív először.</p>
+        <p><b>Cél:</b> elsőként <b>66 pontot</b> gyűjteni az ütésekben lévő lapokból és a bemondásokból. A gép ezt automatikusan figyeli: amint valaki eléri, vége a leosztásnak.</p>
+        <p><b>Ütés:</b> a hívott szín nagyobb lapja visz, de az adu minden más színt üt. Az ütés nyertese húz először a talonból, majd a másik; az utolsó húzott lap a felfordított adu. Az ütés nyertese hív legközelebb.</p>
+        <p><b>Amíg a talon nyitott,</b> nem kötelező színt adni, sem ütni — bármit tehetsz.</p>
+        <p><b>Ha a talon elfogyott vagy betakarták,</b> szigorú szabály jár: színt kell adni, és ha tudsz, felül kell ütni; ha nincs a hívott színből, adut kell tenni; ha az sincs, bármit.</p>
+        <p><b>Bemondás (20 / 40):</b> ha hívóként nálad van egy szín királya és felsője, bemondhatod, és egyiküket kijátszod: sima színben 20, aduban 40 pont. Csak akkor számít, ha már van (vagy később lesz) legalább egy ütésed. Ha a király vagy felső párját hívod ki, a játék automatikusan bemondja.</p>
+        <p><b>Csere:</b> ha hívó vagy, és nálad az adu alsó, kicserélheted a felfordított adura — amíg a talon nyitott és még legalább 4 lap van benne.</p>
+        <p><b>Takarás:</b> hívóként, amíg a talonban van lap, betakarhatod: nincs több húzás és szigorú szabály jár. Ha sikerül 66-ot elérned, a játékpontot az ellenfél takaráskori állása szerint kapod. Ha nem sikerül (vagy az ellenfél éri el előbb a 66-ot), az ellenfél kap <b>2 pontot</b> — ha takaráskor még nem volt ütése, <b>3-at</b>.</p>
+        <p><b>Utolsó ütés:</b> ha a talon rendesen elfogyott és senki sem érte el a 66-ot, az utolsó ütést vivő nyeri a leosztást.</p>
+        <p><b>Játékpontok:</b> 1 pont, ha az ellenfélnek legalább 33 pontja van; 2 pont (snájder), ha 33 alatt maradt; 3 pont (svarc), ha egy ütése sincs. Aki előbb gyűjt <b>7 játékpontot</b>, megnyeri a partit.</p>
+      </div>
+      <button class="btn btn-primary" id="rules-close">Értem</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-deal" hidden>
+    <div class="panel">
+      <p class="big" id="deal-title">Nyertél!</p>
+      <p class="sub" id="deal-sub"></p>
+      <div class="result-grid" id="deal-grid"></div>
+      <div class="match-big" id="deal-match"></div>
+      <button class="btn btn-primary" id="next-deal">Következő leosztás</button>
+      <a class="btn btn-link" href="../" id="deal-back" hidden>‹ Játékok</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-menu" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <div class="match-big" id="menu-match"></div>
+      <div class="history" id="menu-history"></div>
+      <button class="btn btn-primary" id="resume-btn">Folytatás</button>
+      <button class="btn btn-secondary rules-open">Szabályok</button>
+      <button class="btn btn-secondary" id="pts-toggle">Pontjaim: látszanak</button>
+      <button class="btn btn-secondary" id="new-match-btn">Új parti</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="engine.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

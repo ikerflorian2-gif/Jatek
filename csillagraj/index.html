@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Csillagraj</title>
+  <meta name="theme-color" content="#08080E">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="safe"></div>
+
+  <div class="hud" id="hud" hidden>
+    <button class="hbtn" id="pause" aria-label="Szünet"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    <div class="chip"><small>Pont</small><b id="score">0</b></div>
+    <div class="chip dim"><small>Rekord</small><b id="hbest">0</b></div>
+    <span class="grow"></span>
+    <button class="hbtn" id="mute" aria-label="Hang be/ki"></button>
+  </div>
+
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <a class="back" href="../">‹ Játékok</a>
+      <h1 class="brand">Csillagraj</h1>
+      <p class="sub">Idegen raj érkezik a csillagok közül.<br>Tartsd ki, ameddig csak bírod!</p>
+      <button class="btn btn-primary" id="start">Indítás</button>
+      <button class="btn btn-secondary" id="help-btn">Hogyan kell játszani?</button>
+      <div class="best" id="best"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" hidden>
+    <div class="panel panel-help">
+      <p class="big">Hogyan kell játszani?</p>
+      <ul class="rules">
+        <li><b>Telefonon:</b> húzd az ujjad bárhol — a hajó vízszintesen követi, és amíg hozzáérsz, magától tüzel.</li>
+        <li><b>Gépen:</b> ← → / A D mozgat, Szóköz tüzel, P szünet, M hang.</li>
+        <li>A raj berepül, felsorakozik, majd rád csap le. Zuhanórepülés közben dupla pontot érnek!</li>
+      </ul>
+      <div class="foes">
+        <div class="foe"><img id="img-L" alt=""><span>Lebegő</span><small>50 / 100</small></div>
+        <div class="foe"><img id="img-K" alt=""><span>Kaszás</span><small>80 / 160</small></div>
+        <div class="foe"><img id="img-P" alt=""><span>Páncélos</span><small>150 / 400</small><small>2 találat kell</small></div>
+      </div>
+      <div class="pows">
+        <div class="pow"><canvas id="pw-dbl" width="44" height="24"></canvas><span>Dupla lövés</span></div>
+        <div class="pow"><canvas id="pw-shield" width="44" height="24"></canvas><span>Pajzs</span></div>
+        <div class="pow"><canvas id="pw-rapid" width="44" height="24"></canvas><span>Gyorstüzelés</span></div>
+        <div class="pow"><canvas id="pw-life" width="44" height="24"></canvas><span>+1 élet</span></div>
+      </div>
+      <p class="help">Minden 4. hullám <b>Csillageső</b>: a sárga szikrák nem lőnek — szedd le mindet a bónuszért! Ha a lecsapó Páncélos kísérőit előbb lelövöd, 1000 pontot ér. Extra élet 20 000 és 70 000 pontnál.</p>
+      <button class="btn btn-primary" id="help-close">Értem</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-pause" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <p class="sub" id="pause-sub"></p>
+      <button class="btn btn-primary" id="resume">Folytatás</button>
+      <button class="btn btn-secondary" id="restart">Új játék</button>
+      <button class="btn btn-secondary" id="pause-help">Hogyan kell játszani?</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-over" hidden>
+    <div class="panel">
+      <p class="big">Vége a játéknak</p>
+      <p class="sub" id="over-sub"></p>
+      <div class="stats">
+        <div class="stat"><small>Pont</small><b id="over-score">0</b></div>
+        <div class="stat"><small>Hullám</small><b id="over-stage">1</b></div>
+        <div class="stat"><small>Rekord</small><b id="over-best">0</b></div>
+      </div>
+      <button class="btn btn-primary" id="again">Újra</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

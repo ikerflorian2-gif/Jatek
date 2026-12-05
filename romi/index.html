@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Römi</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <button class="icon-btn" id="b-menu" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      <div class="info" id="info"></div>
+      <button class="icon-btn" id="b-help" aria-label="Szabályok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9.2 9.3a3 3 0 0 1 5.6 1.2c0 2-2.8 2.4-2.8 4"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button>
+    </header>
+
+    <div class="oppbar" id="opps"></div>
+
+    <section class="table" id="table">
+      <div class="table-head"><span>Asztal</span><span id="table-hint"></span></div>
+      <div class="tmelds" id="tmelds"></div>
+    </section>
+
+    <section class="center">
+      <button class="stock" id="stock" aria-label="Pakli"></button>
+      <button class="pile" id="pile" aria-label="Dobott lapok"></button>
+      <div class="msg" id="msg"></div>
+    </section>
+
+    <div class="actions">
+      <button class="act secondary" id="b-undo">Visszavon</button>
+      <button class="act" id="b-sort" aria-label="Rendezés"></button>
+      <button class="act primary" id="b-lay">Lerakás</button>
+      <button class="act warn" id="b-disc">Dobás</button>
+    </div>
+    <div class="hand-wrap" id="hand-wrap"><div class="hand" id="hand"></div></div>
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <!-- kezdőképernyő -->
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <div class="fan" aria-hidden="true" id="start-fan"></div>
+      <h1 class="brand">Römi</h1>
+      <p class="sub">Sorok és csoportok, jokerekkel — rakd le elsőként az összes lapodat!</p>
+      <div class="seg" id="pl-seg">
+        <button data-pl="2" class="on">1 ellenfél</button>
+        <button data-pl="3">2 ellenfél</button>
+        <button data-pl="4">3 ellenfél</button>
+      </div>
+      <div class="seg" id="lim-seg">
+        <button data-lim="100">100 pont</button>
+        <button data-lim="250" class="on">250 pont</button>
+        <button data-lim="500">500 pont</button>
+      </div>
+      <p class="help-line" style="margin:-6px 0 14px;font-size:12.5px;color:#A1A1AA">A játék akkor ér véget, amikor valaki eléri a büntetőpont-határt. A legkevesebb ponttal rendelkező nyer.</p>
+      <button class="btn btn-primary" id="b-new">Új játék</button>
+      <button class="btn btn-secondary" id="b-continue" hidden>Folytatás</button>
+      <button class="btn btn-secondary" id="b-rules">Hogyan kell játszani?</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <!-- menü -->
+  <div class="overlay" id="ov-menu" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <div class="seg" id="speed-seg">
+        <button data-speed="1" class="on">Normál tempó</button>
+        <button data-speed="2">Gyors</button>
+      </div>
+      <button class="btn btn-primary" id="b-resume">Folytatás</button>
+      <button class="btn btn-secondary" id="b-scores">Pontok eddig</button>
+      <button class="btn btn-secondary" id="b-rules2">Szabályok</button>
+      <button class="btn btn-secondary" id="b-quit">Új játék / főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <!-- kör vége -->
+  <div class="overlay" id="ov-round" hidden>
+    <div class="panel wide">
+      <p class="big" id="round-title">A kör véget ért</p>
+      <p class="sub" id="round-sub"></p>
+      <table class="sum" id="round-table"></table>
+      <button class="btn btn-primary" id="b-next">Következő kör</button>
+      <button class="btn btn-link" id="b-round-menu">Főmenü</button>
+    </div>
+  </div>
+
+  <!-- pontok -->
+  <div class="overlay" id="ov-scores" hidden>
+    <div class="panel wide">
+      <p class="big">Pontok</p>
+      <p class="sub" id="scores-sub"></p>
+      <div class="hist-wrap"><table class="sum hist" id="hist-table"></table></div>
+      <button class="btn btn-primary" id="b-scores-close">Vissza</button>
+    </div>
+  </div>
+
+  <!-- szabályok -->
+  <div class="overlay scroll" id="ov-rules" hidden>
+    <div class="panel wide rules">
+      <p class="big">Hogyan kell játszani?</p>
+      <div class="rules-body">
+        <h3>A cél</h3>
+        <p>Két pakli francia kártya és 4 joker (108 lap). Az nyeri a kört, aki elsőként megszabadul az összes lapjától. A többiek a kezükben maradt lapokért <b>büntetőpontot</b> kapnak. Ha valaki eléri a választott határt (100 / 250 / 500 pont), a játéknak vége: <b>a legkevesebb ponttal rendelkező nyer</b>.</p>
+        <h3>Osztás és kör</h3>
+        <p>Mindenki 14 lapot kap, a kezdő játékos 15-öt — ő nem húz, hanem rögtön (lerakhat és) dob. Utána mindenki a saját körében: <b>húz</b> egy lapot a pakliból <i>vagy</i> felveszi a legfelső dobott lapot, lerakhat, végül <b>eldob egy lapot</b>.</p>
+        <h3>Kombinációk</h3>
+        <p><b>Csoport</b>: 3–4 azonos értékű lap, mind különböző színű (pl. 8♠ 8♥ 8♣).<br><b>Sor</b>: legalább 3 azonos színű, egymást követő lap (pl. 5♥ 6♥ 7♥). Az ász lehet alacsony (A-2-3) vagy magas (D-K-A), de körbe nem lehet menni (K-A-2 nem jó).<br>A <b>joker</b> bármelyik lapot helyettesíti, de egy kombinációban a jokerek nem lehetnek többen a valódi lapoknál.</p>
+        <h3>Első lerakás: 51 pont</h3>
+        <p>Az első lerakásod (egy körön belül akár több kombináció) összértékének el kell érnie az <b>51 pontot</b>: figura (B, D, K) 10, ász 11 (az A-2-3 sorban 1), a számos lapok a számuk szerint, a joker annyit ér, amilyen lapot helyettesít. Ha nem jön össze, a <b>Visszavon</b> gombbal visszaveheted a lapokat.</p>
+        <h3>Lerakás után</h3>
+        <p>Az első lerakásod után bármelyik asztali kombinációhoz (a másokéhoz is) tehetsz lapot, és kicserélheted az asztalon levő <b>jokert</b> az általa helyettesített valódi lapra. A kicserélt jokert még abban a körben le kell raknod.</p>
+        <h3>A dobott lap felvétele</h3>
+        <p>A legfelső dobott lapot csak akkor veheted fel, ha <b>még ugyanabban a körben le is rakod</b> (új kombinációba, vagy lerakás után egy asztali kombinációhoz). Ha még nem raktál le, a felvett lappal együtt kell meglennie az 51 pontnak. Ha mégsem megy, a Visszavon gombbal visszateheted, és húzhatsz a pakliból.</p>
+        <h3>Kimenés és pontozás</h3>
+        <p>Kimész, ha eldobod az utolsó lapodat, vagy az összes lapodat lerakod. A többiek büntetőpontja a kezükben maradt lapok értéke: <b>joker 25</b>, ász 11, figura 10, számos lap a száma szerint. <b>Kézből römi</b>: ha valaki egyetlen körben, előzetes lerakás nélkül rakja le az összes lapját, a többiek büntetése duplázódik. Ha a pakli háromszori újrakeverés után is elfogy, mindenki büntetőpontot kap.</p>
+        <h3>Kezelés</h3>
+        <p>Koppintással jelölsz ki lapokat; a kijelölésről azonnal látod, érvényes-e és hány pontot ér. <b>Lerakás</b>: új kombináció. Asztali kombinációra koppintva hozzáteszed a kijelölt lapokat (vagy egy kijelölt lappal kicseréled a jokert). <b>Dobás</b>: a kijelölt lap eldobása. A rendezés gomb szín vagy érték szerint rendezi a kezedet.</p>
+      </div>
+      <button class="btn btn-primary" id="b-rules-close">Értem</button>
+    </div>
+  </div>
+
+  <!-- játék vége -->
+  <div class="overlay" id="ov-end" hidden>
+    <div class="panel wide">
+      <p class="big" id="end-title">Győzelem!</p>
+      <p class="sub" id="end-sub"></p>
+      <table class="sum" id="end-table"></table>
+      <div class="best" id="end-record"></div>
+      <button class="btn btn-primary" id="b-again">Új játék</button>
+      <button class="btn btn-secondary" id="b-end-menu">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="cards.js?v=1"></script>
+  <script src="engine.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>
+</body>
+</html>

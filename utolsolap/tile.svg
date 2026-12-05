@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#241F45"/><stop offset="1" stop-color="#0F0F13"/></radialGradient>
+    <linearGradient id="r" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#F43F5E"/><stop offset="1" stop-color="#9F1239"/></linearGradient>
+    <linearGradient id="y" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#166534"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+    <linearGradient id="k" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2B2B38"/><stop offset="1" stop-color="#121218"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter>
+    <g id="hex"><path d="M0-30L26-15V15L0 30-26 15V-15Z" fill="#000" fill-opacity=".22"/><path d="M0-26L22-13V13L0 26-22 13V-13Z" fill="#fff" fill-opacity=".12"/></g>
+  </defs>
+  <rect width="400" height="150" fill="url(#bg)"/>
+  <g fill="none" stroke="#A78BFA" stroke-opacity=".18" stroke-width="2" stroke-dasharray="4 8"><circle cx="200" cy="80" r="120"/></g>
+  <g filter="url(#sh)">
+    <g transform="translate(118 84) rotate(-24)"><rect x="-34" y="-50" width="68" height="100" rx="10" fill="url(#b)"/><rect x="-30" y="-46" width="60" height="92" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><use href="#hex"/><text x="0" y="13" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38" fill="#fff" text-anchor="middle">7</text></g>
+    <g transform="translate(160 72) rotate(-11)"><rect x="-34" y="-50" width="68" height="100" rx="10" fill="url(#g)"/><rect x="-30" y="-46" width="60" height="92" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><use href="#hex"/><text x="0" y="12" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="32" fill="#fff" text-anchor="middle">+2</text></g>
+    <g transform="translate(204 68)"><rect x="-34" y="-50" width="68" height="100" rx="10" fill="url(#k)"/><rect x="-30" y="-46" width="60" height="92" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M0-30L26-15V0H0Z" fill="#F43F5E"/><path d="M26 0V15L0 30V0Z" fill="#FBBF24"/><path d="M0 30L-26 15V0H0Z" fill="#22C55E"/><path d="M-26 0V-15L0-30V0Z" fill="#3B82F6"/>
+      <path d="M0-21L18-10.5V10.5L0 21-18 10.5V-10.5Z" fill="#1A1A22"/><path d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff"/></g>
+    <g transform="translate(248 72) rotate(11)"><rect x="-34" y="-50" width="68" height="100" rx="10" fill="url(#y)"/><rect x="-30" y="-46" width="60" height="92" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><use href="#hex"/><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"><circle r="14"/><path d="M-10 10L10-10"/></g></g>
+    <g transform="translate(290 84) rotate(24)"><rect x="-34" y="-50" width="68" height="100" rx="10" fill="url(#r)"/><rect x="-30" y="-46" width="60" height="92" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><use href="#hex"/><text x="0" y="13" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38" fill="#fff" text-anchor="middle">1</text></g>
+  </g>
+  <g transform="translate(330 30) rotate(8)"><rect x="-38" y="-14" width="76" height="28" rx="14" fill="#E11D48"/><text x="0" y="6" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="15" fill="#fff" text-anchor="middle">Utolsó!</text></g>
+</svg>

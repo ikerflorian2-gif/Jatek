@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Kanászta</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <button class="icon-btn" id="b-menu" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      <div class="scorebar" id="scorebar">
+        <div class="sc us"><small>Mi</small><b id="sc-us">0</b></div>
+        <div class="sc-target">5000-ig</div>
+        <div class="sc them"><small>Ők</small><b id="sc-them">0</b></div>
+      </div>
+      <button class="icon-btn" id="b-help" aria-label="Szabályok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9.2 9.3a3 3 0 0 1 5.6 1.2c0 2-2.8 2.4-2.8 4"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button>
+    </header>
+
+    <section class="zone opp" id="zone-opp">
+      <div class="zone-head"><div class="players" id="opp-players"></div><div class="r3" id="opp-r3"></div></div>
+      <div class="melds small" id="opp-melds"></div>
+    </section>
+
+    <section class="center">
+      <button class="stock" id="stock" aria-label="Pakli"></button>
+      <button class="pile" id="pile" aria-label="Dobott lapok"></button>
+      <div class="msg" id="msg"></div>
+    </section>
+
+    <section class="zone us" id="zone-us">
+      <div class="zone-head"><div class="players" id="us-players"></div><div class="r3" id="us-r3"></div></div>
+      <div class="melds" id="us-melds"></div>
+    </section>
+
+    <div class="actions">
+      <button class="act secondary" id="b-undo">Visszavon</button>
+      <button class="act" id="b-clear" aria-label="Kijelölés törlése">✕</button>
+      <button class="act primary" id="b-meld">Kirak</button>
+      <button class="act warn" id="b-disc">Dob</button>
+    </div>
+    <div class="hand-wrap" id="hand-wrap"><div class="hand" id="hand"></div></div>
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <!-- kezdőképernyő -->
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <div class="fan" aria-hidden="true" id="start-fan"></div>
+      <h1 class="brand">Kanászta</h1>
+      <p class="sub">Gyűjts kanásztákat a társaddal — két pakli, négy joker, 5000 pontig.</p>
+      <div class="seg" id="mode-seg">
+        <button data-mode="4" class="on">4 fő · társsal</button>
+        <button data-mode="2">2 fő · párbaj</button>
+      </div>
+      <button class="btn btn-primary" id="b-new">Új játék</button>
+      <button class="btn btn-secondary" id="b-continue" hidden>Folytatás</button>
+      <button class="btn btn-secondary" id="b-rules">Hogyan kell játszani?</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <!-- menü -->
+  <div class="overlay" id="ov-menu" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <div class="seg" id="speed-seg">
+        <button data-speed="1" class="on">Normál tempó</button>
+        <button data-speed="2">Gyors</button>
+      </div>
+      <button class="btn btn-primary" id="b-resume">Folytatás</button>
+      <button class="btn btn-secondary" id="b-scores">Pontok eddig</button>
+      <button class="btn btn-secondary" id="b-rules2">Szabályok</button>
+      <button class="btn btn-secondary" id="b-quit">Új játék / főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <!-- leosztás vége -->
+  <div class="overlay" id="ov-hand" hidden>
+    <div class="panel wide">
+      <p class="big" id="hand-title">A leosztás véget ért</p>
+      <p class="sub" id="hand-sub"></p>
+      <table class="sum" id="hand-table"></table>
+      <button class="btn btn-primary" id="b-next">Következő leosztás</button>
+      <button class="btn btn-link" id="b-hand-menu">Főmenü</button>
+    </div>
+  </div>
+
+  <!-- pontok eddig -->
+  <div class="overlay" id="ov-scores" hidden>
+    <div class="panel wide">
+      <p class="big">Pontok</p>
+      <div class="hist-wrap"><table class="sum hist" id="hist-table"></table></div>
+      <button class="btn btn-primary" id="b-scores-close">Vissza</button>
+    </div>
+  </div>
+
+  <!-- szabályok -->
+  <div class="overlay scroll" id="ov-rules" hidden>
+    <div class="panel wide rules">
+      <p class="big">Hogyan kell játszani?</p>
+      <div class="rules-body">
+        <h3>A cél</h3>
+        <p>Két pakli francia kártyával (+4 joker) játszotok. Te és a társad (Panni, szemben ül) egy csapat vagytok a két gépi ellenfél (Bence és Dóri) ellen. Azonos értékű lapokból <b>kirakásokat</b> gyűjtötök; a 7 vagy több lapos kirakás a <b>kanászta</b>. Amelyik csapat előbb eléri az <b>5000 pontot</b>, nyer. Kétfős módban egyedül játszol egy gép ellen.</p>
+        <h3>A kör menete</h3>
+        <p>Mindenki 11 lapot kap (kétfős módban 15-öt). A soron levő játékos <b>húz egy lapot a pakliból</b> (kétfős módban kettőt), vagy <b>felveszi a teljes dobott paklit</b>. Ezután kirakhat lapokat, végül <b>egy lapot eldob</b>.</p>
+        <h3>Vad lapok és hármasok</h3>
+        <p>A <b>joker</b> és a <b>kettes</b> vad lap: bármelyik kirakásba betehető. Egy kirakásban legalább 2 természetes lap kell, a vad lapok nem lehetnek többen a természeteseknél, és legfeljebb 3 lehet belőlük.</p>
+        <p>A <b>piros hármas</b> azonnal kikerül eléd bónuszként (100 pont, mind a négy egy csapatnál 800), helyette új lapot húzol. A <b>fekete hármas</b> eldobva lezárja a paklit a következő játékos elől; kirakni csak kimenéskor lehet (3–4 db, vad lap nélkül).</p>
+        <h3>Kezdő kirakás</h3>
+        <p>A csapat első kirakásának egy körön belül el kell érnie egy minimumot a lapértékekből: negatív pontszámnál 15, 0–1495: <b>50</b>, 1500–2995: <b>90</b>, 3000-től: <b>120</b>. Ha nem jön össze, a <b>Visszavon</b> gombbal visszaveheted a lapokat.</p>
+        <h3>A dobott pakli felvétele</h3>
+        <p>Koppints a dobott paklira. A felső lapot azonnal ki kell raknod: két azonos természetes lappal a kezedből, egy azonos lappal és egy vad lappal, vagy a csapat meglévő kirakásához téve. A pakli <b>fagyott</b> (❄), ha vad lap van benne, illetve a még ki nem rakott csapat számára — ilyenkor csak két azonos természetes lappal vehető fel. Vad lap és hármas felül nem vehető fel. Kezdő kirakásnál a pakli többi lapja csak a minimum elérése után kerül a kezedbe.</p>
+        <h3>Kimenés</h3>
+        <p>Kimenni (az utolsó lapot eldobni vagy kirakni) csak akkor lehet, ha a csapatodnak már van <b>legalább egy kanásztája</b> (kétfős módban kettő). Addig mindig maradnia kell legalább egy lapnak a dobáshoz. Ha a pakli elfogy és a soron levő nem tudja felvenni a dobott lapokat, a leosztás véget ér.</p>
+        <h3>Pontozás</h3>
+        <p>Lapértékek: joker 50, kettes és ász 20, K–8: 10, 7–4 és fekete 3: 5.<br>
+        Tiszta (vad lap nélküli) kanászta <b>500</b>, vegyes kanászta <b>300</b>. Kimenés 100, rejtett kimenés (aki egy körben rakja ki az összes lapját, előtte semmit) 200. A kirakott lapok értéke plusz, a kézben maradtaké mínusz. Piros hármasok: 100/db (4 db: 800) — mínuszban, ha a csapat semmit sem rakott ki.</p>
+        <h3>Kezelés</h3>
+        <p>Koppintással jelölsz ki lapokat. <b>Kirak</b>: új kirakás a kijelölt lapokból. Saját kirakásra koppintva hozzáteszed a kijelölt lapokat. <b>Dob</b>: a kijelölt egy lap eldobása (vagy koppints vele a dobott paklira). A kezed érték szerint rendezett; ha sok a lap, oldalra görgethető.</p>
+      </div>
+      <button class="btn btn-primary" id="b-rules-close">Értem</button>
+    </div>
+  </div>
+
+  <!-- játék vége -->
+  <div class="overlay" id="ov-end" hidden>
+    <div class="panel">
+      <p class="big" id="end-title">Győzelem!</p>
+      <p class="sub" id="end-sub"></p>
+      <div class="stats">
+        <div class="stat"><small>Mi</small><b id="end-us">0</b></div>
+        <div class="stat"><small>Ők</small><b id="end-them">0</b></div>
+      </div>
+      <div class="best" id="end-record"></div>
+      <button class="btn btn-primary" id="b-again">Új játék</button>
+      <button class="btn btn-secondary" id="b-end-menu">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="cards.js?v=1"></script>
+  <script src="engine.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>
+</body>
+</html>

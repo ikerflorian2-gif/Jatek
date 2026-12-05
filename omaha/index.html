@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Omaha póker</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-menu" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      <div class="tb-info">
+        <b id="tb-variant">Omaha · Pot-Limit</b>
+        <small id="tb-blinds">Vakok 5/10 · #1</small>
+      </div>
+      <button class="icon-btn" id="btn-hist" aria-label="Előzmények"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg></button>
+      <button class="icon-btn" id="btn-rules" aria-label="Szabályok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8"/><path d="M12 17.2v.1"/></svg></button>
+    </header>
+
+    <main class="table-area" id="table-area">
+      <div class="felt"><div class="felt-inner"></div></div>
+      <div class="center">
+        <div class="pots" id="pots"></div>
+        <div class="board" id="board"></div>
+      </div>
+      <div class="banner" id="banner" hidden></div>
+      <div id="seats"></div>
+      <div id="bets"></div>
+      <div class="raise-panel" id="raise-panel" hidden>
+        <div class="rp-quick" id="rp-quick">
+          <button data-q="min">Min</button>
+          <button data-q="half">½ kassza</button>
+          <button data-q="pot">Kassza</button>
+          <button data-q="allin">All-in</button>
+        </div>
+        <div class="rp-slide">
+          <button class="rp-step" id="rp-minus" aria-label="Kevesebb">−</button>
+          <input type="range" id="rp-range" min="0" max="1000" value="0">
+          <button class="rp-step" id="rp-plus" aria-label="Több">+</button>
+        </div>
+        <div class="rp-info" id="rp-info"></div>
+      </div>
+    </main>
+
+    <section class="me" id="me">
+      <div class="me-row">
+        <span class="dbtn" id="me-d" hidden>D</span>
+        <b class="me-name">Te</b>
+        <span class="me-chips" id="me-chips">1000</span>
+        <span class="me-stat" id="me-stat"></span>
+        <span class="me-hand" id="me-hand"></span>
+      </div>
+      <div class="hand" id="hand"></div>
+    </section>
+
+    <footer class="actions">
+      <div class="act-row" id="act-main" hidden>
+        <button class="abtn a-fold" id="b-fold">Dobás</button>
+        <button class="abtn a-call" id="b-call">Passz</button>
+        <button class="abtn a-raise" id="b-raise">Emelés</button>
+      </div>
+      <div class="act-row" id="act-next" hidden>
+        <button class="abtn a-next" id="b-next">Következő leosztás</button>
+      </div>
+      <div class="act-wait" id="act-wait"></div>
+    </footer>
+  </div>
+
+  <!-- Kezdőképernyő -->
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <h1 class="brand">Omaha póker</h1>
+      <p class="sub">Te a gép ellen – 4 lap a kezedben,<br>ebből pontosan 2-t használhatsz.</p>
+      <div class="opts">
+        <div class="opt"><span>Változat</span>
+          <div class="seg" data-key="variant"><button data-v="plo">Omaha PL</button><button data-v="nlhe">Hold'em NL</button></div></div>
+        <div class="opt"><span>Ellenfelek</span>
+          <div class="seg" data-key="numOpp"><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div>
+        <div class="opt"><span>Vakemelés</span>
+          <div class="seg" data-key="blindEvery"><button data-v="0">Nincs</button><button data-v="8">8</button><button data-v="15">15</button><button data-v="25">25</button></div></div>
+        <div class="opt-hint" id="hint-blinds">leosztásonként emelkednek a vakok</div>
+      </div>
+      <button class="btn btn-primary" id="btn-new">Új játék</button>
+      <button class="btn btn-secondary" id="btn-continue" hidden>Folytatás</button>
+      <div class="row2">
+        <button class="btn btn-secondary" id="btn-settings">Beállítások</button>
+        <button class="btn btn-secondary" id="btn-rules2">Szabályok</button>
+      </div>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <div class="best" id="stats-line"></div>
+    </div>
+  </div>
+
+  <!-- Menü -->
+  <div class="overlay" id="ov-menu" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <p class="sub" id="menu-sub"></p>
+      <button class="btn btn-primary" id="m-resume">Folytatás</button>
+      <div class="row2">
+        <button class="btn btn-secondary" id="m-settings">Beállítások</button>
+        <button class="btn btn-secondary" id="m-rules">Szabályok</button>
+      </div>
+      <button class="btn btn-secondary" id="m-hist">Előzmények</button>
+      <button class="btn btn-secondary" id="m-new">Új játék</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <!-- Beállítások -->
+  <div class="overlay" id="ov-settings" hidden>
+    <div class="panel">
+      <p class="big">Beállítások</p>
+      <div class="opts">
+        <div class="opt"><span>Gépi tempó</span>
+          <div class="seg" data-key="speed"><button data-v="slow">Lassú</button><button data-v="normal">Normál</button><button data-v="fast">Gyors</button></div></div>
+        <div class="opt"><span>Leszámoláskor</span>
+          <div class="seg" data-key="reveal"><button data-v="all">Minden lap</button><button data-v="win">Csak nyertes</button></div></div>
+        <div class="opt"><span>Kézerő-súgó</span>
+          <div class="seg" data-key="hint"><button data-v="1">Be</button><button data-v="0">Ki</button></div></div>
+      </div>
+      <p class="help" style="margin-top:0">A „Leszámoláskor” azt szabályozza, hogy a leosztás végén az ellenfelek összes lapját látod-e, vagy csak a nyertesét. A súgó kiírja, mi a legjobb kezed (Omahában a 2 + 3 szabály szerint).</p>
+      <button class="btn btn-primary" id="s-close">Kész</button>
+    </div>
+  </div>
+
+  <!-- Előzmények -->
+  <div class="overlay" id="ov-hist" hidden>
+    <div class="panel panel-tall">
+      <p class="big">Előzmények</p>
+      <p class="sub" style="margin-bottom:10px">Az utolsó leosztások</p>
+      <div class="hist" id="hist-list"></div>
+      <button class="btn btn-primary" id="h-close">Bezárás</button>
+    </div>
+  </div>
+
+  <!-- Szabályok -->
+  <div class="overlay" id="ov-rules" hidden>
+    <div class="panel panel-tall">
+      <p class="big">Hogyan kell játszani?</p>
+      <div class="rules">
+        <h3>A cél</h3>
+        <p>Nyerd el az ellenfelek összes zsetonját! Mindenki 1000 zsetonnal indul. Aki elfogy, kiesik. A játszmának vége, ha elfogynak a zsetonjaid, vagy ha minden zseton a tiéd.</p>
+        <h3>Omaha – a legfontosabb szabály</h3>
+        <p>Mindenki <b>4 saját lapot</b> kap, középre pedig 5 közös lap kerül. A kezed összeállításához <b>pontosan 2 saját lapot és pontosan 3 közös lapot</b> kell használnod – se többet, se kevesebbet.</p>
+        <div class="ex">
+          <div class="ex-row"><span>Kezed:</span><span class="ex-cards" data-cards="Ah 2c 9s 9d"></span></div>
+          <div class="ex-row"><span>Asztal:</span><span class="ex-cards" data-cards="Kh Qh 7h 4h Jc"></span></div>
+          <p>Négy kőr van az asztalon, de neked csak egy kőröd van – ez <b>nem flush</b>, mert 2 saját lapot kell használnod. A legjobb kezed a 9-9 párral: <b>Pár</b>.</p>
+        </div>
+        <p>Ugyanígy: ha az asztalon sor vagy flush van, az nem a tiéd, ha a kezedből nem tudsz hozzá pontosan 2 megfelelő lapot tenni.</p>
+        <h3>Egy leosztás menete</h3>
+        <p>Az osztó gomb (<b>D</b>) minden leosztás után egy hellyel balra lép. Tőle balra ül a <b>kis vak</b> (5), utána a <b>nagy vak</b> (10) – ők kötelezően betesznek. Ezután négy licitkör jön: a lapok kiosztása után, a <b>flop</b> (3 közös lap), a <b>turn</b> (4.) és a <b>river</b> (5.) után.</p>
+        <p>A soron lévő játékos lehetőségei: <b>Dobás</b> (eldobja a lapjait), <b>Passz</b> (ha nincs tét), <b>Megadás</b> (annyit tesz be, amennyi a legmagasabb tét), <b>Tét / Emelés</b>, vagy <b>All-in</b> (minden zsetonját beteszi).</p>
+        <h3>Pot-Limit</h3>
+        <p>Omahában legfeljebb a kassza méretéig lehet emelni. A maximális emelés: először gondolatban megadod a tétet, majd annyival emelsz, amennyi akkor a kasszában van.</p>
+        <p class="note">Példa: a kasszában 100 van, valaki 50-et tesz. Megadás után 200 lenne a kasszában, így legfeljebb 50 + 200 = <b>250</b>-re emelhetsz. A legkisebb emelés az előző emelés (vagy a nagy vak) nagysága.</p>
+        <h3>Kasszák és leszámolás</h3>
+        <p>Ha valaki all-in megy, csak akkora összegre lehet jogosult, amennyit ő maga betett – a többi a <b>mellékkasszába</b> kerül. Az utolsó licitkör után a bent maradók megmutatják lapjaikat; minden kasszát a jogosultak közül a legjobb kéz viszi. Egyenlő kezeknél a kassza megoszlik; az osztatlan zseton a gombtól balra eső első nyertesé.</p>
+        <h3>Kézrangsor (erősebbtől)</h3>
+        <ol class="ranks">
+          <li><b>Royal flush</b> – A K Q J 10 egy színben</li>
+          <li><b>Színsor</b> – 5 egymást követő egy színben</li>
+          <li><b>Póker</b> – 4 egyforma</li>
+          <li><b>Full</b> – drill + pár</li>
+          <li><b>Flush</b> – 5 egyszínű</li>
+          <li><b>Sor</b> – 5 egymást követő (A-2-3-4-5 is)</li>
+          <li><b>Drill</b> – 3 egyforma</li>
+          <li><b>Két pár</b></li>
+          <li><b>Pár</b></li>
+          <li><b>Magas lap</b></li>
+        </ol>
+        <p>Azonos kategóriánál a magasabb lapok (kickerek) döntenek – de mindig csak az 5 felhasznált lap számít.</p>
+        <h3>Texas Hold'em No-Limit</h3>
+        <p>A második változat: mindenki 2 lapot kap, és a 7 lapból (2 saját + 5 közös) <b>bármelyik 5</b> felhasználható – akár 0, 1 vagy 2 saját lap is. Itt nincs felső korlát: bármikor mehetsz all-in.</p>
+        <h3>Ellenfelek</h3>
+        <p>A gépi játékosoknak saját stílusuk van: a <b>Szikla</b> szoros és óvatos, a <b>Cápa</b> válogatós, de erősen emel, a <b>Kalóz</b> sok kézzel támad, a <b>Horgász</b> szinte mindent megad, a <b>Róka</b> kiegyensúlyozott, de néha blöfföl.</p>
+        <h3>Irányítás</h3>
+        <p>Az Emelés gomb megnyitja az összegválasztót (csúszka, ±, gyorsgombok); a gomb újbóli megnyomásával erősíted meg. Billentyűzeten: <b>F</b> dobás, <b>C</b> passz/megadás, <b>R</b> emelés, <b>Enter</b> megerősítés / következő leosztás.</p>
+      </div>
+      <button class="btn btn-primary" id="r-close">Értem</button>
+    </div>
+  </div>
+
+  <!-- Játszma vége -->
+  <div class="overlay" id="ov-over" hidden>
+    <div class="panel">
+      <p class="big" id="over-title">Vége!</p>
+      <p class="sub" id="over-sub"></p>
+      <div class="stats">
+        <div class="stat"><small>Leosztás</small><b id="over-hands">0</b></div>
+        <div class="stat"><small>Legnagyobb kassza</small><b id="over-pot">0</b></div>
+      </div>
+      <button class="btn btn-primary" id="o-again">Új játék</button>
+      <button class="btn btn-secondary" id="o-menu">Kezdőképernyő</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="engine.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

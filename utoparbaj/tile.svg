@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A1420"/>
+      <stop offset=".5" stop-color="#121218"/>
+      <stop offset="1" stop-color="#101A1E"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-200%" width="200%" height="500%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".03"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="150" fill="url(#bg)"/>
+  <rect width="400" height="150" fill="url(#grid)"/>
+  <line x1="0" y1="75" x2="400" y2="75" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-dasharray="12 10"/>
+  <text x="200" y="56" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-weight="900" font-size="34" fill="#F472B6" fill-opacity=".22" transform="rotate(180 200 44)">3</text>
+  <text x="200" y="118" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-weight="900" font-size="34" fill="#22D3EE" fill-opacity=".22">5</text>
+  <g opacity=".5">
+    <rect x="236" y="50" width="9" height="9" rx="2" fill="#fff" fill-opacity=".15"/>
+    <rect x="223" y="60" width="9" height="9" rx="2" fill="#fff" fill-opacity=".25"/>
+    <rect x="210" y="70" width="10" height="10" rx="2" fill="#fff" fill-opacity=".35"/>
+  </g>
+  <rect x="193" y="78" width="13" height="13" rx="3" fill="#fff" filter="url(#glow)"/>
+  <rect x="245" y="18" width="78" height="11" rx="5.5" fill="#F472B6" filter="url(#glow)"/>
+  <rect x="140" y="121" width="78" height="11" rx="5.5" fill="#22D3EE" filter="url(#glow)"/>
+  <rect x="150" y="123.5" width="58" height="2.5" rx="1.2" fill="#fff" fill-opacity=".45"/>
+  <rect x="255" y="20.5" width="58" height="2.5" rx="1.2" fill="#fff" fill-opacity=".45"/>
+</svg>

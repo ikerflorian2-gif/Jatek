@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B14"/><stop offset=".7" stop-color="#1B1630"/><stop offset="1" stop-color="#2A1E33"/></linearGradient>
+    <linearGradient id="ob" x1="0" x2="1"><stop offset="0" stop-color="#0C4A6E"/><stop offset=".5" stop-color="#38BDF8"/><stop offset="1" stop-color="#0C4A6E"/></linearGradient>
+    <linearGradient id="or" x1="0" x2="1"><stop offset="0" stop-color="#7F1D1D"/><stop offset=".5" stop-color="#F87171"/><stop offset="1" stop-color="#7F1D1D"/></linearGradient>
+  </defs>
+  <rect width="400" height="150" fill="url(#sky)"/>
+  <g fill="#E4E4E7" opacity=".5"><circle cx="40" cy="20" r=".9"/><circle cx="120" cy="12" r="1"/><circle cx="210" cy="26" r=".8"/><circle cx="260" cy="10" r="1"/><circle cx="330" cy="30" r=".9"/><circle cx="170" cy="40" r=".7"/><circle cx="90" cy="44" r=".7"/></g>
+  <circle cx="300" cy="28" r="11" fill="#FDE68A"/><circle cx="305" cy="25" r="10" fill="#14111F"/>
+  <path d="M0 96 Q60 78 120 92 T240 86 T400 90 V150 H0Z" fill="#221B35"/>
+  <path d="M0 108 Q80 96 160 106 T320 102 T400 104 V150 H0Z" fill="#1D2A2A"/>
+  <rect y="112" width="400" height="5" fill="#1F3B2C"/>
+  <rect y="116" width="400" height="34" fill="#2B2219"/>
+  <!-- szobrok -->
+  <g transform="translate(34 118)">
+    <rect x="-24" y="-8" width="48" height="9" rx="2" fill="#3F3F46"/><rect x="-18" y="-16" width="36" height="9" rx="2" fill="#52525B"/>
+    <path d="M-11 -16 H11 L7 -64 L0 -75 L-7 -64Z" fill="url(#ob)"/>
+    <circle cx="0" cy="-41" r="5.5" fill="none" stroke="#BAE6FD" stroke-width="1.6"/><path d="M0 -45 L3.5 -41 L0 -37 L-3.5 -41Z" fill="#FACC15"/>
+  </g>
+  <g transform="translate(366 118) scale(-1 1)">
+    <rect x="-24" y="-8" width="48" height="9" rx="2" fill="#3F3F46"/><rect x="-18" y="-16" width="36" height="9" rx="2" fill="#52525B"/>
+    <path d="M-11 -16 H11 L7 -64 L0 -75 L-7 -64Z" fill="url(#or)"/>
+    <circle cx="0" cy="-41" r="5.5" fill="none" stroke="#FECACA" stroke-width="1.6"/><path d="M0 -45 L3.5 -41 L0 -37 L-3.5 -41Z" fill="#FACC15"/>
+    <path d="M-6 -30 L-2 -36 L-4 -42" fill="none" stroke="#0F0F13" stroke-width="1.2"/>
+  </g>
+  <!-- bánya -->
+  <path d="M68 118 Q70 102 84 100 Q100 99 104 118Z" fill="#44403C"/>
+  <g fill="#FACC15"><path d="M78 108 l2.5 2.5 -2.5 2.5 -2.5 -2.5z"/><path d="M90 104 l2 2 -2 2 -2 -2z"/><path d="M96 111 l2.5 2.5 -2.5 2.5 -2.5 -2.5z"/></g>
+  <!-- figurák: kék -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(150 126)">
+      <path d="M0 -10 L-5 0 M0 -10 L5 0" stroke="#0C4A6E" stroke-width="3"/>
+      <rect x="-4" y="-22" width="8" height="12" rx="3" fill="#38BDF8"/>
+      <circle cx="1" cy="-26" r="4.6" fill="#E0F2FE" stroke="#0C4A6E" stroke-width="1"/>
+      <path d="M1 -19 L9 -24" stroke="#0C4A6E" stroke-width="2.6"/><path d="M9 -24 L20 -33" stroke="#E4E4E7" stroke-width="2"/>
+      <circle cx="-2" cy="-16" r="4.2" fill="#0C4A6E"/>
+    </g>
+    <g transform="translate(128 128)">
+      <path d="M0 -10 L-4 0 M0 -10 L4 0" stroke="#0C4A6E" stroke-width="3"/>
+      <rect x="-4" y="-22" width="8" height="12" rx="3" fill="#38BDF8"/>
+      <circle cx="1" cy="-26" r="4.6" fill="#E0F2FE" stroke="#0C4A6E" stroke-width="1"/>
+      <path d="M1 -19 L10 -19" stroke="#0C4A6E" stroke-width="2.6"/><path d="M8 -27 Q15 -19 8 -11" fill="none" stroke="#A16207" stroke-width="1.6"/>
+    </g>
+    <g transform="translate(176 128) scale(1.5)">
+      <path d="M0 -10 L-4 0 M0 -10 L4 0" stroke="#0C4A6E" stroke-width="3.4"/>
+      <rect x="-6" y="-23" width="12" height="14" rx="4" fill="#38BDF8"/>
+      <circle cx="1" cy="-27" r="5" fill="#E0F2FE" stroke="#0C4A6E" stroke-width="1"/>
+      <path d="M1 -20 L8 -14" stroke="#0C4A6E" stroke-width="3"/><path d="M8 -14 L16 -26 L19 -24 L10 -12Z" fill="#78350F"/>
+    </g>
+    <!-- piros -->
+    <g transform="translate(238 127) scale(-1 1)">
+      <path d="M0 -10 L-5 0 M0 -10 L5 0" stroke="#7F1D1D" stroke-width="3"/>
+      <rect x="-4" y="-22" width="8" height="12" rx="3" fill="#F87171"/>
+      <circle cx="1" cy="-26" r="4.6" fill="#FFE4E6" stroke="#7F1D1D" stroke-width="1"/>
+      <path d="M1 -19 L9 -16" stroke="#7F1D1D" stroke-width="2.6"/><path d="M9 -16 L22 -10" stroke="#E4E4E7" stroke-width="2"/>
+      <rect x="4" y="-25" width="5" height="16" rx="2" fill="#7F1D1D"/>
+    </g>
+    <g transform="translate(222 125) scale(-1 1)">
+      <path d="M0 -10 L-4 0 M0 -10 L4 0" stroke="#7F1D1D" stroke-width="3"/>
+      <rect x="-4" y="-22" width="8" height="12" rx="3" fill="#F87171"/>
+      <circle cx="1" cy="-26" r="4.6" fill="#FFE4E6" stroke="#7F1D1D" stroke-width="1"/>
+      <path d="M1 -19 L4 -32" stroke="#7F1D1D" stroke-width="2.6"/><path d="M4 -32 L2 -46" stroke="#E4E4E7" stroke-width="2"/>
+    </g>
+    <g transform="translate(262 128) scale(-1 1)">
+      <path d="M-5 -21 H5 L8 0 H-8Z" fill="#F87171"/>
+      <circle cx="1" cy="-25" r="4.6" fill="#FFE4E6" stroke="#7F1D1D" stroke-width="1"/>
+      <path d="M-5 -28 H7 L-2 -40Z" fill="#7F1D1D"/>
+      <path d="M2 -12 L4 -34" stroke="#78350F" stroke-width="1.8"/><circle cx="4" cy="-36" r="4" fill="#C084FC" opacity=".8"/>
+    </g>
+  </g>
+  <!-- csatajelenet effektek -->
+  <path d="M206 96 l8 -4" stroke="#BAE6FD" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="196" cy="98" r="6" fill="#C084FC" opacity=".35"/><circle cx="196" cy="98" r="2.6" fill="#F5D0FE"/>
+  <g fill="#FDE68A" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-weight="800" font-size="10"><text x="226" y="88">24</text><text x="200" y="80" fill="#FCA5A5">15</text></g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16202F"/>
+      <stop offset=".5" stop-color="#0E1A28"/>
+      <stop offset="1" stop-color="#0F1E2E"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx=".3" cy=".2" r=".7">
+      <stop offset="0" stop-color="#A0D2FF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#A0D2FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="puck" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#E2E8F0"/>
+      <stop offset="1" stop-color="#94A3B8"/>
+    </radialGradient>
+    <radialGradient id="mb" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#9BDCFB"/>
+      <stop offset=".7" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#1E88C0"/>
+    </radialGradient>
+    <radialGradient id="mr" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FDB4C0"/>
+      <stop offset=".7" stop-color="#FB7185"/>
+      <stop offset="1" stop-color="#C94A5E"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="holes" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect x="6" y="6" width="1.4" height="1.4" fill="#BEDCFF" fill-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="150" fill="url(#ice)"/>
+  <rect width="400" height="150" fill="url(#holes)"/>
+  <rect width="400" height="150" fill="url(#sheen)"/>
+  <!-- középvonal és kör (fektetve: a két kapu balra és jobbra) -->
+  <g fill="none" stroke="#C8E1FF" stroke-opacity=".45" stroke-width="2.5" filter="url(#glow)">
+    <line x1="200" y1="0" x2="200" y2="150"/>
+    <circle cx="200" cy="75" r="34"/>
+  </g>
+  <path d="M0 23 A52 52 0 0 1 0 127" fill="none" stroke="#38BDF8" stroke-opacity=".6" stroke-width="2.5" transform="translate(0 0)" filter="url(#glow)"/>
+  <path d="M400 23 A52 52 0 0 0 400 127" fill="none" stroke="#FB7185" stroke-opacity=".6" stroke-width="2.5" filter="url(#glow)"/>
+  <rect x="0" y="40" width="6" height="70" fill="#05070B"/>
+  <rect x="394" y="40" width="6" height="70" fill="#05070B"/>
+  <rect x="0" y="36" width="6" height="4" fill="#38BDF8" filter="url(#glow)"/>
+  <rect x="0" y="110" width="6" height="4" fill="#38BDF8" filter="url(#glow)"/>
+  <rect x="394" y="36" width="6" height="4" fill="#FB7185" filter="url(#glow)"/>
+  <rect x="394" y="110" width="6" height="4" fill="#FB7185" filter="url(#glow)"/>
+  <!-- korong csóvával -->
+  <g fill="#C8E6FF">
+    <circle cx="232" cy="98" r="6" fill-opacity=".06"/>
+    <circle cx="246" cy="92" r="7.5" fill-opacity=".1"/>
+    <circle cx="260" cy="86" r="9" fill-opacity=".14"/>
+  </g>
+  <circle cx="277" cy="80" r="11" fill="url(#puck)" filter="url(#glow)"/>
+  <circle cx="277" cy="80" r="6.8" fill="none" stroke="#0F172A" stroke-opacity=".35" stroke-width="1.2"/>
+  <!-- ütők -->
+  <g filter="url(#glow)">
+    <circle cx="96" cy="62" r="20" fill="url(#mb)"/>
+    <circle cx="96" cy="62" r="13.6" fill="#080C14" fill-opacity=".55"/>
+    <circle cx="96" cy="62" r="8.4" fill="#7DD3FC"/>
+    <circle cx="94" cy="60" r="3" fill="#fff" fill-opacity=".8"/>
+    <circle cx="322" cy="70" r="20" fill="url(#mr)"/>
+    <circle cx="322" cy="70" r="13.6" fill="#080C14" fill-opacity=".55"/>
+    <circle cx="322" cy="70" r="8.4" fill="#FDA4AF"/>
+    <circle cx="320" cy="68" r="3" fill="#fff" fill-opacity=".8"/>
+  </g>
+</svg>
