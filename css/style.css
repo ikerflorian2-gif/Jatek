@@ -146,36 +146,36 @@ svg { display: block; }
 .score.on .score-pos { color: var(--c); }
 .pawn-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); display: inline-block; }
 
-.board-wrap { flex: 1; overflow-y: auto; padding: 2px 12px 12px; -webkit-overflow-scrolling: touch; container-type: size; }
-.board { width: 100%; max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
-@supports (height: 1cqh) {
-  .board { width: min(100%, 420px, max(252px, calc((100cqh - 20px) * 6 / (var(--rows) + 1.8)))); }
-}
-.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.board-wrap { flex: 1; overflow-y: auto; padding: 4px 10px 14px; -webkit-overflow-scrolling: touch; }
+.board { width: 100%; max-width: 520px; margin: 0 auto; display: grid; gap: 2px; align-items: start; }
 .cell {
-  position: relative; aspect-ratio: 1; border-radius: 7px; background: var(--cat); color: #fff;
-  display: grid; place-items: center; overflow: hidden;
+  position: relative; aspect-ratio: 1; border-radius: 4px; background: var(--cat); color: #fff;
+  display: grid; place-items: center; overflow: visible;
 }
-.cell-ico { width: 44%; opacity: .92; }
+.cell-ico { width: 56%; max-width: 20px; opacity: .9; }
 .cell-ico svg { width: 100%; height: auto; }
-.cell-num { position: absolute; top: 2px; left: 4px; font-size: 9px; font-weight: 700; opacity: .7; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.cell-star { position: absolute; top: 2px; right: 3px; width: 11px; color: #FFD33D; }
-.cell.is-active { box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 4.5px var(--ink); z-index: 1; }
-.bar {
-  position: relative; aspect-ratio: 6 / .7; min-height: 30px;
-  border-radius: 9px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center;
+.cell-star { position: absolute; top: 1px; right: 1px; width: 8px; color: #FFD33D; z-index: 1; }
+.cell.is-active { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); z-index: 2; }
+.corner { display: flex; flex-direction: column; align-items: stretch; gap: 3px; }
+.corner-start { margin-bottom: 4px; }
+.corner-finish { margin-top: 4px; }
+.corner-box {
+  position: relative; aspect-ratio: 2 / 1; border-radius: 6px; background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line); display: grid; place-items: center;
 }
-.bar-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .14em; }
-.bar-label svg { width: 15px; height: 15px; }
-.bar .pawns { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
-.bar-start .pawns { left: 10px; right: auto; }
-.bar.is-active { box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 4.5px var(--c, var(--ink)); }
-.cell .pawns { position: absolute; inset: auto 2px 3px 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
-.pawn { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #fff, 0 1px 3px rgba(0, 0, 0, .35); }
-.bar .pawn { width: 13px; height: 13px; }
+.corner-box.is-active { box-shadow: inset 0 0 0 1.5px var(--line), 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
+.corner-label { font-size: 9px; font-weight: 800; letter-spacing: .1em; text-align: center; color: var(--ink); }
+.corner-box .pawns { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; padding: 3px; }
+.cell .pawns { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 1px; z-index: 3; }
+/* bábu: fekete kör a csapat színével körbe */
+.pawn { width: 11px; height: 11px; border-radius: 50%; background: #18181B; box-shadow: 0 0 0 2.5px var(--c), 0 0 0 3.5px #fff; }
+.corner-box .pawn { width: 12px; height: 12px; }
+.pawns.many { gap: 4px 4px; }
+.pawns.many .pawn { width: 7px; height: 7px; box-shadow: 0 0 0 2px var(--c), 0 0 0 3px #fff; }
+.pawn-dot, .score .pawn-dot, .team-tag .pawn-dot { background: #18181B; box-shadow: 0 0 0 2.5px var(--c), 0 0 0 3.5px #fff; }
 .pawn-turn { animation: bob 1.4s ease-in-out infinite; }
 .pawn-moved { animation: land .7s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes bob { 50% { transform: translateY(-2px); } }
 @keyframes land { 0% { transform: scale(2.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
 /* ── Csapatválasztás / lobby ── */

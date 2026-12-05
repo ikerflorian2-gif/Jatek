@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js';
-import { Net, newer } from './net.js';
+import { WORDS, CATS, PATTERN } from './words.js?v=6';
+import { Net, newer } from './net.js?v=6';
 
 /* ───────────── Alapok ───────────── */
 
@@ -709,7 +709,7 @@ function rulesHtml() {
       <li><b>Idő.</b> Az idő indítása után a csapatod tippel. Ha kitalálják, annyi mezőt léptek, amennyi pont a soron áll (<b>3–6</b>, a nehézségtől függően). Ha lejár az idő, megszólal a hajókürt.</li>
       <li><b>${ICON.star.replace('<svg', '<svg class="inline-star"')} Mindenki játszik.</b> Csillagos mezőn minden csapat tippelhet — aki először kitalálja, az a csapat lép.</li>
       <li><b>Csere.</b> Körönként egyszer cserélhetsz kártyát.</li>
-      <li><b>Győzelem.</b> Aki elsőként beér a CÉL-ba, nyer.</li>
+      <li><b>Győzelem.</b> Aki elsőként beér a FINISH-be, nyer.</li>
     </ol>
     <p class="muted small">Akinek nincs telefonja, azt a házigazda is felveheti — neki a házigazda telefonja mutatja a kártyát.</p>`;
 }
@@ -875,41 +875,42 @@ function netText() {
   return st.online ? 'Online · a telefonok szinkronban vannak' : 'Kapcsolódás…';
 }
 
-/* ───── Tábla: 6-os sorokban kis kockák, kígyózó sorrendben ───── */
-
-const COLS = 6;
+/* ───── Tábla: soronként egy szakasz (Normál: 12 oszlop × 6 sor), balról jobbra ───── */
 
 function viewBoard(g) {
   const fin = finishOf(g);
-  const n = fin - 1;
-  const rows = Math.ceil(n / COLS);
+  const cols = g.settings.sec;
   const activePos = g.phase !== 'over' ? Math.min(g.pos[g.turn], fin) : -1;
   const pawnsAt = (i) => {
     const list = g.pos.map((p, ti) => ({ p: Math.min(p, fin), ti })).filter((x) => x.p === i);
     if (!list.length) return '';
-    return `<span class="pawns">${list.map(({ ti }) => {
+    return `<span class="pawns ${list.length > 1 && i > 0 && i < fin ? 'many' : ''}">${list.map(({ ti }) => {
       const turn = ti === g.turn && g.phase !== 'over';
       const moved = g.last && g.last.ok && g.last.team === ti && g.last.to === i;
       return `<span class="pawn ${turn ? 'pawn-turn' : ''} ${moved ? 'pawn-moved' : ''}" style="--c:${g.settings.teams[ti].color}"></span>`;
     }).join('')}</span>`;
   };
   let cells = '';
-  for (let i = 1; i <= n; i++) {
-    const r = Math.floor((i - 1) / COLS);
-    const k = (i - 1) % COLS;
-    const c = r % 2 === 0 ? k : COLS - 1 - k;
+  for (let i = 1; i < fin; i++) {
+    const r = Math.floor((i - 1) / cols);
+    const c = (i - 1) % cols;
     const cat = fieldCat(g, i);
-    cells += `<div class="cell c-${cat} ${i === activePos ? 'is-active' : ''}" style="grid-row:${r + 1};grid-column:${c + 1}">
-      <span class="cell-num">${i}</span>
+    cells += `<div class="cell c-${cat} ${i === activePos ? 'is-active' : ''}" style="grid-row:${r + 2};grid-column:${c + 1}" title="${i}">
       ${isStar(g, i) ? `<span class="cell-star">${ICON.star}</span>` : ''}
       <span class="cell-ico">${ICON[cat]}</span>
       ${pawnsAt(i)}
     </div>`;
   }
-  return `<div class="board" style="--rows:${rows}">
-    <div class="bar bar-start ${activePos === 0 ? 'is-active' : ''}"><span class="bar-label">START</span>${pawnsAt(0)}</div>
-    <div class="grid" style="grid-template-rows:repeat(${rows}, 1fr)">${cells}</div>
-    <div class="bar bar-finish ${activePos === fin ? 'is-active' : ''}"><span class="bar-label">${ICON.flag}CÉL</span>${pawnsAt(fin)}</div>
+  return `<div class="board" style="grid-template-columns:repeat(${cols}, 1fr)">
+    <div class="corner corner-start" style="grid-row:1;grid-column:1 / span 2">
+      <div class="corner-box ${activePos === 0 ? 'is-active' : ''}">${pawnsAt(0)}</div>
+      <span class="corner-label">START</span>
+    </div>
+    ${cells}
+    <div class="corner corner-finish" style="grid-row:8;grid-column:${cols - 1} / span 2">
+      <div class="corner-box ${activePos === fin ? 'is-active' : ''}">${pawnsAt(fin)}</div>
+      <span class="corner-label">FINISH</span>
+    </div>
   </div>`;
 }
 
