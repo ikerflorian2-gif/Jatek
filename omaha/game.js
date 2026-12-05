@@ -590,7 +590,7 @@
   function showStart() {
     clearTimeout(timer);
     refreshSegs();
-    $('btn-continue').hidden = !lsGet(LS.save, null);
+    $('btn-continue').hidden = !(g && !E.isGameOver(g)) && !lsGet(LS.save, null);
     $('stats-line').textContent = stats.games ? `Megnyert játszmák: ${stats.wins} / ${stats.games}` : '';
     ovStack = [];
     showOv('ov-start');
@@ -617,7 +617,10 @@
       el.innerHTML = E.parseCards(el.dataset.cards).map((c) => cardHTML(c, '', true)).join('');
     });
     tap($('btn-new'), () => newGame());
-    tap($('btn-continue'), () => { if (!loadGame()) newGame(); });
+    tap($('btn-continue'), () => {
+      if (g && !E.isGameOver(g)) { hideAll(); paused = false; step(); return; } // a futó játszma folytatása
+      if (!loadGame()) newGame();
+    });
     tap($('btn-settings'), () => showOv('ov-settings'));
     tap($('btn-rules2'), () => showOv('ov-rules'));
     tap($('btn-menu'), () => {

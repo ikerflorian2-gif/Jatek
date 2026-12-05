@@ -212,7 +212,7 @@
       for (let i = 0; i <= N; i++) {
         const p = 0.2 + (0.8 * i) / N;
         const r = simulate(shIdx, ang, p, wind);
-        const good = r.ev.kind === 'hit' && r.ev.part !== 'legs';
+        const good = r.ev.kind === 'hit' && r.ev.part === 'body';
         if (!fallback || r.minD < fallback.minD) fallback = { ang, p, minD: r.minD };
         if (good && runStart < 0) runStart = i;
         if ((!good || i === N) && runStart >= 0) {
