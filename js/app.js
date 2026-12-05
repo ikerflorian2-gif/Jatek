@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=7';
-import { Net, newer } from './net.js?v=7';
+import { WORDS, CATS, PATTERN } from './words.js?v=8';
+import { Net, newer } from './net.js?v=8';
 
 /* ───────────── Alapok ───────────── */
 
@@ -877,9 +877,41 @@ function netText() {
 
 /* ───── Tábla: 6 kocka magas oszlopok, kígyózva (1. oszlop le, 2. fel, 3. le …) ───── */
 
+const H = 6;
+
+// Az útvonal körvonala és az irányjelző nyilak (SVG, 1 egység = 1 kocka)
+function trackOverlay(cols) {
+  const lines = [];
+  // falak az oszlopok között — csak ott van rés, ahol a kígyó átfordul
+  for (let c = 0; c < cols - 1; c++) {
+    const x = c + 1;
+    lines.push(c % 2 === 0 ? `M${x} 0V${H - 1}` : `M${x} 1V${H}`);
+  }
+  // külső keret, bejárattal a START és kijárattal a FINISH felé
+  const R = 0.28;
+  const exitTop = cols % 2 === 0;
+  lines.push(exitTop ? `M1 0H${cols - 1}` : `M1 0H${cols - R}Q${cols} 0 ${cols} ${R}`);
+  lines.push(exitTop
+    ? `M${cols} 0V${H - R}Q${cols} ${H} ${cols - R} ${H}H${R}Q0 ${H} 0 ${H - R}V0`
+    : `M${cols} ${R}V${H}M${cols - 1} ${H}H${R}Q0 ${H} 0 ${H - R}V0`);
+  // nyilak: oszloponként egy a közepén, és egy-egy minden fordulóban
+  const arrows = [];
+  const arrow = (x, y, rot) => arrows.push(`<g class="trk-arrow" transform="translate(${x} ${y}) rotate(${rot})"><circle r=".2"/><path d="M-.075 -.035L0 .045L.075 -.035"/></g>`);
+  arrow(0.5, 0, 0); // be a START-ból
+  for (let c = 0; c < cols; c++) {
+    const down = c % 2 === 0;
+    arrow(c + 0.5, H / 2, down ? 0 : 180);
+    if (c < cols - 1) arrow(c + 1, down ? H - 0.5 : 0.5, -90);
+  }
+  arrow(cols - 0.5, exitTop ? 0 : H, exitTop ? 180 : 0); // ki a FINISH-be
+  return `<svg class="track-svg" viewBox="-.1 -.1 ${cols + 0.2} ${H + 0.2}" aria-hidden="true">
+    <path class="trk-wall" d="${lines.join('')}"/>
+    ${arrows.join('')}
+  </svg>`;
+}
+
 function viewBoard(g) {
   const fin = finishOf(g);
-  const H = 6;
   const cols = Math.ceil((fin - 1) / H);
   const activePos = g.phase !== 'over' ? Math.min(g.pos[g.turn], fin) : -1;
   const pawnsAt = (i) => {
@@ -897,23 +929,27 @@ function viewBoard(g) {
     const k = (i - 1) % H;
     const r = c % 2 === 0 ? k : H - 1 - k;
     const cat = fieldCat(g, i);
-    cells += `<div class="cell c-${cat} ${i === activePos ? 'is-active' : ''}" style="grid-row:${r + 2};grid-column:${c + 1}" title="${i}">
-      <span class="cell-num">${i}</span>
-      ${isStar(g, i) ? `<span class="cell-star">${ICON.star}</span>` : ''}
-      <span class="cell-ico">${ICON[cat]}</span>
+    cells += `<div class="cell c-${cat} ${i === activePos ? 'is-active' : ''}" style="grid-row:${r + 1};grid-column:${c + 1}" title="${i}">
+      <div class="cell-in">
+        <span class="cell-num">${i}</span>
+        ${isStar(g, i) ? `<span class="cell-star">${ICON.star}</span>` : ''}
+        <span class="cell-ico">${ICON[cat]}</span>
+      </div>
       ${pawnsAt(i)}
     </div>`;
   }
-  return `<div class="board" style="grid-template-columns:repeat(${cols}, 1fr)">
-    <div class="corner corner-start" style="grid-row:1;grid-column:1 / span 2">
-      <div class="corner-box ${activePos === 0 ? 'is-active' : ''}">${pawnsAt(0)}</div>
-      <span class="corner-label">START</span>
+  const corner = (cls, label, pos) => `<div class="corner ${cls}">
+      <div class="corner-box ${activePos === pos ? 'is-active' : ''}">${pawnsAt(pos)}</div>
+      <span class="corner-label">${label}</span>
+    </div>`;
+  const finishTop = cols % 2 === 0;
+  return `<div class="board" style="--cols:${cols}">
+    <div class="corners">${corner('corner-start', 'START', 0)}${finishTop ? corner('corner-finish', 'FINISH', fin) : ''}</div>
+    <div class="track" style="grid-template-columns:repeat(${cols}, 1fr)">
+      ${cells}
+      ${trackOverlay(cols)}
     </div>
-    ${cells}
-    <div class="corner corner-finish" style="grid-row:${cols % 2 === 0 ? 1 : 8};grid-column:${cols - 1} / span 2">
-      <div class="corner-box ${activePos === fin ? 'is-active' : ''}">${pawnsAt(fin)}</div>
-      <span class="corner-label">FINISH</span>
-    </div>
+    ${finishTop ? '' : `<div class="corners corners-bottom">${corner('corner-finish', 'FINISH', fin)}</div>`}
   </div>`;
 }
 
