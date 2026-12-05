@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Amőba</title>
+  <meta name="theme-color" content="#0A0E1F">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; height: 100%; background: #0A0E1F; color: #F4F4F5; overflow: hidden; overscroll-behavior: none; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    #safe { position: fixed; pointer-events: none; visibility: hidden; top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); left: env(safe-area-inset-left, 0px); }
+
+    .hud { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: calc(env(safe-area-inset-left, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
+    .hud[hidden] { display: none; }
+    .hud-left { display: flex; align-items: center; gap: 8px; flex: none; }
+    .pause-btn { pointer-events: auto; width: 40px; height: 40px; border-radius: 14px; border: 0; background: rgba(14,18,40,.72); color: #E4E4E7; display: grid; place-items: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+    .pause-btn svg { width: 18px; height: 18px; }
+    .score { background: rgba(14,18,40,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 7px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); line-height: 1.1; }
+    .score small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #94A3C8; }
+    .score b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .lb { background: rgba(14,18,40,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px 10px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); font-size: 12px; min-width: 0; max-width: 44vw; flex: 0 1 auto; }
+    .lb-title { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #94A3C8; margin-bottom: 3px; }
+    .lb-row { display: flex; gap: 6px; align-items: center; padding: 1px 0; color: #C9D0E6; }
+    .lb-row .n { width: 14px; color: #6B7599; font-variant-numeric: tabular-nums; }
+    .lb-row .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .lb-row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-row .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .lb-row.me { color: #fff; font-weight: 700; }
+    .lb-sep { height: 1px; background: rgba(255,255,255,.08); margin: 3px 0; }
+
+    .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(6,8,20,.55); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); touch-action: auto; }
+    .overlay[hidden] { display: none; }
+    .panel { width: 100%; max-width: 380px; background: rgba(20,24,48,.92); border-radius: 28px; padding: 26px 22px 20px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.5); text-align: center; }
+    .brand { font-size: 40px; font-weight: 900; letter-spacing: -.045em; margin: 0; background: linear-gradient(90deg, #38BDF8, #E879F9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { color: #AAB4D4; margin: 6px 0 20px; font-size: 15px; line-height: 1.4; }
+    .big { font-size: 30px; font-weight: 900; letter-spacing: -.03em; margin: 0; }
+    .stats { display: flex; justify-content: center; gap: 10px; margin: 16px 0 20px; }
+    .stat { flex: 1; background: rgba(255,255,255,.05); border-radius: 16px; padding: 10px 6px; }
+    .stat small { display: block; font-size: 11px; color: #94A3C8; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .stat b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    input { width: 100%; font: inherit; font-size: 17px; padding: 14px 16px; border-radius: 16px; border: 0; outline: none; background: rgba(255,255,255,.07); color: #fff; text-align: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); margin-bottom: 12px; user-select: text; -webkit-user-select: text; }
+    input:focus { box-shadow: inset 0 0 0 2px #38BDF8; }
+    .btn { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; border: 0; font: inherit; font-weight: 700; font-size: 17px; padding: 15px; border-radius: 18px; cursor: pointer; text-decoration: none; }
+    .btn + .btn { margin-top: 10px; }
+    .btn-primary { background: linear-gradient(180deg, #7DD3FC, #38BDF8); color: #082F49; box-shadow: 0 8px 24px rgba(56,189,248,.3); }
+    .btn-secondary { background: rgba(255,255,255,.08); color: #E4E4E7; }
+    .btn-link { background: none; color: #AAB4D4; font-weight: 600; font-size: 15px; padding: 10px; }
+    .help { margin: 16px 0 0; font-size: 13px; color: #94A3C8; line-height: 1.5; }
+    .best { font-size: 13px; color: #94A3C8; margin-top: 10px; }
+    .or { display: flex; align-items: center; gap: 10px; color: #6B7599; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 16px 0 12px; }
+    .or::before, .or::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.1); }
+    .row2 { display: flex; gap: 10px; }
+    .row2 .btn { margin-top: 0 !important; }
+    .code-input { font-size: 30px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; padding: 12px; }
+    .err { color: #FCA5A5; font-size: 14px; min-height: 20px; margin: -2px 0 10px; }
+    .code-chip { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 10px; border: 0; border-radius: 14px; background: rgba(14,18,40,.72); color: #fff; font: inherit; font-weight: 800; letter-spacing: .14em; font-size: 15px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+    .code-chip[hidden] { display: none; }
+    .code-n { font-size: 11px; font-weight: 700; letter-spacing: 0; white-space: nowrap; color: #94A3C8; }
+    .net-dot { width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; }
+    .net-dot.on { background: #22C55E; }
+    .net-dot.off { background: #F59E0B; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+    .big-code { font-size: 44px; font-weight: 900; letter-spacing: .22em; margin: 6px 0 14px; padding-left: .22em; }
+    .qr { width: 170px; height: 170px; margin: 0 auto 10px; background: #fff; padding: 10px; border-radius: 16px; }
+    .qr svg { width: 100%; height: 100%; display: block; }
+    .url { font-size: 12px; color: #94A3C8; word-break: break-all; margin-bottom: 16px; user-select: text; -webkit-user-select: text; }
+    .spinner { width: 42px; height: 42px; margin: 6px auto 16px; border-radius: 50%; border: 4px solid rgba(255,255,255,.12); border-top-color: #38BDF8; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .lb-row.hum .nm { color: #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="safe"></div>
+
+  <div class="hud" id="hud" hidden>
+    <div class="hud-left">
+      <button class="pause-btn" id="pause" aria-label="Szünet"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+      <div class="score"><small>Tömeg</small><b id="score">20</b></div>
+      <button class="code-chip" id="code-chip" hidden aria-label="Játékkód megosztása"><span class="net-dot" id="code-dot"></span><span id="code-txt"></span><small id="code-n" class="code-n"></small></button>
+    </div>
+    <div class="lb" id="lb"></div>
+  </div>
+
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <h1 class="brand">Amőba</h1>
+      <p class="sub">Egyél, hízz meg — és nyeld le<br>a nálad kisebbeket!</p>
+      <input id="name" maxlength="14" placeholder="Az amőbád neve" autocomplete="off" enterkeyhint="done">
+      <button class="btn btn-primary" id="solo">Egyedül játszom</button>
+      <div class="or">Barátokkal</div>
+      <div class="row2">
+        <button class="btn btn-secondary" id="host">Új játék</button>
+        <button class="btn btn-secondary" id="join">Csatlakozás</button>
+      </div>
+      <a class="btn btn-link" href="../">‹ Vissza a játékokhoz</a>
+      <p class="help">Bal lent a körrel irányítasz (minél jobban kihúzod, annál gyorsabb). Jobb lent: <b>osztódás</b> (kettéválsz, és a fél tested előrelő — így elkaphatod a kisebbeket) és <b>kilövés</b> (egy kis darabot kilősz magadból). A tüskés gömbök a nagy amőbákat szétrobbantják. Közös játéknál a házigazda kap egy kódot.</p>
+      <div class="best" id="best"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-dead" hidden>
+    <div class="panel">
+      <p class="big" id="dead-title">Vége!</p>
+      <p class="sub" id="dead-sub"></p>
+      <div class="stats">
+        <div class="stat"><small>Legnagyobb</small><b id="dead-len">0</b></div>
+        <div class="stat"><small>Helyezés</small><b id="dead-rank">–</b></div>
+        <div class="stat"><small>Rekord</small><b id="dead-best">0</b></div>
+      </div>
+      <button class="btn btn-primary" id="again">Újra</button>
+      <button class="btn btn-secondary" id="dead-leave" hidden>Kilépés a közös játékból</button>
+      <a class="btn btn-link" href="../">‹ Vissza a játékokhoz</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-join" hidden>
+    <div class="panel">
+      <p class="big">Csatlakozás</p>
+      <p class="sub">Írd be a házigazdától kapott kódot.</p>
+      <input id="join-name" maxlength="14" placeholder="Az amőbád neve" autocomplete="off">
+      <input id="join-code" class="code-input" maxlength="5" placeholder="KÓD" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+      <div class="err" id="join-err"></div>
+      <button class="btn btn-primary" id="join-go">Belépés</button>
+      <button class="btn btn-link" id="join-back">‹ Vissza</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-wait" hidden>
+    <div class="panel">
+      <div class="spinner"></div>
+      <p class="sub" id="wait-txt">Kapcsolódás…</p>
+      <button class="btn btn-link" id="wait-cancel">Mégse</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-share" hidden>
+    <div class="panel">
+      <p class="sub" style="margin:0">Játékkód — ezzel csatlakozhatnak a többiek</p>
+      <div class="big-code" id="share-code"></div>
+      <div class="qr" id="share-qr"></div>
+      <div class="url" id="share-url"></div>
+      <button class="btn btn-secondary" id="share-native">Link megosztása</button>
+      <button class="btn btn-primary" id="share-close">Játék!</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-pause" hidden>
+    <div class="panel">
+      <p class="big" id="pause-title">Szünet</p>
+      <p class="sub" id="pause-sub">A többiek is megálltak.</p>
+      <button class="btn btn-primary" id="resume">Folytatás</button>
+      <button class="btn btn-secondary" id="share-btn" hidden>Kód megosztása</button>
+      <button class="btn btn-secondary" id="restart">Újrakezdés</button>
+      <a class="btn btn-link" href="../">‹ Vissza a játékokhoz</a>
+    </div>
+  </div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Anaconda — valós idejű kapcsolat ingyenes, nyilvános MQTT relékkel (WebSocket-en).
+// Anaconda és Amőba — valós idejű kapcsolat ingyenes, nyilvános MQTT relékkel (WebSocket-en).
 // Egyszerre több relére kapcsolódunk; az üzenetek ismétlődését a játék szűri ki
 // (sorszám és azonosító alapján), így amelyik relé gyorsabb, az nyer.
 (function () {
@@ -15,8 +15,8 @@
   }
 
   class AnaNet {
-    constructor(code, { onMsg, onStatus, onConnect }) {
-      this.base = `${NS}/${code}`;
+    constructor(code, { onMsg, onStatus, onConnect, ns }) {
+      this.base = `${ns || NS}/${code}`;
       this.onMsg = onMsg;
       this.onStatus = onStatus || (() => {});
       this.onConnect = onConnect || (() => {});

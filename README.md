@@ -1,4 +1,4 @@
-# Játékok — Active! és Anaconda
+# Játékok — Active!, Anaconda és Amőba
 
 **Oldal:** https://ikerflorian2-gif.github.io/Jatek/ — a nyitóoldalon választod ki, melyik játékkal játszol.
 
@@ -11,6 +11,11 @@
   (ha kilép, valaki más automatikusan átveszi), az étel helye közös magból számolódik.
   Irányítás: bal alsó kör (húzd arra, amerre a fej menjen), jobb lent ⚡ gyorsítás.
   Számítógépen egérrel / nyilakkal és szóközzel is megy.
+- **Amőba** (`amoeba/`) — sejtfaló játék egy kerek Petri-csészében: egyél pöttyöket, hízz meg, és nyeld le a nálad
+  legalább 25%-kal kisebbeket. Osztódás (kettéválsz, a fele előrelő), kilövés (egy darabot lősz ki magadból), a tüskés
+  gömbök a nagy amőbákat szétrobbantják, a darabok egy idő után újra összeolvadnak. Egyedül vagy kóddal barátokkal,
+  ugyanazzal a hálózati megoldással, mint az Anaconda (ki kit evett meg: mindig az áldozat telefonja dönti el).
+  Számítógépen: egér az irány, szóköz osztódás, W kilövés.
 
 # Active!
 

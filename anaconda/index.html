@@ -21,13 +21,13 @@
 
     .hud { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: calc(env(safe-area-inset-left, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
     .hud[hidden] { display: none; }
-    .hud-left { display: flex; align-items: center; gap: 8px; }
+    .hud-left { display: flex; align-items: center; gap: 8px; flex: none; }
     .pause-btn { pointer-events: auto; width: 40px; height: 40px; border-radius: 14px; border: 0; background: rgba(10,25,19,.7); color: #E4E4E7; display: grid; place-items: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
     .pause-btn svg { width: 18px; height: 18px; }
     .score { background: rgba(10,25,19,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 7px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); line-height: 1.1; }
     .score small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8FA89C; }
     .score b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .lb { background: rgba(10,25,19,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px 10px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); font-size: 12px; min-width: 132px; max-width: 46vw; }
+    .lb { background: rgba(10,25,19,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px 10px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); font-size: 12px; min-width: 0; max-width: 44vw; flex: 0 1 auto; }
     .lb-title { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8FA89C; margin-bottom: 3px; }
     .lb-row { display: flex; gap: 6px; align-items: center; padding: 1px 0; color: #C7D2CC; }
     .lb-row .n { width: 14px; color: #6B8278; font-variant-numeric: tabular-nums; }
@@ -62,9 +62,9 @@
     .row2 .btn { margin-top: 0 !important; }
     .code-input { font-size: 30px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; padding: 12px; }
     .err { color: #FCA5A5; font-size: 14px; min-height: 20px; margin: -2px 0 10px; }
-    .code-chip { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px; border: 0; border-radius: 14px; background: rgba(10,25,19,.7); color: #fff; font: inherit; font-weight: 800; letter-spacing: .14em; font-size: 15px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+    .code-chip { pointer-events: auto; display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 10px; border: 0; border-radius: 14px; background: rgba(10,25,19,.7); color: #fff; font: inherit; font-weight: 800; letter-spacing: .14em; font-size: 15px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
     .code-chip[hidden] { display: none; }
-    .code-n { font-size: 11px; font-weight: 700; letter-spacing: 0; color: #8FA89C; }
+    .code-n { font-size: 11px; font-weight: 700; letter-spacing: 0; white-space: nowrap; color: #8FA89C; }
     .net-dot { width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; }
     .net-dot.on { background: #22C55E; }
     .net-dot.off { background: #F59E0B; animation: blink 1s infinite; }
@@ -167,8 +167,8 @@
 
   <script src="../vendor/mqtt.min.js"></script>
   <script src="../vendor/qrcode.js"></script>
-  <script src="net.js?v=2"></script>
-  <script src="game.js?v=3"></script>
+  <script src="net.js?v=3"></script>
+  <script src="game.js?v=4"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

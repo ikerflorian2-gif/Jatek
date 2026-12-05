@@ -1,7 +1,7 @@
 {
-  "name": "Játékok — Active! · Anaconda",
+  "name": "Játékok — Active! · Anaconda · Amőba",
   "short_name": "Játékok",
-  "description": "Active! társasjáték és Anaconda kígyós játék a telefonodon.",
+  "description": "Active! társasjáték, Anaconda és Amőba a telefonodon.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
