@@ -13,10 +13,11 @@ a rajzolás, a magyarázás és a mutogatás pedig ott, az asztalnál történik
   Akinek nincs telefonja, azt a házigazda „Új játékos”-ként felveheti — neki a házigazda telefonja mutatja a kártyát.
 - **Ki jön?** — a csapatok felváltva jönnek, a csapaton belül minden körben a következő játékos (belépési sorrendben, körbe).
   A játék kiírja, kinek kell teljesíteni, és csak az ő telefonján jelenik meg a kártyahúzás.
-- **Pálya** — kis kockák, soronként egy szakasz: 12 oszlop × 6 sor (Rövid pályán 6 × 6), minden sor balról jobbra:
-  1. sor kék Rajz (ceruza), 2. piros Mutogatás (kéz), 3. zöld Beszéd (száj), 4. Rajz, 5. Mutogatás, 6. Beszéd.
-  Bal felül a START (két összevont kocka a bábukkal), jobb alul a FINISH. A bábuk fekete körök a csapat színével körbe.
-  A bábu sora dönti el, a kártya melyik sorát kell teljesíteni. ★ kockán mindenki játszik. Aki elsőként beér a FINISH-be, nyer.
+- **Pálya** — 12 oszlop × 6 sor kis kocka (Rövid pályán 6 × 6), kígyózva: a bal felső sarokból 6 kocka lefelé,
+  a következő oszlopban fel, majd megint le, és így tovább jobbra. 2-2 oszlop (12 kocka) egy szakasz:
+  kék Rajz (ceruza), piros Mutogatás (kéz), zöld Beszéd (száj), Rajz, Mutogatás, Beszéd.
+  Bal felül a START, a kígyó végén (jobb felül) a FINISH, két összevont kockában. A bábuk fekete körök a csapat színével körbe.
+  A bábu szakasza dönti el, a kártya melyik sorát kell teljesíteni. ★ kockán mindenki játszik. Aki elsőként beér a FINISH-be, nyer.
 - **Kártyák** — 6 sor, ugyanebben a sorrendben: Rajz · Mutogatás · Beszéd · Rajz · Mutogatás · Beszéd. Minden szó 3–6 pontot ér a nehézsége szerint.
 - **Idő** — ha lejár, hajókürt szól (a soron lévő játékos és a házigazda telefonján).
 

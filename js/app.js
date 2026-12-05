@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=6';
-import { Net, newer } from './net.js?v=6';
+import { WORDS, CATS, PATTERN } from './words.js?v=7';
+import { Net, newer } from './net.js?v=7';
 
 /* ───────────── Alapok ───────────── */
 
@@ -702,7 +702,7 @@ function rulesHtml() {
   return `
     <ol class="rules">
       <li><b>Csapatok.</b> Mindenki a saját telefonjával lép be a kóddal, és csapatot választ. A csapatok létszáma között legfeljebb 1 fő lehet a különbség — üres vagy kisebb csapat mellett nagyobbikba nem lehet belépni.</li>
-      <li><b>Pálya.</b> Kis kockák 6-os sorokban, kígyózva. 6 egyforma szakaszból áll (Normál pályán 12-12 kocka): <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span> <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span></li>
+      <li><b>Pálya.</b> Kis kockák, kígyózva: a bal felső sarokból 6 kocka lefelé, aztán a következő oszlopban fel, majd megint le… 6 egyforma szakaszból áll (Normál pályán 12-12 kocka, azaz 2-2 oszlop): <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span> <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span></li>
       <li><b>Ki jön?</b> A csapatok felváltva jönnek, a csapaton belül pedig minden körben más játékos a soron — sorban, körbe. A játék kiírja, kinek kell teljesíteni.</li>
       <li><b>Kártya.</b> A soron lévő játékos húz a saját telefonján — csak ő látja. A kártyán 6 sor van, ugyanabban a sorrendben, mint a pálya szakaszai. Azt a sort kell teljesíteni, amelyik szakaszon a csapat bábuja áll.</li>
       <li><b>Hogyan?</b><br><span class="chip c-draw">Rajz</span> papírra rajzolod — betű, szám, jel nélkül.<br><span class="chip c-talk">Beszéd</span> körülírod — a szót és a szótövét nem mondhatod ki.<br><span class="chip c-mime">Mutogatás</span> hang nélkül, csak mozdulatokkal.</li>
@@ -875,11 +875,12 @@ function netText() {
   return st.online ? 'Online · a telefonok szinkronban vannak' : 'Kapcsolódás…';
 }
 
-/* ───── Tábla: soronként egy szakasz (Normál: 12 oszlop × 6 sor), balról jobbra ───── */
+/* ───── Tábla: 6 kocka magas oszlopok, kígyózva (1. oszlop le, 2. fel, 3. le …) ───── */
 
 function viewBoard(g) {
   const fin = finishOf(g);
-  const cols = g.settings.sec;
+  const H = 6;
+  const cols = Math.ceil((fin - 1) / H);
   const activePos = g.phase !== 'over' ? Math.min(g.pos[g.turn], fin) : -1;
   const pawnsAt = (i) => {
     const list = g.pos.map((p, ti) => ({ p: Math.min(p, fin), ti })).filter((x) => x.p === i);
@@ -892,10 +893,12 @@ function viewBoard(g) {
   };
   let cells = '';
   for (let i = 1; i < fin; i++) {
-    const r = Math.floor((i - 1) / cols);
-    const c = (i - 1) % cols;
+    const c = Math.floor((i - 1) / H);
+    const k = (i - 1) % H;
+    const r = c % 2 === 0 ? k : H - 1 - k;
     const cat = fieldCat(g, i);
     cells += `<div class="cell c-${cat} ${i === activePos ? 'is-active' : ''}" style="grid-row:${r + 2};grid-column:${c + 1}" title="${i}">
+      <span class="cell-num">${i}</span>
       ${isStar(g, i) ? `<span class="cell-star">${ICON.star}</span>` : ''}
       <span class="cell-ico">${ICON[cat]}</span>
       ${pawnsAt(i)}
@@ -907,7 +910,7 @@ function viewBoard(g) {
       <span class="corner-label">START</span>
     </div>
     ${cells}
-    <div class="corner corner-finish" style="grid-row:8;grid-column:${cols - 1} / span 2">
+    <div class="corner corner-finish" style="grid-row:${cols % 2 === 0 ? 1 : 8};grid-column:${cols - 1} / span 2">
       <div class="corner-box ${activePos === fin ? 'is-active' : ''}">${pawnsAt(fin)}</div>
       <span class="corner-label">FINISH</span>
     </div>
