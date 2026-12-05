@@ -8,8 +8,8 @@ export const CATS = {
   mime: { label: 'Mutogatás', short: 'Mutogatás' },
 };
 
-// A tábla és a kártyák sorrendje: 1. rajz, 2. beszéd, 3. mutogatás, 4. beszéd, 5. mutogatás, 6. rajz
-export const PATTERN = ['draw', 'talk', 'mime', 'talk', 'mime', 'draw'];
+// A tábla és a kártyák sorrendje: 1. rajz, 2. mutogatás, 3. beszéd, 4. rajz, 5. mutogatás, 6. beszéd
+export const PATTERN = ['draw', 'mime', 'talk', 'draw', 'mime', 'talk'];
 
 const list = (s) => s.split(',').map((w) => w.trim()).filter(Boolean);
 

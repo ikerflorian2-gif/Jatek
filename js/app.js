@@ -17,7 +17,6 @@ const TEAM_PRESETS = [
 // szakaszhossz: ennyi mező jut egy-egy részre (6 rész: rajz, beszéd, mutogatás, beszéd, mutogatás, rajz)
 const SECTIONS = [
   { sec: 6, label: 'Rövid' },
-  { sec: 9, label: 'Közepes' },
   { sec: 12, label: 'Normál' },
 ];
 const TIMERS = [45, 60, 90, 120];
@@ -34,7 +33,7 @@ const DEVICE = (() => {
 
 const ICON = {
   draw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>',
-  talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg>',
+  talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.6-3.4 5.4-5 7.4-5 1.1 0 1.9.5 2.6 1.2.7-.7 1.5-1.2 2.6-1.2 2 0 4.8 1.6 7.4 5-2.6 3.6-6 5.5-10 5.5S4.6 15.6 2 12Z"/><path d="M5 12c2.2.9 4.6 1.3 7 1.3s4.8-.4 7-1.3"/></svg>',
   mime: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg>',
   star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
   flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4m0 0s1.5-1 4-1 4.5 2 7 2 4-1 4-1v11s-1.5 1-4 1-4.5-2-7-2-4 1-4 1"/></svg>',
@@ -605,7 +604,7 @@ function afterRender() {
     if (S.scrolledFor !== key) {
       S.scrolledFor = key;
       const wrap = document.querySelector('.board-wrap');
-      const target = document.querySelector('.active-ring') || document.querySelector('.start-field');
+      const target = document.querySelector('.board .is-active');
       if (wrap && target) {
         const wr = wrap.getBoundingClientRect();
         const tr = target.getBoundingClientRect();
@@ -625,8 +624,8 @@ function viewHome() {
     <div class="home-hero">
       <div class="logo-mark">
         <span class="lm lm-draw">${ICON.draw}</span>
-        <span class="lm lm-talk">${ICON.talk}</span>
         <span class="lm lm-mime">${ICON.mime}</span>
+        <span class="lm lm-talk">${ICON.talk}</span>
       </div>
       <h1 class="logo">Think it<span class="dot">·</span>Play it</h1>
       <p class="tagline">Rajzold le. Mondd el. Mutasd meg.</p>
@@ -703,14 +702,14 @@ function rulesHtml() {
   return `
     <ol class="rules">
       <li><b>Csapatok.</b> Mindenki a saját telefonjával lép be a kóddal, és csapatot választ. A csapatok létszáma között legfeljebb 1 fő lehet a különbség — üres vagy kisebb csapat mellett nagyobbikba nem lehet belépni.</li>
-      <li><b>Pálya.</b> A kígyó 6 szakaszból áll, mindegyik ugyanolyan hosszú: <span class="chip c-draw">Rajz</span> <span class="chip c-talk">Beszéd</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-draw">Rajz</span></li>
+      <li><b>Pálya.</b> Kis kockák 6-os sorokban, kígyózva. 6 egyforma szakaszból áll (Normál pályán 12-12 kocka): <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span> <span class="chip c-draw">Rajz</span> <span class="chip c-mime">Mutogatás</span> <span class="chip c-talk">Beszéd</span></li>
       <li><b>Ki jön?</b> A csapatok felváltva jönnek, a csapaton belül pedig minden körben más játékos a soron — sorban, körbe. A játék kiírja, kinek kell teljesíteni.</li>
       <li><b>Kártya.</b> A soron lévő játékos húz a saját telefonján — csak ő látja. A kártyán 6 sor van, ugyanabban a sorrendben, mint a pálya szakaszai. Azt a sort kell teljesíteni, amelyik szakaszon a csapat bábuja áll.</li>
       <li><b>Hogyan?</b><br><span class="chip c-draw">Rajz</span> papírra rajzolod — betű, szám, jel nélkül.<br><span class="chip c-talk">Beszéd</span> körülírod — a szót és a szótövét nem mondhatod ki.<br><span class="chip c-mime">Mutogatás</span> hang nélkül, csak mozdulatokkal.</li>
       <li><b>Idő.</b> Az idő indítása után a csapatod tippel. Ha kitalálják, annyi mezőt léptek, amennyi pont a soron áll (<b>3–6</b>, a nehézségtől függően). Ha lejár az idő, megszólal a hajókürt.</li>
       <li><b>${ICON.star.replace('<svg', '<svg class="inline-star"')} Mindenki játszik.</b> Csillagos mezőn minden csapat tippelhet — aki először kitalálja, az a csapat lép.</li>
       <li><b>Csere.</b> Körönként egyszer cserélhetsz kártyát.</li>
-      <li><b>Győzelem.</b> Aki elsőként beér a kígyó fejéhez (CÉL), nyer.</li>
+      <li><b>Győzelem.</b> Aki elsőként beér a CÉL-ba, nyer.</li>
     </ol>
     <p class="muted small">Akinek nincs telefonja, azt a házigazda is felveheti — neki a házigazda telefonja mutatja a kártyát.</p>`;
 }
@@ -876,115 +875,42 @@ function netText() {
   return st.online ? 'Online · a telefonok szinkronban vannak' : 'Kapcsolódás…';
 }
 
-/* ───── Kígyós tábla ───── */
+/* ───── Tábla: 6-os sorokban kis kockák, kígyózó sorrendben ───── */
 
-const BW = 360;          // a tábla szélessége (SVG egység)
-const MARGIN = 22;       // oldalsó margó
-const TURN_R = 38;       // kanyar sugara (sortávolság = 2 × sugár)
-const STEP = 36;         // mezők távolsága a kígyó mentén
-const FIELD_R = 14.5;
-const TOP = 36;
-
-function snakeGeom(n) {
-  const x0 = MARGIN + TURN_R;
-  const x1 = BW - MARGIN - TURN_R;
-  const rowLen = x1 - x0;
-  const turnLen = Math.PI * TURN_R;
-  const lap = rowLen + turnLen;
-  const at = (t) => {
-    const k = Math.floor(t / lap);
-    let u = t - k * lap;
-    const y = TOP + k * 2 * TURN_R;
-    const ltr = k % 2 === 0;
-    if (u <= rowLen) return { x: ltr ? x0 + u : x1 - u, y };
-    const th = (u - rowLen) / TURN_R;
-    return ltr
-      ? { x: x1 + TURN_R * Math.sin(th), y: y + TURN_R - TURN_R * Math.cos(th) }
-      : { x: x0 - TURN_R * Math.sin(th), y: y + TURN_R - TURN_R * Math.cos(th) };
-  };
-  const total = n * STEP;
-  const height = at(total).y + TOP + 10;
-  return { at, total, height };
-}
+const COLS = 6;
 
 function viewBoard(g) {
   const fin = finishOf(g);
-  const sec = g.settings.sec;
-  const { at, total, height } = snakeGeom(fin);
-  const poly = (t0, t1) => {
-    const pts = [];
-    for (let t = t0; t < t1; t += 4) { const p = at(t); pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`); }
-    const p = at(t1); pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
-    return pts.join(' ');
-  };
-  // test: alap + színes szakaszok
-  let body = `<polyline class="snake-outline" points="${poly(0, total)}"/>`;
-  body += `<polyline class="snake-seg" style="stroke:var(--draw-t)" points="${poly(0, STEP * 0.5)}"/>`;
-  for (let s = 0; s < 6; s++) {
-    const a = (s * sec + 0.5) * STEP;
-    const b = Math.min(total, ((s + 1) * sec + 0.5) * STEP);
-    body += `<polyline class="snake-seg c-${PATTERN[s]}" points="${poly(a, b)}"/>`;
-  }
-  // mezők
-  let fields = '';
-  for (let i = 1; i < fin; i++) {
-    const p = at(i * STEP);
-    const cat = fieldCat(g, i);
-    const star = isStar(g, i);
-    const first = (i - 1) % sec === 0;
-    fields += `<g class="field c-${cat}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">
-      <circle r="${FIELD_R}" class="field-dot ${first ? 'first' : ''}"/>
-      ${star
-        ? `<g transform="translate(-8 -8) scale(.667)" class="field-star">${ICON.star.replace(/<\/?svg[^>]*>/g, '')}</g>`
-        : `<g transform="translate(-6.5 -6.5) scale(.54)" class="field-ico">${ICON[cat].replace(/<\/?svg[^>]*>/g, '')}</g>`}
-    </g>`;
-  }
-  // szakaszcímkék
-  let labels = '';
-  for (let s = 0; s < 6; s++) {
-    const i = s * sec + 1;
-    const p = at(i * STEP);
-    const anchor = p.x > BW - 50 ? 'end' : p.x < 50 ? 'start' : 'middle';
-    const lx = anchor === 'end' ? Math.min(BW - 4, p.x + FIELD_R) : anchor === 'start' ? Math.max(4, p.x - FIELD_R) : p.x;
-    labels += `<text class="sec-label c-${PATTERN[s]}" text-anchor="${anchor}" x="${lx.toFixed(1)}" y="${(p.y - FIELD_R - 6).toFixed(1)}">${s * sec + 1}–${(s + 1) * sec}</text>`;
-  }
-  // start (farok) és cél (fej)
-  const ps = at(0);
-  const start = `<g class="start-field" transform="translate(${ps.x} ${ps.y})"><circle r="17"/><circle r="6" fill="#fff"/><text y="31">START</text></g>`;
-  const ph = at(total);
-  const pb = at(total - 6);
-  const ang = (Math.atan2(ph.y - pb.y, ph.x - pb.x) * 180) / Math.PI;
-  const head = `<g class="snake-head" transform="translate(${ph.x.toFixed(1)} ${ph.y.toFixed(1)}) rotate(${ang.toFixed(1)})">
-      <path class="tongue" d="M20 0 h9 l4 -4 M29 0 l4 4"/>
-      <ellipse rx="23" ry="19"/>
-      <circle cx="8" cy="-8" r="5" class="eye"/><circle cx="8" cy="8" r="5" class="eye"/>
-      <circle cx="9.5" cy="-8" r="2.4" class="pupil"/><circle cx="9.5" cy="8" r="2.4" class="pupil"/>
-    </g>
-    <text class="finish-label" x="${ph.x.toFixed(1)}" y="${(ph.y + 34).toFixed(1)}">CÉL</text>`;
-  // bábuk
-  let pawns = '';
-  let ring = '';
-  const groups = {};
-  g.pos.forEach((p, ti) => { (groups[p] = groups[p] || []).push(ti); });
-  for (const [posStr, list] of Object.entries(groups)) {
-    const pos = +posStr;
-    const c = at(Math.min(pos, fin) * STEP);
-    list.forEach((ti, j) => {
-      const k = list.length;
-      const rr = k === 1 ? 0 : k <= 3 ? 7 : 9;
-      const a = (j / k) * Math.PI * 2 - Math.PI / 2;
-      const x = c.x + rr * Math.cos(a);
-      const y = c.y + rr * Math.sin(a);
+  const n = fin - 1;
+  const rows = Math.ceil(n / COLS);
+  const activePos = g.phase !== 'over' ? Math.min(g.pos[g.turn], fin) : -1;
+  const pawnsAt = (i) => {
+    const list = g.pos.map((p, ti) => ({ p: Math.min(p, fin), ti })).filter((x) => x.p === i);
+    if (!list.length) return '';
+    return `<span class="pawns">${list.map(({ ti }) => {
       const turn = ti === g.turn && g.phase !== 'over';
-      const moved = g.last && g.last.ok && g.last.team === ti && g.last.to === pos;
-      pawns += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${k > 3 ? 5.5 : 7}" class="pawn ${turn ? 'pawn-turn' : ''} ${moved ? 'pawn-moved' : ''}" style="--c:${g.settings.teams[ti].color}"/></g>`;
-    });
+      const moved = g.last && g.last.ok && g.last.team === ti && g.last.to === i;
+      return `<span class="pawn ${turn ? 'pawn-turn' : ''} ${moved ? 'pawn-moved' : ''}" style="--c:${g.settings.teams[ti].color}"></span>`;
+    }).join('')}</span>`;
+  };
+  let cells = '';
+  for (let i = 1; i <= n; i++) {
+    const r = Math.floor((i - 1) / COLS);
+    const k = (i - 1) % COLS;
+    const c = r % 2 === 0 ? k : COLS - 1 - k;
+    const cat = fieldCat(g, i);
+    cells += `<div class="cell c-${cat} ${i === activePos ? 'is-active' : ''}" style="grid-row:${r + 1};grid-column:${c + 1}">
+      <span class="cell-num">${i}</span>
+      ${isStar(g, i) ? `<span class="cell-star">${ICON.star}</span>` : ''}
+      <span class="cell-ico">${ICON[cat]}</span>
+      ${pawnsAt(i)}
+    </div>`;
   }
-  if (g.phase !== 'over') {
-    const c = at(Math.min(g.pos[g.turn], fin) * STEP);
-    ring = `<circle class="active-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${g.pos[g.turn] === 0 ? 22 : 19}" style="--c:${g.settings.teams[g.turn].color}"/>`;
-  }
-  return `<svg class="board" viewBox="0 0 ${BW} ${height.toFixed(0)}">${body}${fields}${labels}${start}${head}${ring}${pawns}</svg>`;
+  return `<div class="board" style="--rows:${rows}">
+    <div class="bar bar-start ${activePos === 0 ? 'is-active' : ''}"><span class="bar-label">START</span>${pawnsAt(0)}</div>
+    <div class="grid" style="grid-template-rows:repeat(${rows}, 1fr)">${cells}</div>
+    <div class="bar bar-finish ${activePos === fin ? 'is-active' : ''}"><span class="bar-label">${ICON.flag}CÉL</span>${pawnsAt(fin)}</div>
+  </div>`;
 }
 
 /* ───── Panel ───── */
@@ -1145,7 +1071,7 @@ function viewWinner(g) {
   const order = g.settings.teams.map((t, i) => ({ t, i, p: g.pos[i] })).sort((a, b) => b.p - a.p);
   return `<div class="sheet-backdrop">
     <div class="sheet winner" style="--c:${w.color}">
-      <div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i};--x:${rand(100)};--d:${(rand(20) / 10 + 2).toFixed(1)}s;--h:${['#4F6BFF', '#F5A524', '#FF5470', w.color][i % 4]}"></i>`).join('')}</div>
+      <div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i};--x:${rand(100)};--d:${(rand(20) / 10 + 2).toFixed(1)}s;--h:${['#2F6BFF', '#E5484D', '#1FA855', w.color][i % 4]}"></i>`).join('')}</div>
       <div class="trophy">${ICON.star}</div>
       <div class="eyebrow center">Győztes</div>
       <h2 class="winner-name">${esc(w.name)}</h2>
