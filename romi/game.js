@@ -69,8 +69,8 @@
   const live = () => st && (st.phase === 'draw' || st.phase === 'play');
   function oppChip(p) {
     const turn = live() && st.turn === p;
-    return `<div class="pl${turn ? ' turn think' : ''}"><span class="av" style="background:${AV_COLORS[p]}">${esc(nm(p)[0])}</span>${esc(nm(p))}` +
-      `${st.opened[p] ? '<span class="ok">✓</span>' : ''}<span class="cnt"><i></i>${st.hands[p].length}</span><span class="scr">${st.scores[p]}p</span></div>`;
+    return `<div class="pl${turn ? ' turn think' : ''}${st.opened[p] ? ' opened' : ''}" title="${st.opened[p] ? 'Már lerakott' : 'Még nem rakott le'}"><span class="av" style="background:${AV_COLORS[p]}">${esc(nm(p)[0])}</span><span class="nm">${esc(nm(p))}</span>` +
+      `<span class="cnt"><i></i>${st.hands[p].length}</span><span class="scr">${st.scores[p]}p</span></div>`;
   }
   function selCards() { return [...sel].map((id) => st.hands[0].find((c) => c.id === id)).filter(Boolean); }
   function renderTable() {
@@ -121,10 +121,17 @@
     if (sc.length >= 3) {
       const m = E.buildMeld(sc);
       if (m) return `<div class="selinfo good">✓ Érvényes ${m.type === 'set' ? 'csoport' : 'sor'} · ${m.pts} pont</div>`;
-      return `<div class="selinfo bad">✕ ${esc(E.meldError(sc))}</div>`;
+      return `<div class="selinfo bad">✕ ${esc(shortErr(sc))}</div>`;
     }
     if (sc.length === 1 && st.opened[0]) return '<div class="selinfo">Dobás, vagy koppints egy kombinációra.</div>';
     return `<div class="selinfo">${sc.length} lap kijelölve${st.opened[0] ? ' — koppints egy kombinációra, vagy jelölj ki még' : ' — kombinációhoz legalább 3 kell'}.</div>`;
+  }
+  function shortErr(cards) {
+    const nat = cards.filter((c) => c.r !== 0);
+    if (cards.length - nat.length > nat.length) return 'Túl sok joker.';
+    if (nat.every((c) => c.r === nat[0].r)) return cards.length > 4 ? 'Csoport legfeljebb 4 lapból áll.' : 'Csoportban mind más színű legyen.';
+    if (nat.every((c) => c.s === nat[0].s)) return 'Nem egymást követő lapok.';
+    return 'Nem sor és nem csoport.';
   }
   function renderMsg() {
     let h = '';
@@ -160,7 +167,7 @@
     const n = hand.length;
     let step = cw * 0.66;
     if (n > 1) step = Math.min(step, (W - cw) / (n - 1));
-    step = Math.max(step, 21);
+    step = Math.max(step, Math.max(18, cw * 0.34));
     document.documentElement.style.setProperty('--step', step + 'px');
     const el = $('hand');
     el.innerHTML = hand.map((c) => C.html(c, (sel.has(c.id) ? 'sel' : '') + (newIds.has(c.id) ? ' new' : ''))).join('');
@@ -250,7 +257,7 @@
     const m = st.melds.find((x) => x.id === mid);
     if (!m) return;
     if (st.turn !== 0 || st.phase !== 'play' || !sel.size || auto.on) {
-      return toast(`${m.owner === 0 ? 'A te' : nm(m.owner)} ${m.type === 'set' ? 'csoportod' : 'sorod'}`.replace('Bence csoportod', 'Bence csoportja') && `${m.owner === 0 ? 'Saját' : nm(m.owner) + ':'} ${meldText(m)} (${E.meldPoints(m)} pont)`, true);
+      return toast(`${m.owner === 0 ? 'Saját' : nm(m.owner) + ':'} ${meldText(m)} (${E.meldPoints(m)} pont)`, true);
     }
     const sc = selCards();
     let r = E.addToMeld(st, 0, mid, [...sel]);

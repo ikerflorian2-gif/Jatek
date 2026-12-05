@@ -1360,12 +1360,13 @@ function applySettings() {
 }
 function renderBest() {
   const w = records.wins;
-  $('best').innerHTML = records.matches ? `Győzelmek: Könnyű <b>${w[0]}</b> · Közepes <b>${w[1]}</b> · Nehéz <b>${w[2]}</b><br>Legtöbb kiütés egy meccsen: <b>${records.bestKills}</b>` : 'Tipp: telefonon fordítsd fekvő helyzetbe a képernyőt.';
+  $('best').innerHTML = records.matches ? `Győzelmek: Könnyű <b>${w[0]}</b> · Közepes <b>${w[1]}</b> · Nehéz <b>${w[2]}</b><br>Legtöbb kiütés egy meccsen: <b>${records.bestKills}</b>` : (IS_TOUCH ? 'Bal oldalt mozogsz, jobb oldalt célzol – sok sikert!' : 'Kattints a játéktérre: W A S D + egér, bal klikk a lövés.');
 }
-let rotateDismissed = false;
+let rotateDismissed = false, rotateTO = 0;
 function updateRotateHint() {
   const portrait = window.innerHeight > window.innerWidth;
-  $('rotate-hint').hidden = !(IS_TOUCH && portrait && !rotateDismissed && (mode === 'play' || mode === 'menu' || mode === 'paused'));
+  $('rotate-hint').hidden = !(IS_TOUCH && portrait && !rotateDismissed && mode === 'play');
+  if (IS_TOUCH && portrait && mode === 'play' && !rotateDismissed && !rotateTO) rotateTO = setTimeout(() => { rotateDismissed = true; rotateTO = 0; updateRotateHint(); }, 9000);
 }
 
 // ================= Méretezés =================

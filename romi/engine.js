@@ -598,7 +598,7 @@
 
   const api = {
     OPEN_MIN, JOKER_PEN, isJ, penalty, posVal, setVal, sortBySuit, sortByRank, newGame, startRound, drawStock, takeDiscard, layMeld,
-    addToMeld, swapJoker, discard, undo, aiStep, buildMeld, extendMeld, swapIndex, meldPoints, bestPartition, canAddAnywhere,
+    addToMeld, swapJoker, discard, undo, aiStep, buildMeld, meldError, extendMeld, swapIndex, meldPoints, bestPartition, canAddAnywhere,
     checkInvariants, countCards, simulate, mulberry, label, pileTop,
   };
   root.RomiEngine = api;

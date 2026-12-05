@@ -127,6 +127,8 @@ button { font: inherit; color: inherit; }
 .big { font-size: 28px; font-weight: 900; letter-spacing: -.03em; margin: 0 0 6px; }
 .best { font-size: 13px; color: var(--tx2); line-height: 1.5; }
 .best b { color: var(--tx); }
+.menu-rot { display: none; margin: 8px 0 4px; font-size: 13px; font-weight: 700; color: var(--acc2); }
+@media (orientation: portrait) and (pointer: coarse) { .menu-rot { display: block; } }
 .btn { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; border: 0; font: inherit; font-weight: 700; font-size: 16px; padding: 14px 12px; border-radius: 17px; cursor: pointer; text-decoration: none; touch-action: manipulation; line-height: 1.2; }
 .btn + .btn, .btn + .field, .field + .row2, .row2 + .btn, .btn + .row2 { margin-top: 10px; }
 .btn-primary { background: linear-gradient(180deg, #FF8150, var(--acc)); color: #2A0C00; box-shadow: 0 8px 24px rgba(255,107,61,.3); font-size: 18px; }
@@ -205,4 +207,12 @@ tr.me td { color: var(--acc2); font-weight: 800; }
   #status { bottom: auto; top: calc(var(--st) + 60px); }
   .hp-bar { width: 80px; }
   #feed { top: calc(var(--st) + 108px); max-width: 60vw; }
+  #rotate-hint { top: calc(var(--st) + 112px); }
+  .tb-jump { right: calc(var(--sr) + 16px); bottom: calc(var(--sb) + 20px); width: calc(60px * var(--bs)); height: calc(60px * var(--bs)); }
+  .tb-fire { right: calc(var(--sr) + 14px); bottom: calc(var(--sb) + 28px + 66px * var(--bs)); width: calc(84px * var(--bs)); height: calc(84px * var(--bs)); }
+  .tb-reload { right: calc(var(--sr) + 22px + 66px * var(--bs)); bottom: calc(var(--sb) + 20px); width: calc(48px * var(--bs)); height: calc(48px * var(--bs)); }
+  .tb-scope { right: calc(var(--sr) + 30px + 84px * var(--bs)); bottom: calc(var(--sb) + 30px + 66px * var(--bs)); width: calc(50px * var(--bs)); height: calc(50px * var(--bs)); }
+  .tb-switch { right: calc(var(--sr) + 30px); bottom: calc(var(--sb) + 40px + 150px * var(--bs)); width: calc(48px * var(--bs)); height: calc(48px * var(--bs)); }
+  #joy { left: calc(var(--sl) + 18px); width: calc(116px * var(--bs)); height: calc(116px * var(--bs)); }
+  .tb-fire2 { left: calc(var(--sl) + 30px); bottom: calc(var(--sb) + 40px + 130px * var(--bs)); }
 }

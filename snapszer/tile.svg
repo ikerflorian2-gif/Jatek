@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#1B2A22"/><stop offset="1" stop-color="#0F0F13"/></radialGradient>
+    <linearGradient id="face" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#FFFCF4"/><stop offset="1" stop-color="#EFE6D1"/></linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#8B1E1E"/><stop offset="1" stop-color="#3F0B0B"/></linearGradient>
+    <pattern id="lat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H10M0 0V10" stroke="#F5B83D" stroke-opacity=".25" stroke-width="2"/></pattern>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter>
+    <g id="heart"><path d="M50 90C22 68 6 50 6 31 6 17 17 7 30 7c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 19-16 37-44 59z" fill="#DC2626" stroke="#7F1D1D" stroke-width="4"/></g>
+    <g id="bell"><circle cx="50" cy="18" r="7" fill="none" stroke="#92400E" stroke-width="4"/><circle cx="50" cy="57" r="35" fill="#F59E0B" stroke="#92400E" stroke-width="4"/><path d="M16 50q34 14 68 0" fill="none" stroke="#92400E" stroke-width="5"/><circle cx="50" cy="76" r="6" fill="#78350F"/><path d="M50 81v11" stroke="#78350F" stroke-width="4.5"/></g>
+    <g id="leaf"><path d="M50 4C80 20 92 48 74 72 66 83 57 86 50 90 43 86 34 83 26 72 8 48 20 20 50 4z" fill="#22A04B" stroke="#14532D" stroke-width="4"/><path d="M50 14v84M50 36L35 26M50 36l15-10M50 54L31 43M50 54l19-11" stroke="#14532D" stroke-width="3.5" fill="none"/></g>
+    <g id="acorn"><path d="M29 46c0 26 11 43 21 47 10-4 21-21 21-47z" fill="#C2711E" stroke="#78350F" stroke-width="4"/><path d="M17 49c0-21 14-32 33-32s33 11 33 32z" fill="#6B3410" stroke="#3B1806" stroke-width="4"/><path d="M50 17c0-6 4-11 11-13" stroke="#3B1806" stroke-width="5" fill="none"/></g>
+  </defs>
+  <rect width="400" height="150" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <!-- talon + adu -->
+    <g transform="translate(64 80) rotate(-90)"><rect x="-30" y="-46" width="60" height="92" rx="7" fill="url(#face)"/><text x="-21" y="-28" font-family="Georgia,serif" font-weight="900" font-size="15" fill="#7C3A10">A</text><use href="#acorn" transform="translate(-20 -22) scale(.4)"/></g>
+    <g transform="translate(86 76)"><rect x="-30" y="-46" width="60" height="92" rx="7" fill="url(#back)"/><rect x="-30" y="-46" width="60" height="92" rx="7" fill="url(#lat)"/><rect x="-27" y="-43" width="54" height="86" rx="5" fill="none" stroke="#F5B83D" stroke-opacity=".6" stroke-width="1.5"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)" fill="#5B1414" stroke="#F5B83D" stroke-width="2.5"/></g>
+    <!-- legyezett lapok -->
+    <g transform="translate(196 86) rotate(-20)"><rect x="-34" y="-52" width="68" height="104" rx="8" fill="url(#face)"/><rect x="-30" y="-48" width="60" height="96" rx="6" fill="none" stroke="#C81E1E" stroke-opacity=".5" stroke-width="1.5"/><text x="-26" y="-30" font-family="Georgia,serif" font-weight="900" font-size="17" fill="#C81E1E">K</text><use href="#heart" transform="translate(-17 -12) scale(.34)"/><path d="M-12 -22l-1-9 6 5 7-7 7 7 6-5-1 9z" fill="#C81E1E"/></g>
+    <g transform="translate(240 76) rotate(-5)"><rect x="-34" y="-52" width="68" height="104" rx="8" fill="url(#face)"/><rect x="-30" y="-48" width="60" height="96" rx="6" fill="none" stroke="#C81E1E" stroke-opacity=".5" stroke-width="1.5"/><text x="-26" y="-30" font-family="Georgia,serif" font-weight="900" font-size="17" fill="#C81E1E">F</text><use href="#heart" transform="translate(-17 -10) scale(.34)"/><path d="M0 -30l9 11h-18z" fill="#C81E1E"/></g>
+    <g transform="translate(284 76) rotate(9)"><rect x="-34" y="-52" width="68" height="104" rx="8" fill="url(#face)"/><rect x="-30" y="-48" width="60" height="96" rx="6" fill="none" stroke="#15803D" stroke-opacity=".5" stroke-width="1.5"/><text x="-26" y="-30" font-family="Georgia,serif" font-weight="900" font-size="17" fill="#15803D">Á</text><use href="#leaf" transform="translate(-22 -20) scale(.44)"/></g>
+    <g transform="translate(326 88) rotate(22)"><rect x="-34" y="-52" width="68" height="104" rx="8" fill="url(#face)"/><rect x="-30" y="-48" width="60" height="96" rx="6" fill="none" stroke="#B45309" stroke-opacity=".5" stroke-width="1.5"/><text x="-26" y="-30" font-family="Georgia,serif" font-weight="900" font-size="17" fill="#B45309">X</text><use href="#bell" transform="translate(-13 -24) scale(.26)"/><use href="#bell" transform="translate(-13 4) scale(.26)"/></g>
+  </g>
+  <g transform="translate(240 22)"><rect x="-26" y="-13" width="52" height="26" rx="13" fill="#F5B83D"/><text x="0" y="6" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="16" fill="#2A1702" text-anchor="middle">40!</text></g>
+</svg>

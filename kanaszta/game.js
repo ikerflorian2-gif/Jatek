@@ -155,7 +155,7 @@
     const n = hand.length;
     let step = cw * 0.66;
     if (n > 1) step = Math.min(step, (W - cw) / (n - 1));
-    step = Math.max(step, 21);
+    step = Math.max(step, Math.max(18, cw * 0.34));
     document.documentElement.style.setProperty('--step', step + 'px');
     const el = $('hand');
     el.innerHTML = hand.map((c) => C.html(c, (sel.has(c.id) ? 'sel' : '') + (newIds.has(c.id) ? ' new' : ''))).join('');
