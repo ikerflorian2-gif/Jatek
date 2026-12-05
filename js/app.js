@@ -1,5 +1,5 @@
-import { WORDS, CATS, PATTERN } from './words.js?v=10';
-import { Net, newer } from './net.js?v=10';
+import { WORDS, CATS, PATTERN } from './words.js?v=11';
+import { Net, newer } from './net.js?v=11';
 
 /* ───────────── Alapok ───────────── */
 
@@ -250,6 +250,7 @@ const actions = {
     });
   },
   result(el) {
+    closeModal();
     const who = el.dataset.team === '' ? null : +el.dataset.team;
     act((g) => {
       if ((g.phase !== 'timing' && g.phase !== 'card') || !g.card) return false;
@@ -277,6 +278,22 @@ const actions = {
       }
       nextTurn(g);
     });
+  },
+  askTeam() {
+    const g = S.game;
+    if (!g || g.phase !== 'timing') return;
+    openModal(`
+      <button class="icon-btn modal-close" data-action="closeModal">${ICON.close}</button>
+      <div class="menu-title">Melyik csapat találta ki?</div>
+      <div class="team-pick">
+        ${g.settings.teams.map((t, i) => `
+          <button class="team-pick-btn" style="--c:${t.color}" data-action="result" data-team="${i}">
+            <span class="pawn-dot"></span>
+            <span class="tp-main"><span>${esc(t.name)}</span><small>${i === g.turn ? 'a soron lévő csapat' : teamPlayers(i).map((p) => esc(p.name)).join(', ')}</small></span>
+            <span class="tp-count">+${g.card.rows[g.card.row].pts}</span>
+          </button>`).join('')}
+      </div>
+      <button class="btn btn-link" data-action="result" data-team="">Senki sem találta ki</button>`);
   },
   skip() {
     closeModal();
@@ -526,18 +543,18 @@ function shipHorn() {
   if (!audio) return;
   try {
     const t0 = audio.currentTime + 0.02;
-    const dur = 2.6;
+    const dur = 1.1;
     const master = audio.createGain();
     master.gain.setValueAtTime(0.0001, t0);
     master.gain.exponentialRampToValueAtTime(0.4, t0 + 0.18);
-    master.gain.setValueAtTime(0.4, t0 + dur - 0.5);
+    master.gain.setValueAtTime(0.4, t0 + dur - 0.3);
     master.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     const lp = audio.createBiquadFilter();
     lp.type = 'lowpass';
     lp.Q.value = 2;
     lp.frequency.setValueAtTime(250, t0);
     lp.frequency.exponentialRampToValueAtTime(900, t0 + 0.35);
-    lp.frequency.setValueAtTime(900, t0 + dur - 0.6);
+    lp.frequency.setValueAtTime(900, t0 + dur - 0.35);
     lp.frequency.exponentialRampToValueAtTime(300, t0 + dur);
     lp.connect(master).connect(audio.destination);
     const lfo = audio.createOscillator();
@@ -562,7 +579,7 @@ function shipHorn() {
 }
 function timeUpAlarm() {
   shipHorn();
-  navigator.vibrate?.([600, 150, 600]);
+  navigator.vibrate?.(500);
 }
 document.addEventListener('pointerdown', unlockAudio, { passive: true });
 
@@ -706,7 +723,7 @@ function rulesHtml() {
       <li><b>Ki jön?</b> A csapatok felváltva jönnek, a csapaton belül pedig minden körben más játékos a soron — sorban, körbe. A játék kiírja, kinek kell teljesíteni.</li>
       <li><b>Kártya.</b> A soron lévő játékos húz a saját telefonján — csak ő látja. A kártyán 6 sor van, ugyanabban a sorrendben, mint a pálya szakaszai. Azt a sort kell teljesíteni, amelyik szakaszon a csapat bábuja áll.</li>
       <li><b>Hogyan?</b><br><span class="chip c-draw">Rajz</span> papírra rajzolod — betű, szám, jel nélkül.<br><span class="chip c-talk">Beszéd</span> körülírod — a szót és a szótövét nem mondhatod ki.<br><span class="chip c-mime">Mutogatás</span> hang nélkül, csak mozdulatokkal.</li>
-      <li><b>Idő.</b> Az idő indítása után a csapatod tippel. Ha kitalálják, annyi mezőt léptek, amennyi pont a soron áll (<b>3–6</b>, a nehézségtől függően). Ha lejár az idő, megszólal a hajókürt.</li>
+      <li><b>Idő.</b> Az idő indítása után a csapatod tippel. Ha kitalálják, annyi mezőt léptek, amennyi pont a soron áll (<b>3–6</b>, a nehézségtől függően). Ha lejár az idő, röviden megszól a hajókürt — onnantól bárki tippelhet, és az a csapat lép, amelyik kitalálja. A végén a „Sikerült” gomb után az app megkérdezi, melyik csapat volt az.</li>
       <li><b>${ICON.star.replace('<svg', '<svg class="inline-star"')} Mindenki játszik.</b> Csillagos mezőn minden csapat tippelhet — aki először kitalálja, az a csapat lép.</li>
       <li><b>Csere.</b> Körönként egyszer cserélhetsz kártyát.</li>
       <li><b>Győzelem.</b> Aki elsőként beér a FINISH-be, nyer.</li>
@@ -1040,18 +1057,9 @@ function viewFocus(g) {
          ${host ? '<button class="btn btn-link" data-action="cancelCard">Kártya visszavonása</button>' : ''}`;
   } else {
     const canResult = mine || host;
-    const resultBtns = !canResult
-      ? `<div class="focus-note">Az eredményt <b>${esc(perf?.name || '')}</b> rögzíti.</div>`
-      : star
-        ? `<div class="eyebrow center">Ki találta ki?</div>
-           <div class="team-grid">
-             ${g.settings.teams.map((t, i) => `<button class="btn team-btn" style="--c:${t.color}" data-action="result" data-team="${i}"><span class="pawn-dot"></span>${esc(t.name)}</button>`).join('')}
-             <button class="btn btn-ghost team-btn" data-action="result" data-team="">Senki</button>
-           </div>`
-        : `<div class="btn-row">
-             <button class="btn btn-fail btn-xl" data-action="result" data-team="">Nem sikerült</button>
-             <button class="btn btn-ok btn-xl" data-action="result" data-team="${g.turn}">${ICON.check}Sikerült</button>
-           </div>`;
+    const resultBtns = canResult
+      ? `<button class="btn btn-ok btn-xl" data-action="askTeam">${ICON.check}Sikerült</button>`
+      : `<div class="focus-note">Az eredményt <b>${esc(perf?.name || '')}</b> rögzíti.</div>`;
     actions = `${mine ? `<button class="btn btn-peek" data-peek>${ICON.eye}Tartsd nyomva a kártyához</button>` : ''}${resultBtns}`;
   }
   return `<div class="focus c-${row.cat}">
@@ -1206,7 +1214,7 @@ function tick() {
   const loud = iControl(currentPerformer(g)) || isHost();
   if (left <= 0) {
     const lbl = document.getElementById('timing-label');
-    if (lbl) lbl.textContent = 'Lejárt az idő!';
+    if (lbl) lbl.textContent = 'Lejárt az idő — most bárki tippelhet!';
     if (S.beeped !== g.timerStart) {
       S.beeped = g.timerStart;
       // csak akkor szól, ha élőben láttuk lejárni (nem régi állapot betöltésekor)
