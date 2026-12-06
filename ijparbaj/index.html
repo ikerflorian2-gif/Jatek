@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <canvas id="cv"></canvas>
@@ -27,6 +27,7 @@
     <div class="pill" id="wind"></div>
     <div class="pill" id="dist"></div>
   </div>
+  <div class="turn" id="turn" hidden></div>
   <div class="hint" id="hint" hidden>Húzd hátra az ujjad, majd engedd el!</div>
   <div class="banner" id="banner" hidden></div>
 
@@ -38,6 +39,7 @@
       <button class="btn btn-primary" id="m-camp"><span id="camp-lbl">Hadjárat</span></button>
       <button class="btn btn-secondary" id="m-quick">Gyors meccs gép ellen</button>
       <button class="btn btn-secondary" id="m-2p">2 játékos egy telefonon</button>
+      <button class="btn btn-secondary" id="m-online">Online játék (barátokkal)</button>
       <button class="btn btn-link" id="m-help">Hogyan kell játszani?</button>
       <div class="best" id="best"></div>
     </div>
@@ -72,6 +74,7 @@
         <p><b>Lövés:</b> amikor te jössz, érintsd meg a képernyőt, és húzd az ujjad <b>hátra</b> — a lövéssel ellentétes irányba, mint egy csúzlinál. Minél jobban húzod, annál erősebb a lövés. Elengedésre kilő a nyíl.</p>
         <p><b>Célzás:</b> a pontozott vonal csak a röppálya elejét mutatja — a többit neked kell kitalálnod. A szél (fent) oldalra viszi a nyilat.</p>
         <p><b>Találat:</b> fej = azonnali győzelem, törzs = 40 sebzés, láb = 20 sebzés. Akinek elfogy az életereje (100), kiesik.</p>
+        <p><b>Online:</b> mindenki a saját telefonján játszik. Az egyikőtök szobát nyit, a másik a kóddal, linkkel vagy QR-kóddal lép be. A saját íjászodat mindig a bal oldalon látod.</p>
         <p><b>Hadjárat:</b> minden győzelem után jön a következő ellenfél — ügyesebb és messzebb áll. A haladás mentődik.</p>
       </div>
       <button class="btn btn-primary" data-back>Értem</button>
@@ -85,6 +88,7 @@
       <button class="btn btn-primary" id="resume">Folytatás</button>
       <button class="btn btn-secondary" id="p-restart">Újrakezdés</button>
       <button class="btn btn-secondary" id="p-menu">Főmenü</button>
+      <button class="btn btn-secondary" id="p-hub">‹ Játékok</button>
       <button class="btn btn-link" id="p-help">Szabályok</button>
       <button class="btn btn-link" id="p-sound">Hang: be</button>
     </div>
@@ -98,10 +102,28 @@
       <button class="btn btn-primary" id="end-next">Következő ellenfél</button>
       <button class="btn btn-secondary" id="end-again">Újra</button>
       <button class="btn btn-secondary" id="end-menu">Főmenü</button>
+      <button class="btn btn-link" id="end-hub">‹ Játékok</button>
     </div>
   </div>
 
-  <script src="game.js?v=1"></script>
+  <div class="overlay" id="ov-online" hidden>
+    <div class="panel"><div id="onl-box"></div></div>
+  </div>
+
+  <div class="overlay" id="ov-msg" hidden>
+    <div class="panel">
+      <p class="big" id="msg-title"></p>
+      <p class="sub" id="msg-text"></p>
+      <button class="btn btn-primary" id="msg-ok">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=3"></script>
+  <script src="game.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

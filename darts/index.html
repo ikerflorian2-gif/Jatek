@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <canvas id="cv"></canvas>
@@ -34,7 +34,7 @@
   </div>
 
   <div class="toast" id="toast" hidden></div>
-  <div class="hint" id="hint" hidden>Húzással célozz, majd pöccints felfelé!</div>
+  <div class="hint" id="hint" hidden>Fogd meg a nyilat, és pöccints felfelé!</div>
 
   <!-- Kezdőképernyő -->
   <div class="overlay" id="ov-start">
@@ -45,6 +45,7 @@
       <button class="btn btn-primary" id="m-ai">Gép ellen · 501</button>
       <button class="btn btn-secondary" id="m-multi">Többen egy telefonon</button>
       <button class="btn btn-secondary" id="m-clock">Körbe gyakorlás</button>
+      <button class="btn btn-secondary" id="m-online">Online játék (barátokkal)</button>
       <button class="btn btn-link" id="m-help">Hogyan kell játszani?</button>
       <div class="best" id="best"></div>
     </div>
@@ -95,11 +96,12 @@
     <div class="panel scroll">
       <p class="big">Hogyan kell játszani?</p>
       <div class="rules">
-        <p><b>Dobás:</b> érintsd meg a képernyőt (akár lent), és húzással vidd a célkeresztet oda, ahová dobni szeretnél. Utána egy gyors, <b>egyenes felfelé pöccintéssel</b> engedd el. Ha lassan engeded fel, nem dobsz — nyugodtan igazíthatsz.</p>
-        <p><b>Remegés:</b> a kezed kicsit mozog. Figyeld a célkeresztet, és akkor pöccints, amikor jó helyen jár. Sokáig tartva egyre jobban remeg. A ferde vagy gyenge pöccintés is elviszi a nyilat.</p>
+        <p><b>Dobás:</b> a nyíl lent vár. Érintsd meg a képernyőt: a nyíl az ujjad alá csúszik, és oldalra követi — ahol az ujjad van, arra megy. Aztán egy gyors <b>pöccintéssel felfelé</b> engedd el.</p>
+        <p><b>Erő:</b> minél gyorsabban pöccintesz, annál erősebb a dobás. Gyengén a nyíl lent csapódik be (vagy a tábla alá esik), túl erősen fent (vagy a tábla fölé száll). Nincs célkereszt — érzésre kell megtanulni, mekkora lendület kell. A ferde pöccintés oldalra viszi a nyilat. Ha lassan engeded fel, nem dobsz.</p>
         <p><b>Pontozás:</b> a szelet száma ér pontot; a külső keskeny gyűrű <b>dupla</b>, a belső keskeny gyűrű <b>tripla</b>. A zöld belső kör (bull) 25, a piros közép (bullseye) 50 pont.</p>
         <p><b>501 / 301:</b> körönként 3 nyíl, a pontszámod csökken. Pontosan nullára kell kiszállnod, és az utolsó nyílnak <b>duplának</b> (vagy bullseye-nak) kell lennie. Ha túldobod, 1 marad, vagy nem duplával érsz nullára: <b>besokallás</b> — a kör nem számít. Lent a kiszálló-tipp segít.</p>
         <p><b>Körbe:</b> találd el sorban az 1–20 számokat, végül a bullt. Bármelyik része számít (szimpla, dupla, tripla). Minél kevesebb nyílból, annál jobb.</p>
+        <p><b>Online:</b> mindenki a saját telefonján dob. Az egyik telefon a házigazda: ő nyit szobát, a többiek a kóddal vagy a linkkel lépnek be. Mindenki látja a becsapódó nyilakat és az állást.</p>
       </div>
       <button class="btn btn-primary" data-back>Értem</button>
     </div>
@@ -113,6 +115,7 @@
       <button class="btn btn-primary" id="resume">Folytatás</button>
       <button class="btn btn-secondary" id="p-restart">Újrakezdés</button>
       <button class="btn btn-secondary" id="p-menu">Főmenü</button>
+      <button class="btn btn-secondary" id="p-hub">‹ Játékok</button>
       <button class="btn btn-link" id="p-help">Szabályok</button>
       <button class="btn btn-link" id="p-sound">Hang: be</button>
     </div>
@@ -127,6 +130,7 @@
       <p class="big" id="pass-next"></p>
       <p class="sub" id="pass-sub"></p>
       <button class="btn btn-primary" id="pass-go">Kész, dobok</button>
+      <button class="btn btn-link" id="pass-menu">Menü</button>
     </div>
   </div>
 
@@ -138,11 +142,30 @@
       <div class="table" id="end-table"></div>
       <button class="btn btn-primary" id="end-again">Visszavágó</button>
       <button class="btn btn-secondary" id="end-menu">Főmenü</button>
+      <button class="btn btn-link" id="end-hub">‹ Játékok</button>
+    </div>
+  </div>
+
+  <!-- Online: név, szoba, váró -->
+  <div class="overlay" id="ov-online" hidden>
+    <div class="panel"><div id="onl-box"></div></div>
+  </div>
+
+  <!-- Üzenet (pl. bezárult a szoba) -->
+  <div class="overlay" id="ov-msg" hidden>
+    <div class="panel">
+      <p class="big" id="msg-title"></p>
+      <p class="sub" id="msg-text"></p>
+      <button class="btn btn-primary" id="msg-ok">Főmenü</button>
       <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
   </div>
 
-  <script src="game.js?v=1"></script>
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=3"></script>
+  <script src="game.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>
