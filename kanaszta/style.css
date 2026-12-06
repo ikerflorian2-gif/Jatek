@@ -167,3 +167,15 @@ table.sum .neg { color: var(--red); }
   .act { height: 40px; }
   .hand-wrap { padding-top: 12px; }
 }
+
+/* online */
+.start-note { background: rgba(248,113,113,.12); color: #FECACA; border-radius: 14px; padding: 9px 12px; font-size: 14px; margin: -4px 0 14px; }
+.lopt { text-align: left; margin-top: 8px; }
+.lopt .lt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6E6E78; margin: 12px 2px 6px; }
+.lopt .seg { margin-bottom: 6px; }
+.lopt .seg.col { flex-direction: column; }
+.lopt .seg button { font-size: 13.5px; }
+.lopt .seg button i { font-style: normal; color: #71717A; font-weight: 600; margin: 0 4px; }
+.lopt .seg button.on i { color: #52525B; }
+.lopt .seg button:disabled { opacity: .35; }
+.lobby-info { color: var(--tx2); font-size: 13px; line-height: 1.45; margin: 8px 2px 4px; text-align: left; }

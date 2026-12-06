@@ -141,7 +141,7 @@
     opts = opts || {};
     const nP = Math.max(2, Math.min(4, opts.players || 2));
     const st = {
-      v: 1, nP, names: NAMES.slice(0, nP), limit: opts.limit || 500,
+      v: 1, nP, names: opts.names ? opts.names.slice(0, nP) : NAMES.slice(0, nP), limit: opts.limit || 500,
       scores: new Array(nP).fill(0), history: [], round: 0, starter: nP - 1,
       phase: 'idle', winner: null, nextMeldId: 1,
     };

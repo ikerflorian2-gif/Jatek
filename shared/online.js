@@ -46,6 +46,38 @@
   const normCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/[O]/g, '0').replace(/[I]/g, '1').slice(0, 5);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  // ---- Titkosítás a rejtett adatokhoz (pl. a kézben lévő lapok) ----
+  // A relén mindenki minden üzenetet lát, ezért a setPrivate() adatát a házigazda és az adott
+  // játékos közös kulcsával (ECDH P-256 → AES-GCM) titkosítjuk. Ha a böngésző nem tud titkosítani
+  // (nem https oldal), sima szövegként megy.
+  const SUB = (typeof crypto !== 'undefined' && crypto.subtle && (typeof isSecureContext === 'undefined' || isSecureContext)) ? crypto.subtle : null;
+  const b64 = (buf) => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); };
+  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const EC = { name: 'ECDH', namedCurve: 'P-256' };
+  async function loadKeys(store) {
+    try {
+      const j = JSON.parse(localStorage.getItem(store) || 'null');
+      if (j && j.priv && j.pub) return { priv: await SUB.importKey('jwk', j.priv, EC, false, ['deriveKey']), pub: j.pub };
+    } catch (e) {}
+    const kp = await SUB.generateKey(EC, true, ['deriveKey']);
+    const pub = b64(await SUB.exportKey('raw', kp.publicKey));
+    try { localStorage.setItem(store, JSON.stringify({ priv: await SUB.exportKey('jwk', kp.privateKey), pub })); } catch (e) {}
+    return { priv: kp.privateKey, pub };
+  }
+  async function deriveAes(priv, pub) {
+    const pk = await SUB.importKey('raw', unb64(pub), EC, false, []);
+    return SUB.deriveKey({ name: 'ECDH', public: pk }, priv, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function encJ(key, obj) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await SUB.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+    return { iv: b64(iv), ct: b64(ct) };
+  }
+  async function decJ(key, e) {
+    const pt = await SUB.decrypt({ name: 'AES-GCM', iv: unb64(e.iv) }, key, unb64(e.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+
   class Room {
     constructor(opts) {
       this.ns = opts.ns;
@@ -87,6 +119,11 @@
           this.started = !!saved.started; this.cfg = saved.cfg || null;
         }
       }
+      // kulcsok
+      this._kp = null; this._gk = {}; this._aes = {}; this._chain = {}; this._plain = {};
+      this._hostPub = null; this._hostAes = null; this._encQ = []; this._decChain = Promise.resolve();
+      this._kstore = 'onlinekey:' + this.ns + ':' + this.code;
+      this._kready = SUB ? loadKeys(this._kstore).then((k) => { this._kp = k; this._keysReady(); }).catch(() => { this._kp = null; }) : Promise.resolve();
       this.net = new AnaNet(this.code, {
         ns: this.ns,
         onMsg: (t, o) => this._onMsg(t, o),
@@ -100,11 +137,12 @@
     on(ev, fn) { (this._h[ev] = this._h[ev] || []).push(fn); return this; }
     _emit(ev, ...a) { for (const f of this._h[ev] || []) { try { f(...a); } catch (e) { console.error(e); } } }
 
-    _pub(sub, obj, opts) { obj._f = this.me; obj._s = this._seq++; this.net.pub(sub, obj, opts); }
+    _pub(sub, obj, opts) { obj._f = this.me; obj._i = this.sid; obj._s = this._seq++; this.net.pub(sub, obj, opts); }
     _dup(o) {
       if (!o || !o._f || !o._s) return false;
-      let s = this._seen.get(o._f);
-      if (!s) { s = new Set(); this._seen.set(o._f, s); }
+      const dk = o._f + ':' + (o._i || '');   // újratöltés után új _i, így a sorszám újrakezdése nem gond
+      let s = this._seen.get(dk);
+      if (!s) { s = new Set(); this._seen.set(dk, s); }
       if (s.has(o._s)) return true;
       s.add(o._s);
       if (s.size > 400) { const it = s.values(); for (let i = 0; i < 200; i++) s.delete(it.next().value); }
@@ -114,16 +152,84 @@
     _onConnect(e) {
       if (this.isHost) {
         // a friss relé is kapja meg a megmaradó üzeneteket
-        const meta = { host: this.me, ts: Date.now(), max: this.max, started: this.started, _f: this.me, _s: this._seq++ };
+        const meta = { host: this.me, hk: this._kp ? this._kp.pub : undefined, ts: Date.now(), max: this.max, started: this.started, _f: this.me, _i: this.sid, _s: this._seq++ };
         this.net.pubTo(e, 'm', meta, { retain: true, qos: 1 });
         this._pubLobby(e);
-        if (this._state) this.net.pubTo(e, 's', { v: this._stateV, sid: this.sid, st: this._state, _f: this.me, _s: this._seq++ }, { retain: true, qos: 1 });
+        if (this._state) this.net.pubTo(e, 's', { v: this._stateV, sid: this.sid, st: this._state, _f: this.me, _i: this.sid, _s: this._seq++ }, { retain: true, qos: 1 });
         for (const pid in this._priv) this.net.pubTo(e, 'u/' + pid, this._priv[pid], { retain: true, qos: 1 });
       } else {
         this._hello();
       }
     }
-    _hello() { this._pub('j', { name: this.name }, { qos: 1 }); }
+    _hello() { this._pub('j', { name: this.name, k: this._kp ? this._kp.pub : undefined }, { qos: 1 }); }
+
+    _keysReady() {
+      if (this.isHost) {
+        // a házigazda kulcsa a meta-ban és a váróban is megy
+        this.net.pub('m', { host: this.me, hk: this._kp.pub, ts: Date.now(), max: this.max, started: this.started, _f: this.me, _i: this.sid, _s: this._seq++ }, { retain: true, qos: 1 });
+        for (const pid in this._gk) this._guestKey(pid, this._gk[pid], true);
+      } else {
+        this._hello();
+        if (this._hostPub) this._setHostPub(this._hostPub, true);
+      }
+    }
+    // házigazda: egy játékos nyilvános kulcsa megjött / megváltozott
+    _guestKey(pid, k, force) {
+      if (!k || (!force && this._gk[pid] === k)) return;
+      this._gk[pid] = k;
+      if (!this._kp) return;
+      this._aes[pid] = deriveAes(this._kp.priv, k).catch(() => null);
+      if (this._plain[pid]) this._sendPriv(pid);
+    }
+    // játékos: a házigazda kulcsa
+    _setHostPub(k, force) {
+      if (!k || (!force && this._hostPub === k)) return;
+      this._hostPub = k;
+      if (!this._kp) return;
+      this._hostAes = deriveAes(this._kp.priv, k).catch(() => null);
+      const q = this._encQ; this._encQ = [];
+      for (const o of q) this._gotPriv(o);
+    }
+    _sendPriv(pid) {
+      const rec = this._plain[pid];
+      if (!rec) return;
+      const prev = this._chain[pid] || Promise.resolve();
+      this._chain[pid] = prev.then(async () => {
+        const cur = this._plain[pid];
+        if (!cur || cur.v !== rec.v) return;   // közben újabb jött, az majd megy
+        let o;
+        if (SUB && this._kp) {
+          if (!this._aes[pid]) return;           // még nincs kulcsa: amint megjön, elküldjük
+          const key = await this._aes[pid];
+          if (!key) return;
+          o = { v: rec.v, sid: this.sid, e: await encJ(key, rec.d), _f: this.me, _i: this.sid, _s: this._seq++ };
+        } else {
+          o = { v: rec.v, sid: this.sid, d: rec.d, _f: this.me, _i: this.sid, _s: this._seq++ };
+        }
+        if (this._closed) return;
+        this._priv[pid] = o;
+        this.net.pub('u/' + pid, o, { retain: true, qos: 1 });
+      }).catch(() => {});
+    }
+    _gotPriv(o) {
+      if (o.e) {
+        if (!this._hostAes) { this._encQ.push(o); if (this._encQ.length > 5) this._encQ.shift(); return; }
+        const hp = this._hostAes;
+        this._decChain = this._decChain.then(async () => {
+          const key = await hp; if (!key) return;
+          let d; try { d = await decJ(key, o.e); } catch (e) { return; }
+          this._applyPriv(o, d);
+        });
+      } else if ('d' in o) {
+        this._applyPriv(o, o.d);
+      }
+    }
+    _applyPriv(o, d) {
+      if (o.sid !== this._gsid) { this._gsid = o.sid; this._stateV = 0; this._privV = 0; }
+      if (typeof o.v === 'number' && o.v <= this._privV) return;
+      this._privV = o.v; this._privD = d;
+      if (this.started) this._emit('private', d);
+    }
 
     _save() {
       try {
@@ -134,7 +240,7 @@
     }
     _pubLobby(entry) {
       if (!entry) this._save();
-      const o = { players: this.players.map((p) => ({ pid: p.pid, name: p.name, host: p.host, online: p.online })), started: this.started, cfg: this.started ? this.cfg : null, _f: this.me, _s: this._seq++ };
+      const o = { players: this.players.map((p) => ({ pid: p.pid, name: p.name, host: p.host, online: p.online })), hk: this._kp ? this._kp.pub : undefined, started: this.started, cfg: this.started ? this.cfg : null, _f: this.me, _i: this.sid, _s: this._seq++ };
       if (entry) this.net.pubTo(entry, 'l', o, { retain: true, qos: 1 });
       else this.net.pub('l', o, { retain: true, qos: 1 });
     }
@@ -144,17 +250,19 @@
       if (t === 'm') {
         if (!o.host) { if (!this.isHost) this._emit('closed'); return; }
         if (o.ts && Date.now() - o.ts > META_MAX_AGE && !this.isHost) return;
-        if (!this.isHost) { this.hostPid = o.host; this.max = o.max || this.max; }
+        if (!this.isHost) { this.hostPid = o.host; this.max = o.max || this.max; if (o.hk) this._setHostPub(o.hk); }
         return;
       }
       if (this._dup(o)) return;
       const from = o._f;
       if (from) this._lastSeen.set(from, Date.now());
       if (t === 'p/' + from || t.startsWith('p/')) { this._presence(from, o); return; }
-      if (t === 'j') { if (this.isHost) this._join(from, o.name); return; }
+      if (t === 'j') { if (this.isHost) { this._join(from, o.name); if (o.k) this._guestKey(from, o.k); } return; }
+      if (t === 'b') { if (this.isHost) this._bye(from); return; }
       if (t === 'l') {
         if (this.isHost) return;
         if (o.closed) { this._emit('closed'); return; }
+        if (o.hk) this._setHostPub(o.hk);
         this.players = o.players || [];
         const inList = this.players.some((p) => p.pid === this.me);
         this._emit('players', this.players);
@@ -176,10 +284,7 @@
       }
       if (t === 'u/' + this.me) {
         if (this.isHost) return;
-        if (o.sid !== this._gsid) { this._gsid = o.sid; this._stateV = 0; this._privV = 0; }
-        if (typeof o.v === 'number' && o.v <= this._privV) return;
-        this._privV = o.v; this._privD = o.d;
-        if (this.started) this._emit('private', o.d);
+        this._gotPriv(o);
         return;
       }
       if (t.startsWith('a/')) {
@@ -193,9 +298,10 @@
 
     _presence(pid, o) {
       if (this.isHost) {
+        if (o.k && this.players.some((x) => x.pid === pid)) this._guestKey(pid, o.k);
         const p = this.players.find((x) => x.pid === pid);
         if (p && !p.online) { p.online = true; this._pubLobby(); this._emit('players', this.players); }
-        else if (!p && o.name) this._join(pid, o.name);
+        else if (!p && o.name) { this._join(pid, o.name); if (o.k) this._guestKey(pid, o.k); }
       } else if (pid === this.hostPid) {
         if (!this.hostOk) { this.hostOk = true; this._emit('host', true); }
       }
@@ -207,8 +313,8 @@
         p.online = true;
         if (name && p.name !== name) p.name = String(name).slice(0, 16);
       } else {
-        if (this.started && !this.allowLate) { this.net.pub('x/' + pid, { reject: 1, reason: 'started', _f: this.me, _s: this._seq++ }, { qos: 1 }); return; }
-        if (this.players.length >= this.max) { this.net.pub('x/' + pid, { reject: 1, reason: 'full', _f: this.me, _s: this._seq++ }, { qos: 1 }); return; }
+        if (this.started && !this.allowLate) { this.net.pub('x/' + pid, { reject: 1, reason: 'started', _f: this.me, _i: this.sid, _s: this._seq++ }, { qos: 1 }); return; }
+        if (this.players.length >= this.max) { this.net.pub('x/' + pid, { reject: 1, reason: 'full', _f: this.me, _i: this.sid, _s: this._seq++ }, { qos: 1 }); return; }
         p = { pid, name: String(name || 'Játékos').slice(0, 16), host: false, online: true };
         this.players.push(p);
       }
@@ -218,12 +324,16 @@
       this._emit('players', this.players);
     }
 
+    _bye(pid) {
+      const p = this.players.find((x) => x.pid === pid);
+      if (p && p.online) { p.online = false; this._lastSeen.set(pid, 0); this._pubLobby(); this._emit('players', this.players); }
+    }
     _action(from, aid, a) {
       if (!this.players.some((p) => p.pid === from)) return;
       let d = this._done.get(from);
       if (!d) { d = new Set(); this._done.set(from, d); }
       if (aid) {
-        if (from !== this.me) this.net.pub('k', { to: from, aid, _f: this.me, _s: this._seq++ }, { qos: 0 });
+        if (from !== this.me) this.net.pub('k', { to: from, aid, _f: this.me, _i: this.sid, _s: this._seq++ }, { qos: 0 });
         if (d.has(aid)) return;
         d.add(aid);
         if (d.size > 300) { const it = d.values(); for (let i = 0; i < 150; i++) d.delete(it.next().value); }
@@ -237,13 +347,13 @@
       const now = Date.now();
       if (now - this._hbT >= HB_MS) {
         this._hbT = now;
-        this._pub('p/' + this.me, { name: this.name }, { qos: 0 });
+        this._pub('p/' + this.me, { name: this.name, k: (!this.isHost && this._kp) ? this._kp.pub : undefined }, { qos: 0 });
         if (now - (this._svT || 0) > 60000) { this._svT = now; this._save(); }
         if (!this.isHost && !this.players.some((p) => p.pid === this.me)) this._hello();
       }
       // akciók ismétlése
       for (const [aid, it] of this._pending) {
-        if (now - it.t >= RESEND_MS) { it.t = now; it.n++; this.net.pub('a/' + this.me, { aid, a: it.a, _f: this.me, _s: this._seq++ }, { qos: 1 }); }
+        if (now - it.t >= RESEND_MS) { it.t = now; it.n++; this.net.pub('a/' + this.me, { aid, a: it.a, _f: this.me, _i: this.sid, _s: this._seq++ }, { qos: 1 }); }
         if (it.n > 60) this._pending.delete(aid);
       }
       if (this.isHost) {
@@ -266,35 +376,34 @@
       if (this.isHost) { this._emit('action', this.me, a); return; }
       const aid = rid();
       this._pending.set(aid, { a, t: Date.now(), n: 0 });
-      this.net.pub('a/' + this.me, { aid, a, _f: this.me, _s: this._seq++ }, { qos: 1 });
+      this.net.pub('a/' + this.me, { aid, a, _f: this.me, _i: this.sid, _s: this._seq++ }, { qos: 1 });
     }
     setState(st) {
       if (!this.isHost) return;
       this._stateV++;
       this._state = st;
-      this.net.pub('s', { v: this._stateV, sid: this.sid, st, _f: this.me, _s: this._seq++ }, { retain: true, qos: 1 });
+      this.net.pub('s', { v: this._stateV, sid: this.sid, st, _f: this.me, _i: this.sid, _s: this._seq++ }, { retain: true, qos: 1 });
       this._emit('state', st);
     }
     setPrivate(pid, d) {
       if (!this.isHost) return;
+      if (pid === this.me) { this._emit('private', d); return; }   // a házigazda saját adata nem megy ki a relére
       this._privV++;
-      const o = { v: this._privV, sid: this.sid, d, _f: this.me, _s: this._seq++ };
-      this._priv[pid] = o;
-      if (pid === this.me) { this._emit('private', d); return; }
-      this.net.pub('u/' + pid, o, { retain: true, qos: 1 });
+      this._plain[pid] = { v: this._privV, d };
+      this._sendPriv(pid);
     }
     fast(d) { this._pub('f', { d }, { qos: 0 }); }
     startGame(cfg) {
       if (!this.isHost) return;
       this.started = true; this.cfg = cfg || {};
-      this.net.pub('m', { host: this.me, ts: Date.now(), max: this.max, started: true, _f: this.me, _s: this._seq++ }, { retain: true, qos: 1 });
+      this.net.pub('m', { host: this.me, hk: this._kp ? this._kp.pub : undefined, ts: Date.now(), max: this.max, started: true, _f: this.me, _i: this.sid, _s: this._seq++ }, { retain: true, qos: 1 });
       this._pubLobby();
       this._emit('start', this.cfg);
     }
     removePlayer(pid) {
       if (!this.isHost || pid === this.me) return;
       this.players = this.players.filter((p) => p.pid !== pid);
-      this.net.pub('x/' + pid, { reject: 1, reason: 'removed', _f: this.me, _s: this._seq++ }, { qos: 1 });
+      this.net.pub('x/' + pid, { reject: 1, reason: 'removed', _f: this.me, _i: this.sid, _s: this._seq++ }, { qos: 1 });
       this._pubLobby(); this._emit('players', this.players);
     }
     get humans() { return this.players.slice(); }
@@ -302,7 +411,7 @@
       if (this._closed) return;
       if (this.isHost) {
         // megmaradó üzenetek törlése a reléken, és jelzés a többieknek
-        try { this.net.pub('l', { closed: 1, players: [], _f: this.me, _s: this._seq++ }, { qos: 1 }); } catch (e) {}
+        try { this.net.pub('l', { closed: 1, players: [], _f: this.me, _i: this.sid, _s: this._seq++ }, { qos: 1 }); } catch (e) {}
         for (const e of this.net.clients) {
           if (!e.ok) continue;
           const base = this.net.base + '/';
@@ -314,7 +423,8 @@
           } catch (err) {}
         }
       }
-      try { localStorage.removeItem(this._key); } catch (e) {}
+      else { try { this._pub('b', {}, { qos: 1 }); } catch (e) {} }
+      try { localStorage.removeItem(this._key); localStorage.removeItem(this._kstore); } catch (e) {}
       this._closed = true;
       clearInterval(this._timer);
       setTimeout(() => this.net.stop(), 400);

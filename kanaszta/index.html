@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div id="app" class="app" hidden>
@@ -58,12 +58,14 @@
       <div class="fan" aria-hidden="true" id="start-fan"></div>
       <h1 class="brand">Kanászta</h1>
       <p class="sub">Gyűjts kanásztákat a társaddal — két pakli, négy joker, 5000 pontig.</p>
+      <p class="start-note" id="start-note" hidden></p>
       <div class="seg" id="mode-seg">
         <button data-mode="4" class="on">4 fő · társsal</button>
         <button data-mode="2">2 fő · párbaj</button>
       </div>
       <button class="btn btn-primary" id="b-new">Új játék</button>
       <button class="btn btn-secondary" id="b-continue" hidden>Folytatás</button>
+      <button class="btn btn-secondary" id="b-online">Online játék (barátokkal)</button>
       <button class="btn btn-secondary" id="b-rules">Hogyan kell játszani?</button>
       <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
@@ -72,7 +74,8 @@
   <!-- menü -->
   <div class="overlay" id="ov-menu" hidden>
     <div class="panel">
-      <p class="big">Szünet</p>
+      <p class="big" id="menu-title">Szünet</p>
+      <p class="sub" id="menu-room"></p>
       <div class="seg" id="speed-seg">
         <button data-speed="1" class="on">Normál tempó</button>
         <button data-speed="2">Gyors</button>
@@ -93,6 +96,7 @@
       <table class="sum" id="hand-table"></table>
       <button class="btn btn-primary" id="b-next">Következő leosztás</button>
       <button class="btn btn-link" id="b-hand-menu">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
   </div>
 
@@ -128,8 +132,18 @@
         Tiszta (vad lap nélküli) kanászta <b>500</b>, vegyes kanászta <b>300</b>. Kimenés 100, rejtett kimenés (aki egy körben rakja ki az összes lapját, előtte semmit) 200. A kirakott lapok értéke plusz, a kézben maradtaké mínusz. Piros hármasok: 100/db (4 db: 800) — mínuszban, ha a csapat semmit sem rakott ki.</p>
         <h3>Kezelés</h3>
         <p>Koppintással jelölsz ki lapokat. <b>Kirak</b>: új kirakás a kijelölt lapokból. Saját kirakásra koppintva hozzáteszed a kijelölt lapokat. <b>Dob</b>: a kijelölt egy lap eldobása (vagy koppints vele a dobott paklira). A kezed érték szerint rendezett; ha sok a lap, oldalra görgethető.</p>
+        <h3>Online játék</h3>
+        <p>Az <b>Online játék (barátokkal)</b> gombbal szobát nyithatsz; a barátaid a kóddal vagy a QR-kóddal csatlakoznak a saját telefonjukról. Két vagy négy fő játszhat — négyesben a házigazda választja ki a párokat (alapból a szemben ülők vannak együtt), az üres helyekre gépi játékos ül. Ha valaki a saját körében kb. fél percig nem elérhető, a gép játszik helyette, amíg vissza nem tér.</p>
       </div>
       <button class="btn btn-primary" id="b-rules-close">Értem</button>
+    </div>
+  </div>
+
+  <!-- online menü / szoba -->
+  <div class="overlay scroll" id="ov-online" hidden>
+    <div class="panel">
+      <div id="onl-box"></div>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
   </div>
 
@@ -149,9 +163,14 @@
     </div>
   </div>
 
-  <script src="cards.js?v=1"></script>
-  <script src="engine.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=2"></script>
+  <script src="seal.js?v=2"></script>
+  <script src="cards.js?v=2"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="game.js?v=4"></script>
   <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>
 </body>
 </html>

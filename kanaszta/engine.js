@@ -35,12 +35,14 @@
     const mode = opts.mode === 2 ? 2 : 4;
     const st = {
       v: 1, mode, nP: mode,
-      names: mode === 4 ? NAMES4.slice() : NAMES2.slice(),
-      teams: mode === 4 ? [[0, 2], [1, 3]] : [[0], [1]],
-      teamOf: mode === 4 ? [0, 1, 0, 1] : [0, 1],
+      names: opts.names ? opts.names.slice(0, mode) : mode === 4 ? NAMES4.slice() : NAMES2.slice(),
+      teams: mode === 4 ? (opts.teams || [[0, 2], [1, 3]]).map((t) => t.slice()) : [[0], [1]],
+      teamOf: [],
       scores: [0, 0], history: [], handNo: 0, dealer: mode - 1,
-      phase: 'idle', winner: null,
+      phase: 'idle', winner: null, target: opts.target || TARGET,
     };
+    st.teams.forEach((t, i) => t.forEach((p) => { st.teamOf[p] = i; }));
+    if (opts.dealer != null) st.dealer = opts.dealer;
     startHand(st, opts.rng || Math.random);
     return st;
   }
@@ -332,7 +334,7 @@
     st.summary = { outP, concealed, rows, scores: st.scores.slice(), handNo: st.handNo, reason: outP == null ? 'stock' : 'out' };
     st.history.push([rows[0].total, rows[1].total]);
     st.pendingPile = null;
-    if (st.scores[0] >= TARGET || st.scores[1] >= TARGET) {
+    if (st.scores[0] >= (st.target || TARGET) || st.scores[1] >= (st.target || TARGET)) {
       st.phase = 'gameEnd';
       st.winner = st.scores[0] === st.scores[1] ? -1 : st.scores[0] > st.scores[1] ? 0 : 1;
     } else st.phase = 'handEnd';

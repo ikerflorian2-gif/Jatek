@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div id="app" class="app" hidden>
@@ -50,6 +50,7 @@
     <div class="panel">
       <div class="fan" aria-hidden="true" id="start-fan"></div>
       <h1 class="brand">Römi</h1>
+      <p class="start-note" id="start-note" hidden></p>
       <p class="sub">Sorok és csoportok, jokerekkel — rakd le elsőként az összes lapodat!</p>
       <div class="seg" id="pl-seg">
         <button data-pl="2" class="on">1 ellenfél</button>
@@ -64,6 +65,7 @@
       <p class="help-line" style="margin:-6px 0 14px;font-size:12.5px;color:#A1A1AA">A játék akkor ér véget, amikor valaki eléri a büntetőpont-határt. A legkevesebb ponttal rendelkező nyer.</p>
       <button class="btn btn-primary" id="b-new">Új játék</button>
       <button class="btn btn-secondary" id="b-continue" hidden>Folytatás</button>
+      <button class="btn btn-secondary" id="b-online">Online játék (barátokkal)</button>
       <button class="btn btn-secondary" id="b-rules">Hogyan kell játszani?</button>
       <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
@@ -72,7 +74,8 @@
   <!-- menü -->
   <div class="overlay" id="ov-menu" hidden>
     <div class="panel">
-      <p class="big">Szünet</p>
+      <p class="big" id="menu-title">Szünet</p>
+      <p class="sub" id="menu-room" hidden></p>
       <div class="seg" id="speed-seg">
         <button data-speed="1" class="on">Normál tempó</button>
         <button data-speed="2">Gyors</button>
@@ -91,8 +94,10 @@
       <p class="big" id="round-title">A kör véget ért</p>
       <p class="sub" id="round-sub"></p>
       <table class="sum" id="round-table"></table>
+      <p class="round-note" id="round-note"></p>
       <button class="btn btn-primary" id="b-next">Következő kör</button>
-      <button class="btn btn-link" id="b-round-menu">Főmenü</button>
+      <button class="btn btn-secondary" id="b-round-menu">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
   </div>
 
@@ -127,8 +132,18 @@
         <p>Kimész, ha eldobod az utolsó lapodat, vagy az összes lapodat lerakod. A többiek büntetőpontja a kezükben maradt lapok értéke: <b>joker 25</b>, ász 11, figura 10, számos lap a száma szerint. <b>Kézből römi</b>: ha valaki egyetlen körben, előzetes lerakás nélkül rakja le az összes lapját, a többiek büntetése duplázódik. Ha a pakli háromszori újrakeverés után is elfogy, mindenki büntetőpontot kap.</p>
         <h3>Kezelés</h3>
         <p>Koppintással jelölsz ki lapokat; a kijelölésről azonnal látod, érvényes-e és hány pontot ér. <b>Lerakás</b>: új kombináció. Asztali kombinációra koppintva hozzáteszed a kijelölt lapokat (vagy egy kijelölt lappal kicseréled a jokert). <b>Dobás</b>: a kijelölt lap eldobása. A rendezés gomb szín vagy érték szerint rendezi a kezedet. Az ellenfelek zöld karikás jele azt mutatja, hogy már leraktak.</p>
+        <h3>Online játék</h3>
+        <p>Az <b>Online játék (barátokkal)</b> gombbal szobát nyithatsz, és a kóddal vagy a QR-kóddal 1–3 barátod csatlakozhat a saját telefonjáról. A házigazda választja ki a ponthatárt, és hogy üljön-e gépi játékos az üres helyekre. Ha valaki a saját körében kb. fél percig nem elérhető, a gép játszik helyette, amíg vissza nem tér.</p>
       </div>
       <button class="btn btn-primary" id="b-rules-close">Értem</button>
+    </div>
+  </div>
+
+  <!-- online menü / szoba -->
+  <div class="overlay scroll" id="ov-online" hidden>
+    <div class="panel">
+      <div id="onl-box"></div>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
   </div>
 
@@ -145,9 +160,14 @@
     </div>
   </div>
 
-  <script src="cards.js?v=1"></script>
-  <script src="engine.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=2"></script>
+  <script src="seal.js?v=2"></script>
+  <script src="cards.js?v=2"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="game.js?v=3"></script>
   <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(()=>{});</script>
 </body>
 </html>
