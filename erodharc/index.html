@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <canvas id="cv"></canvas>
@@ -24,8 +24,8 @@
     <div class="chip xp"><span class="xpico">XP</span><b id="xp">0</b></div>
     <div class="chip agechip"><b id="age">Kőkor</b></div>
     <div class="hpwrap">
-      <div class="hprow"><span class="tag me">Te</span><div class="hpbar"><i id="hp0"></i></div></div>
-      <div class="hprow"><span class="tag foe">Gép</span><div class="hpbar foe"><i id="hp1"></i></div></div>
+      <div class="hprow"><span class="tag me" id="tag0">Te</span><div class="hpbar"><i id="hp0"></i></div></div>
+      <div class="hprow"><span class="tag foe" id="tag1">Gép</span><div class="hpbar foe"><i id="hp1"></i></div></div>
     </div>
   </div>
   <div class="queue" id="queue" hidden></div>
@@ -43,8 +43,9 @@
       <p class="sub">Küldd harcba a katonáidat, gyűjts tapasztalatot, és vezesd erődödet a kőkortól a jövőig!</p>
       <div class="ages"><span>Kőkor</span><span>Ókor</span><span>Középkor</span><span>Puskapor</span><span>Jövő</span></div>
       <button class="btn btn-primary" id="b-play">Játék</button>
+      <button class="btn btn-secondary" id="b-online">Online játék (barátokkal)</button>
       <button class="btn btn-secondary" id="b-help">Hogyan kell játszani?</button>
-      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
     </div>
   </div>
 
@@ -68,6 +69,7 @@
         <li><b>Tornyok:</b> a <b>Torony</b> gomb az erőd következő szabad helyére (3 hely) épít egy védőtornyot. Ha mind foglalt, a legrégebbit a mostani kor tornyára cseréli.</li>
         <li><b>Különleges képesség:</b> minden kornak saját égi csapása van (pl. kőzápor, nyílzápor). Hosszú a töltési ideje — jól időzítsd!</li>
         <li><b>Ostromidő:</b> 15 perc után a tornyok kifogynak a lőszerből, így a csata biztosan eldől.</li>
+        <li><b>Online:</b> az „Online játék” gombbal szobát nyithatsz, a barátod a kóddal vagy a QR-kóddal lép be. Mindketten a saját erődötöket látjátok bal oldalon.</li>
         <li><b>Görgetés:</b> húzd a csatateret, vagy koppints a felső térképsávra. Billentyűk: 1–3 katonák, 4 torony, 5 képesség, 6 korszakváltás, Esc szünet.</li>
       </ul>
       <button class="btn btn-primary" id="help-close">Értem</button>
@@ -76,13 +78,13 @@
 
   <div class="overlay" id="ov-pause" hidden>
     <div class="panel">
-      <p class="big">Szünet</p>
+      <p class="big" id="pause-title">Szünet</p>
       <p class="sub" id="pause-sub"></p>
       <button class="btn btn-primary" id="resume">Folytatás</button>
       <button class="btn btn-secondary" id="restart">Új játék</button>
       <button class="btn btn-secondary" id="pause-help">Hogyan kell játszani?</button>
       <button class="btn btn-secondary" id="pause-menu">Főmenü</button>
-      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
     </div>
   </div>
 
@@ -97,11 +99,31 @@
       </div>
       <button class="btn btn-primary" id="end-again">Új játék</button>
       <button class="btn btn-secondary" id="end-menu">Főmenü</button>
-      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <button class="btn btn-primary" id="end-rematch" hidden>Visszavágó</button>
+      <p class="sub" id="end-wait" hidden>Várakozás a házigazdára (visszavágó)…</p>
+      <button class="btn btn-secondary" id="end-leave" hidden>Kilépés a szobából</button>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
     </div>
   </div>
 
-  <script src="game.js?v=1"></script>
+  <div class="overlay" id="ov-online" hidden>
+    <div class="panel"><div id="onl-box"></div><a class="btn btn-link to-hub" href="../">‹ Játékok</a></div>
+  </div>
+
+  <div class="overlay" id="ov-msg" hidden>
+    <div class="panel">
+      <p class="big" id="msg-title"></p>
+      <p class="sub" id="msg-text"></p>
+      <button class="btn btn-primary" id="msg-ok">Főmenü</button>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=1"></script>
+  <script src="game.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

@@ -22,12 +22,13 @@
   const DIR = [1, -1];
   const MAX_UNITS = 45;        // oldalanként a pályán
   const SIDE = [
-    { main: '#60A5FA', dark: '#1E3A8A', light: '#BFDBFE', glow: '#93C5FD', bar: '#3B82F6' },
-    { main: '#FB923C', dark: '#7C2D12', light: '#FED7AA', glow: '#FDBA74', bar: '#F97316' },
+    { main: '#60A5FA', dark: '#1E3A8A', light: '#BFDBFE', glow: '#93C5FD', bar: '#3B82F6', txt: '#A7F3D0' },
+    { main: '#FB923C', dark: '#7C2D12', light: '#FED7AA', glow: '#FDBA74', bar: '#F97316', txt: '#FDBA74' },
   ];
   const SKIN = '#E8C39E';
   const ROLES = ['melee', 'ranged', 'heavy'];
   const ROLE_L = { melee: 'K', ranged: 'T', heavy: 'N' };
+  const PK = ['stone', 'javelin', 'bolt', 'fire', 'bullet', 'ball', 'laser'];
 
   const AGES = [
     { name: 'Kőkor',        evo: 0,     fort: 1500, units: ['Bunkós', 'Parittyás', 'Sziklagörgető'], proj: 'stone',   turret: 'Kőhajító',    tproj: 'stone', special: 'Kőzápor', spShort: 'Kőzápor' },
@@ -46,7 +47,7 @@
     return {
       name: A.units[ri], age: a, role, hp: Math.round(b.hp * m), dmg: b.dmg * m, rate: b.rate, range: b.range,
       speed: Math.round(b.speed * 1.15) + a * 3, cost: Math.round(b.cost * cm / 5) * 5, time: b.time + a * 0.15, r: b.r,
-      fortMul: 1, splash: 0, proj: role === 'ranged' ? A.proj : null,
+      fortMul: 1, splash: 0, proj: role === 'ranged' ? A.proj : null, code: a * 3 + ri,
     };
   }));
   Object.assign(UNITS[0][2], { r: 17 });
@@ -79,6 +80,7 @@
   let diff = 1;
   let sides = [], units = [], projs = [], drops = [], parts = [], floats = [];
   let time = 0, uid = 0, winner = -1, endT = 0, demo = true, siegeOn = false;
+  let net = null;          // online szoba állapota (null = gép elleni / bemutató mód)
   const lists = [[], []];
 
   function makeSide(i, o) {
@@ -99,7 +101,7 @@
     const D = DIFFS[d];
     sides = [
       makeSide(0, { gold: 175, ai: opts.playerAi || null, mult: opts.playerMult || 1 }),
-      makeSide(1, { gold: 175, ai: { think: D.think, turret: D.turret, smart: D.smart }, mult: D.mult }),
+      makeSide(1, { gold: 175, ai: opts.online ? null : { think: D.think, turret: D.turret, smart: D.smart }, mult: opts.online ? 1 : D.mult }),
     ];
     cam.x = 0;
     buildBar();
@@ -151,7 +153,7 @@
     S.age++;
     const f = S.fort, nm = AGES[S.age].fort;
     f.hp += nm - f.maxHp; f.maxHp = nm;
-    burst(BASE[S.i], GROUND - 80, SIDE[S.i].glow, 26);
+    burst(BASE[S.i], GROUND - 80, '@' + S.i + 'g', 26);
     if (S.i === 0 && !demo) { toast(`Új kor: ${AGES[S.age].name}!`); buildBar(); }
     return true;
   }
@@ -181,7 +183,9 @@
       let x;
       if (F.length && Math.random() < 0.75) x = F[(Math.random() * F.length) | 0].x + rand(-30, 30);
       else x = S.fort.x + DIR[S.i] * rand(120, 760);
-      drops.push({ side: S.i, age: a, x, delay: k * 0.11 + rand(0, 0.15), t: 0, dur: a === 4 ? 0.25 : 0.55, dmg: 26 * Math.pow(2.1, a), r: 36, started: false });
+      const dr = { side: S.i, age: a, x, delay: k * 0.11 + rand(0, 0.15), t: 0, dur: a === 4 ? 0.25 : 0.55, dmg: 26 * Math.pow(2.1, a), r: 36 };
+      drops.push(dr);
+      if (fxOn) fxLog.push([8, S.i, a, r1(x), Math.round(dr.delay * 1000), Math.round(dr.dur * 1000)]);
     }
     if (S.i === 0 && !demo) toast(AGES[a].special + '!');
     return true;
@@ -243,6 +247,7 @@
     const dur = Math.max(0.06, dist / spd);
     const arc = { stone: 0.22, javelin: 0.18, bolt: 0.06, fire: 0.25, bullet: 0, ball: 0.15, laser: 0 }[kind] * dist;
     projs.push({ side, kind, x0, h0, x1, h1, t: 0, dur, arc, dmg, tg, splash, fortMul: fortMul || 1 });
+    if (fxOn) fxLog.push([7, PK.indexOf(kind), side, r1(x0), r1(h0), r1(x1), r1(h1), Math.round(dur * 1000), r1(arc)]);
     if (kind === 'bullet' || kind === 'ball') smoke(x0, GROUND - h0, 3);
   }
   function projPos(p, k) {
@@ -257,7 +262,7 @@
       const foes = lists[1 - p.side];
       if (p.splash) {
         splashAt(p.side, p.x1, p.splash, p.dmg, p.tg, p.fortMul);
-        burst(p.x1, GROUND - p.h1, p.kind === 'laser' ? SIDE[p.side].glow : '#FDBA74', 9);
+        burst(p.x1, GROUND - p.h1, p.kind === 'laser' ? '@' + p.side + 'g' : '#FDBA74', 9);
         continue;
       }
       let tg = p.tg;
@@ -280,13 +285,14 @@
     if (tg.isFort) {
       dmg *= fortMul || 1;
       tg.hp -= dmg; tg.flash = 0.12;
+      if (fxOn) fxLog.push([9, tg.side]);
       addFloat(tg.x - DIR[tg.side] * 20 + rand(-14, 14), GROUND - 90 + rand(-20, 20), dmg, '#FFFFFF');
       if (tg.hp <= 0) { tg.hp = 0; tg.dead = true; finish(src); }
       return;
     }
     tg.hp -= dmg; tg.flash = 0.1;
-    sparks(tg.x, GROUND + tg.y - 20, SIDE[tg.side].main, 3);
-    addFloat(tg.x + rand(-6, 6), GROUND + tg.y - 46 - tg.D.r * 0.6, dmg, src === 0 ? '#A7F3D0' : '#FDBA74');
+    sparks(tg.x, GROUND + tg.y - 20, '@' + tg.side + 'm', 3);
+    addFloat(tg.x + rand(-6, 6), GROUND + tg.y - 46 - tg.D.r * 0.6, dmg, '@' + src + 't');
     if (tg.hp <= 0) kill(tg, src);
   }
   function kill(u, src) {
@@ -296,7 +302,7 @@
     K.xp += Math.round(u.D.cost * 1.0 * K.mult);
     V.xp += Math.round(u.D.cost * 0.25 * V.mult);
     K.stats.kills++;
-    if (src === 0 && !demo && Math.random() < 0.6) addFloat(u.x, GROUND - 62, '+' + Math.round(u.D.cost * 0.85), '#FDE68A');
+    if ((net || src === 0) && !demo && Math.random() < 0.6) addFloat(u.x, GROUND - 62, '+' + Math.round(u.D.cost * 0.85 * K.mult), '#FDE68A', src);
     if (u.D.role === 'heavy') smoke(u.x, GROUND - 14, 6);
   }
 
@@ -322,36 +328,53 @@
       if (d.t < d.dur) continue;
       drops.splice(i, 1);
       for (const f of lists[1 - d.side]) if (!f.dead && Math.abs(f.x - d.x) <= d.r + f.D.r) hurt(f, d.dmg, d.side, 1);
-      burst(d.x, GROUND - 4, ['#A8A29E', '#E5E7EB', '#FB923C', '#FDE68A', SIDE[d.side].glow][d.age], 8);
+      burst(d.x, GROUND - 4, ['#A8A29E', '#E5E7EB', '#FB923C', '#FDE68A', '@' + d.side + 'g'][d.age], 8);
       dust(d.x, GROUND, 4);
       shake(1.2);
     }
   }
 
   /* ───── Effektek ───── */
+  // Effekt-napló: online házigazdánál minden effekt a pillanatképbe is bekerül, a vendég visszajátssza.
+  let fxOn = false;
+  const fxLog = [];
+  const r1 = (v) => Math.round(v);
+  function rc(c) { // '@0m' = 0. oldal fő színe stb. (a vendég a tükrözéskor felcseréli az oldalt)
+    if (c[0] !== '@') return c;
+    return SIDE[+c[1]][{ m: 'main', g: 'glow', t: 'txt' }[c[2]]];
+  }
   function sparks(x, y, color, n) {
+    if (fxOn) fxLog.push([1, r1(x), r1(y), color, n]);
+    color = rc(color);
     for (let i = 0; i < n && parts.length < 320; i++) parts.push({ x, y, vx: rand(-90, 90), vy: rand(-120, -20), life: 0, max: rand(0.25, 0.45), color: i % 2 ? '#FFFFFF' : color, s: rand(1.5, 2.8), g: 380 });
   }
   function burst(x, y, color, n) {
+    if (fxOn) fxLog.push([2, r1(x), r1(y), color, n]);
+    color = rc(color);
     for (let i = 0; i < n && parts.length < 320; i++) {
       const a = rand(0, Math.PI * 2), v = rand(40, 150);
       parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, life: 0, max: rand(0.3, 0.6), color: i % 3 ? color : '#FFFFFF', s: rand(2, 3.5), g: 120 });
     }
   }
   function dust(x, y, n) {
+    if (fxOn) fxLog.push([3, r1(x), r1(y), n]);
     for (let i = 0; i < n && parts.length < 320; i++) parts.push({ x: x + rand(-8, 8), y, vx: rand(-50, 50), vy: rand(-60, -10), life: 0, max: rand(0.3, 0.6), color: '#78716C', s: rand(2, 4), g: 150 });
   }
   function smoke(x, y, n) {
+    if (fxOn) fxLog.push([4, r1(x), r1(y), n]);
     for (let i = 0; i < n && parts.length < 320; i++) parts.push({ x: x + rand(-5, 5), y: y + rand(-4, 4), vx: rand(-15, 15), vy: rand(-30, -8), life: 0, max: rand(0.5, 0.9), color: '#A1A1AA', s: rand(4, 7), g: -10 });
   }
-  function addFloat(x, y, v, color) {
-    if (floats.length > 70) floats.shift();
+  // owner: csak ennek az oldalnak látszik (pl. a saját arany-jutalom); -1 = mindenkinek
+  function addFloat(x, y, v, color, owner = -1) {
     const txt = typeof v === 'number' ? fmt(v) : v;
-    floats.push({ x, y, txt, color, t: 0 });
+    if (fxOn) fxLog.push([5, r1(x), r1(y), txt, color, owner]);
+    if (owner > 0) return;   // a helyi nézet mindig a 0. oldalé
+    if (floats.length > 70) floats.shift();
+    floats.push({ x, y, txt, color: rc(color), t: 0 });
   }
   function fmt(v) { v = Math.round(v); return v >= 1e6 ? (v / 1e6).toFixed(1).replace('.', ',') + 'M' : v >= 10000 ? (v / 1000).toFixed(0) + 'e' : String(v); }
   let shakeA = 0;
-  function shake(a) { shakeA = Math.max(shakeA, a); }
+  function shake(a) { if (fxOn) fxLog.push([6, a]); shakeA = Math.max(shakeA, a); }
   function updateFx(dt) {
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
@@ -431,7 +454,7 @@
     if (winner >= 0) return;
     winner = w;
     const f = sides[1 - w].fort;
-    for (let i = 0; i < 5; i++) burst(BASE[1 - w] + rand(-40, 40), GROUND - rand(20, 140), SIDE[1 - w].main, 14);
+    for (let i = 0; i < 5; i++) burst(BASE[1 - w] + rand(-40, 40), GROUND - rand(20, 140), '@' + (1 - w) + 'm', 14);
     for (let i = 0; i < 4; i++) smoke(BASE[1 - w] + rand(-40, 40), GROUND - rand(20, 120), 4);
     void f;
     shake(8);
@@ -560,23 +583,41 @@
     add('evo', `<span class="ico">${EVO_SVG}</span><small>Kor ↑</small><span class="xpbar"><s></s></span>`, () => pressBtn(5), 'Korszakváltás');
     layout();
   }
-  function pressBtn(n) {
-    if (state !== 'play') return;
-    const S = sides[0];
+  // Ellenőrzés módosítás nélkül: hibaüzenet vagy null.
+  function checkCmd(S, n) {
     if (n <= 2) {
-      const D = UNITS[S.age][n];
-      if (S.queue.length >= 5) toast('Megtelt a sor (5)');
-      else if (!enqueue(S, n)) toast('Nincs elég arany');
+      if (S.queue.length >= 5) return 'Megtelt a sor (5)';
+      if (S.gold < UNITS[S.age][n].cost) return 'Nincs elég arany';
     } else if (n === 3) {
-      const slot = turretSlot(S);
-      if (slot < 0) toast('Minden helyen a legújabb torony áll');
-      else if (!buildTurret(S)) toast('Nincs elég arany');
+      if (turretSlot(S) < 0) return 'Minden helyen a legújabb torony áll';
+      if (S.gold < TURRETS[S.age].cost) return 'Nincs elég arany';
     } else if (n === 4) {
-      if (!useSpecial(S)) toast(`Töltődik: ${Math.ceil(S.spCd)} mp`);
+      if (S.spCd > 0) return `Töltődik: ${Math.ceil(S.spCd)} mp`;
     } else if (n === 5) {
-      if (S.age >= AGES.length - 1 && S.elite >= 10) toast('Elérted a legmagasabb szintet');
-      else if (!evolve(S)) toast(`Még ${fmt(evoTarget(S) - S.xp)} XP kell`);
+      if (S.age >= AGES.length - 1 && S.elite >= 10) return 'Elérted a legmagasabb szintet';
+      if (!canEvolve(S)) return `Még ${fmt(evoTarget(S) - S.xp)} XP kell`;
+    } else return 'Ismeretlen parancs';
+    return null;
+  }
+  function applyCmd(S, n) {
+    if (checkCmd(S, n)) return false;
+    if (n <= 2) return enqueue(S, n);
+    if (n === 3) return buildTurret(S);
+    if (n === 4) return useSpecial(S);
+    return evolve(S);
+  }
+  function pressBtn(n) {
+    if (state !== 'play' && !(net && state === 'pause')) return;
+    const S = sides[0];
+    const err = checkCmd(S, n);
+    if (err) { toast(err); return; }
+    if (net) {
+      // online: mindenki (a házigazda is) akcióként küldi, a házigazda szimulációja dönt
+      net.room.act({ t: 'b', n });
+      if (n === 4 && !net.host) toast(AGES[S.age].special + '!');
+      return;
     }
+    applyCmd(S, n);
   }
   let toastT = 0;
   function toast(msg) {
@@ -1038,8 +1079,295 @@
     }
   }
 
+  /* ───── Online 1v1 ─────
+     A házigazda (0. oldal) futtatja a teljes szimulációt. A vendég csak parancsokat küld (room.act),
+     a házigazda ~12/s tömör pillanatképet küld (room.fast): egységek, oldalak adatai, effekt-napló.
+     A vendég a saját erődjét bal oldalon látja: nála minden tükrözve van (x → WORLD_W - x, oldal → 1 - oldal),
+     az egységpozíciókat két pillanatkép között interpolálja. */
+  const NET_NS = 'erodharc-k4w8/v1';
+  const SNAP_MS = 80;
+  const INTERP = 0.18;
+  const GUEST_AI = { think: 1.15, turret: 0.5, smart: 0.8 };
+
+  function mkNet(room, host) {
+    return { room, host, guest: null, names: ['', ''], round: 0, sendT: 0, saveT: 0, offT: 0, aiTook: false, endSent: false,
+      snaps: [], off: null, lastT: -1, pend: [], gu: new Map(), lastAge: 0, lastElite: 0, lastSiege: 0, endAt: 0, bytes: 0, nSnap: 0, maxB: 0, t0: performance.now() };
+  }
+  const mir = (x) => WORLD_W - x;
+  const swc = (c) => (typeof c === 'string' && c[0] === '@' ? '@' + (1 - +c[1]) + c[2] : c);
+  const shortName = (n) => (n.length > 8 ? n.slice(0, 7) + '…' : n);
+
+  function setNames() {
+    const t0 = $('tag0'), t1 = $('tag1');
+    if (!net) { t0.textContent = 'Te'; t1.textContent = 'Gép'; t0.classList.remove('nm'); t1.classList.remove('nm'); return; }
+    const me = net.host ? 0 : 1, op = 1 - me;
+    t0.textContent = shortName(net.names[me] || 'Te');
+    t1.textContent = shortName(net.names[op] || 'Ellenfél') + (net.host && net.aiTook ? ' (gép)' : '');
+    t0.classList.add('nm'); t1.classList.add('nm');
+  }
+  function refreshNames() {
+    if (!net) return;
+    const r = net.room, h = r.players.find((p) => p.host), g = r.players.find((p) => p.pid === net.guest) || r.players.find((p) => !p.host);
+    if (h) net.names[0] = h.name;
+    if (g) { net.names[1] = g.name; if (net.host && !net.guest) net.guest = g.pid; }
+    setNames();
+  }
+
+  function enterOnlineUi() {
+    state = 'play';
+    only(null);
+    showHud(true);
+    cam.x = 0; clampCam();
+    lastT = performance.now();
+    setNames();
+  }
+
+  // ── Házigazda ──
+  function hostStart(room, saved) {
+    net = mkNet(room, true);
+    const g = room.players.find((p) => !p.host);
+    net.guest = (room.cfg && room.cfg.g) || (g && g.pid) || null;
+    refreshNames();
+    fxOn = false;
+    if (saved) restoreEngine(saved); else startGame(1, { online: true });
+    fxOn = true; fxLog.length = 0;
+    enterOnlineUi();
+    publishPhase();
+    saveEngine();
+  }
+  function publishPhase() {
+    net.room.setState({ ph: winner >= 0 ? 'end' : 'play', w: winner, round: net.round, names: net.names });
+  }
+  function hostAction(pid, a) {
+    if (!net || !net.host || !a || a.t !== 'b') return;
+    const side = pid === net.room.me ? 0 : pid === net.guest ? 1 : -1;
+    const n = a.n | 0;
+    if (side < 0 || winner >= 0 || n < 0 || n > 5) return;   // idegen játékos / vége / érvénytelen
+    applyCmd(sides[side], n);
+  }
+  function hostSnap() {
+    const U = [];
+    for (const u of units) {
+      const sq = u.swing > 0 ? Math.max(1, Math.round((1 - u.swing / u.swingDur) * 10)) : 0;
+      U.push(u.id, u.side, u.D.code, Math.round(u.x), Math.max(0, Math.round(u.hp / u.maxHp * 100)), sq | (u.flash > 0 ? 16 : 0) | (u.dead ? 32 : 0));
+    }
+    const S = sides.map((X) => [X.gold | 0, X.xp | 0, X.age, X.elite, X.spentXp || 0, Math.ceil(X.fort.hp), X.fort.maxHp, Math.ceil(X.spCd * 10), Math.round(X.qT * 100),
+      X.queue.map((D) => D.code), X.turrets.map((T) => (T ? T.D.age : -1)), X.turrets.map((T) => (T ? Math.round(T.rec * 9) : 0)), X.stats.kills]);
+    let F = fxLog.splice(0, fxLog.length);
+    if (F.length > 80) F = F.filter((e) => e[0] >= 5).slice(-80);   // túl sok effektnél a részecskék maradnak ki
+    const o = { k: 's', t: Math.round(time * 1000) / 1000, sg: siegeOn ? 1 : 0, S, U, F };
+    net.room.fast(o);
+    const b = JSON.stringify(o).length;
+    net.bytes += b; net.nSnap++; if (b > net.maxB) net.maxB = b;
+  }
+  function hostNet(dt) {
+    net.sendT += dt * 1000;
+    if (net.sendT >= SNAP_MS) { net.sendT = 0; hostSnap(); }
+    net.saveT += dt;
+    if (net.saveT > 2) { net.saveT = 0; saveEngine(); }
+    if (winner >= 0 && !net.endSent) { net.endSent = true; publishPhase(); saveEngine(); }
+    // a vendég kiesett: 30 mp után a gép játszik helyette, amíg vissza nem jön
+    const gp = net.room.players.find((p) => p.pid === net.guest);
+    if (gp && gp.online) {
+      net.offT = 0;
+      if (net.aiTook) { net.aiTook = false; sides[1].ai = null; setNames(); toast(`${net.names[1]} visszatért`); }
+    } else if (winner < 0) {
+      net.offT += dt;
+      if (net.offT > 30 && !net.aiTook) { net.aiTook = true; sides[1].ai = Object.assign({ t: 1 }, GUEST_AI); setNames(); toast(`${net.names[1] || 'A vendég'} kiesett (gép játszik helyette)`); }
+    }
+  }
+  function saveEngine() {
+    if (!net || !net.host) return;
+    const o = { v: 1, round: net.round, t: time, uid, sg: siegeOn, guest: net.guest, w: winner,
+      S: sides.map((X) => ({ g: X.gold, x: X.xp, a: X.age, e: X.elite, sx: X.spentXp || 0, hp: X.fort.hp, mh: X.fort.maxHp, q: X.queue.map((D) => D.code), qt: X.qT,
+        tw: X.turrets.map((T) => (T ? T.D.age : -1)), sp: X.spCd, k: X.stats.kills, n: X.stats.sent })),
+      U: units.filter((u) => !u.dead).map((u) => [u.id, u.side, u.D.code, Math.round(u.x), Math.round(u.hp), Math.round(u.maxHp), u.dm]) };
+    try { localStorage.setItem(LS + 'onl:' + net.room.code, JSON.stringify(o)); } catch (e) {}
+  }
+  function loadEngine(code) { try { return JSON.parse(localStorage.getItem(LS + 'onl:' + code) || 'null'); } catch (e) { return null; } }
+  function restoreEngine(o) {
+    startGame(1, { online: true });
+    time = o.t || 0; uid = o.uid || 0; siegeOn = !!o.sg; net.round = o.round || 0;
+    if (o.guest) net.guest = o.guest;
+    o.S.forEach((x, i) => {
+      const X = sides[i];
+      Object.assign(X, { gold: x.g, xp: x.x, age: x.a, elite: x.e, spentXp: x.sx || undefined, qT: x.qt, spCd: x.sp });
+      X.fort.hp = x.hp; X.fort.maxHp = x.mh;
+      X.queue = x.q.map((c) => UNITS[(c / 3) | 0][c % 3]);
+      X.turrets = x.tw.map((a) => (a < 0 ? null : { D: TURRETS[a], cd: 0.5, rec: 0 }));
+      X.stats.kills = x.k; X.stats.sent = x.n;
+    });
+    for (const [id, side, c, x, hp, mh, dm] of o.U) {
+      const u = spawn(sides[side], UNITS[(c / 3) | 0][c % 3]);
+      Object.assign(u, { id, x, hp, maxHp: mh, dm: dm || 1 });
+    }
+    buildBar();
+  }
+  function rematch() {
+    if (!net || !net.host) return;
+    net.round++; net.endSent = false; net.aiTook = false; net.offT = 0;
+    fxOn = false; startGame(1, { online: true }); fxOn = true; fxLog.length = 0;
+    enterOnlineUi();
+    publishPhase(); saveEngine();
+  }
+
+  // ── Vendég ──
+  function guestReset() {
+    fxOn = false;
+    startGame(1, { online: true });
+    sides[1].ai = null;
+    net.snaps = []; net.pend = []; net.gu = new Map(); net.off = null; net.lastT = -1; net.endAt = 0; net.lastAge = 0; net.lastElite = 0; net.lastSiege = 0;
+  }
+  function guestStart(room) {
+    net = mkNet(room, false);
+    refreshNames();
+    guestReset();
+    enterOnlineUi();
+    if (room._state) onState(room._state);
+  }
+  function guestSnap(d) {
+    const L = performance.now() / 1000, sample = L - d.t;
+    if (net.off == null || d.t < net.lastT - 0.5) { net.snaps = []; net.pend = []; net.off = sample; }
+    else if (sample < net.off) net.off = sample;
+    else net.off += (sample - net.off) * 0.02;
+    if (d.t <= net.lastT) return;          // régi / dupla
+    net.lastT = d.t;
+    net.bytes += 1; net.nSnap++;
+    const m = new Map(), U = d.U;
+    for (let i = 0; i + 5 < U.length; i += 6) m.set(U[i], [1 - U[i + 1], U[i + 2], mir(U[i + 3]), U[i + 4], U[i + 5]]);
+    net.snaps.push({ t: d.t, m });
+    if (net.snaps.length > 10) net.snaps.shift();
+    d.S.forEach((x, hi) => {
+      const X = sides[1 - hi];
+      X.gold = x[0]; X.xp = x[1]; X.age = x[2]; X.elite = x[3]; X.spentXp = x[4] || undefined;
+      X.fort.hp = x[5]; X.fort.maxHp = x[6]; X.spCd = x[7] / 10; X.qT = x[8] / 100;
+      X.queue = x[9].map((c) => UNITS[(c / 3) | 0][c % 3]);
+      X.turrets = x[10].map((a, j) => (a < 0 ? null : { D: TURRETS[a], rec: x[11][j] / 9, cd: 0 }));
+      X.stats.kills = x[12];
+    });
+    const me = sides[0];
+    if (me.age !== net.lastAge) { if (me.age > net.lastAge) toast(`Új kor: ${AGES[me.age].name}!`); net.lastAge = me.age; buildBar(); }
+    if (me.elite > net.lastElite) { toast(`Elit kiképzés ${me.elite}. szint: +${me.elite * 12}% erő`); net.lastElite = me.elite; }
+    if (d.sg && !net.lastSiege) { net.lastSiege = 1; toast('Ostromidő! A tornyok kifogytak a lőszerből.'); }
+    if (d.F && d.F.length) net.pend.push({ t: d.t - SNAP_MS / 1000, e: d.F });
+  }
+  function playFx(e) {
+    switch (e[0]) {
+      case 1: sparks(mir(e[1]), e[2], swc(e[3]), e[4]); break;
+      case 2: burst(mir(e[1]), e[2], swc(e[3]), e[4]); break;
+      case 3: dust(mir(e[1]), e[2], e[3]); break;
+      case 4: smoke(mir(e[1]), e[2], e[3]); break;
+      case 5: addFloat(mir(e[1]), e[2], e[3], swc(e[4]), e[5] < 0 ? -1 : 1 - e[5]); break;
+      case 6: shake(e[1]); break;
+      case 7: projs.push({ side: 1 - e[2], kind: PK[e[1]], x0: mir(e[3]), h0: e[4], x1: mir(e[5]), h1: e[6], t: 0, dur: e[7] / 1000, arc: e[8], vis: true }); break;
+      case 8: drops.push({ side: 1 - e[1], age: e[2], x: mir(e[3]), delay: e[4] / 1000, t: 0, dur: e[5] / 1000, vis: true }); break;
+      case 9: sides[1 - e[1]].fort.flash = 0.12; break;
+    }
+  }
+  function guestUpdate(dt) {
+    const sn = net.snaps;
+    if (net.off != null && sn.length) {
+      const rt = performance.now() / 1000 - net.off - INTERP;
+      time = Math.max(0, rt);
+      let i = sn.length - 1;
+      while (i > 0 && sn[i].t > rt) i--;
+      const a = sn[i], b = sn[i + 1] || null;
+      const k = b ? clamp((rt - a.t) / (b.t - a.t), 0, 1) : 0;
+      const cur = b || a;
+      const seen = new Set();
+      for (const [id, v] of cur.m) {
+        const pv = b ? a.m.get(id) : null;
+        const x = pv ? pv[2] + (v[2] - pv[2]) * k : v[2];
+        let u = net.gu.get(id);
+        if (!u) {
+          u = { id, side: v[0], D: UNITS[(v[1] / 3) | 0][v[1] % 3], x, y: (id * 37) % 8, hp: 100, maxHp: 100, dead: false, deadT: 0, walk: 0, swing: 0, swingDur: 1, flash: 0, moving: false };
+          net.gu.set(id, u);
+          if (pv == null && b && !a.m.has(id)) u.x = x;
+        }
+        const dx = Math.abs(x - u.x);
+        if (dx < 40) u.walk += dx * 0.14;
+        u.x = x;
+        const src = k < 0.5 && pv ? pv : v;
+        u.hp = src[3];
+        const an = src[4], sq = an & 15;
+        u.swing = sq ? 1 - sq / 10 : 0;
+        u.flash = an & 16 ? 0.05 : 0;
+        if (an & 32) { if (!u.dead) { u.dead = true; u.deadT = 0; } } else u.dead = false;
+        seen.add(id);
+      }
+      for (const id of net.gu.keys()) if (!seen.has(id)) net.gu.delete(id);
+      units = Array.from(net.gu.values());
+      for (const u of units) if (u.dead) u.deadT += dt;
+      // effektek a saját idejükben
+      while (net.pend.length && net.pend[0].t <= rt) { for (const e of net.pend.shift().e) playFx(e); }
+    }
+    for (let i = projs.length - 1; i >= 0; i--) { const p = projs[i]; p.t += dt; if (p.t >= p.dur) projs.splice(i, 1); }
+    for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; if (d.delay > 0) { d.delay -= dt; continue; } d.t += dt; if (d.t >= d.dur) drops.splice(i, 1); }
+    for (const X of sides) if (X.fort.flash > 0) X.fort.flash -= dt;
+    updateFx(dt);
+  }
+
+  // ── Közös ──
+  function onState(st) {
+    if (!net || !st) return;
+    if (st.names) { net.names = st.names.slice(); setNames(); }
+    if (net.host) return;
+    if (st.round !== net.round) {
+      net.round = st.round;
+      guestReset();
+      if (state === 'end') enterOnlineUi();
+    }
+    if (st.ph === 'end' && st.w >= 0) { if (winner < 0) { winner = 1 - st.w; net.endAt = performance.now(); } }
+    else if (st.ph === 'play' && state === 'end') { winner = -1; enterOnlineUi(); }
+  }
+  function leaveOnline() {
+    if (!net) return;
+    const r = net.room;
+    if (net.host) { try { localStorage.removeItem(LS + 'onl:' + r.code); } catch (e) {} }
+    net = null; fxOn = false; fxLog.length = 0;
+    try { r.leave(); } catch (e) {}
+    Online.banner('');
+    setNames();
+  }
+  let lobbyRoom = null;
+  function onRoom(room) {
+    lobbyRoom = room;
+    Online.autoBanner(room);
+    room.on('action', hostAction);
+    room.on('fast', (pid, d) => { if (net && !net.host && net.room === room && d && d.k === 's') guestSnap(d); });
+    room.on('state', (st) => { if (net && net.room === room) onState(st); });
+    room.on('players', () => { if (net && net.room === room) refreshNames(); });
+    room.on('start', (cfg) => {
+      if (net) return;
+      if (room.isHost) hostStart(room, null);
+      else guestStart(room);
+    });
+    room.on('closed', () => {
+      if (net && net.room === room && !net.host) { net = null; fxOn = false; Online.banner(''); setNames(); showMsg('A szoba bezárult', 'A házigazda kilépett, vagy a szoba megszűnt.'); }
+    });
+    room.on('kicked', () => { if (net && net.room === room) { net = null; showMsg('Nem sikerült belépni', 'A játék már elindult, vagy a szoba megtelt.'); } });
+    // a házigazda újratöltötte az oldalt: a játék folytatódik a mentett állásból
+    if (room.isHost && room.started) { hostStart(room, loadEngine(room.code)); return; }
+    only('ov-online');
+    Online.lobby($('onl-box'), room, {
+      min: 2, title: 'Erődharc — szoba', accent: '#34D399', onText: '#022C22',
+      note: () => '<p class="sub" style="margin:4px 0 0">1 a 1 ellen: mindketten a saját telefonotokon, a saját erődötök bal oldalon.</p>',
+      onStart: (r) => { const g = r.players.find((p) => !p.host); r.startGame({ g: g && g.pid }); },
+      onLeave: () => goMenu(),
+    });
+  }
+  function openOnline() {
+    only('ov-online');
+    Online.menu($('onl-box'), { ns: NET_NS, title: 'Online játék', max: 2, accent: '#34D399', onText: '#022C22', onRoom, onBack: () => only('ov-start') });
+  }
+  function showMsg(title, text) {
+    state = 'menu'; showHud(false); startDemo();
+    $('msg-title').textContent = title; $('msg-text').textContent = text;
+    only('ov-msg');
+  }
+
   /* ───── Képernyők ───── */
-  const OVS = ['ov-start', 'ov-diff', 'ov-help', 'ov-pause', 'ov-end'];
+  const OVS = ['ov-start', 'ov-diff', 'ov-help', 'ov-pause', 'ov-end', 'ov-online', 'ov-msg'];
   let helpBack = 'ov-start';
   function only(id) { for (const o of OVS) $(o).hidden = o !== id; }
   function showHud(on) { $('hud').hidden = !on; $('bar').hidden = !on; $('queue').hidden = !on; layout(); }
@@ -1056,23 +1384,31 @@
     });
   }
   function play(d) {
+    if (net) leaveOnline();
     startGame(d);
     state = 'play';
     only(null);
     showHud(true);
+    setNames();
     cam.x = 0; clampCam();
     lastT = performance.now();
   }
   function startDemo() {
+    const f = fxOn; fxOn = false;
     startGame(1, { demo: true, playerAi: { think: 1.1, turret: 0.5, smart: 0.8 } });
     sides[0].mult = sides[1].mult = 1.6;
     cam.x = WORLD_W / 2 - viewW() / 2;
+    fxOn = f && !!net;
   }
-  function goMenu() { state = 'menu'; showHud(false); startDemo(); only('ov-start'); }
+  function goMenu() { if (net) leaveOnline(); state = 'menu'; showHud(false); startDemo(); only('ov-start'); }
   function openPause() {
     if (state !== 'play') return;
     state = 'pause';
-    $('pause-sub').textContent = `Nehézség: ${DIFFS[diff].name} · ${AGES[sides[0].age].name}`;
+    const on = !!net;
+    $('pause-title').textContent = on ? 'Menü' : 'Szünet';
+    $('pause-sub').textContent = on ? 'Online játékban a csata közben is folytatódik.' : `Nehézség: ${DIFFS[diff].name} · ${AGES[sides[0].age].name}`;
+    $('restart').hidden = on;
+    $('pause-menu').textContent = on ? 'Kilépés a szobából' : 'Főmenü';
     only('ov-pause');
   }
   function resume() { state = 'play'; only(null); lastT = performance.now(); }
@@ -1080,14 +1416,22 @@
     state = 'end';
     const win = winner === 0;
     $('end-title').textContent = win ? 'Győzelem!' : 'Vereség';
-    $('end-sub').textContent = win ? `Leromboltad a gép erődjét (${DIFFS[diff].name}).` : 'A gép lerombolta az erődödet. Próbáld újra!';
+    if (net) {
+      const op = net.names[net.host ? 1 : 0] || 'Az ellenfél';
+      $('end-sub').textContent = win ? `Leromboltad ${op} erődjét!` : `${op} lerombolta az erődödet.`;
+    } else $('end-sub').textContent = win ? `Leromboltad a gép erődjét (${DIFFS[diff].name}).` : 'A gép lerombolta az erődödet. Próbáld újra!';
     const m = Math.floor(time / 60), s = Math.floor(time % 60);
     $('st-time').textContent = `${m}:${String(s).padStart(2, '0')}`;
     $('st-kills').textContent = sides[0].stats.kills;
     $('st-age').textContent = `${sides[0].age + 1}/5`;
+    $('end-again').hidden = $('end-menu').hidden = !!net;
+    $('end-rematch').hidden = !(net && net.host);
+    $('end-wait').hidden = !(net && !net.host);
+    $('end-leave').hidden = !net;
     only('ov-end');
   }
   $('b-play').addEventListener('click', () => { renderDiffs(); only('ov-diff'); });
+  $('b-online').addEventListener('click', openOnline);
   $('b-help').addEventListener('click', () => { helpBack = 'ov-start'; only('ov-help'); });
   $('help-close').addEventListener('click', () => only(helpBack));
   $('diff-back').addEventListener('click', () => only('ov-start'));
@@ -1098,6 +1442,11 @@
   $('pause-menu').addEventListener('click', goMenu);
   $('end-again').addEventListener('click', () => { renderDiffs(); only('ov-diff'); });
   $('end-menu').addEventListener('click', goMenu);
+  $('end-rematch').addEventListener('click', rematch);
+  $('end-leave').addEventListener('click', goMenu);
+  $('msg-ok').addEventListener('click', goMenu);
+  // „‹ Játékok”: online módban előbb kilépünk a szobából
+  document.querySelectorAll('a.to-hub').forEach((a) => a.addEventListener('click', () => { if (net) leaveOnline(); else if (lobbyRoom && !lobbyRoom._closed) lobbyRoom.leave(); }));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { if (state === 'play') openPause(); } else lastT = performance.now();
   });
@@ -1108,15 +1457,18 @@
     const t = performance.now();
     let dt = Math.min(0.05, (t - lastT) / 1000);
     lastT = t;
-    if (state === 'play' || state === 'end' || state === 'menu') {
+    const live = state === 'play' || (net && state === 'pause');
+    if (live || state === 'end' || state === 'menu') {
       if (state === 'play') {
         const L = keys.ArrowLeft || keys.KeyA, R = keys.ArrowRight || keys.KeyD;
         if (L || R) { cam.x += ((R ? 1 : 0) - (L ? 1 : 0)) * 700 * dt; clampCam(); }
       }
-      update(dt);
-      if (state === 'play') {
+      if (net && !net.host) guestUpdate(dt); else update(dt);
+      if (net && net.host) hostNet(dt);
+      if (live) {
         updateHud(dt);
-        if (winner >= 0 && endT > 1.5) showEnd();
+        if (net && !net.host) { if (net.endAt && t - net.endAt > 1300) showEnd(); }
+        else if (winner >= 0 && endT > 1.5) showEnd();
       }
       if (state === 'menu' && winner >= 0 && endT > 3) startDemo();
     }
@@ -1126,6 +1478,7 @@
 
   resize();
   goMenu();
+  if (Online.urlCode()) openOnline();
   requestAnimationFrame(frame);
 
   // Tesztekhez / hibakereséshez
@@ -1137,6 +1490,7 @@
     benchSplit(n = 200) { let a = 0, b = 0; for (let i = 0; i < n; i++) { const t0 = performance.now(); update(1 / 60); const t1 = performance.now(); draw(); a += t1 - t0; b += performance.now() - t1; } return { update: a / n, draw: b / n }; },
     bench(n = 300) { const t0 = performance.now(); for (let i = 0; i < n; i++) { update(1 / 60); draw(); } return (performance.now() - t0) / n; },
     spawn(side, age, ri, n = 1) { for (let i = 0; i < n; i++) { const u = spawn(sides[side], UNITS[age][ri]); u.x += DIR[side] * i * 4; } },
+    get net() { return net; }, get projs() { return projs; }, get floats() { return floats; },
     press: pressBtn, evolve: (s) => evolve(sides[s]), buildTurret: (s) => buildTurret(sides[s]), useSpecial: (s) => useSpecial(sides[s]),
   };
 })();

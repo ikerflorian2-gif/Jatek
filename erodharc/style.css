@@ -139,3 +139,4 @@ button { font: inherit; color: inherit; }
 .queue i[class=""], .queue i:not([class]) { opacity: .35; }
 @media (max-width: 400px) { .agechip { display: none; } }
 @media (max-width: 360px) { .xpico { display: none; } .chip b { font-size: 14px; } }
+.tag.nm { width: auto; max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
