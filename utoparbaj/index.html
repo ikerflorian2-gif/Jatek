@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <canvas id="cv"></canvas>
@@ -29,6 +29,7 @@
       <p class="sub">Retró labdapárbaj két ütővel.<br>Ne engedd át a labdát!</p>
       <button class="btn btn-primary" id="play-cpu">Gép ellen</button>
       <button class="btn btn-secondary" id="play-duo">Ketten egy telefonon</button>
+      <button class="btn btn-ghost" id="play-online">Online játék (barátokkal)</button>
       <div class="opt">
         <div class="opt-label">Gép nehézsége</div>
         <div class="seg" id="seg-diff">
@@ -37,7 +38,7 @@
       </div>
       <div class="opt">
         <div class="opt-label">Győzelemig</div>
-        <div class="seg" id="seg-target">
+        <div class="seg seg-target" id="seg-target">
           <button data-v="5">5 pont</button><button data-v="7">7 pont</button><button data-v="11">11 pont</button>
         </div>
       </div>
@@ -62,16 +63,20 @@
         <li><b>Számítógépen:</b> egér vagy ←/→ (alsó ütő), A/D (felső ütő), szóköz: szünet, M: hang.</li>
       </ul>
       <button class="btn btn-primary" id="help-close">Értem</button>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
     </div>
   </div>
 
   <div class="overlay" id="ov-pause" hidden>
     <div class="panel">
-      <p class="big">Szünet</p>
+      <p class="big" id="pause-title">Szünet</p>
       <p class="sub" id="pause-score"></p>
       <button class="btn btn-primary" id="resume">Folytatás</button>
       <button class="btn btn-secondary" id="restart">Újrakezdés</button>
-      <button class="btn btn-link" id="to-menu">‹ Főmenü</button>
+      <div class="links">
+        <button class="btn btn-link" id="to-menu">‹ Főmenü</button>
+        <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+      </div>
     </div>
   </div>
 
@@ -85,11 +90,35 @@
       <p class="sub" id="end-sub"></p>
       <div class="final" id="end-score"></div>
       <button class="btn btn-primary" id="again">Visszavágó</button>
-      <button class="btn btn-link" id="end-menu">‹ Főmenü</button>
+      <p class="sub" id="end-wait" hidden>A házigazda indíthat visszavágót.</p>
+      <div class="links">
+        <button class="btn btn-link" id="end-menu">‹ Főmenü</button>
+        <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+      </div>
     </div>
   </div>
 
-  <script src="game.js?v=1"></script>
+  <div class="overlay" id="ov-online" hidden>
+    <div class="panel">
+      <div id="onl-box"></div>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-msg" hidden>
+    <div class="panel">
+      <p class="big" id="msg-title"></p>
+      <p class="sub" id="msg-sub"></p>
+      <button class="btn btn-primary" id="msg-ok">Főmenü</button>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=2"></script>
+  <script src="game.js?v=3"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

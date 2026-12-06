@@ -1,6 +1,11 @@
 // Léghoki — léghoki álló telefonra.
-// Alsó ütő: 1. játékos. Felső ütő: gép vagy 2. játékos (ugyanazon a telefonon, multi-touch).
+// Alsó ütő: 1. játékos. Felső ütő: gép, 2. játékos (ugyanazon a telefonon, multi-touch) vagy online ellenfél.
 // Fizika: fix időlépés (1/240 mp) — gyors korongnál is megbízható ütközések.
+//
+// Online: a házigazda szimulál (ő az alsó, 0-s oldal), a vendég a felső (1-es) ütőt irányítja.
+// A vendég ~30/s küldi az ütője helyét és sebességét, a házigazda ~30/s pillanatképet küld (korong, ütők, állás).
+// A vendég tükrözve látja az asztalt (ő van alul); a saját ütőjét késés nélkül rajzolja, a korongot
+// helyben tovább számolja (falak, ütők), és a pillanatképekhez finoman igazítja.
 'use strict';
 
 (() => {
@@ -10,12 +15,14 @@
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const rand = (a, b) => a + Math.random() * (b - a);
   const hyp = Math.hypot;
+  const now = () => performance.now() / 1000;
 
   /* ───── Beállítások / tárolás ───── */
   const LS = 'lgh:';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { /* privát mód */ } },
+    del(k) { try { localStorage.removeItem(LS + k); } catch (e) { /* mindegy */ } },
   };
   const settings = {
     diff: clamp(store.get('diff', 1) | 0, 0, 2),
@@ -27,7 +34,11 @@
 
   /* ───── Asztal (logikai egységek) ───── */
   const TW = 1000;            // asztal belső szélessége
-  let TH = 1800;              // magassága a képernyőhöz igazodik
+  let TH = 1800;              // magassága a képernyőhöz igazodik (online: rögzített arány)
+  const ONLINE_RATIO = 1.8;
+  const HUD_H = 48;           // felső sáv a gomboknak (ide az ütők nem érnek el)
+  const NS = 'leghoki-m4t8/v1';
+  const SEND_DT = 1 / 30;
   const PR = 40;              // korong sugara
   const MR = 68;              // ütő sugara
   const GOAL_W = 390;
@@ -60,7 +71,7 @@
   const mallets = [makeMallet(0), makeMallet(1)];
   const puck = { x: TW / 2, y: 900, vx: 0, vy: 0, vis: 1 };
   const G = {
-    mode: 'demo',      // demo | cpu | duo | sim
+    mode: 'demo',      // demo | cpu | duo | online | sim
     phase: 'play',     // play | goal | over
     timer: 0,
     score: [0, 0],
@@ -73,9 +84,24 @@
     time: 0,
     banner: 0,
     resets: 0,
+    hits: 0,
   };
   const trail = [];
   const parts = [];
+
+  // Online állapot
+  const NET = {
+    room: null, role: null, guestPid: null, names: ['', ''], mid: 1, key: '',
+    remote: null, snap: null, rtt: 0.12, sendT: 0, pingT: 0, pauseT: 0, outN: 0, inN: -1, inK: '', snapN: -1, snapK: '',
+    corr: { x: 0, y: 0 }, live: false, localHitT: -9,
+    st: null, hold: false, awayT: 0, aiTake: false, pausedBy: '', over: -1, lastState: '',
+    stats: { snaps: 0, jumps: 0, maxJump: 0, frames: 0 },
+  };
+  const online = () => G.mode === 'online';
+  const isGuest = () => G.mode === 'online' && NET.role === 'guest';
+  const isHostOnline = () => G.mode === 'online' && NET.role === 'host';
+  const mySide = () => (isGuest() ? 1 : 0);
+  const vs = (side) => (isGuest() ? 1 - side : side);   // képernyő-oldal (0 = alsó): a vendégnél tükrözünk
 
   const homeY = (side) => (side === 0 ? TH - MR - 90 : MR + 90);
 
@@ -95,7 +121,7 @@
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     } catch (e) { actx = null; }
   }
-  const audible = () => actx && !settings.mute && (G.mode === 'cpu' || G.mode === 'duo');
+  const audible = () => actx && !settings.mute && (G.mode === 'cpu' || G.mode === 'duo' || G.mode === 'online');
   function tone(freq, dur, type, vol, slide = 0, delay = 0) {
     if (!audible()) return;
     const t0 = actx.currentTime + delay;
@@ -168,17 +194,18 @@
     readSafe();
     const m = 4;
     const ow = Math.max(120, W - safe.l - safe.r - 2 * m);
-    const oh = Math.max(120, H - safe.t - safe.b - 2 * m);
+    const oh = Math.max(120, H - safe.t - safe.b - 2 * m - HUD_H);
     const rail = Math.round(clamp(Math.min(ow, oh) * 0.035, 10, 18));
     const aw = ow - 2 * rail, ah = oh - 2 * rail;
-    const ratio = clamp(ah / aw, 1.35, 2.3);
+    // online módban mindkét telefonon ugyanaz az arány kell (a fizika közös)
+    const ratio = online() ? ONLINE_RATIO : clamp(ah / aw, 1.35, 2.3);
     let iw = aw, ih = aw * ratio;
     if (ih > ah) { ih = ah; iw = ah / ratio; }
     const oldTH = TH;
     TH = TW * ih / iw;
     view.w = iw; view.h = ih; view.s = iw / TW; view.rail = rail;
     view.x = safe.l + m + rail + (aw - iw) / 2;
-    view.y = safe.t + m + rail + (ah - ih) / 2;
+    view.y = safe.t + m + HUD_H + rail + (ah - ih) / 2;
     if (oldTH !== TH) {
       const k = TH / oldTH;
       puck.y *= k;
@@ -186,10 +213,11 @@
       trail.length = 0;
     }
     renderTable();
-    const midY = view.y + view.h / 2;
+    // gombok a felső sávban, az asztalon kívül — így ütő sosem takarhatja el őket
+    const by = view.y - rail - HUD_H + (HUD_H - 38) / 2 - 2;
     const pb = $('pause'), mb = $('mute');
-    pb.style.left = (view.x + 6) + 'px'; pb.style.top = (midY - 19) + 'px';
-    mb.style.left = (view.x + view.w - 44) + 'px'; mb.style.top = (midY - 19) + 'px';
+    pb.style.left = (view.x - rail) + 'px'; pb.style.top = by + 'px';
+    mb.style.left = (view.x + view.w + rail - 38) + 'px'; mb.style.top = by + 'px';
   }
   function rrPath(c, x, y, w, h, r) {
     c.beginPath();
@@ -319,22 +347,27 @@
 
   /* ───── Meccs vezérlés ───── */
   function newMatch(mode) {
+    const wasOnline = online();
     G.mode = mode;
+    if (wasOnline !== online()) resize();
     G.score = [0, 0];
-    G.target = mode === 'cpu' || mode === 'duo' ? settings.target : 1e9;
+    G.hits = 0;
+    G.target = mode === 'cpu' || mode === 'duo' || mode === 'online' ? settings.target : 1e9;
     G.paused = false;
     G.phase = 'play';
     G.idle = 0; G.overlapT = 0; G.resets = 0;
     G.scorer = -1; G.flash = 0; parts.length = 0;
-    mallets[0].ctrl = mode === 'cpu' || mode === 'duo' ? 'human' : 'ai';
-    mallets[1].ctrl = mode === 'duo' ? 'human' : 'ai';
+    mallets[0].ctrl = mode === 'cpu' || mode === 'duo' || mode === 'online' ? 'human' : 'ai';
+    mallets[1].ctrl = mode === 'duo' ? 'human' : mode === 'online' ? 'remote' : 'ai';
+    if (isGuest()) { mallets[0].ctrl = 'net'; mallets[1].ctrl = 'human'; }
+    NET.live = false; NET.corr.x = NET.corr.y = 0;
     mallets[0].diff = 2; mallets[1].diff = mode === 'cpu' ? settings.diff : 2;
     for (const m of mallets) {
       m.x = m.tx = m.fx = TW / 2; m.y = m.ty = m.fy = homeY(m.side); m.vx = m.vy = 0; m.keys = false;
       m.ai.snap = null; m.ai.cool = 0; m.ai.striking = 0; m.ai.aim = null;
     }
     placePuck(mode === 'cpu' ? 0 : (Math.random() < 0.5 ? 0 : 1));
-    G.banner = mode === 'cpu' || mode === 'duo' ? 1.4 : 0;
+    G.banner = mode === 'cpu' || mode === 'duo' || mode === 'online' ? 1.4 : 0;
   }
   function placePuck(side) {
     puck.x = TW / 2;
@@ -359,24 +392,29 @@
     G.scorer = scorer;
     G.phase = 'goal';
     G.timer = G.mode === 'sim' ? 0.3 : 1.7;
-    G.flash = 1;
-    const gy = scorer === 0 ? 0 : TH;
-    for (let i = 0; i < 46; i++) {
-      const a = rand(0, Math.PI) * (scorer === 0 ? 1 : -1);
-      const sp = rand(200, 1100);
-      parts.push({ x: clamp(puck.x, GX1, GX2), y: gy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(0.5, 1.2), c: i % 3 ? COLORS[scorer] : '#FFFFFF', r: rand(4, 9) });
-    }
-    if (G.mode !== 'sim' && G.mode !== 'demo' && navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* nincs */ } }
+    goalFx(scorer, puck.x);
     if (G.score[scorer] >= G.target) {
       G.phase = 'over';
       G.timer = 1.5;
       if (G.mode === 'cpu') {
         if (scorer === 0) { stats.w[settings.diff]++; sfx.win(); } else { stats.l[settings.diff]++; sfx.lose(); }
         store.set('stats', stats);
-      } else sfx.win();
+      } else if (G.mode === 'online') { if (scorer === 0) sfx.win(); else sfx.lose(); } else sfx.win();
+      if (isHostOnline()) pushState();
       return;
     }
     sfx.goal(G.mode === 'duo' || scorer === 0);
+    if (isHostOnline()) pushState();
+  }
+  function goalFx(scorer, x) {
+    G.flash = 1;
+    const gy = scorer === 0 ? 0 : TH;
+    for (let i = 0; i < 46; i++) {
+      const a = rand(0, Math.PI) * (scorer === 0 ? 1 : -1);
+      const sp = rand(200, 1100);
+      parts.push({ x: clamp(x, GX1, GX2), y: gy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(0.5, 1.2), sd: scorer, wh: i % 3 === 0, r: rand(4, 9) });
+    }
+    if (G.mode !== 'sim' && G.mode !== 'demo' && navigator.vibrate) { try { navigator.vibrate(60); } catch (e) { /* nincs */ } }
   }
 
   /* ───── Gépi ellenfél ───── */
@@ -480,9 +518,10 @@
 
   /* ───── Fizika ───── */
   function moveMallet(m, dt, i, n) {
+    if (!(dt > 0)) return;
     const ox = m.x, oy = m.y;
     let tx, ty, vmax;
-    if (m.ctrl === 'human') {
+    if (m.ctrl === 'human' || m.ctrl === 'remote') {
       const k = (i + 1) / n;
       tx = m.fx + (m.tx - m.fx) * k; ty = m.fy + (m.ty - m.fy) * k;
       vmax = m.keys ? 1500 : HUMAN_VMAX;
@@ -516,6 +555,8 @@
       capPuck();
       m.glow = Math.min(1, m.glow + clamp(-vn / 2000, 0.25, 1));
       sfx.hit(-vn);
+      G.hits++;
+      if (isGuest()) { NET.localHitT = now(); NET.corr.x = NET.corr.y = 0; }
       if (m.ctrl === 'ai' && m.ai.mode === 'attack' && m.ai.striking > 0) { m.ai.cool = rand(0.18, 0.32); m.ai.striking = 0; m.ai.aim = null; }
     }
     return true;
@@ -542,15 +583,10 @@
     }
     if (hit > 60) sfx.wall(hit);
   }
-  function stepPuck(dt) {
-    puck.x += puck.vx * dt; puck.y += puck.vy * dt;
-    const f = Math.exp(-FRICTION * dt);
-    puck.vx *= f; puck.vy *= f;
-    for (const m of mallets) collideMallet(m);
-    walls();
-    // ha a fal visszanyomta a korongot az ütőbe: az ütő enged (a korong nem szorulhat be)
+  // ha a fal visszanyomta a korongot az ütőbe: az ütő enged (a korong nem szorulhat be)
+  function unstick(list) {
     let overlap = false;
-    for (const m of mallets) {
+    for (const m of list) {
       const dx = puck.x - m.x, dy = puck.y - m.y, d = hyp(dx, dy);
       if (d < PR + MR - 0.5) {
         const nx = d > 1e-6 ? dx / d : 0, ny = d > 1e-6 ? dy / d : 1;
@@ -559,6 +595,15 @@
         if (hyp(puck.x - m.x, puck.y - m.y) < PR + MR - 1) overlap = true;
       }
     }
+    return overlap;
+  }
+  function stepPuck(dt) {
+    puck.x += puck.vx * dt; puck.y += puck.vy * dt;
+    const f = Math.exp(-FRICTION * dt);
+    puck.vx *= f; puck.vy *= f;
+    for (const m of mallets) collideMallet(m);
+    walls();
+    const overlap = unstick(mallets);
     if (overlap) G.overlapT += dt; else G.overlapT = Math.max(0, G.overlapT - dt);
     // gól?
     if (puck.x > GX1 && puck.x < GX2) {
@@ -576,17 +621,28 @@
   let acc = 0;
   function update(dt) {
     G.time += dt;
+    if (isGuest()) { guestUpdate(dt); return; }
     // billentyűzet
     const kb = [
       { x: (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), y: (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0) },
       { x: (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), y: (keys.KeyS ? 1 : 0) - (keys.KeyW ? 1 : 0) },
     ];
-    if (G.mode === 'cpu') { kb[0].x = kb[0].x || kb[1].x; kb[0].y = kb[0].y || kb[1].y; }
+    if (G.mode === 'cpu' || online()) { kb[0].x = kb[0].x || kb[1].x; kb[0].y = kb[0].y || kb[1].y; }
     for (let i = 0; i < 2; i++) {
       const m = mallets[i];
       if (m.ctrl !== 'human') continue;
       if (kb[i].x || kb[i].y) { m.keys = true; m.tx = m.x + kb[i].x * 400; m.ty = m.y + kb[i].y * 400; clampTarget(m); }
       else if (m.keys) { m.tx = m.x; m.ty = m.y; }
+    }
+    if (isHostOnline()) {
+      hostPresence();
+      const m = mallets[1];
+      if (m.ctrl === 'remote' && NET.remote) {
+        const r = NET.remote, age = Math.min(0.06, now() - r.t);
+        m.tx = r.x + r.vx * age; m.ty = r.y + r.vy * age;
+        clampTarget(m);
+      }
+      if (NET.hold) { hostSend(dt); return; }
     }
     for (const m of mallets) if (m.ctrl === 'ai') aiThink(m, dt);
 
@@ -595,7 +651,11 @@
       puck.vis = Math.max(0, puck.vis - dt * 5);
       if (G.timer <= 0) {
         if (G.phase === 'goal') { G.phase = 'play'; placePuck(1 - G.scorer); sfx.place(); }
-        else if (G.timer > -1) { G.timer = -9; if (G.mode === 'cpu' || G.mode === 'duo') showEnd(); }
+        else if (G.timer > -1) {
+          G.timer = -9;
+          if (isHostOnline()) { NET.over = G.score[0] > G.score[1] ? 0 : 1; pushState(); }
+          else if (G.mode === 'cpu' || G.mode === 'duo') showEnd();
+        }
       }
     }
 
@@ -619,6 +679,10 @@
       trail.push({ x: puck.x, y: puck.y, sp });
       if (trail.length > 10) trail.shift();
     } else trail.length = 0;
+    fxDecay(dt);
+    if (isHostOnline()) hostSend(dt);
+  }
+  function fxDecay(dt) {
     G.flash = Math.max(0, G.flash - dt * 1.4);
     G.banner = Math.max(0, G.banner - dt);
     for (let i = parts.length - 1; i >= 0; i--) {
@@ -626,6 +690,234 @@
       q.life -= dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.95; q.vy *= 0.95;
       if (q.life <= 0) parts.splice(i, 1);
     }
+  }
+
+  /* ───── Online: házigazda ───── */
+  const PH = ['play', 'goal', 'over'];
+  const r1 = (v) => Math.round(v);
+  function hostSend(dt) {
+    NET.sendT -= dt;
+    if (NET.sendT > 0 || !NET.room) return;
+    NET.sendT = SEND_DT;
+    const m0 = mallets[0];
+    NET.room.fast({
+      t: 's', k: NET.key, n: ++NET.outN, ph: PH.indexOf(G.phase), tm: Math.round(G.timer * 100) / 100,
+      pk: [r1(puck.x), r1(puck.y), r1(puck.vx), r1(puck.vy)], m: [r1(m0.x), r1(m0.y), r1(m0.vx), r1(m0.vy)],
+      sc: G.score.slice(), sr: G.scorer, h: G.hits, hd: NET.hold ? 1 : 0, c: Math.round(now() * 1000),
+    });
+  }
+  function pushState() {
+    if (!isHostOnline() || !NET.room) return;
+    const st = {
+      mid: NET.mid, sc: G.score.slice(), tg: G.target, nm: NET.names.slice(), ov: NET.over,
+      pa: G.paused ? 1 : 0, pb: NET.pausedBy, aw: NET.hold ? NET.names[1] : '', ai: NET.aiTake ? 1 : 0,
+    };
+    const key = JSON.stringify(st);
+    if (key === NET.lastState) return;
+    NET.lastState = key;
+    NET.room.setState(st);
+    store.set('on:' + NET.room.code, { sc: G.score, tg: G.target, mid: NET.mid, nm: NET.names, gp: NET.guestPid, ov: NET.over });
+  }
+  // a vendég kiesett? -> várunk, 15 mp után a gép veszi át az ütőjét, amíg vissza nem jön
+  function hostPresence() {
+    const room = NET.room;
+    if (!room) return;
+    const gp = room.players.find((p) => p.pid === NET.guestPid);
+    const on = !!(gp && gp.online);
+    if (gp && gp.name && gp.name !== NET.names[1]) { NET.names[1] = gp.name; pushState(); }
+    if (on) {
+      if (NET.hold || NET.aiTake) {
+        NET.hold = false; NET.aiTake = false; NET.awayT = 0;
+        const m = mallets[1]; m.ctrl = 'remote'; m.tx = m.fx = m.x; m.ty = m.fy = m.y;
+        pushState();
+      }
+      return;
+    }
+    if (G.phase === 'over') return;
+    if (!NET.awayT) { NET.awayT = now(); NET.hold = true; pushState(); }
+    else if (NET.hold && now() - NET.awayT > 15) {
+      NET.hold = false; NET.aiTake = true; mallets[1].ctrl = 'ai'; mallets[1].diff = 1; mallets[1].ai.snap = null; pushState();
+    }
+  }
+  function onAction(pid, a) {
+    if (!a || typeof a !== 'object') return;
+    if (pid !== NET.room.me && pid !== NET.guestPid) return;   // csak a két játékos
+    if (a.t === 'pause') {
+      if (G.phase === 'over') return;
+      const on = !!a.on;
+      if (on === G.paused) return;
+      G.paused = on;
+      const p = NET.room.players.find((x) => x.pid === pid);
+      NET.pausedBy = on ? (p ? p.name : '') : '';
+      if (!on) { last = performance.now(); for (const m of mallets) { m.fx = m.tx; m.fy = m.ty; } }
+      pushState();
+    }
+  }
+  function onFast(pid, d) {
+    if (!d || typeof d !== 'object' || !NET.room) return;
+    if (NET.role === 'host') {
+      if (pid !== NET.guestPid) return;
+      if (d.t === 'in' && isFinite(d.x) && isFinite(d.y)) {
+        if (d.k !== NET.inK) { NET.inK = d.k; NET.inN = -1; }   // a vendég újratöltött: új sorszámozás
+        if (d.n <= NET.inN) return;
+        NET.inN = d.n;
+        NET.remote = { x: clamp(+d.x, 0, TW), y: clamp(+d.y, 0, TH), vx: clamp(+d.vx || 0, -9000, 9000), vy: clamp(+d.vy || 0, -9000, 9000), t: now() };
+      } else if (d.t === 'pg') {
+        NET.room.fast({ t: 'po', c: d.c, to: pid });
+      }
+    } else {
+      if (d.t === 's') onSnap(d);
+      else if (d.t === 'po' && d.to === NET.room.me && typeof d.c === 'number') {
+        NET.rtt = NET.rtt * 0.75 + clamp(now() - d.c, 0, 1) * 0.25;
+      }
+    }
+  }
+
+  /* ───── Online: vendég ───── */
+  const lead = () => clamp(NET.rtt, 0.02, 0.25);
+  // a házigazda korongja előrevetítve (falakkal, súrlódással; az ütőket nem számolja)
+  function extrap(pk, t) {
+    const sv = { x: puck.x, y: puck.y, vx: puck.vx, vy: puck.vy };
+    puck.x = pk[0]; puck.y = pk[1]; puck.vx = pk[2]; puck.vy = pk[3];
+    const n = Math.ceil(t / (1 / 120));
+    const h = n ? t / n : 0;
+    const muted = settings.mute; settings.mute = true;
+    for (let i = 0; i < n; i++) {
+      puck.x += puck.vx * h; puck.y += puck.vy * h;
+      const f = Math.exp(-FRICTION * h); puck.vx *= f; puck.vy *= f;
+      walls();
+    }
+    settings.mute = muted;
+    const out = { x: puck.x, y: puck.y, vx: puck.vx, vy: puck.vy };
+    Object.assign(puck, sv);
+    return out;
+  }
+  function onSnap(sn) {
+    if (sn.k !== NET.snapK) { NET.snapK = sn.k; NET.snapN = -1; NET.base = null; }   // a házigazda újratöltött: új sorszámozás
+    if (sn.n <= NET.snapN) return;
+    NET.snapN = sn.n;
+    sn.rt = now();
+    // hálózati ingadozás: a legkisebb látott késéshez képest mennyit késett ez a csomag
+    sn.late = 0;
+    if (typeof sn.c === 'number') {
+      const d = sn.rt - sn.c / 1000;
+      if (NET.base == null || d < NET.base) NET.base = d; else NET.base += (d - NET.base) * 0.002;
+      sn.late = clamp(d - NET.base, 0, 0.2);
+    }
+    const prev = NET.snap;
+    NET.snap = sn;
+    NET.stats.snaps++;
+    const ph = PH[sn.ph] || 'play';
+    if (Array.isArray(sn.sc)) {
+      for (let i = 0; i < 2; i++) {
+        if (sn.sc[i] > G.score[i]) {
+          goalFx(i, puck.x);
+          G.scorer = i;
+          if (sn.sc[i] >= G.target) { if (i === mySide()) sfx.win(); else sfx.lose(); }
+          else sfx.goal(i === mySide());
+        }
+      }
+      G.score = sn.sc.slice();
+    }
+    if (prev && sn.h > prev.h && now() - NET.localHitT > 0.35) sfx.hit(1500);
+    if (sn.sr >= 0) G.scorer = sn.sr;
+    if (ph !== 'play') {
+      if (G.phase === 'play') { /* gól: a korong még kicsúszik a kapuba */ }
+      G.phase = ph; G.timer = sn.tm;
+      NET.live = false;
+      return;
+    }
+    if (G.phase !== 'play' || !NET.live) {
+      if (G.phase !== 'play') sfx.place();
+      G.phase = 'play';
+      const S = extrap(sn.pk, lead() + sn.late);
+      Object.assign(puck, S);
+      puck.vis = 1;
+      trail.length = 0;
+      NET.live = true; NET.corr.x = NET.corr.y = 0;
+      return;
+    }
+    const S = extrap(sn.pk, lead() + sn.late);
+    const sS = hyp(S.vx, S.vy), sD = hyp(puck.vx, puck.vy);
+    const agree = sS < 150 || sD < 150 || (S.vx * puck.vx + S.vy * puck.vy) / (sS * sD) > 0.5;
+    if (!agree && now() - NET.localHitT < NET.rtt + 0.2) return;   // a házigazda még nem látta a mi (előre jelzett) ütésünket
+    const ex = S.x - puck.x, ey = S.y - puck.y, err = hyp(ex, ey);
+    if (err > 700) {
+      NET.stats.hard = (NET.stats.hard || 0) + 1;
+      Object.assign(puck, S); NET.corr.x = NET.corr.y = 0; trail.length = 0;
+    } else if (!agree || err > 200) {
+      // nagy eltérés (pl. az ellenfél ütése): az irányt átvesszük, a helyet gyorsan, de csúsztatva pótoljuk
+      NET.stats.redir = (NET.stats.redir || 0) + 1;
+      puck.vx = S.vx; puck.vy = S.vy; NET.corr.x = ex; NET.corr.y = ey; NET.fastCorr = 0.12;
+    } else {
+      NET.corr.x = ex; NET.corr.y = ey;
+      puck.vx += (S.vx - puck.vx) * 0.5; puck.vy += (S.vy - puck.vy) * 0.5;
+    }
+  }
+  function guestUpdate(dt) {
+    const me = mallets[1], opp = mallets[0];
+    // billentyűzet (tükrözve)
+    const kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0) + (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+    const ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0) + (keys.KeyS ? 1 : 0) - (keys.KeyW ? 1 : 0);
+    if (kx || ky) { me.keys = true; me.tx = me.x - Math.sign(kx) * 400; me.ty = me.y - Math.sign(ky) * 400; clampTarget(me); }
+    else if (me.keys) { me.tx = me.x; me.ty = me.y; }
+    const sn = NET.snap;
+    // az ellenfél ütője: előrevetítve, simítva
+    if (sn) {
+      const age = Math.min(now() - sn.rt, 0.3), la = Math.min(age + lead() + (sn.late || 0), 0.3);
+      const tx = sn.m[0] + sn.m[2] * la, ty = sn.m[1] + sn.m[3] * la;
+      const k = Math.min(1, dt * 16);
+      opp.x += (tx - opp.x) * k; opp.y += (ty - opp.y) * k;
+      constrain(opp);
+      opp.vx = sn.m[2]; opp.vy = sn.m[3];
+      if (G.phase !== 'play') { G.timer = Math.max(0, G.timer - dt); puck.vis = Math.max(0, puck.vis - dt * 5); }
+    }
+    const live = G.phase === 'play' && NET.live && sn && now() - sn.rt < 0.4;
+    const px = puck.x, py = puck.y, h0 = G.hits, svx = Math.sign(puck.vx), svy = Math.sign(puck.vy);
+    if (live) {
+      NET.fastCorr = Math.max(0, (NET.fastCorr || 0) - dt);
+      const kc = Math.min(1, dt * (NET.fastCorr > 0 ? 18 : 7));
+      let cx = NET.corr.x * kc, cy = NET.corr.y * kc;
+      const cl = hyp(cx, cy), cmax = dt * 2200;   // képkockánként legfeljebb ennyit csúszik (nincs ugrás)
+      if (cl > cmax) { cx *= cmax / cl; cy *= cmax / cl; }
+      NET.corr.x -= cx; NET.corr.y -= cy;
+      puck.x += cx; puck.y += cy;
+    }
+    acc += dt;
+    const n = Math.min(40, Math.floor(acc / DT));
+    for (let i = 0; i < n; i++) {
+      moveMallet(me, DT, i, n);
+      if (live && puck.vis > 0) {
+        puck.x += puck.vx * DT; puck.y += puck.vy * DT;
+        const f = Math.exp(-FRICTION * DT); puck.vx *= f; puck.vy *= f;
+        collideMallet(me); collideMallet(opp);
+        walls();
+        unstick([me]);
+        // a kapuba csúszott: elrejtjük, a házigazda dönt a gólról
+        if (puck.x > GX1 && puck.x < GX2 && (puck.y < 0 || puck.y > TH)) { puck.vis = 0; puck.vx = puck.vy = 0; }
+      }
+      acc -= DT;
+    }
+    if (n === 40) acc = 0;
+    me.fx = me.tx; me.fy = me.ty;
+    for (const m of mallets) m.glow = Math.max(0, m.glow - dt * 3);
+    // küldés ~30/s + késésmérés
+    me.svx = (me.svx || 0) * 0.6 + me.vx * 0.4; me.svy = (me.svy || 0) * 0.6 + me.vy * 0.4;
+    NET.sendT -= dt; NET.pingT -= dt;
+    if (NET.room && NET.sendT <= 0) { NET.sendT = SEND_DT; NET.room.fast({ t: 'in', k: NET.key, n: ++NET.outN, x: r1(me.x), y: r1(me.y), vx: r1(me.svx), vy: r1(me.svy) }); }
+    if (NET.room && NET.pingT <= 0) { NET.pingT = 1; NET.room.fast({ t: 'pg', c: now() }); }
+    if (live && G.hits === h0 && svx === Math.sign(puck.vx) && svy === Math.sign(puck.vy)) {
+      // simaság mérése (teszthez; ütközéses képkockák nélkül)
+      const exp = hyp(puck.vx, puck.vy) * dt, got = hyp(puck.x - px, puck.y - py), dev = Math.abs(got - exp);
+      NET.stats.frames++;
+      if (dev > NET.stats.maxJump) NET.stats.maxJump = dev;
+      if (dev > 40) NET.stats.jumps++;
+    }
+    if (live) {
+      trail.push({ x: puck.x, y: puck.y, sp: hyp(puck.vx, puck.vy) });
+      if (trail.length > 10) trail.shift();
+    } else if (G.phase !== 'play') trail.length = 0;
+    fxDecay(dt);
   }
 
   /* ───── Rajzolás ───── */
@@ -639,9 +931,12 @@
     ctx.fillText(str, 0, 0);
     ctx.restore();
   }
+  // asztal-koordináta -> képernyő (a vendégnél 180°-kal elforgatva)
+  const SX = (x) => view.x + (isGuest() ? TW - x : x) * view.s;
+  const SY = (y) => view.y + (isGuest() ? TH - y : y) * view.s;
   function drawMallet(m) {
-    const s = view.s, x = view.x + m.x * s, y = view.y + m.y * s, r = MR * s;
-    const col = COLORS[m.side], rgb = RGB[m.side];
+    const s = view.s, x = SX(m.x), y = SY(m.y), r = MR * s;
+    const sd = vs(m.side), col = COLORS[sd], rgb = RGB[sd];
     // árnyék
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath(); ctx.arc(x + r * 0.12, y + r * 0.18, r * 1.02, 0, Math.PI * 2); ctx.fill();
@@ -672,9 +967,9 @@
       if (t.sp < 700) continue;
       const a = (i + 1) / trail.length;
       ctx.fillStyle = `rgba(200,230,255,${a * 0.16 * Math.min(1, t.sp / 2500)})`;
-      ctx.beginPath(); ctx.arc(view.x + t.x * s, view.y + t.y * s, r * (0.5 + 0.5 * a), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(SX(t.x), SY(t.y), r * (0.5 + 0.5 * a), 0, Math.PI * 2); ctx.fill();
     }
-    const x = view.x + puck.x * s, y = view.y + puck.y * s;
+    const x = SX(puck.x), y = SY(puck.y);
     ctx.globalAlpha = puck.vis;
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath(); ctx.arc(x + r * 0.15, y + r * 0.22, r, 0, Math.PI * 2); ctx.fill();
@@ -697,43 +992,57 @@
     const s = view.s;
     ctx.save();
     ctx.beginPath(); ctx.rect(view.x - view.rail, view.y - view.rail, view.w + view.rail * 2, view.h + view.rail * 2); ctx.clip();
+    const scr = G.scorer >= 0 ? vs(G.scorer) : -1;   // a gólszerző képernyő-oldala
     // gól-villanás
-    if (G.flash > 0 && G.scorer >= 0) {
-      ctx.fillStyle = `rgba(${RGB[G.scorer]},${0.22 * G.flash})`;
+    if (G.flash > 0 && scr >= 0) {
+      ctx.fillStyle = `rgba(${RGB[scr]},${0.22 * G.flash})`;
       ctx.fillRect(view.x, view.y, view.w, view.h);
     }
-    // eredmény a középkörben
+    // eredmény a középkörben (alul mindig a "saját")
     const flipTop = G.mode === 'duo';
     const fs = Math.round(110 * s);
-    text(String(G.score[0]), view.x + view.w / 2, view.y + (TH / 2 + 78) * s, fs, `rgba(${RGB[0]},${G.scorer === 0 ? 0.3 + 0.5 * G.flash : 0.3})`, false, 900);
-    text(String(G.score[1]), view.x + view.w / 2, view.y + (TH / 2 - 78) * s, fs, `rgba(${RGB[1]},${G.scorer === 1 ? 0.3 + 0.5 * G.flash : 0.3})`, flipTop, 900);
+    const bs = vs(0) === 0 ? 0 : 1, ts = 1 - bs;
+    text(String(G.score[bs]), view.x + view.w / 2, view.y + (TH / 2 + 78) * s, fs, `rgba(${RGB[0]},${scr === 0 ? 0.3 + 0.5 * G.flash : 0.3})`, false, 900);
+    text(String(G.score[ts]), view.x + view.w / 2, view.y + (TH / 2 - 78) * s, fs, `rgba(${RGB[1]},${scr === 1 ? 0.3 + 0.5 * G.flash : 0.3})`, flipTop, 900);
+    if (online()) {
+      const ns = Math.max(12, Math.round(30 * s));
+      text(NET.names[bs] || '', view.x + view.w / 2, view.y + (TH / 2 + 185) * s, ns, `rgba(${RGB[0]},.6)`, false, 700);
+      const tn = (NET.names[ts] || '') + (NET.aiTake && ts === 1 ? ' (gép játszik helyette)' : '');
+      text(tn, view.x + view.w / 2, view.y + (TH / 2 - 185) * s, ns, `rgba(${RGB[1]},.6)`, false, 700);
+    }
     // részecskék
     for (const q of parts) {
       ctx.globalAlpha = clamp(q.life * 1.6, 0, 1);
-      ctx.fillStyle = q.c;
-      ctx.beginPath(); ctx.arc(view.x + q.x * s, view.y + q.y * s, q.r * s * 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = q.wh ? '#FFFFFF' : COLORS[vs(q.sd)];
+      ctx.beginPath(); ctx.arc(SX(q.x), SY(q.y), q.r * s * 1.4, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
     if (G.phase === 'play' || puck.vis > 0) drawPuck();
     for (const m of mallets) drawMallet(m);
     // feliratok
-    if (G.mode === 'cpu' || G.mode === 'duo') {
-      if ((G.phase === 'goal' || G.phase === 'over') && G.scorer >= 0) {
+    if (G.mode === 'cpu' || G.mode === 'duo' || online()) {
+      if ((G.phase === 'goal' || G.phase === 'over') && scr >= 0) {
         const t = 1 - clamp((G.phase === 'goal' ? G.timer : G.timer + 0.2) / 1.7, 0, 1);
         const sc = 1 + 0.25 * Math.sin(Math.min(1, t * 4) * Math.PI);
         const sz = Math.round(170 * s * sc);
-        const col = COLORS[G.scorer];
+        const col = COLORS[scr];
         ctx.shadowColor = col; ctx.shadowBlur = 24;
         text('GÓL!', view.x + view.w / 2, view.y + TH * 0.75 * s, sz, col, false, 900);
-        if (flipTop) text('GÓL!', view.x + view.w / 2, view.y + TH * 0.25 * s, sz, col, true, 900);
-        else text('GÓL!', view.x + view.w / 2, view.y + TH * 0.25 * s, sz, col, false, 900);
+        text('GÓL!', view.x + view.w / 2, view.y + TH * 0.25 * s, sz, col, flipTop, 900);
         ctx.shadowBlur = 0;
       } else if (G.banner > 0) {
         ctx.globalAlpha = clamp(G.banner * 2, 0, 1);
         const ls = Math.max(13, Math.round(40 * s));
-        text(G.mode === 'cpu' ? 'TE' : '1. JÁTÉKOS', view.x + view.w / 2, view.y + (TH / 2 + 230) * s, ls, COLORS[0], false, 800);
-        text(G.mode === 'cpu' ? 'GÉP' : '2. JÁTÉKOS', view.x + view.w / 2, view.y + (TH / 2 - 230) * s, ls, COLORS[1], flipTop, 800);
+        let lb = G.mode === 'cpu' ? 'TE' : '1. JÁTÉKOS', lt = G.mode === 'cpu' ? 'GÉP' : '2. JÁTÉKOS';
+        if (online()) { lb = 'TE'; lt = (NET.names[ts] || 'ELLENFÉL').toUpperCase(); }
+        text(lb, view.x + view.w / 2, view.y + (TH / 2 + 260) * s, ls, COLORS[0], false, 800);
+        text(lt, view.x + view.w / 2, view.y + (TH / 2 - 260) * s, ls, COLORS[1], flipTop, 800);
         ctx.globalAlpha = 1;
+      }
+      if (isHostOnline() && NET.hold) {
+        ctx.fillStyle = 'rgba(15,15,19,.8)';
+        ctx.fillRect(view.x, view.y + view.h / 2 - 30, view.w, 60);
+        text(`${NET.names[1] || 'Az ellenfél'} nem elérhető — várakozás…`, view.x + view.w / 2, view.y + view.h / 2, Math.max(13, Math.round(32 * s)), '#F4F4F5', false, 700);
       }
     }
     ctx.restore();
@@ -745,15 +1054,17 @@
     const dt = Math.min(0.05, Math.max(0, (t - last) / 1000));
     last = t;
     if (!G.paused) update(dt);
+    else if (isHostOnline()) { NET.pauseT -= dt; if (NET.pauseT <= 0) { NET.pauseT = 0.2; NET.sendT = 0; hostSend(0); } }   // szünetben is küldünk, ritkábban
     draw();
     requestAnimationFrame(frame);
   }
 
   /* ───── Bevitel ───── */
   const touches = new Map();   // pointerId -> oldal
-  const toTX = (cx) => (cx - view.x) / view.s;
-  const toTY = (cy) => (cy - view.y) / view.s;
+  const toTX = (cx) => { const x = (cx - view.x) / view.s; return isGuest() ? TW - x : x; };
+  const toTY = (cy) => { const y = (cy - view.y) / view.s; return isGuest() ? TH - y : y; };
   function sideFor(e) {
+    if (isGuest()) return 1;
     if (G.mode !== 'duo') return 0;
     return e.clientY >= view.y + view.h / 2 ? 0 : 1;
   }
@@ -764,7 +1075,7 @@
     m.tx = toTX(e.clientX); m.ty = toTY(e.clientY);
     clampTarget(m);
   }
-  const playing = () => (G.mode === 'cpu' || G.mode === 'duo') && !G.paused;
+  const playing = () => (G.mode === 'cpu' || G.mode === 'duo' || G.mode === 'online') && !G.paused;
   cv.addEventListener('pointerdown', (e) => {
     unlockAudio();
     e.preventDefault();
@@ -777,7 +1088,7 @@
   cv.addEventListener('pointermove', (e) => {
     if (!playing()) return;
     if (touches.has(e.pointerId)) aim(touches.get(e.pointerId), e);
-    else if (e.pointerType === 'mouse' && G.mode === 'cpu') aim(0, e);
+    else if (e.pointerType === 'mouse' && (G.mode === 'cpu' || online())) aim(isGuest() ? 1 : 0, e);
   });
   const endTouch = (e) => { touches.delete(e.pointerId); };
   cv.addEventListener('pointerup', endTouch);
@@ -788,8 +1099,9 @@
 
   const keys = {};
   window.addEventListener('keydown', (e) => {
+    if (e.target && e.target.tagName === 'INPUT') return;
     keys[e.code] = true;
-    if ((G.mode === 'cpu' || G.mode === 'duo') && $('ov-end').hidden) {
+    if ((G.mode === 'cpu' || G.mode === 'duo' || online()) && $('ov-end').hidden) {
       if (e.code === 'Space' || e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); togglePause(); }
     }
     if (e.code === 'KeyM') setMute(!settings.mute);
@@ -800,10 +1112,11 @@
 
   /* ───── Képernyők ───── */
   const show = (id, on) => { $(id).hidden = !on; };
-  function hideAll() { ['ov-start', 'ov-help', 'ov-pause', 'ov-end'].forEach((id) => show(id, false)); }
+  const OVERLAYS = ['ov-start', 'ov-help', 'ov-pause', 'ov-end', 'ov-online', 'ov-msg'];
+  function hideAll() { OVERLAYS.forEach((id) => show(id, false)); }
   function refreshMenu() {
     document.querySelectorAll('#seg-diff button').forEach((b) => b.classList.toggle('on', +b.dataset.v === settings.diff));
-    document.querySelectorAll('#seg-target button').forEach((b) => b.classList.toggle('on', +b.dataset.v === settings.target));
+    document.querySelectorAll('.seg-target button').forEach((b) => b.classList.toggle('on', +b.dataset.v === settings.target));
     const names = ['Könnyű', 'Közepes', 'Nehéz'];
     const p = names.map((n, i) => `<span class="nw">${n}: <b style="color:#D4D4D8">${stats.w[i]}–${stats.l[i]}</b></span>`);
     $('stats').innerHTML = 'Mérleg a gép ellen (győzelem–vereség)<br>' + p.join(' · ');
@@ -824,12 +1137,21 @@
     $('hud').hidden = false;
   }
   function togglePause(force) {
+    if (online()) {
+      // online: a szünet közös, a házigazda dönt róla
+      const p = force !== undefined ? force : !G.paused;
+      if (NET.room && G.phase !== 'over' && NET.over < 0) NET.room.act({ t: 'pause', on: p });
+      return;
+    }
     if (!(G.mode === 'cpu' || G.mode === 'duo') || G.phase === 'over') return;
     const p = force !== undefined ? force : !G.paused;
     if (p === G.paused) return;
     G.paused = p;
     if (p) {
+      $('pause-title').textContent = 'Szünet';
       $('pause-score').textContent = G.mode === 'cpu' ? `Te ${G.score[0]} : ${G.score[1]} Gép` : `Alsó ${G.score[0]} : ${G.score[1]} Felső`;
+      $('restart').hidden = false;
+      $('to-menu').textContent = '‹ Főmenü';
       show('ov-pause', true);
     } else {
       show('ov-pause', false);
@@ -840,8 +1162,20 @@
   }
   function showEnd() {
     const w = G.score[0] > G.score[1] ? 0 : 1;
-    $('ov-end').classList.toggle('duo', G.mode === 'duo');
-    if (G.mode === 'cpu') {
+    const ovE = $('ov-end');
+    ovE.classList.toggle('duo', G.mode === 'duo');
+    $('again').hidden = false;
+    $('end-wait').hidden = true;
+    $('end-menu').textContent = '‹ Főmenü';
+    if (online()) {
+      const me = mySide();
+      $('end-title').textContent = w === me ? 'Nyertél!' : 'Vesztettél';
+      $('end-sub').textContent = w === me ? `Legyőzted: ${NET.names[1 - me] || 'ellenfél'}` : `${NET.names[w] || 'Az ellenfél'} nyert.`;
+      show('end-top', false);
+      $('again').hidden = NET.role !== 'host';
+      $('end-wait').hidden = NET.role === 'host';
+      $('end-menu').textContent = 'Kilépés a szobából';
+    } else if (G.mode === 'cpu') {
       $('end-title').textContent = w === 0 ? 'Nyertél!' : 'A gép nyert';
       $('end-sub').textContent = w === 0 ? `Legyőzted a gépet (${DIFFS[settings.diff].name}).` : `Próbáld újra – menni fog! (${DIFFS[settings.diff].name})`;
       show('end-top', false);
@@ -852,35 +1186,161 @@
       $('end-top-sub').textContent = `${G.score[1]} : ${G.score[0]}`;
       show('end-top', true);
     }
-    $('end-score').innerHTML = `<span class="c0">${G.score[0]}</span><span class="dash">:</span><span class="c1">${G.score[1]}</span>`;
+    const bs = vs(0) === 0 ? 0 : 1;
+    $('end-score').innerHTML = `<span class="c0">${G.score[bs]}</span><span class="dash">:</span><span class="c1">${G.score[1 - bs]}</span>`;
+    show('ov-pause', false);
     show('ov-end', true);
     $('hud').hidden = true;
     // véletlen koppintás ellen: a gombok egy pillanatig nem reagálnak
-    const ov = $('ov-end');
-    ov.style.pointerEvents = 'none';
-    setTimeout(() => { ov.style.pointerEvents = ''; }, 700);
+    ovE.style.pointerEvents = 'none';
+    setTimeout(() => { ovE.style.pointerEvents = ''; }, 700);
+  }
+  function msg(title, sub) {
+    hideAll();
+    $('hud').hidden = true;
+    $('msg-title').textContent = title;
+    $('msg-sub').textContent = sub || '';
+    show('ov-msg', true);
   }
 
+  /* ───── Online: menü, váró, indítás ───── */
+  function leaveRoom() {
+    const room = NET.room;
+    NET.room = null;
+    if (room) { try { room.leave(); } catch (e) { /* mindegy */ } store.del('on:' + room.code); }
+    if (window.Online) Online.banner('');
+  }
+  function toHub() { leaveRoom(); location.href = '../'; }
+  function openOnline() {
+    if (!window.Online) { msg('Az online mód nem elérhető', 'Nem sikerült betölteni a kapcsolódáshoz szükséges fájlokat.'); return; }
+    unlockAudio();
+    hideAll();
+    show('ov-online', true);
+    Online.menu($('onl-box'), {
+      ns: NS, title: 'Online léghoki', max: 2, accent: '#38BDF8', onText: '#082F49',
+      onRoom: enterRoom,
+      onBack: () => { hideAll(); show('ov-start', true); },
+    });
+  }
+  function enterRoom(room) {
+    NET.room = room;
+    NET.role = room.isHost ? 'host' : 'guest';
+    Online.autoBanner(room);
+    room.on('fast', onFast);
+    room.on('state', onState);
+    if (room.isHost) room.on('action', onAction);
+    room.on('closed', () => { if (NET.room === room) { leaveRoom(); msg('A szoba bezárult', 'A házigazda kilépett, vagy a szoba megszűnt.'); } });
+    room.on('start', (cfg) => { if (NET.room === room) beginOnline(cfg || {}, false); });
+    if (room.isHost && room.started) { beginOnline(room.cfg || {}, true); return; }   // házigazda újratöltés után
+    Online.lobby($('onl-box'), room, {
+      min: 2, title: 'Online léghoki', accent: '#38BDF8', onText: '#082F49',
+      startLabel: 'Indítás',
+      note: lobbyNote,
+      onStart: (r) => r.startGame({ tg: settings.target }),
+      onLeave: () => { NET.room = null; Online.banner(''); hideAll(); show('ov-start', true); },
+    });
+  }
+  // a váróban a házigazda választja ki, hány gólig tart a meccs
+  function lobbyNote(room) {
+    if (!room.isHost) return '<p class="best">A győzelemhez kellő gólszámot a házigazda választja ki.</p>';
+    return '<div class="opt"><div class="opt-label">Győzelemig</div><div class="seg">' +
+      [5, 7, 10].map((v) => `<button data-tg="${v}" class="${v === settings.target ? 'on' : ''}">${v} gól</button>`).join('') + '</div></div>';
+  }
+  $('onl-box').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tg]');
+    if (!b || !NET.room) return;
+    settings.target = +b.dataset.tg; store.set('target', settings.target); sfx.click();
+    const nt = $('onl-box').querySelector('.note');
+    if (nt) nt.innerHTML = lobbyNote(NET.room);
+    refreshMenu();
+  });
+  function beginOnline(cfg, resume) {
+    const room = NET.room;
+    if (!room) return;
+    hideAll();
+    touches.clear();
+    const host = room.players.find((p) => p.host) || room.players[0];
+    const guest = room.players.find((p) => !p.host);
+    NET.guestPid = guest ? guest.pid : null;
+    NET.names = [host ? host.name : 'Házigazda', guest ? guest.name : 'Vendég'];
+    NET.remote = null; NET.snap = null; NET.snapN = -1; NET.inN = -1; NET.outN = 0; NET.key = Math.random().toString(36).slice(2, 7);
+    NET.hold = false; NET.aiTake = false; NET.awayT = 0; NET.over = -1; NET.pausedBy = ''; NET.lastState = '';
+    NET.st = null;
+    NET.stats = { snaps: 0, jumps: 0, maxJump: 0, frames: 0 };
+    newMatch('online');
+    G.target = [5, 7, 10].includes(cfg.tg) ? cfg.tg : 7;
+    if (room.isHost) {
+      const sv = resume ? store.get('on:' + room.code, null) : null;
+      if (sv) {
+        if (Array.isArray(sv.sc)) G.score = sv.sc.slice(0, 2).map((v) => v | 0);
+        NET.mid = sv.mid || 1;
+        if (sv.gp) NET.guestPid = sv.gp;
+        if (Array.isArray(sv.nm)) NET.names = sv.nm.slice(0, 2);
+        if (sv.ov >= 0) { NET.over = sv.ov; G.phase = 'over'; G.timer = -9; }
+        G.banner = 0;
+      } else NET.mid = (NET.mid || 0) + 1;
+      pushState();
+    }
+    $('hud').hidden = false;
+  }
+  function rematch() {
+    if (!isHostOnline()) return;
+    NET.mid++;
+    NET.over = -1; NET.pausedBy = '';
+    const tg = G.target;
+    newMatch('online');
+    G.target = tg;
+    pushState();
+  }
+  // minden kliens (a házigazda is) ebből rajzolja a képernyőket
+  function onState(st) {
+    if (!st || !online()) return;
+    const prev = NET.st;
+    NET.st = st;
+    if (Array.isArray(st.nm)) NET.names = st.nm.slice(0, 2);
+    if (isGuest()) {
+      if (typeof st.tg === 'number') G.target = st.tg;
+      if (prev && st.mid !== prev.mid) { newMatch('online'); G.target = st.tg; NET.snapN = -1; }
+      if (Array.isArray(st.sc) && (!prev || st.mid !== prev.mid)) G.score = st.sc.slice();
+      const wasPaused = G.paused;
+      G.paused = !!st.pa;
+      if (wasPaused && !G.paused) { last = performance.now(); const me = mallets[1]; me.fx = me.tx = me.x; me.fy = me.ty = me.y; }
+    }
+    if (st.pa && st.ov < 0) {
+      $('pause-title').textContent = 'Szünet';
+      $('pause-score').textContent = `${st.pb ? st.pb + ' megállította a játékot. ' : ''}${NET.names[0]} ${st.sc[0]} : ${st.sc[1]} ${NET.names[1]}`;
+      $('restart').hidden = true;
+      $('to-menu').textContent = 'Kilépés a szobából';
+      show('ov-pause', true);
+    } else show('ov-pause', false);
+    if (st.ov >= 0) { if (Array.isArray(st.sc)) G.score = st.sc.slice(); if ($('ov-end').hidden) showEnd(); }
+    else if (!$('ov-end').hidden) { show('ov-end', false); $('hud').hidden = false; }
+  }
+
+  /* ───── Gombok ───── */
   $('play-cpu').onclick = () => start('cpu');
   $('play-duo').onclick = () => start('duo');
+  $('play-online').onclick = openOnline;
   $('help-btn').onclick = () => { unlockAudio(); sfx.click(); show('ov-start', false); show('ov-help', true); };
   $('help-close').onclick = () => { show('ov-help', false); show('ov-start', true); };
   $('pause').addEventListener('click', (e) => { e.stopPropagation(); togglePause(true); });
   $('mute').addEventListener('click', (e) => { e.stopPropagation(); unlockAudio(); setMute(!settings.mute); });
   $('resume').onclick = () => togglePause(false);
   $('restart').onclick = () => start(G.mode);
-  $('to-menu').onclick = toMenu;
-  $('again').onclick = () => start(G.mode);
-  $('end-menu').onclick = toMenu;
+  $('to-menu').onclick = () => { if (online()) leaveRoom(); toMenu(); };
+  $('again').onclick = () => { if (online()) rematch(); else start(G.mode); };
+  $('end-menu').onclick = () => { if (online()) leaveRoom(); toMenu(); };
+  $('msg-ok').onclick = toMenu;
+  document.querySelectorAll('.to-hub').forEach((b) => { b.onclick = (e) => { e.preventDefault(); toHub(); }; });
   document.querySelectorAll('#seg-diff button').forEach((b) => { b.onclick = () => { settings.diff = +b.dataset.v; store.set('diff', settings.diff); sfx.click(); refreshMenu(); }; });
-  document.querySelectorAll('#seg-target button').forEach((b) => { b.onclick = () => { settings.target = +b.dataset.v; store.set('target', settings.target); sfx.click(); refreshMenu(); }; });
+  document.querySelectorAll('.seg-target button').forEach((b) => { b.onclick = () => { settings.target = +b.dataset.v; store.set('target', settings.target); sfx.click(); refreshMenu(); }; });
   document.addEventListener('visibilitychange', () => { if (document.hidden) togglePause(true); });
 
   /* ───── Teszt-hook ───── */
   window.__game = {
-    G, mallets, puck, settings, DIFFS, view, TW, PR, MR, GX1, GX2,
+    G, mallets, puck, settings, DIFFS, view, TW, PR, MR, GX1, GX2, NET,
     get TH() { return TH; },
-    start, toMenu, togglePause,
+    start, toMenu, togglePause, openOnline, showEnd,
     step(dt) { update(dt); },
     newMatch,
     // gyorsított gép–gép szimuláció rajzolás nélkül; ellenőrzi, hogy a korong nem szökik ki és nem ragad be
@@ -919,5 +1379,6 @@
   resize();
   setMute(settings.mute);
   toMenu();
+  if (window.Online && Online.urlCode()) openOnline();
   requestAnimationFrame(frame);
 })();
