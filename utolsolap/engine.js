@@ -1,7 +1,7 @@
 // Utolsó lap — szabálymotor (UI nélkül). Böngészőben és node-ban is fut.
 // Színek: r = piros, y = sárga, g = zöld, b = kék. Lapfajták (k):
 //   n (szám 1–9), skip (Kimaradás), rev (Irányváltás), d2 (Húzz kettőt),
-//   wild (Színválasztó), d4 (Színválasztó +4), swap (Csere — opcionális).
+//   wild (Színválasztó), d4 (+4), swap (Pakli csere), rot (Körbe csere), col (Színlap).
 'use strict';
 
 (function (root) {
@@ -22,21 +22,25 @@
     for (const c of COLORS) {
       for (let n = 1; n <= 9; n++) for (let k = 0; k < 2; k++) d.push({ id: id++, c, k: 'n', n });
       for (const k of ['skip', 'rev', 'd2']) for (let i = 0; i < 2; i++) d.push({ id: id++, c, k });
+      d.push({ id: id++, c, k: 'col' });
     }
     for (let i = 0; i < 4; i++) d.push({ id: id++, c: null, k: 'wild' });
     for (let i = 0; i < 4; i++) d.push({ id: id++, c: null, k: 'd4' });
     if (opts.swap) for (let i = 0; i < 2; i++) d.push({ id: id++, c: null, k: 'swap' });
+    if (opts.rot) for (let i = 0; i < 2; i++) d.push({ id: id++, c: null, k: 'rot' });
     return d;
   }
 
   function cardPoints(c) {
     if (c.k === 'n') return c.n;
+    if (c.k === 'col') return 30;
     if (c.c) return 20;
+    if (c.k === 'swap' || c.k === 'rot') return 40;
     return 50;
   }
 
   function newMatch(opts, names) {
-    const o = Object.assign({ nOpp: 2, target: 500, stack: true, swap: false }, opts || {});
+    const o = Object.assign({ nOpp: 2, target: 500, stack: true, swap: true, rot: true }, opts || {});
     const n = o.nOpp + 1;
     const players = [];
     for (let i = 0; i < n; i++) players.push({ name: (names && names[i]) || ('Játékos ' + (i + 1)), hand: [], score: 0, declared: false, human: i === 0 });
@@ -143,21 +147,37 @@
   }
 
   // ---- Akciók ----
-  function play(G, pi, cardId, color, target) {
+  // extra: Színlapnál a vele együtt lerakott azonos színű lapok id-i, sorrendben (az utolsó kerül felülre).
+  function play(G, pi, cardId, color, target, extra) {
     const ev = [];
     const p = G.players[pi];
-    const card = p.hand.find((c) => c.id === cardId);
+    let card = p.hand.find((c) => c.id === cardId);
     if (!card || !legal(G, pi, card)) return null;
-    if (!card.c && COLORS.indexOf(color) < 0) return null;
+    const cards = [card];
+    if (extra && extra.length) {
+      if (card.k !== 'col') return null;
+      const seen = new Set([card.id]);
+      for (const id of extra) {
+        const c = p.hand.find((x) => x.id === id);
+        if (!c || seen.has(id) || c.c !== card.c) return null;
+        seen.add(id);
+        cards.push(c);
+      }
+    }
+    const last = cards[cards.length - 1];
+    if (!last.c && COLORS.indexOf(color) < 0) return null;
     G.vuln = -1;
     G.stall = 0;
-    p.hand.splice(p.hand.indexOf(card), 1);
-    G.discard.push(card);
-    ev.push({ t: 'play', p: pi, card });
+    for (const c of cards) {
+      p.hand.splice(p.hand.indexOf(c), 1);
+      G.discard.push(c);
+      ev.push({ t: 'play', p: pi, card: c, multi: cards.length > 1 });
+    }
     const wasDeclared = p.declared;
     p.declared = false;
-    G.color = card.c || color;
-    if (!card.c) ev.push({ t: 'color', c: G.color });
+    G.color = last.c || color;
+    if (!last.c) ev.push({ t: 'color', c: G.color });
+    card = last; // a hatást mindig az utolsó lerakott lap adja
 
     if (p.hand.length === 0) {
       if (card.k === 'd2' || card.k === 'd4') {
@@ -174,7 +194,7 @@
 
     const n = G.players.length;
     switch (card.k) {
-      case 'n': case 'wild': advance(G, 1); break;
+      case 'n': case 'wild': case 'col': advance(G, 1); break;
       case 'skip': ev.push({ t: 'skip', p: nextIdx(G, pi, 1) }); advance(G, 2); break;
       case 'rev':
         G.dir = -G.dir;
@@ -191,6 +211,15 @@
         p.declared = false; tp.declared = false;
         G.vuln = -1;
         ev.push({ t: 'swap', a: pi, b: t });
+        advance(G, 1);
+        break;
+      }
+      case 'rot': {
+        const hands = G.players.map((x) => x.hand);
+        for (let i = 0; i < n; i++) G.players[nextIdx(G, i, 1)].hand = hands[i];
+        for (const x of G.players) x.declared = false;
+        G.vuln = -1;
+        ev.push({ t: 'rot', dir: G.dir });
         advance(G, 1);
         break;
       }
@@ -244,7 +273,7 @@
     if (G.roundOver) return false;
     const p = G.players[pi];
     if (G.vuln === pi) return true;
-    return G.cur === pi && p.hand.length === 2 && !p.declared;
+    return G.cur === pi && p.hand.length >= 2 && !p.declared;
   }
 
   function declare(G, pi) {
@@ -300,7 +329,7 @@
       if (!legalC.length) return { type: 'pass' };
       const c = legalC[0];
       if (!c.c && p.hand.length > 4 && c.k !== 'd4') return { type: 'pass' }; // a színválasztót megtartja későbbre
-      return { type: 'play', card: c, color: c.c ? null : bestColor(G, p.hand, c), target: swapTarget(G, pi) };
+      return { type: 'play', card: c, color: c.c ? null : bestColor(G, p.hand, c), target: swapTarget(G, pi), extra: c.k === 'col' ? colExtras(G, pi, c) : null };
     }
     if (!legalC.length) return { type: 'draw' };
 
@@ -336,11 +365,40 @@
         const t = swapTarget(G, pi);
         const diff = left - G.players[t].hand.length;
         v = diff >= 3 ? 8 + diff * 2 : -20;
+      } else if (c.k === 'rot') {
+        // a saját kezét a következő kapja, ő az előzőét
+        const diff = left - G.players[prv].hand.length;
+        v = diff >= 2 ? 6 + diff * 2 + (nxtDanger ? 4 : 0) : (nxtDanger && left >= nxtCards + 2 ? 8 : -18);
+      }
+      if (c.k === 'col') {
+        const more = p.hand.filter((x) => x !== c && x.c === c.c).length;
+        v += 4 + more * 3.5;
       }
       v += G.rnd() * 0.8;
       if (v > bv) { bv = v; best = c; }
     }
-    return { type: 'play', card: best, color: best.c ? null : bestColor(G, p.hand, best), target: best.k === 'swap' ? swapTarget(G, pi) : null };
+    return { type: 'play', card: best, color: best.c ? null : bestColor(G, p.hand, best), target: best.k === 'swap' ? swapTarget(G, pi) : null,
+      extra: best.k === 'col' ? colExtras(G, pi, best) : null };
+  }
+
+  // Színlap: minden azonos színű lapot letesz; utolsónak (felülre) a legjobb hatású kerül.
+  function colExtras(G, pi, col) {
+    const p = G.players[pi];
+    const same = p.hand.filter((x) => x !== col && x.c === col.c);
+    if (!same.length) return [];
+    const nxt = nextIdx(G, pi, 1);
+    const nxtCards = G.players[nxt].hand.length;
+    const danger = nxtCards <= 3 || nxt === leaderOf(G, pi);
+    // olyan számlap jó a tetejére, amelyikből más színben is van nála (színváltás a következő körben)
+    const numOther = (x) => x.k === 'n' && p.hand.some((y) => y.c !== col.c && y.k === 'n' && y.n === x.n);
+    const score = (x) => {
+      if (x.k === 'd2') return danger ? 30 : 8;
+      if (x.k === 'skip') return danger ? 24 : 6;
+      if (x.k === 'rev') return G.players.length === 2 ? (danger ? 22 : 5) : 2;
+      return (numOther(x) ? 10 : 0) + x.n * 0.3;
+    };
+    same.sort((a, b) => score(a) - score(b));
+    return same.map((x) => x.id);
   }
 
   function swapTarget(G, pi) {
@@ -364,7 +422,7 @@
   function simulate(nMatches, opts) {
     const stats = { matches: 0, rounds: 0, turns: 0, errors: [], maxTurns: 0, blocked: 0, catches: 0, wins: [0, 0, 0, 0], reshuffles: 0 };
     for (let m = 0; m < nMatches; m++) {
-      const o = Object.assign({ nOpp: 1 + (m % 3), target: [200, 300, 500][m % 3], stack: m % 2 === 0, swap: m % 4 < 2 }, opts || {});
+      const o = Object.assign({ nOpp: 1 + (m % 3), target: [200, 300, 500][m % 3], stack: m % 2 === 0, swap: m % 4 < 2, rot: (m >> 1) % 2 === 0 }, opts || {});
       const G = newMatch(o);
       let guard = 0;
       while (!G.matchOver && guard++ < 200) {
@@ -380,9 +438,12 @@
           const ch = aiChoose(G, pi);
           let ev;
           if (ch.type === 'play') {
-            const willHave = G.players[pi].hand.length - 1;
+            const willHave = G.players[pi].hand.length - 1 - (ch.extra ? ch.extra.length : 0);
             if (willHave === 1 && G.rnd() < 0.85) declare(G, pi);
-            ev = play(G, pi, ch.card.id, ch.color, ch.target);
+            ev = play(G, pi, ch.card.id, ch.color, ch.target, ch.extra);
+            if (ev && ch.extra && ch.extra.length) stats.multi = (stats.multi || 0) + 1;
+            if (ev && ch.card.k === 'rot') stats.rot = (stats.rot || 0) + 1;
+            if (ev && ch.card.k === 'swap') stats.swap = (stats.swap || 0) + 1;
           } else if (ch.type === 'draw') ev = draw(G, pi);
           else if (ch.type === 'pass') ev = pass(G, pi);
           else ev = takePenalty(G, pi);
@@ -419,7 +480,7 @@
     return stats;
   }
 
-  const api = { COLORS, COLOR_NAMES, makeDeck, cardPoints, newMatch, newRound, nextIdx, top, legal, legalCards, play, draw, pass, takePenalty, canDeclare, declare, catchPlayer, aiChoose, bestColor, leaderOf, conserved, simulate };
+  const api = { COLORS, COLOR_NAMES, makeDeck, cardPoints, newMatch, newRound, nextIdx, top, legal, legalCards, play, draw, pass, takePenalty, canDeclare, declare, catchPlayer, aiChoose, colExtras, bestColor, leaderOf, conserved, simulate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ULEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

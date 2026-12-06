@@ -52,6 +52,14 @@
   let closeArm = 0;
   const handEls = new Map();
   let prevIds = new Set();
+  // online
+  let ON = false, R = null, waitAct = false, waitT = 0, mySeat = 0;
+  let oppInfo = { name: 'Gép', auto: false, offline: false };
+  const OppA = () => (ON ? oppInfo.name : 'A gép');   // mondat elején
+  const oppN = () => (ON ? oppInfo.name : 'a gép');   // mondat közben
+  const OppShort = () => (ON ? oppInfo.name : 'Gép');
+  const isGuest = () => ON && !!R && !R.isHost;
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const wait = (ms) => new Promise((r) => setTimeout(r, fast ? 0 : ms));
   function toast(text, cls) {
@@ -124,7 +132,7 @@
     // ismert lapok felfordítva, a többi hátlappal
     const sorted = h.slice().sort((a, b) => (known.has(a.id) ? 1 : 0) - (known.has(b.id) ? 1 : 0));
     box.innerHTML = sorted.map((c, i) => '<div class="oc" style="left:' + (start + i * step) + 'px;transform:rotate(' + ((i - (n - 1) / 2) * 4) + 'deg) translateY(' + Math.abs(i - (n - 1) / 2) * 2 + 'px)">' + (known.has(c.id) ? cardHTML(c, 'known') : cardHTML(null)) + '</div>').join('');
-    $('opp-tricks').textContent = S.tricks[1] + ' ütés';
+    $('opp-tricks').innerHTML = S.tricks[1] + ' ütés' + (ON && oppInfo.auto ? ' · <span class="auto">gép játszik</span>' : ON && oppInfo.offline ? ' · nem elérhető' : '');
     $('opp').classList.toggle('active', S.turn === 1 && !S.over);
     renderPile($('opp-pile'), S.tricks[1]);
     renderPile($('my-pile'), S.tricks[0]);
@@ -163,9 +171,12 @@
     $('my-tricks').textContent = S.tricks[0];
     $('match-score').textContent = M.gp[0] + ' : ' + M.gp[1];
     $('deal-info').textContent = M.dealNo + '. leosztás · ' + M.opts.target + ' pontig';
+    $('opp-name').textContent = OppShort();
+    $('opp-ava').textContent = OppShort().charAt(0).toUpperCase();
+    $('match-names').textContent = 'Te : ' + OppShort();
   }
 
-  function myTurnNow() { return S && !S.over && S.turn === 0 && !busy && !paused; }
+  function myTurnNow() { return S && !S.over && S.turn === 0 && !busy && !paused && !waitAct; }
 
   function renderActions() {
     const can = myTurnNow() && S.phase === 'lead';
@@ -190,7 +201,7 @@
     else if (S.turn === 0) {
       if (S.phase === 'lead') t = annMode ? 'Hívd ki a királyt vagy a felsőt!' : 'Te hívsz — válassz egy lapot';
       else t = E.strict(S) ? 'Színt adj, üss felül, vagy aduzz!' : 'Tégy rá egy lapot';
-    } else t = S.phase === 'lead' ? 'A gép hív…' : 'A gép következik…';
+    } else t = (S.phase === 'lead' ? OppA() + ' hív…' : OppA() + ' következik…') + (ON && oppInfo.auto ? ' (gép játszik helyette)' : '');
     st.textContent = t || ' ';
     st.classList.toggle('mine', S.turn === 0 && !S.over);
   }
@@ -245,14 +256,14 @@
     for (const e of ev) {
       switch (e.t) {
         case 'exchange': {
-          if (e.p === 1) { bubble('Csere!'); toast('A gép kicserélte az adut az alsóval', 'gold'); }
+          if (e.p === 1) { bubble('Csere!'); toast(OppA() + ' kicserélte az adut az alsóval', 'gold'); }
           else toast('Kicserélted az adut', 'gold');
           renderAll();
           await wait(500);
           break;
         }
         case 'close': {
-          if (e.p === 1) { bubble('Takarok!'); toast('A gép betakarta a talont!', 'gold'); }
+          if (e.p === 1) { bubble('Takarok!'); toast(OppA() + ' betakarta a talont!', 'gold'); }
           else toast('Betakartad a talont', 'gold');
           renderAll();
           await wait(600);
@@ -260,7 +271,7 @@
         }
         case 'ann': {
           const txt = e.v + ' — ' + E.SUIT_NAME[e.s];
-          if (e.p === 1) { bubble('Bemondom: ' + e.v + '!'); toast('A gép bemondta: ' + txt, 'gold'); }
+          if (e.p === 1) { bubble('Bemondom: ' + e.v + '!'); toast(OppA() + ' bemondta: ' + txt, 'gold'); }
           else toast('Bemondás: ' + txt + (S.tricks[0] ? '' : ' (az első ütésednél számít)'), 'gold');
           renderOpp();
           await wait(e.p === 1 ? 900 : 300);
@@ -305,7 +316,7 @@
 
   // ---------- vezérlés ----------
   function save() {
-    if (!M) return;
+    if (!M || ON) return;
     const o = JSON.parse(JSON.stringify(M, (k, v) => (k === 'rnd' ? undefined : v)));
     store.set('save', o);
   }
@@ -323,7 +334,7 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (!S) return;
+    if (!S || ON) return;
     renderAll();
     save();
     if (S.over) { showDeal(); return; }
@@ -332,7 +343,7 @@
   }
 
   async function aiStep() {
-    if (paused || busy || !S || S.over || S.turn !== 1) return;
+    if (ON || paused || busy || !S || S.over || S.turn !== 1) return;
     busy = true;
     try {
       const ch = E.aiChoose(S, 1, { samples: 16 });
@@ -344,6 +355,7 @@
   }
 
   async function humanPlay(card, announce) {
+    if (ON) { annMode = null; onlineAct({ t: 'play', id: card.id, announce: !!announce }); return; }
     const el = handEls.get(card.id);
     const src = el ? rectOf(el.querySelector('.card')) : null;
     busy = true;
@@ -387,6 +399,7 @@
   }));
   $('swap-btn').addEventListener('click', async () => {
     if (!myTurnNow()) return;
+    if (ON) { onlineAct({ t: 'exchange' }); return; }
     const ev = E.exchange(S, 0);
     if (!ev) return;
     busy = true;
@@ -397,6 +410,7 @@
     if (!myTurnNow()) return;
     if (closeArm < Date.now()) { closeArm = Date.now() + 2500; renderActions(); setTimeout(() => S && renderActions(), 2600); return; }
     closeArm = 0;
+    if (ON) { onlineAct({ t: 'close' }); return; }
     const ev = E.close(S, 0);
     if (!ev) return;
     busy = true;
@@ -436,7 +450,7 @@
     await dealAnim();
     prevIds = new Set();
     schedule();
-    if (!fast) toast(S.leader === 0 ? 'Te hívsz először' : 'A gép hív először');
+    if (!fast) toast(S.leader === 0 ? 'Te hívsz először' : OppA() + ' hív először');
   }
 
   function dots(n, cls) { let h = '<div class="match-dots ' + (cls || '') + '">'; for (let i = 0; i < M.opts.target; i++) h += '<i class="' + (i < n ? 'on' : '') + '"></i>'; return h + '</div>'; }
@@ -449,16 +463,18 @@
     let reason = '';
     const closedOk = S.closer >= 0 && R.winner === S.closer;
     switch (R.reason) {
-      case 'reach66': reason = (closedOk ? 'Sikeres takarás — ' : '') + (won ? 'elérted a 66 pontot.' : 'a gép elérte a 66 pontot.'); break;
-      case 'ann66': reason = (closedOk ? 'Sikeres takarás — ' : '') + (won ? 'bemondással elérted a 66-ot.' : 'a gép bemondással elérte a 66-ot.'); break;
+      case 'reach66': reason = (closedOk ? 'Sikeres takarás — ' : '') + (won ? 'elérted a 66 pontot.' : oppN() + ' elérte a 66 pontot.'); break;
+      case 'ann66': reason = (closedOk ? 'Sikeres takarás — ' : '') + (won ? 'bemondással elérted a 66-ot.' : oppN() + ' bemondással elérte a 66-ot.'); break;
       case 'last': reason = 'Senki sem érte el a 66-ot — az utolsó ütés döntött.'; break;
-      case 'closeFail': reason = S.closer === 0 ? 'A takarásod nem sikerült.' : 'A gép takarása nem sikerült.'; break;
+      case 'closeFail': reason = S.closer === 0 ? 'A takarásod nem sikerült.' : OppA() + ' takarása nem sikerült.'; break;
     }
+    const guest = isGuest();
+    $('next-deal').hidden = guest;
+    $('deal-wait').hidden = !guest;
     if (M.matchOver) {
-      $('deal-title').textContent = M.winner === 0 ? 'Megnyerted a partit!' : 'A gép nyerte a partit';
-      $('next-deal').textContent = 'Új parti';
-      $('deal-back').hidden = false;
-      if (!M._counted) {
+      $('deal-title').textContent = M.winner === 0 ? 'Megnyerted a partit!' : OppA() + ' nyerte a partit';
+      $('next-deal').textContent = ON ? 'Visszavágó' : 'Új parti';
+      if (ON) { /* online parti nem kerül a helyi statisztikába */ } else if (!M._counted) {
         M._counted = true;
         const s = store.get('stats', { played: 0, won: 0 });
         s.played++; if (M.winner === 0) s.won++;
@@ -466,22 +482,22 @@
         store.del('save');
       }
     } else {
-      $('deal-title').textContent = won ? 'Nyertél! +' + R.gp + ' pont' : 'A gép nyert: +' + R.gp + ' pont';
+      $('deal-title').textContent = won ? 'Nyertél! +' + R.gp + ' pont' : OppA() + ' nyert: +' + R.gp + ' pont';
       $('next-deal').textContent = 'Következő leosztás';
-      $('deal-back').hidden = true;
     }
     reason = reason.charAt(0).toUpperCase() + reason.slice(1);
-    $('deal-sub').textContent = reason + ' ' + (won ? 'Te kapsz ' : 'A gép kap ') + R.gp + ' játékpontot' + gpName + '.';
+    $('deal-sub').textContent = reason + ' ' + (won ? 'Te kapsz ' : OppA() + ' kap ') + R.gp + ' játékpontot' + gpName + '.';
     const annSum = (p) => S.annList.filter((a) => a.p === p).reduce((s, a) => s + a.v, 0);
-    $('deal-grid').innerHTML = '<span class="h"></span><span class="h n">Te</span><span class="h n">Gép</span>' +
+    $('deal-grid').innerHTML = '<span class="h"></span><span class="h n">Te</span><span class="h n">' + esc(OppShort()) + '</span>' +
       '<span>Pontok</span><span class="n">' + R.credited[0] + '</span><span class="n">' + R.credited[1] + '</span>' +
       '<span>Ütések</span><span class="n">' + R.tricks[0] + '</span><span class="n">' + R.tricks[1] + '</span>' +
       '<span>Bemondások</span><span class="n">' + annSum(0) + '</span><span class="n">' + annSum(1) + '</span>';
-    $('deal-match').innerHTML = M.gp[0] + ' : ' + M.gp[1] + '<small>Te : Gép — ' + M.opts.target + ' pontig</small>';
+    $('deal-match').innerHTML = M.gp[0] + ' : ' + M.gp[1] + '<small>Te : ' + esc(OppShort()) + ' — ' + M.opts.target + ' pontig</small>';
     setTimeout(() => { if (S && S.over) $('ov-deal').hidden = false; }, fast ? 0 : 650);
   }
   $('next-deal').addEventListener('click', () => {
     $('ov-deal').hidden = true;
+    if (ON) { if (R.isHost) R.act({ t: 'next' }); return; }
     if (M.matchOver) { startMatch(); return; }
     nextDeal();
   });
@@ -502,7 +518,7 @@
     $('pts-toggle').textContent = 'Pontjaim: ' + (opts.showPts ? 'látszanak' : 'rejtve');
   }
   document.querySelectorAll('.tgl').forEach((t) => t.addEventListener('click', () => { opts[t.dataset.opt] = !opts[t.dataset.opt]; store.set('opts', opts); syncOpts(); }));
-  $('start-btn').addEventListener('click', startMatch);
+  $('start-btn').addEventListener('click', () => { ON = false; startMatch(); });
   $('continue-btn').addEventListener('click', () => {
     const o = load();
     if (!o) { startMatch(); return; }
@@ -522,17 +538,20 @@
   $('rules-close').addEventListener('click', () => { $('ov-rules').hidden = true; if (rulesFrom) rulesFrom.hidden = false; });
   function openMenu() {
     if (!M) return;
-    paused = true;
-    clearTimeout(timer);
-    $('menu-match').innerHTML = M.gp[0] + ' : ' + M.gp[1] + '<small>Te : Gép — ' + M.opts.target + ' pontig</small>';
+    if (!ON) { paused = true; clearTimeout(timer); }
+    $('new-match-btn').hidden = ON;
+    $('leave-btn').hidden = !ON;
+    $('leave-btn').textContent = ON && R && R.isHost ? 'Szoba bezárása (kilépés)' : 'Kilépés a szobából';
+    $('menu-match').innerHTML = M.gp[0] + ' : ' + M.gp[1] + '<small>Te : ' + esc(OppShort()) + ' — ' + M.opts.target + ' pontig</small>';
     const RN = { reach66: '66 pont', ann66: 'bemondással 66', last: 'utolsó ütés', closeFail: 'sikertelen takarás' };
-    $('menu-history').innerHTML = M.history.slice().reverse().map((h) => '<div>' + h.deal + '. leosztás: ' + (h.winner === 0 ? 'Te' : 'Gép') + ' +' + h.gp + ' (' + RN[h.reason] + ')</div>').join('');
+    $('menu-history').innerHTML = M.history.slice().reverse().map((h) => '<div>' + h.deal + '. leosztás: ' + (h.winner === 0 ? 'Te' : esc(OppShort())) + ' +' + h.gp + ' (' + RN[h.reason] + ')</div>').join('');
     syncOpts();
     $('ov-menu').hidden = false;
   }
   $('menu-btn').addEventListener('click', openMenu);
   $('score-btn').addEventListener('click', openMenu);
-  $('resume-btn').addEventListener('click', () => { $('ov-menu').hidden = true; paused = false; if (!busy) schedule(); });
+  $('resume-btn').addEventListener('click', () => { $('ov-menu').hidden = true; if (ON) return; paused = false; if (!busy) schedule(); });
+  $('leave-btn').addEventListener('click', () => { $('ov-menu').hidden = true; leaveOnline(); });
   $('pts-toggle').addEventListener('click', () => { opts.showPts = !opts.showPts; store.set('opts', opts); syncOpts(); if (S) renderInfo(); });
   $('new-match-btn').addEventListener('click', () => {
     $('ov-menu').hidden = true;
@@ -543,7 +562,7 @@
     $('ov-start').hidden = false;
   });
   window.addEventListener('resize', () => { if (S) { handEls.forEach((el) => el.remove()); handEls.clear(); renderAll(); } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && M) save(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && M && !ON) save(); });
   document.addEventListener('keydown', (e) => {
     if (!myTurnNow()) return;
     const n = +e.key;
@@ -553,13 +572,299 @@
   syncOpts();
   if (load()) $('continue-btn').hidden = false;
 
+  // =====================================================================
+  // ONLINE MÓD — két ember, a házigazda telefonja futtatja a szabálymotort.
+  // Nyilvános állás: setState; a kéz, a saját pontok és az ismert ellenfél-lapok: setPrivate.
+  // =====================================================================
+  const NS = 'snapszer-r4w8/v1';
+  const AUTO_MS = 30000;
+  let H = null, lastPub = null, myPriv = null, Q = [], qBusy = false;
+
+  function onlineAct(a) {
+    waitAct = true;
+    clearTimeout(waitT);
+    waitT = setTimeout(() => { waitAct = false; if (S) renderAll(); }, 5000);
+    renderAll();
+    R.act(a);
+  }
+
+  // ---------- házigazda ----------
+  function hostSave() {
+    if (!H) return;
+    store.set('onl:' + R.code, JSON.parse(JSON.stringify({ M: H.M, seats: H.seats, seq: H.seq }, (k, v) => (k === 'rnd' ? undefined : v))));
+  }
+  function hostLoad() {
+    const o = store.get('onl:' + R.code, null);
+    if (!o || !o.M || !o.M.S) return false;
+    const M2 = o.M; M2.rnd = Math.random; M2.S.rnd = Math.random;
+    const all = [].concat(M2.S.hands[0], M2.S.hands[1], M2.S.talon, M2.S.won[0], M2.S.won[1], M2.S.trick.map((x) => x.c));
+    if (M2.S.trumpCard) M2.S.trumpCard = all.find((c) => c.id === M2.S.trumpCard.id) || M2.S.trumpCard;
+    H = { M: M2, seats: o.seats, seq: o.seq || 0, offSince: {}, auto: {}, t: 0 };
+    return true;
+  }
+  function hostStart() {
+    const seats = R.players.slice(0, 2).map((p) => ({ pid: p.pid, name: p.name }));
+    H = { M: E.newMatch(), seats, seq: H ? H.seq : 0, offSince: {}, auto: {}, t: 0 };
+    E.newDeal(H.M);
+    hostBroadcast([{ t: 'deal' }]);
+  }
+  function hostPub(ev) {
+    const M2 = H.M, S2 = M2.S;
+    return {
+      v: 1, seq: H.seq, code: R.code,
+      seats: H.seats.map((x, i) => ({ name: x.name, pid: x.pid, auto: !!H.auto[i], offline: !!H.offSince[x.pid] })),
+      gp: M2.gp, dealNo: M2.dealNo, target: M2.opts.target, matchOver: M2.matchOver, winner: M2.winner, history: M2.history,
+      S: {
+        trump: S2.trump, trumpCard: S2.talon.length ? S2.talon[0] : null, talonN: S2.talon.length, closed: S2.closed, closer: S2.closer,
+        handN: [S2.hands[0].length, S2.hands[1].length], tricks: S2.tricks, trick: S2.trick, phase: S2.phase, turn: S2.turn, leader: S2.leader,
+        over: S2.over, result: S2.result, annList: S2.annList, dealer: S2.dealer,
+      },
+      ev: (ev || []).map((e) => {
+        const c = Object.assign({}, e);
+        if (c.t === 'draw' && !c.trump) c.card = null;   // a húzott lap titkos (kivéve a felfordított adut)
+        return c;
+      }),
+    };
+  }
+  function hostPriv(i, ev, rej) {
+    const S2 = H.M.S;
+    const known = new Set(S2.known[i]);
+    return { seq: H.seq, seat: i, hand: S2.hands[i], pts: S2.pts[i], ann: S2.ann[i],
+      oppKnown: S2.hands[1 - i].filter((c) => known.has(c.id)),
+      drawn: (ev || []).filter((e) => e.t === 'draw' && e.p === i).map((e) => e.card.id), rej: rej || 0 };
+  }
+  function hostBroadcast(ev) {
+    H.seq++;
+    H.seats.forEach((x, i) => R.setPrivate(x.pid, hostPriv(i, ev)));
+    R.setState(hostPub(ev));
+    hostSave();
+    hostSchedule();
+  }
+  function hostAction(pid, a) {
+    if (!H || !a) return;
+    const M2 = H.M, S2 = M2.S;
+    if (a.t === 'next') {
+      if (pid !== R.me || !S2.over) return;
+      if (M2.matchOver) { hostStart(); return; }
+      E.newDeal(M2);
+      hostBroadcast([{ t: 'deal' }]);
+      return;
+    }
+    const seat = H.seats.findIndex((x) => x.pid === pid);
+    if (seat < 0) return;
+    if (H.auto[seat]) { H.auto[seat] = false; delete H.offSince[pid]; }
+    let ev = null;
+    if (a.t === 'play') ev = E.play(S2, M2, seat, a.id, !!a.announce);
+    else if (a.t === 'exchange') ev = E.exchange(S2, seat);
+    else if (a.t === 'close') ev = E.close(S2, seat);
+    if (!ev) { H.rejects = (H.rejects || 0) + 1; H.rej = (H.rej || 0) + 1; R.setPrivate(pid, hostPriv(seat, [], H.rej)); return; }
+    hostBroadcast(ev);
+  }
+  function hostAI() {
+    if (!H) return;
+    const S2 = H.M.S;
+    if (S2.over || !H.auto[S2.turn]) return;
+    const ev = E.applyAI(S2, H.M, S2.turn, E.aiChoose(S2, S2.turn, { samples: 12 }));
+    if (ev) hostBroadcast(ev);
+  }
+  function hostSchedule() {
+    if (!H) return;
+    clearTimeout(H.t);
+    const S2 = H.M.S;
+    if (S2.over) return;
+    const seat = S2.turn, x = H.seats[seat];
+    if (H.auto[seat]) { H.t = setTimeout(hostAI, 1100); return; }
+    const off = H.offSince[x.pid];
+    if (off) H.t = setTimeout(() => { if (H && H.offSince[x.pid] && H.M.S.turn === seat) { H.auto[seat] = true; hostBroadcast([]); } }, Math.max(0, off + AUTO_MS - Date.now()));
+  }
+  function hostPlayers(list) {
+    if (!H) return;
+    let ch = false;
+    H.seats.forEach((x, i) => {
+      const p = list.find((y) => y.pid === x.pid);
+      const on = !!(p && p.online);
+      if (!on && !H.offSince[x.pid]) { H.offSince[x.pid] = Date.now(); ch = true; }
+      if (on && H.offSince[x.pid]) { delete H.offSince[x.pid]; H.auto[i] = false; ch = true; }
+    });
+    if (ch) hostBroadcast([]);
+  }
+
+  // ---------- kliens ----------
+  let viewPriv = null;
+  function buildView(pub, priv) {
+    viewPriv = priv;
+    if (!pub || !pub.S) return null;
+    mySeat = priv && typeof priv.seat === 'number' ? priv.seat : pub.seats.findIndex((x) => x.pid === R.me);
+    if (mySeat < 0) mySeat = 0;
+    const L = (a) => (a < 0 ? -1 : (a === mySeat ? 0 : 1));
+    const A = (k) => (k === 0 ? mySeat : 1 - mySeat);
+    const P = pub.S;
+    const opp = pub.seats[1 - mySeat] || { name: 'Ellenfél' };
+    oppInfo = { name: opp.name, auto: !!opp.auto, offline: !!opp.offline };
+    const myHand = priv && priv.seat === mySeat ? priv.hand.slice() : [];
+    const oppKnown = priv && priv.seat === mySeat ? priv.oppKnown : [];
+    const oppHand = oppKnown.slice();
+    while (oppHand.length < P.handN[A(1)]) oppHand.push({ id: 100 + oppHand.length, s: 'x', v: 0 });
+    const talon = [];
+    if (P.talonN > 0) { talon.push(P.trumpCard); for (let i = 1; i < P.talonN; i++) talon.push({ id: 200 + i, s: 'x', v: 0 }); }
+    const oppAnn = P.annList.filter((x) => x.p === A(1)).reduce((t, x) => t + x.v, 0);
+    const S2 = {
+      hands: [myHand, oppHand], talon, trump: P.trump, trumpCard: P.trumpCard, closed: P.closed, closer: L(P.closer),
+      leader: L(P.leader), turn: L(P.turn), phase: P.phase, trick: P.trick.map((x) => ({ p: L(x.p), c: x.c })),
+      pts: [priv ? priv.pts : 0, 0], ann: [priv ? priv.ann : 0, oppAnn], tricks: [P.tricks[A(0)], P.tricks[A(1)]], won: [[], []],
+      annList: P.annList.map((x) => Object.assign({}, x, { p: L(x.p) })), played: [], known: [oppKnown.map((c) => c.id), []],
+      over: P.over, dealer: L(P.dealer), lastWinner: -1,
+      result: P.result ? Object.assign({}, P.result, { winner: L(P.result.winner), closer: L(P.result.closer),
+        credited: [P.result.credited[A(0)], P.result.credited[A(1)]], tricks: [P.result.tricks[A(0)], P.result.tricks[A(1)]] }) : null,
+    };
+    const M2 = { gp: [pub.gp[A(0)], pub.gp[A(1)]], dealNo: pub.dealNo, opts: { target: pub.target }, matchOver: pub.matchOver, winner: L(pub.winner),
+      history: pub.history.map((h) => Object.assign({}, h, { winner: L(h.winner) })), S: S2, online: true };
+    return M2;
+  }
+  function rotEv(evs, priv) {
+    const L = (a) => (a === mySeat ? 0 : 1);
+    const myDrawn = priv && priv.drawn ? priv.drawn.slice() : [];
+    let ph = 0;
+    return (evs || []).map((e) => {
+      const c = Object.assign({}, e);
+      for (const k of ['p', 'w', 'winner']) if (typeof c[k] === 'number') c[k] = L(c[k]);
+      if (c.t === 'draw' && !c.card) {
+        if (c.p === 0 && myDrawn.length) { const id = myDrawn.shift(); c.card = S.hands[0].find((x) => x.id === id) || { id: -1 - ph++, s: 'x', v: 0 }; }
+        else c.card = { id: -1 - ph++, s: 'x', v: 0 };
+      }
+      return c;
+    });
+  }
+  async function showPub(st, animateIt) {
+    const first = !M || !M.online;
+    lastPub = st;
+    const V = buildView(st, myPriv);
+    if (!V) return;
+    M = V; S = V.S;
+    waitAct = false; clearTimeout(waitT);
+    if (!S.over) $('ov-deal').hidden = true;
+    const evs = animateIt ? rotEv(st.ev, myPriv) : [];
+    const deal = evs.some((e) => e.t === 'deal');
+    if (first || deal) {
+      shownTrick = S.trick.slice(); pendingDraw = []; annMode = null;
+      handEls.forEach((el) => el.remove()); handEls.clear(); prevIds = new Set();
+      if (deal && !fast) { await dealAnim(); prevIds = new Set(); if (!fast) toast(S.leader === 0 ? 'Te hívsz először' : OppA() + ' hív először'); }
+    } else if (evs.length) {
+      busy = true;
+      try { await animate(evs); } finally { busy = false; }
+    }
+    shownTrick = S.trick.slice();
+    renderAll();
+    if (S.over) showDeal();
+  }
+  async function pump() {
+    if (qBusy) return;
+    qBusy = true;
+    try {
+      while (Q.length) {
+        const st = Q.shift();
+        if (lastPub && st.seq <= lastPub.seq && st.code === lastPub.code) continue;
+        // a saját (titkosított) adat néha később ér ide, mint a nyilvános állás: rövid várakozás rá
+        for (let k = 0; k < 40 && !R.isHost && (!myPriv || myPriv.seq < st.seq); k++) await new Promise((r) => setTimeout(r, 20));
+        await showPub(st, Q.length < 3);
+      }
+    } finally { qBusy = false; }
+    // ha animáció közben jött újabb saját adat, most frissítünk
+    if (ON && lastPub && myPriv && myPriv !== viewPriv && myPriv.seq <= lastPub.seq) {
+      const V = buildView(lastPub, myPriv);
+      if (V) { M = V; S = V.S; waitAct = false; renderAll(); }
+    }
+  }
+  function enterOnlineGame() {
+    ON = true; paused = false; busy = false; annMode = null;
+    M = null; S = null; lastPub = null;
+    ['ov-online', 'ov-start', 'ov-menu', 'ov-deal'].forEach((id) => { $(id).hidden = true; });
+    handEls.forEach((el) => el.remove()); handEls.clear();
+    $('status').textContent = 'Várakozás a házigazdára…';
+  }
+  function attachRoom(room) {
+    R = room;
+    Online.autoBanner(room);
+    room.on('start', () => {
+      enterOnlineGame();
+      if (room.isHost && !H) { if (!hostLoad()) hostStart(); else hostBroadcast([]); }
+    });
+    room.on('state', (st) => { if (!ON || !st || st.v !== 1) return; Q.push(st); pump(); });
+    room.on('private', (d) => {
+      if (!d) return;
+      myPriv = d;
+      if (!ON) return;
+      if (d.rej) { waitAct = false; toast('Ezt most nem lehet', 'bad'); }
+      if (!qBusy && lastPub && d.seq <= lastPub.seq) { const V = buildView(lastPub, myPriv); if (V) { M = V; S = V.S; waitAct = false; renderAll(); } }
+    });
+    if (room.isHost) {
+      room.on('action', (pid, a) => hostAction(pid, a));
+      room.on('players', (list) => hostPlayers(list));
+    }
+    room.on('closed', () => { if (!room.isHost) closedByHost(); });
+    room.on('kicked', (why) => { if (ON && why === 'removed') closedByHost('A házigazda eltávolított a szobából.'); });
+    if (room.isHost && room.started) {
+      enterOnlineGame();
+      // (megvárjuk a titkosító kulcsok betöltését, hogy a kezek ne menjenek ki titkosítatlanul)
+      Promise.resolve(room._kready).then(() => { if (R !== room || H) return; if (!hostLoad()) hostStart(); else hostBroadcast([]); });
+      return;
+    }
+    Online.lobby($('onl-box'), room, {
+      min: 2, title: 'Snapszer — szoba', accent: '#F5B83D', onText: '#2A1702',
+      onStart: (r) => r.startGame({}),
+      onLeave: () => { R = null; ON = false; openOnlineMenu(); },
+      note: () => '<p class="sub" style="margin:4px 0 0">Pontosan 2 játékos. 7 játékpontig tart a parti.</p>',
+    });
+  }
+  function openOnlineMenu() {
+    $('ov-start').hidden = true;
+    $('ov-online').hidden = false;
+    Online.menu($('onl-box'), {
+      ns: NS, title: 'Snapszer — online', max: 2, accent: '#F5B83D', onText: '#2A1702',
+      onRoom: (room) => attachRoom(room),
+      onBack: () => { $('ov-online').hidden = true; $('ov-start').hidden = false; },
+    });
+  }
+  function resetToStart(msg) {
+    ON = false; R = null; H = null; M = null; S = null; lastPub = null; myPriv = null; Q = []; waitAct = false;
+    oppInfo = { name: 'Gép', auto: false, offline: false };
+    Online.banner('');
+    handEls.forEach((el) => el.remove()); handEls.clear();
+    ['ov-deal', 'ov-menu', 'ov-online'].forEach((id) => { $(id).hidden = true; });
+    paused = true;
+    syncOpts();
+    $('continue-btn').hidden = !load();
+    $('ov-start').hidden = false;
+    if (msg) toast(msg, 'bad');
+  }
+  function leaveOnline() {
+    if (R) { try { R.leave(); } catch (e) {} if (H) store.del('onl:' + R.code); }
+    resetToStart();
+  }
+  function closedByHost(msg) {
+    if (!ON && !R) return;
+    if (R) { try { R.leave(); } catch (e) {} }
+    resetToStart(msg || 'A házigazda bezárta a szobát.');
+  }
+  $('online-btn').addEventListener('click', openOnlineMenu);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="../"]');
+    if (!a || !R) return;
+    e.preventDefault();
+    try { R.leave(); } catch (err) {}
+    if (H) store.del('onl:' + R.code);
+    setTimeout(() => { location.href = '../'; }, 450);
+  }, true);
+  { const sv = Online.saved(NS); if (Online.urlCode() || (sv && Date.now() - sv.t < 30 * 60000)) openOnlineMenu(); }
+
   // ---------- teszthook ----------
   window.__sim = (n, o) => E.simulate(n || 100, o);
   window.__game = {
     get M() { return M; }, get S() { return S; }, get busy() { return busy; }, E,
     setFast(v) { fast = !!v; },
     tap: onCardTap,
-    start() { startMatch(); },
+    start() { ON = false; startMatch(); },
+    get online() { return { ON, R, H, lastPub, myPriv, mySeat, waitAct }; },
     sorted() { return S ? sortHand(S.hands[0]) : []; },
   };
 })();

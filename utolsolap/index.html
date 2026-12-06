@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <div id="app">
@@ -44,6 +44,9 @@
       <button class="act act-last" id="last-btn" disabled>Utolsó!</button>
       <button class="act act-pass" id="pass-btn" hidden>Passz</button>
       <button class="act act-pen" id="pen-btn" hidden>Felhúzom</button>
+      <button class="act act-szin-x" id="szin-cancel" hidden>Mégse</button>
+      <button class="act act-szin-all" id="szin-all" hidden>Mind</button>
+      <button class="act act-szin-go" id="szin-go" hidden>Lerakom</button>
     </section>
 
     <section class="hand-wrap"><div class="hand" id="hand"></div></section>
@@ -70,11 +73,16 @@
         <button class="tgl" data-opt="stack" aria-label="+2 halmozás"><i></i></button>
       </div>
       <div class="opt">
-        <label>Csere lapok a pakliban</label>
-        <button class="tgl" data-opt="swap" aria-label="Csere lapok"><i></i></button>
+        <label>Pakli csere lapok</label>
+        <button class="tgl" data-opt="swap" aria-label="Pakli csere lapok"><i></i></button>
       </div>
-      <button class="btn btn-primary" id="start-btn">Játék</button>
+      <div class="opt">
+        <label>Körbe csere lapok</label>
+        <button class="tgl" data-opt="rot" aria-label="Körbe csere lapok"><i></i></button>
+      </div>
+      <button class="btn btn-primary" id="start-btn">Játék a gép ellen</button>
       <button class="btn btn-secondary" id="continue-btn" hidden>Folytatás</button>
+      <button class="btn btn-secondary btn-online" id="online-btn">Online játék (barátokkal)</button>
       <button class="btn btn-secondary rules-open">Hogyan kell játszani?</button>
       <a class="btn btn-link" href="../">‹ Játékok</a>
       <div class="best" id="best"></div>
@@ -90,15 +98,18 @@
         <p><b>Lerakás:</b> a dobópakli felső lapjára azonos <b>színű</b> vagy azonos <b>számú / jelű</b> lapot tehetsz. A színválasztó lapok bármikor lerakhatók.</p>
         <p><b>Ha nem tudsz (vagy nem akarsz) rakni:</b> húzz egy lapot a húzópakliból. Ha a húzott lap illik, azonnal lerakhatod, különben passzolsz.</p>
         <div class="legend">
-          <div><span class="mini" data-k="d2"></span><p><b>Húzz kettőt (+2):</b> a következő játékos húz 2 lapot és kimarad. Ha bekapcsolod, +2-re +2 rakható, ilyenkor a büntetés összeadódik.</p></div>
-          <div><span class="mini" data-k="skip"></span><p><b>Kimaradás:</b> a következő játékos kimarad.</p></div>
-          <div><span class="mini" data-k="rev"></span><p><b>Irányváltás:</b> megfordul a játék iránya (két játékosnál kimaradásként hat).</p></div>
-          <div><span class="mini" data-k="wild"></span><p><b>Színválasztó:</b> te döntöd el, milyen színnel folytatódjon a játék.</p></div>
-          <div><span class="mini" data-k="d4"></span><p><b>Színválasztó +4:</b> színt választasz, a következő játékos húz 4 lapot és kimarad.</p></div>
-          <div><span class="mini" data-k="swap"></span><p><b>Csere (opcionális):</b> színt választasz, és kezet cserélsz egy általad választott ellenféllel. Ha ez az utolsó lapod, egyszerűen nyertél.</p></div>
+          <div><span class="mini" data-k="d2"></span><p><b>+2:</b> a következő játékos húz 2 lapot és kimarad. Ha bekapcsolod, +2-re +2 rakható, ilyenkor a büntetés összeadódik.</p></div>
+          <div><span class="mini" data-k="skip"></span><p><b>Kimaradsz:</b> a következő játékos kimarad.</p></div>
+          <div><span class="mini" data-k="rev"></span><p><b>Irányváltó:</b> megfordul a játék iránya (két játékosnál kimaradásként hat).</p></div>
+          <div><span class="mini" data-k="col"></span><p><b>Színlap</b> (színenként 1): a színére vagy egy másik Színlapra rakható. Mellé azonnal letehetsz <b>bármennyit az ugyanilyen színű lapjaidból</b> — érintsd meg őket a lerakás sorrendjében (vagy „Mind”), majd „Lerakom”. Az <b>utoljára</b> letett lap kerül felülre: az adja a következő színt/számot, és csak az ő hatása érvényes (pl. ha +2 van felül, a következő húz kettőt; a köztes akciólapok hatás nélkül kerülnek le).</p></div>
+          <div><span class="mini" data-k="wild"></span><p><b>Színválasztó:</b> bármire rakható; te döntöd el, milyen színnel folytatódjon a játék.</p></div>
+          <div><span class="mini" data-k="d4"></span><p><b>+4:</b> színt választasz, a következő játékos húz 4 lapot és kimarad.</p></div>
+          <div><span class="mini" data-k="swap"></span><p><b>Pakli csere:</b> színt választasz, és az egész kezedet kicseréled egy általad választott játékoséval.</p></div>
+          <div><span class="mini" data-k="rot"></span><p><b>Körbe csere:</b> színt választasz, és mindenki továbbadja a teljes kezét a következő játékosnak a játék irányában.</p></div>
+          <p style="margin:6px 0 0">Ha egy csere lap az utolsó lapod, egyszerűen nyertél. A két csere lap a beállításoknál ki-be kapcsolható.</p>
         </div>
-        <p><b>„Utolsó!”</b> Amikor 2 lapod van és lerakod az egyiket, nyomd meg az <b>Utolsó!</b> gombot (lerakás előtt vagy közvetlenül utána), mielőtt a következő játékos lép. Ha elfelejted és rajtakapnak, 2 büntetőlapot húzol. A gépek is felejtenek — ilyenkor megjelenik az <b>Elkaptalak!</b> gomb.</p>
-        <p><b>Pontozás:</b> a kört megnyerő játékos megkapja a többiek kezében maradt lapok értékét: számlap = a száma, akciólap = 20, színválasztó = 50. Aki először éri el a kiválasztott pontszámot (200 / 300 / 500), megnyeri a meccset.</p>
+        <p><b>„Utolsó!”</b> Amikor egy lapod marad (2 lapból egyet raksz le, vagy a Színlappal sokat), nyomd meg az <b>Utolsó!</b> gombot — lerakás előtt vagy közvetlenül utána, mielőtt a következő játékos lép (online pár másodperced van). Ha elfelejted és rajtakapnak, 2 büntetőlapot húzol. A gépek is felejtenek — ilyenkor megjelenik az <b>Elkaptalak!</b> gomb.</p>
+        <p><b>Pontozás:</b> a kört megnyerő játékos megkapja a többiek kezében maradt lapok értékét: számlap = a száma, Kimaradsz / Irányváltó / +2 = 20, Színlap = 30, Pakli csere / Körbe csere = 40, Színválasztó / +4 = 50. Aki először éri el a kiválasztott pontszámot (200 / 300 / 500), megnyeri a meccset.</p>
       </div>
       <button class="btn btn-primary" id="rules-close">Értem</button>
     </div>
@@ -126,7 +137,8 @@
       <p class="sub" id="round-sub"></p>
       <div class="score-table" id="round-table"></div>
       <button class="btn btn-primary" id="next-round">Következő kör</button>
-      <a class="btn btn-link" href="../" id="round-back" hidden>‹ Játékok</a>
+      <p class="sub wait-host" id="round-wait" hidden>Várakozás a házigazdára…</p>
+      <a class="btn btn-link" href="../" id="round-back">‹ Játékok</a>
     </div>
   </div>
 
@@ -138,12 +150,33 @@
       <button class="btn btn-primary" id="resume-btn">Folytatás</button>
       <button class="btn btn-secondary rules-open">Szabályok</button>
       <button class="btn btn-secondary" id="new-match-btn">Új meccs</button>
+      <button class="btn btn-secondary" id="leave-btn" hidden>Kilépés a szobából</button>
       <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
   </div>
 
-  <script src="engine.js?v=2"></script>
-  <script src="game.js?v=2"></script>
+  <!-- Online -->
+  <div class="overlay" id="ov-online" hidden>
+    <div class="panel">
+      <div id="onl-box"></div>
+      <div id="onl-opts" class="onl-opts" hidden>
+        <p class="opts-title">Beállítások (házigazda)</p>
+        <div class="opt"><label>Gépi játékosok</label><div class="seg" id="onl-bots"></div></div>
+        <div class="opt"><label>Célpontszám</label><div class="seg" data-oopt="target"><button data-v="200">200</button><button data-v="300">300</button><button data-v="500">500</button></div></div>
+        <div class="opt"><label>+2 rárakható +2-re</label><button class="tgl" data-oopt="stack"><i></i></button></div>
+        <div class="opt"><label>Pakli csere lapok</label><button class="tgl" data-oopt="swap"><i></i></button></div>
+        <div class="opt"><label>Körbe csere lapok</label><button class="tgl" data-oopt="rot"><i></i></button></div>
+      </div>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=3"></script>
+  <script src="engine.js?v=3"></script>
+  <script src="game.js?v=7"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

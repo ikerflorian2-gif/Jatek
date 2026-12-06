@@ -226,3 +226,25 @@ button { font: inherit; color: inherit; }
   .opt { margin-bottom: 8px; }
   .opt + .btn { margin-top: 12px; }
 }
+
+/* Színlap választás */
+.act-szin-go { background: linear-gradient(180deg, #A78BFA, #7C3AED); color: #fff; }
+.act-szin-all { background: #3F3F46; }
+.hand .slot .pick-n { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); min-width: 24px; height: 24px; border-radius: 12px; background: #F4F4F5; color: #0F0F13; font-weight: 900; font-size: 13px; display: grid; place-items: center; padding: 0 6px; z-index: 5; box-shadow: 0 3px 8px rgba(0,0,0,.4); white-space: nowrap; }
+.hand .slot .pick-n.top { background: #A78BFA; color: #fff; }
+.hand .slot.picked .card { box-shadow: 0 0 0 3px #A78BFA, 0 10px 20px rgba(0,0,0,.5); }
+.hand .slot.picked { transform: translateY(-14px) rotate(var(--rot, 0deg)) !important; }
+.card .big svg.colfan { width: calc(var(--w) * .46); height: calc(var(--w) * .46); }
+/* online */
+.btn-online { background: #1F2937; color: #DDD6FE; box-shadow: inset 0 0 0 1px rgba(167,139,250,.4); }
+.onl-opts { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); text-align: left; }
+.onl-opts[hidden] { display: none; }
+.opts-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6E6E78; margin: 0 0 10px; }
+.wait-host[hidden] { display: none; }
+.opp.off { opacity: .55; }
+.opp .opp-pts .auto { color: #FBBF24; }
+
+.actions.tight { gap: 6px; padding-left: 8px; padding-right: 8px; }
+.actions.tight .act { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: clamp(13px, 3.9vw, 16px); white-space: nowrap; }
+.onl .onl-opts { margin: 2px 0 14px; padding: 12px 0 4px; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); }
+.onl .onl-opts label { display: block; text-transform: none; letter-spacing: 0; font-size: 14.5px; color: #D4D4D8; font-weight: 600; margin: 0; }

@@ -195,6 +195,7 @@
       if (!rec) return;
       const prev = this._chain[pid] || Promise.resolve();
       this._chain[pid] = prev.then(async () => {
+        if (SUB) await this._kready;           // a kulcsok betöltése előtt soha nem megy ki sima szövegként
         const cur = this._plain[pid];
         if (!cur || cur.v !== rec.v) return;   // közben újabb jött, az majd megy
         let o;

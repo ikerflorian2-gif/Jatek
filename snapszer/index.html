@@ -12,18 +12,18 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div id="app">
     <header class="top">
       <button class="icon-btn" id="menu-btn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
       <div class="top-mid"><b>Snapszer</b><small id="deal-info">1. leosztás · 7 pontig</small></div>
-      <button class="icon-btn match-chip" id="score-btn" aria-label="Állás"><span id="match-score">0 : 0</span><small>Te : Gép</small></button>
+      <button class="icon-btn match-chip" id="score-btn" aria-label="Állás"><span id="match-score">0 : 0</span><small id="match-names">Te : Gép</small></button>
     </header>
 
     <section class="opp" id="opp">
-      <div class="who"><span class="ava">G</span><div><b>Gép</b><small id="opp-tricks">0 ütés</small></div></div>
+      <div class="who"><span class="ava" id="opp-ava">G</span><div><b id="opp-name">Gép</b><small id="opp-tricks">0 ütés</small></div></div>
       <div class="opp-hand" id="opp-hand"></div>
       <div class="pile-mini" id="opp-pile"></div>
       <span class="bubble" id="opp-bubble"></span>
@@ -65,7 +65,7 @@
     <div class="panel">
       <div class="logo" id="logo"></div>
       <h1 class="brand">Snapszer</h1>
-      <p class="sub">A klasszikus kétszemélyes magyar kártyajáték a gép ellen — 66 pont, 20/40, takarás.</p>
+      <p class="sub">A klasszikus kétszemélyes magyar kártyajáték — a gép ellen vagy online egy barátoddal. 66 pont, 20/40, takarás.</p>
       <div class="opt">
         <label>Pontjaim mutatása játék közben</label>
         <button class="tgl" data-opt="showPts" aria-label="Pontok mutatása"><i></i></button>
@@ -74,8 +74,9 @@
         <label>Gyors gép</label>
         <button class="tgl" data-opt="quick" aria-label="Gyors gép"><i></i></button>
       </div>
-      <button class="btn btn-primary" id="start-btn">Új parti</button>
+      <button class="btn btn-primary" id="start-btn">Új parti a gép ellen</button>
       <button class="btn btn-secondary" id="continue-btn" hidden>Folytatás</button>
+      <button class="btn btn-secondary btn-online" id="online-btn">Online játék (barátokkal)</button>
       <button class="btn btn-secondary rules-open">Hogyan kell játszani?</button>
       <a class="btn btn-link" href="../">‹ Játékok</a>
       <div class="best" id="best"></div>
@@ -88,7 +89,7 @@
       <div class="rules-body">
         <p><b>Pakli:</b> 20 magyar kártya, négy szín: <span class="si" data-s="p"></span> piros, <span class="si" data-s="t"></span> tök, <span class="si" data-s="z"></span> zöld, <span class="si" data-s="m"></span> makk. Lapok értéke és erőssége: <b>Ász (Á) 11</b>, <b>Tízes (X) 10</b>, <b>Király (K) 4</b>, <b>Felső (F) 3</b>, <b>Alsó (A) 2</b>. Összesen 120 pont van a pakliban.</p>
         <p><b>Osztás:</b> mindketten 3+2 lapot kaptok, a következő lap felfordítva a talon alá kerül — ennek színe az <b>adu</b>. Az osztó ellenfele hív először.</p>
-        <p><b>Cél:</b> elsőként <b>66 pontot</b> gyűjteni az ütésekben lévő lapokból és a bemondásokból. A gép ezt automatikusan figyeli: amint valaki eléri, vége a leosztásnak.</p>
+        <p><b>Cél:</b> elsőként <b>66 pontot</b> gyűjteni az ütésekben lévő lapokból és a bemondásokból. A játék ezt automatikusan figyeli: amint valaki eléri, vége a leosztásnak.</p>
         <p><b>Ütés:</b> a hívott szín nagyobb lapja visz, de az adu minden más színt üt. Az ütés nyertese húz először a talonból, majd a másik; az utolsó húzott lap a felfordított adu. Az ütés nyertese hív legközelebb.</p>
         <p><b>Amíg a talon nyitott,</b> nem kötelező színt adni, sem ütni — bármit tehetsz.</p>
         <p><b>Ha a talon elfogyott vagy betakarták,</b> szigorú szabály jár: színt kell adni, és ha tudsz, felül kell ütni; ha nincs a hívott színből, adut kell tenni; ha az sincs, bármit.</p>
@@ -109,7 +110,8 @@
       <div class="result-grid" id="deal-grid"></div>
       <div class="match-big" id="deal-match"></div>
       <button class="btn btn-primary" id="next-deal">Következő leosztás</button>
-      <a class="btn btn-link" href="../" id="deal-back" hidden>‹ Játékok</a>
+      <p class="sub wait-host" id="deal-wait" hidden>Várakozás a házigazdára…</p>
+      <a class="btn btn-link" href="../" id="deal-back">‹ Játékok</a>
     </div>
   </div>
 
@@ -122,12 +124,24 @@
       <button class="btn btn-secondary rules-open">Szabályok</button>
       <button class="btn btn-secondary" id="pts-toggle">Pontjaim: látszanak</button>
       <button class="btn btn-secondary" id="new-match-btn">Új parti</button>
+      <button class="btn btn-secondary" id="leave-btn" hidden>Kilépés a szobából</button>
       <a class="btn btn-link" href="../">‹ Játékok</a>
     </div>
   </div>
 
-  <script src="engine.js?v=2"></script>
-  <script src="game.js?v=2"></script>
+  <div class="overlay" id="ov-online" hidden>
+    <div class="panel">
+      <div id="onl-box"></div>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=3"></script>
+  <script src="engine.js?v=3"></script>
+  <script src="game.js?v=6"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>
