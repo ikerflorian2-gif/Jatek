@@ -1,4 +1,4 @@
-# Játékok — Active!, Anaconda és Amőba
+# Játékok
 
 **Oldal:** https://ikerflorian2-gif.github.io/Jatek/ — a nyitóoldalon választod ki, melyik játékkal játszol.
 
@@ -16,6 +16,16 @@
   gömbök a nagy amőbákat szétrobbantják, a darabok egy idő után újra összeolvadnak. Egyedül vagy kóddal barátokkal,
   ugyanazzal a hálózati megoldással, mint az Anaconda (ki kit evett meg: mindig az áldozat telefonja dönti el).
   Számítógépen: egér az irány, szóköz osztódás, W kilövés.
+
+További játékok (mind a saját mappájában, telefonra, gép ellen; néhány két fővel egy telefonon is):
+
+- **Ügyességi:** Csillagraj (`csillagraj/`, űrhajós lövölde rajokkal), Kígyó (`kigyo/`), Ütőpárbaj (`utoparbaj/`, retró ütős labdajáték),
+  Léghoki (`leghoki/`), Darts (`darts/`, 501 / körbe), Íjpárbaj (`ijparbaj/`, körökre osztott íjászpárbaj).
+- **Lövöldözős:** Nyílzápor (`nyilzapor/`, felülnézetes íjászaréna, kóddal barátokkal is), Kockalövő (`kockaloevo/`, 3D kockás aréna, three.js).
+- **Stratégia:** Aranyháború (`aranyhaboru/`, bányászás és seregirányítás), Erődharc (`erodharc/`, korszakokon át fejlődő erőd).
+- **Kártya:** Utolsó lap (`utolsolap/`), Snapszer (`snapszer/`), Kanászta (`kanaszta/`), Römi (`romi/`), Omaha póker (`omaha/`, Hold'em is).
+
+Új játék hozzáadása: saját mappa `index.html`-lel és `tile.svg`-vel, majd egy sor a nyitóoldal `GAMES` listájába.
 
 # Active!
 

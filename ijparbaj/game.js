@@ -148,10 +148,11 @@
   // Egy lépés: visszaadja az eseményt (null = repül tovább)
   function stepArrow(ar, dt, h, targets) {
     const ox = ar.x, oy = ar.y;
+    // állandó gyorsulás → pontos képlet, így a lépésköztől független a pálya
+    ar.x += ar.vx * dt + 0.5 * ar.ax * dt * dt;
+    ar.y += ar.vy * dt - 0.5 * GRAV * dt * dt;
     ar.vx += ar.ax * dt;
     ar.vy -= GRAV * dt;
-    ar.x += ar.vx * dt;
-    ar.y += ar.vy * dt;
     ar.t += dt;
     for (const tg of targets) {
       if (tg.a.dead) continue;
@@ -225,6 +226,16 @@
         const score = bestRun.w * 2 - Math.abs(deg - 42) * 0.25;
         if (!best || score > best.score) best = { ang, p: bestRun.p, score };
       }
+    }
+    if (best) {
+      // finomítás: a törzs-találati sáv pontos közepe
+      let lo = null, hi = null;
+      for (let p = best.p - 0.03; p <= best.p + 0.03; p += 0.001) {
+        const r = simulate(shIdx, best.ang, p, wind);
+        if (r.ev.kind === 'hit' && r.ev.part === 'body') { if (lo === null) lo = p; hi = p; }
+        else if (lo !== null) break;
+      }
+      if (lo !== null) best.p = (lo + hi) / 2;
     }
     return best || fallback;
   }
@@ -633,9 +644,14 @@
     ctx.globalAlpha = 1;
     // hold
     const mx = W * 0.78 - cam.x * S * 0.02, my = H * 0.2;
-    ctx.fillStyle = 'rgba(244,244,245,.08)'; ctx.beginPath(); ctx.arc(mx, my, 46, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#E8E4D8'; ctx.beginPath(); ctx.arc(mx, my, 22, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#151525'; ctx.beginPath(); ctx.arc(mx + 9, my - 5, 19, 0, TAU); ctx.fill();
+    const glow = ctx.createRadialGradient(mx, my, 10, mx, my, 70);
+    glow.addColorStop(0, 'rgba(232,228,216,.13)'); glow.addColorStop(1, 'rgba(232,228,216,0)');
+    ctx.fillStyle = glow; ctx.fillRect(mx - 70, my - 70, 140, 140);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(mx, my, 22, 0, TAU); ctx.clip();
+    ctx.beginPath(); ctx.arc(mx, my, 22, 0, TAU); ctx.arc(mx + 9, my - 5, 19, 0, TAU);
+    ctx.fillStyle = '#E8E4D8'; ctx.fill('evenodd');
+    ctx.restore();
     // távoli hegyek (parallaxis)
     mountains(0.18, '#18182A', 0.62, 70, 0.0021, 1.3);
     mountains(0.35, '#1C1C2C', 0.7, 50, 0.0042, 4.1);
@@ -790,16 +806,13 @@
   function drawPreview(a) {
     if (a.aimP < 0.03) return;
     const lp = launchPoint(a, a.aimA);
-    let x = lp.x, y = lp.y;
-    let vx = Math.cos(a.aimA) * VMAX * a.aimP, vy = Math.sin(a.aimA) * VMAX * a.aimP;
+    const vx = Math.cos(a.aimA) * VMAX * a.aimP, vy = Math.sin(a.aimA) * VMAX * a.aimP;
     const ax = G.wind * WIND_ACC;
     const dt = 0.035;
     const N = 11;                      // csak a röppálya eleje
-    for (let i = 1; i <= N * 2; i++) {
-      vx += ax * dt / 2; vy -= GRAV * dt / 2;
-      x += vx * dt / 2; y += vy * dt / 2;
-      if (i % 2) continue;
-      const k = i / 2;
+    for (let k = 1; k <= N; k++) {
+      const tt = k * dt;
+      const x = lp.x + vx * tt + 0.5 * ax * tt * tt, y = lp.y + vy * tt - 0.5 * GRAV * tt * tt;
       ctx.globalAlpha = 0.9 * (1 - k / (N + 1));
       ctx.fillStyle = '#F4F4F5';
       ctx.beginPath(); ctx.arc(wx(x), wy(y), Math.max(1.6, 2.4 * S * (1 - k / (N * 1.6))), 0, TAU); ctx.fill();
