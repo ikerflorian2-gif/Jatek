@@ -233,8 +233,8 @@
     return {
       variant: opts.variant === 'nlhe' ? 'nlhe' : 'plo',
       players, dealer: -1, handNo: 0,
-      blindEvery: opts.blindEvery || 0,
-      sb: BLIND_LEVELS[0][0], bb: BLIND_LEVELS[0][1], level: 0,
+      blindEvery: opts.blindEvery || 0, blindBase: Math.max(0, Math.min(BLIND_LEVELS.length - 1, opts.blindBase || 0)), online: !!opts.online,
+      sb: BLIND_LEVELS[opts.blindBase || 0][0], bb: BLIND_LEVELS[opts.blindBase || 0][1], level: opts.blindBase || 0,
       phase: 'idle', street: 0, board: [], deck: [],
       currentBet: 0, lastRaise: 0, toAct: -1,
       log: [], result: null, totalChips: start * players.length
@@ -258,6 +258,7 @@
   function activeCount(g) { return g.players.filter(p => p.chips > 0).length; }
   function isGameOver(g) {
     if (g.phase === 'bet' || g.phase === 'deal') return false; // csak leosztások között értelmezett
+    if (g.online) return activeCount(g) <= 1; // online: a házigazda maga dönti el a többit
     return g.players[0].chips <= 0 || activeCount(g) <= 1;
   }
   function potTotal(g) { let s = 0; for (const p of g.players) s += p.committed; return s; }
@@ -275,7 +276,7 @@
     rng = rng || Math.random;
     if (isGameOver(g)) throw new Error('A játszmának vége');
     g.handNo++;
-    g.level = g.blindEvery ? Math.min(Math.floor((g.handNo - 1) / g.blindEvery), BLIND_LEVELS.length - 1) : 0;
+    g.level = Math.min((g.blindBase || 0) + (g.blindEvery ? Math.floor((g.handNo - 1) / g.blindEvery) : 0), BLIND_LEVELS.length - 1);
     g.sb = BLIND_LEVELS[g.level][0]; g.bb = BLIND_LEVELS[g.level][1];
     for (const p of g.players) resetPlayer(p);
     g.dealer = g.dealer < 0 ? nextIdx(g, Math.floor(rng() * g.players.length) - 1, p => !p.out) : nextIdx(g, g.dealer, p => !p.out);

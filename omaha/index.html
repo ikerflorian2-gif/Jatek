@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div id="app">
@@ -54,7 +54,7 @@
     <section class="me" id="me">
       <div class="me-row">
         <span class="dbtn" id="me-d" hidden>D</span>
-        <b class="me-name">Te</b>
+        <b class="me-name" id="me-name">Te</b>
         <span class="me-chips" id="me-chips">1000</span>
         <span class="me-stat" id="me-stat"></span>
         <span class="me-hand" id="me-hand"></span>
@@ -63,6 +63,7 @@
     </section>
 
     <footer class="actions">
+      <div class="turn-bar" id="turn-bar" hidden><i></i><span></span></div>
       <div class="act-row" id="act-main" hidden>
         <button class="abtn a-fold" id="b-fold">Dobás</button>
         <button class="abtn a-call" id="b-call">Passz</button>
@@ -89,7 +90,8 @@
           <div class="seg" data-key="blindEvery"><button data-v="0">Nincs</button><button data-v="8">8</button><button data-v="15">15</button><button data-v="25">25</button></div></div>
         <div class="opt-hint" id="hint-blinds">leosztásonként emelkednek a vakok</div>
       </div>
-      <button class="btn btn-primary" id="btn-new">Új játék</button>
+      <button class="btn btn-primary" id="btn-new">Új játék a gép ellen</button>
+      <button class="btn btn-secondary btn-online" id="btn-online">Online játék (barátokkal)</button>
       <button class="btn btn-secondary" id="btn-continue" hidden>Folytatás</button>
       <div class="row2">
         <button class="btn btn-secondary" id="btn-settings">Beállítások</button>
@@ -112,7 +114,8 @@
       </div>
       <button class="btn btn-secondary" id="m-hist">Előzmények</button>
       <button class="btn btn-secondary" id="m-new">Új játék</button>
-      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <button class="btn btn-secondary" id="m-leave" hidden>Kilépés a szobából</button>
+      <a class="btn btn-secondary" id="m-hub" href="../">‹ Játékok</a>
     </div>
   </div>
 
@@ -121,9 +124,9 @@
     <div class="panel">
       <p class="big">Beállítások</p>
       <div class="opts">
-        <div class="opt"><span>Gépi tempó</span>
+        <div class="opt" id="opt-speed"><span>Gépi tempó</span>
           <div class="seg" data-key="speed"><button data-v="slow">Lassú</button><button data-v="normal">Normál</button><button data-v="fast">Gyors</button></div></div>
-        <div class="opt"><span>Leszámoláskor</span>
+        <div class="opt" id="opt-reveal"><span>Leszámoláskor</span>
           <div class="seg" data-key="reveal"><button data-v="all">Minden lap</button><button data-v="win">Csak nyertes</button></div></div>
         <div class="opt"><span>Kézerő-súgó</span>
           <div class="seg" data-key="hint"><button data-v="1">Be</button><button data-v="0">Ki</button></div></div>
@@ -184,6 +187,8 @@
         <p>A második változat: mindenki 2 lapot kap, és a 7 lapból (2 saját + 5 közös) <b>bármelyik 5</b> felhasználható – akár 0, 1 vagy 2 saját lap is. Itt nincs felső korlát: bármikor mehetsz all-in.</p>
         <h3>Ellenfelek</h3>
         <p>A gépi játékosoknak saját stílusuk van: a <b>Szikla</b> szoros és óvatos, a <b>Cápa</b> válogatós, de erősen emel, a <b>Kalóz</b> sok kézzel támad, a <b>Horgász</b> szinte mindent megad, a <b>Róka</b> kiegyensúlyozott, de néha blöfföl.</p>
+        <h3>Online játék</h3>
+        <p>Az „Online játék (barátokkal)” gombbal szobát nyithatsz; a barátaid a kóddal, QR-kóddal vagy linkkel lépnek be a saját telefonjukon. A házigazda telefonja osztja a lapokat és vezeti a gépi játékosokat, ezért az ő telefonja maradjon nyitva. Minden lépésre korlátozott idő jut – ha lejár, a játék passzol (vagy dob). Akinek megszakad a kapcsolata, annak a helyén egy idő után a gép játszik, amíg vissza nem tér. Később érkezők a következő leosztástól ülnek be.</p>
         <h3>Irányítás</h3>
         <p>Az Emelés gomb megnyitja az összegválasztót (csúszka, ±, gyorsgombok); a gomb újbóli megnyomásával erősíted meg. Billentyűzeten: <b>F</b> dobás, <b>C</b> passz/megadás, <b>R</b> emelés, <b>Enter</b> megerősítés / következő leosztás.</p>
       </div>
@@ -200,14 +205,33 @@
         <div class="stat"><small>Leosztás</small><b id="over-hands">0</b></div>
         <div class="stat"><small>Max. kassza</small><b id="over-pot">0</b></div>
       </div>
+      <p class="sub" id="o-wait" hidden>A házigazda indíthat visszavágót.</p>
       <button class="btn btn-primary" id="o-again">Új játék</button>
       <button class="btn btn-secondary" id="o-menu">Kezdőképernyő</button>
-      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <a class="btn btn-secondary" id="o-hub" href="../">‹ Játékok</a>
     </div>
   </div>
 
-  <script src="engine.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <!-- Online játék -->
+  <div class="overlay" id="ov-online" hidden>
+    <div class="panel"><div id="onl-box"></div></div>
+  </div>
+  <div class="overlay" id="ov-gone" hidden>
+    <div class="panel">
+      <p class="big">A szoba bezárult</p>
+      <p class="sub" id="gone-sub"></p>
+      <button class="btn btn-primary" id="g-start">Kezdőképernyő</button>
+      <a class="btn btn-secondary" id="g-hub" href="../">‹ Játékok</a>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=3"></script>
+  <script src="engine.js?v=3"></script>
+  <script src="game.js?v=7"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>
