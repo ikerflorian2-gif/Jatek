@@ -442,6 +442,7 @@ const actions = {
   },
   rulesFromMenu() { closeModal(); openRules(); },
   leave() { closeModal(); actions.goHome(); },
+  toHub() { location.href = '../'; },
 };
 
 /* ───────────── Játékba lépés / hálózat ───────────── */
@@ -1234,6 +1235,7 @@ function openMenu() {
       ${!host ? `<button class="menu-item" data-action="becomeHost">${ICON.crown}Házigazda leszek</button>` : ''}
       <button class="menu-item" data-action="rulesFromMenu">${ICON.talk}Játékszabály</button>
       <button class="menu-item danger" data-action="leave">${ICON.back}Kilépés a főmenübe</button>
+      <button class="menu-item" data-action="toHub">${ICON.back}Vissza a játékokhoz</button>
     </div>
     <p class="muted small center" id="net-text">${netText()}</p>
   `);
