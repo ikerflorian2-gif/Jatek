@@ -94,6 +94,7 @@
     room: null, role: null, guestPid: null, names: ['', ''], mid: 1, key: '',
     remote: null, snap: null, rtt: 0.12, sendT: 0, pingT: 0, pauseT: 0, outN: 0, inN: -1, inK: '', snapN: -1, snapK: '',
     corr: { x: 0, y: 0 }, live: false, localHitT: -9,
+    ep: -1, own: -1, opp: null, ho: null, base: null, goalEp: -1, goalT: 0, pkT: 0, fastCorr: 0,
     st: null, hold: false, awayT: 0, aiTake: false, pausedBy: '', over: -1, lastState: '',
     stats: { snaps: 0, jumps: 0, maxJump: 0, frames: 0 },
   };
@@ -367,6 +368,8 @@
       m.ai.snap = null; m.ai.cool = 0; m.ai.striking = 0; m.ai.aim = null;
     }
     placePuck(mode === 'cpu' ? 0 : (Math.random() < 0.5 ? 0 : 1));
+    if (isHostOnline()) assignPuck(sideOf());
+    else if (isGuest()) { NET.own = -1; NET.ep = -1; }   // a házigazda következő csomagja dönt
     G.banner = mode === 'cpu' || mode === 'duo' || mode === 'online' ? 1.4 : 0;
   }
   function placePuck(side) {
@@ -556,7 +559,7 @@
       m.glow = Math.min(1, m.glow + clamp(-vn / 2000, 0.25, 1));
       sfx.hit(-vn);
       G.hits++;
-      if (isGuest()) { NET.localHitT = now(); NET.corr.x = NET.corr.y = 0; }
+      if (online() && m.side === mySide()) { NET.localHitT = now(); NET.corr.x = NET.corr.y = 0; }
       if (m.ctrl === 'ai' && m.ai.mode === 'attack' && m.ai.striking > 0) { m.ai.cool = rand(0.18, 0.32); m.ai.striking = 0; m.ai.aim = null; }
     }
     return true;
@@ -637,12 +640,14 @@
     if (isHostOnline()) {
       hostPresence();
       const m = mallets[1];
-      if (m.ctrl === 'remote' && NET.remote) {
-        const r = NET.remote, age = Math.min(0.06, now() - r.t);
-        m.tx = r.x + r.vx * age; m.ty = r.y + r.vy * age;
+      if (m.ctrl === 'remote' && NET.opp) {
+        const r = NET.opp, la = Math.min(0.12, now() - r.rt + oneWay() + r.late);
+        m.tx = r.x + r.vx * la; m.ty = r.y + r.vy * la;
         clampTarget(m);
       }
-      if (NET.hold) { hostSend(dt); return; }
+      if (NET.hold) { sendPeer(dt); return; }
+      // a vendég gazdaként elnémult (pl. elveszett csomagok): visszavesszük a korongot
+      if (G.phase === 'play' && NET.own === 1 && !solo() && now() - (NET.pkT || 0) > 1.2) { assignPuck(sideOf()); NET.pkT = now(); }
     }
     for (const m of mallets) if (m.ctrl === 'ai') aiThink(m, dt);
 
@@ -650,7 +655,7 @@
       G.timer -= dt;
       puck.vis = Math.max(0, puck.vis - dt * 5);
       if (G.timer <= 0) {
-        if (G.phase === 'goal') { G.phase = 'play'; placePuck(1 - G.scorer); sfx.place(); }
+        if (G.phase === 'goal') { G.phase = 'play'; place(1 - G.scorer); sfx.place(); }
         else if (G.timer > -1) {
           G.timer = -9;
           if (isHostOnline()) { NET.over = G.score[0] > G.score[1] ? 0 : 1; pushState(); }
@@ -659,13 +664,20 @@
       }
     }
 
+    const px = puck.x, py = puck.y, h0 = G.hits, svx = Math.sign(puck.vx), svy = Math.sign(puck.vy);
+    if (isHostOnline() && G.phase === 'play') applyCorr(dt);
     acc += dt;
     const n = Math.min(40, Math.floor(acc / DT));
     for (let i = 0; i < n; i++) {
       for (const m of mallets) moveMallet(m, DT, i, n);
-      if (G.phase === 'play') stepPuck(DT);
+      if (G.phase === 'play') {
+        if (!isHostOnline()) stepPuck(DT);
+        else if (owner()) { stepPuck(DT); checkHandoff(); }
+        else if (puck.vis > 0) ghostStep(DT, mallets[0], mallets[1]);
+      }
       acc -= DT;
     }
+    if (isHostOnline() && G.phase === 'play' && NET.hostStats) measure(px, py, h0, svx, svy, dt);
     if (n === 40) acc = 0;
     for (const m of mallets) { m.fx = m.tx; m.fy = m.ty; m.glow = Math.max(0, m.glow - dt * 3); }
 
@@ -674,13 +686,13 @@
       if (sp < 25) G.idle += dt; else G.idle = 0;
       // ha a korong túl sokáig áll a gép térfelén (vagy szimulációban bárhol), óvatosan kimozdítjuk
       const half = puck.y < TH / 2 ? 1 : 0;
-      if (G.idle > 10 && mallets[half].ctrl === 'ai') { G.resets++; placePuck(half); }
-      if (G.overlapT > 0.4) { G.resets++; G.overlapT = 0; placePuck(half); }
+      if (G.idle > 10 && mallets[half].ctrl === 'ai') { G.resets++; place(half); }
+      if (G.overlapT > 0.4) { G.resets++; G.overlapT = 0; place(half); }
       trail.push({ x: puck.x, y: puck.y, sp });
       if (trail.length > 10) trail.shift();
     } else trail.length = 0;
     fxDecay(dt);
-    if (isHostOnline()) hostSend(dt);
+    if (isHostOnline()) sendPeer(dt);
   }
   function fxDecay(dt) {
     G.flash = Math.max(0, G.flash - dt * 1.4);
@@ -692,20 +704,91 @@
     }
   }
 
-  /* ───── Online: házigazda ───── */
+  /* ───── Online: közös (a korong gazdája az, akinek a térfelén van) ───── */
   const PH = ['play', 'goal', 'over'];
   const r1 = (v) => Math.round(v);
-  function hostSend(dt) {
-    NET.sendT -= dt;
-    if (NET.sendT > 0 || !NET.room) return;
-    NET.sendT = SEND_DT;
-    const m0 = mallets[0];
-    NET.room.fast({
-      t: 's', k: NET.key, n: ++NET.outN, ph: PH.indexOf(G.phase), tm: Math.round(G.timer * 100) / 100,
-      pk: [r1(puck.x), r1(puck.y), r1(puck.vx), r1(puck.vy)], m: [r1(m0.x), r1(m0.y), r1(m0.vx), r1(m0.vy)],
-      sc: G.score.slice(), sr: G.scorer, h: G.hits, hd: NET.hold ? 1 : 0, c: Math.round(now() * 1000),
-    });
+  const oneWay = () => clamp(NET.rtt / 2, 0.01, 0.15);
+  // a vendég nincs itt (várakozás / a gép játszik helyette): mindent a házigazda szimulál
+  const solo = () => isHostOnline() && (NET.hold || NET.aiTake);
+  const owner = () => NET.own === mySide() || solo();
+  // ennyivel a vonalon túl adjuk át a korongot: addig a saját ütőnk még elérheti
+  const BAND = PR;
+  const pkArr = () => [r1(puck.x), r1(puck.y), r1(puck.vx), r1(puck.vy)];
+  const sideOf = () => (puck.y > TH / 2 ? 0 : 1);
+  const okArr = (a) => Array.isArray(a) && a.length === 4 && a.every((v) => typeof v === 'number' && isFinite(v));
+  // új korszak, új gazda; az átadáskori állapotot egy darabig minden csomagban újraküldjük
+  function newEpoch(side) {
+    NET.ep++; NET.own = side; NET.pkT = now();
+    NET.ho = { pk: pkArr(), pc: now(), until: now() + 0.8 };
+    NET.sendT = 0;
   }
+  // csak a házigazda: elhelyezés, gól után, újratöltés vagy kiesés után ő osztja ki a korongot
+  function assignPuck(side) { newEpoch(side); NET.live = true; }
+  function place(side) { placePuck(side); if (isHostOnline()) assignPuck(side); }
+  function checkHandoff() {
+    if (!online() || solo() || NET.own !== mySide() || G.phase !== 'play' || !(puck.vis > 0)) return;
+    if (mySide() === 0 ? puck.y < TH / 2 - BAND : puck.y > TH / 2 + BAND) { newEpoch(1 - mySide()); NET.stats.ho = (NET.stats.ho || 0) + 1; }
+  }
+  function applyCorr(dt) {
+    NET.fastCorr = Math.max(0, (NET.fastCorr || 0) - dt);
+    const kc = Math.min(1, dt * (NET.fastCorr > 0 ? 18 : 7));
+    let cx = NET.corr.x * kc, cy = NET.corr.y * kc;
+    const cl = hyp(cx, cy), cmax = dt * (NET.fastCorr > 0 ? NET.fastMax || 2200 : 2200);   // képkockánként legfeljebb ennyit csúszik (nincs ugrás)
+    if (cl > cmax) { cx *= cmax / cl; cy *= cmax / cl; }
+    NET.corr.x -= cx; NET.corr.y -= cy;
+    puck.x += cx; puck.y += cy;
+  }
+  // nem mi vagyunk a gazdák: helyi előrejelzés (falak, ütők), a gazda csomagjai finoman korrigálják
+  function ghostStep(dt, me, opp) {
+    puck.x += puck.vx * dt; puck.y += puck.vy * dt;
+    const f = Math.exp(-FRICTION * dt); puck.vx *= f; puck.vy *= f;
+    collideMallet(me); collideMallet(opp);
+    walls();
+    unstick([me]);
+    // a kapuba csúszott: elrejtjük, a gazda dönt a gólról
+    if (puck.x > GX1 && puck.x < GX2 && (puck.y < 0 || puck.y > TH)) { puck.vis = 0; puck.vx = puck.vy = 0; }
+  }
+  // a vendég a gazda: a saját kapujába csúszott korongot jelenti a házigazdának
+  function guestOwnerStep(dt, me, opp) {
+    puck.x += puck.vx * dt; puck.y += puck.vy * dt;
+    const f = Math.exp(-FRICTION * dt); puck.vx *= f; puck.vy *= f;
+    collideMallet(me); collideMallet(opp);
+    walls();
+    unstick([me]);
+    if (puck.x > GX1 && puck.x < GX2 && puck.y < 0) { puck.vis = 0; puck.vx = puck.vy = 0; reportGoal(); return; }
+    if (!isFinite(puck.x) || !isFinite(puck.y) || !isFinite(puck.vx) || !isFinite(puck.vy)) { puck.x = TW / 2; puck.y = TH * 0.28; puck.vx = puck.vy = 0; }
+    puck.x = clamp(puck.x, PR, TW - PR);
+    checkHandoff();
+  }
+  function reportGoal() {
+    if (NET.goalEp === NET.ep && now() - NET.goalT < 0.6) return;
+    NET.goalEp = NET.ep; NET.goalT = now();
+    if (NET.room) NET.room.act({ t: 'goal', ep: NET.ep });
+  }
+  // küldés ~30/s, mindkét irányban: saját ütő + a korong, ha mi vagyunk a gazdája (vagy épp átadtuk)
+  function sendPeer(dt) {
+    NET.sendT -= dt; NET.pingT -= dt;
+    if (!NET.room) return;
+    if (NET.pingT <= 0) { NET.pingT = 1; NET.room.fast({ t: 'pg', c: now() }); }
+    if (NET.sendT > 0) return;
+    NET.sendT = SEND_DT;
+    const c = Math.round(now() * 1000);
+    const d = { t: isGuest() ? 'in' : 's', k: NET.key, n: ++NET.outN, c, ep: NET.ep, ow: NET.own };
+    if (isGuest()) {
+      const me = mallets[1];
+      d.m = [r1(me.x), r1(me.y), r1(me.svx || 0), r1(me.svy || 0)];
+    } else {
+      const m0 = mallets[0];
+      d.m = [r1(m0.x), r1(m0.y), r1(m0.vx), r1(m0.vy)];
+      d.ph = PH.indexOf(G.phase); d.tm = Math.round(G.timer * 100) / 100;
+      d.sc = G.score.slice(); d.sr = G.scorer; d.hd = NET.hold ? 1 : 0;
+    }
+    if (owner() && (!isGuest() || NET.live)) { d.pk = pkArr(); d.pc = c; }
+    else if (NET.ho && now() < NET.ho.until) { d.pk = NET.ho.pk; d.pc = Math.round(NET.ho.pc * 1000); }
+    NET.room.fast(d);
+  }
+
+  /* ───── Online: házigazda ───── */
   function pushState() {
     if (!isHostOnline() || !NET.room) return;
     const st = {
@@ -729,6 +812,7 @@
       if (NET.hold || NET.aiTake) {
         NET.hold = false; NET.aiTake = false; NET.awayT = 0;
         const m = mallets[1]; m.ctrl = 'remote'; m.tx = m.fx = m.x; m.ty = m.fy = m.y;
+        if (G.phase === 'play') assignPuck(sideOf());   // újra kiosztjuk a korongot (a vendég állapota elavult lehet)
         pushState();
       }
       return;
@@ -736,12 +820,21 @@
     if (G.phase === 'over') return;
     if (!NET.awayT) { NET.awayT = now(); NET.hold = true; pushState(); }
     else if (NET.hold && now() - NET.awayT > 15) {
-      NET.hold = false; NET.aiTake = true; mallets[1].ctrl = 'ai'; mallets[1].diff = 1; mallets[1].ai.snap = null; pushState();
+      NET.hold = false; NET.aiTake = true; mallets[1].ctrl = 'ai'; mallets[1].diff = 1; mallets[1].ai.snap = null;
+      assignPuck(0); NET.live = true; pushState();
     }
   }
   function onAction(pid, a) {
     if (!a || typeof a !== 'object') return;
     if (pid !== NET.room.me && pid !== NET.guestPid) return;   // csak a két játékos
+    // a vendég a saját térfelén (ahol ő a korong gazdája) gólt kapott
+    if (a.t === 'goal') {
+      if (pid === NET.guestPid && G.phase === 'play' && !G.paused && !solo() && NET.own === 1 && a.ep === NET.ep) {
+        puck.vis = 0; puck.vx = puck.vy = 0;
+        goal(0);
+      }
+      return;
+    }
     if (a.t === 'pause') {
       if (G.phase === 'over') return;
       const on = !!a.on;
@@ -755,36 +848,41 @@
   }
   function onFast(pid, d) {
     if (!d || typeof d !== 'object' || !NET.room) return;
-    if (NET.role === 'host') {
-      if (pid !== NET.guestPid) return;
-      if (d.t === 'in' && isFinite(d.x) && isFinite(d.y)) {
-        if (d.k !== NET.inK) { NET.inK = d.k; NET.inN = -1; }   // a vendég újratöltött: új sorszámozás
-        if (d.n <= NET.inN) return;
-        NET.inN = d.n;
-        NET.remote = { x: clamp(+d.x, 0, TW), y: clamp(+d.y, 0, TH), vx: clamp(+d.vx || 0, -9000, 9000), vy: clamp(+d.vy || 0, -9000, 9000), t: now() };
-      } else if (d.t === 'pg') {
-        NET.room.fast({ t: 'po', c: d.c, to: pid });
-      }
-    } else {
-      if (d.t === 's') onSnap(d);
-      else if (d.t === 'po' && d.to === NET.room.me && typeof d.c === 'number') {
-        NET.rtt = NET.rtt * 0.75 + clamp(now() - d.c, 0, 1) * 0.25;
-      }
+    if (d.t === 'pg') { if (typeof d.c === 'number') NET.room.fast({ t: 'po', c: d.c, to: pid }); return; }
+    if (d.t === 'po') {
+      if (d.to === NET.room.me && typeof d.c === 'number') NET.rtt = NET.rtt * 0.75 + clamp(now() - d.c, 0, 1) * 0.25;
+      return;
     }
+    if (NET.role === 'host') { if (pid === NET.guestPid && d.t === 'in') onPeer(d, false); }
+    else if (d.t === 's') onPeer(d, true);
   }
 
-  /* ───── Online: vendég ───── */
-  const lead = () => clamp(NET.rtt, 0.02, 0.25);
-  // a házigazda korongja előrevetítve (falakkal, súrlódással; az ütőket nem számolja)
-  function extrap(pk, t) {
+  /* ───── Online: a másik fél csomagja ───── */
+  // a gazda korongja előrevetítve (falakkal, súrlódással és a gazda ütőjével, ha ismerjük)
+  function extrap(pk, t, om) {
     const sv = { x: puck.x, y: puck.y, vx: puck.vx, vy: puck.vy };
     puck.x = pk[0]; puck.y = pk[1]; puck.vx = pk[2]; puck.vy = pk[3];
-    const n = Math.ceil(t / (1 / 120));
+    const n = Math.ceil(t / (1 / 240));
     const h = n ? t / n : 0;
     const muted = settings.mute; settings.mute = true;
+    let mx = om ? om[0] : 0, my = om ? om[1] : 0;
+    const side = om ? (om[1] > TH / 2 ? 0 : 1) : 0;
+    let mvx = om ? clamp(om[2], -MALLET_VCAP, MALLET_VCAP) : 0, mvy = om ? clamp(om[3], -MALLET_VCAP, MALLET_VCAP) : 0;
     for (let i = 0; i < n; i++) {
       puck.x += puck.vx * h; puck.y += puck.vy * h;
       const f = Math.exp(-FRICTION * h); puck.vx *= f; puck.vy *= f;
+      if (om) {
+        // az ütő a sebességével halad (legfeljebb 0,1 mp-ig), a saját térfelén marad
+        if (i * h < 0.1) { mx = clamp(mx + mvx * h, MR, TW - MR); my = side === 0 ? clamp(my + mvy * h, TH / 2 + MR, TH - MR) : clamp(my + mvy * h, MR, TH / 2 - MR); }
+        else mvx = mvy = 0;
+        const dx = puck.x - mx, dy = puck.y - my, d = hyp(dx, dy);
+        if (d < PR + MR && d > 1e-6) {
+          const nx = dx / d, ny = dy / d;
+          puck.x = mx + nx * (PR + MR); puck.y = my + ny * (PR + MR);
+          const vn = (puck.vx - mvx) * nx + (puck.vy - mvy) * ny;
+          if (vn < 0) { puck.vx -= (1 + E_MALLET) * vn * nx; puck.vy -= (1 + E_MALLET) * vn * ny; capPuck(); }
+        }
+      }
       walls();
     }
     settings.mute = muted;
@@ -792,21 +890,82 @@
     Object.assign(puck, sv);
     return out;
   }
-  function onSnap(sn) {
-    if (sn.k !== NET.snapK) { NET.snapK = sn.k; NET.snapN = -1; NET.base = null; }   // a házigazda újratöltött: új sorszámozás
-    if (sn.n <= NET.snapN) return;
-    NET.snapN = sn.n;
-    sn.rt = now();
-    // hálózati ingadozás: a legkisebb látott késéshez képest mennyit késett ez a csomag
-    sn.late = 0;
-    if (typeof sn.c === 'number') {
-      const d = sn.rt - sn.c / 1000;
-      if (NET.base == null || d < NET.base) NET.base = d; else NET.base += (d - NET.base) * 0.002;
-      sn.late = clamp(d - NET.base, 0, 0.2);
+  function onPeer(d, fromHost) {
+    if (d.k !== NET.inK) {   // a másik fél (újra)csatlakozott: új sorszámozás
+      NET.inK = d.k; NET.inN = -1; NET.base = null;
+      if (fromHost) NET.ep = -1;   // a házigazda korszakát mindenképp elfogadjuk
+      else if (G.phase === 'play' && NET.own === 1 && !solo()) assignPuck(sideOf());   // a vendég újratöltött: újra kiosztjuk
     }
-    const prev = NET.snap;
-    NET.snap = sn;
+    if (!(d.n > NET.inN)) return;
+    NET.inN = d.n;
+    const rt = now();
+    // hálózati ingadozás: a legkisebb látott késéshez képest mennyit késett ez a csomag
+    let late = 0;
+    if (typeof d.c === 'number') {
+      const dl = rt - d.c / 1000;
+      if (NET.base == null || dl < NET.base) NET.base = dl; else NET.base += (dl - NET.base) * 0.002;
+      late = clamp(dl - NET.base, 0, 0.2);
+    }
+    if (okArr(d.m)) NET.opp = { x: clamp(d.m[0], 0, TW), y: clamp(d.m[1], 0, TH), vx: clamp(d.m[2], -9000, 9000), vy: clamp(d.m[3], -9000, 9000), rt, late };
+    if (fromHost && !hostFields(d, rt)) return;
+    if (!fromHost && G.phase !== 'play') return;
+    const pk = okArr(d.pk) ? d.pk : null;
+    const dur = clamp(oneWay() + late + (pk && typeof d.pc === 'number' && typeof d.c === 'number' ? (d.c - d.pc) / 1000 : 0), 0, 0.4);
+    if (typeof d.ep === 'number' && (d.ow === 0 || d.ow === 1)) {
+      // újabb korszak, vagy egyenlőségnél a házigazda nyer
+      if (d.ep > NET.ep || (fromHost && d.ep === NET.ep && d.ow !== NET.own)) {
+        NET.ep = d.ep; NET.own = d.ow; NET.ho = null;
+        if (d.ow === mySide()) { takeOver(pk, dur); return; }
+      }
+    }
+    if (pk) { const S = NET.stats; S.rx = (S.rx || 0) + 1; if (d.ep < NET.ep) S.old = (S.old || 0) + 1; if (owner()) S.mine = (S.mine || 0) + 1; }
+    if (pk && d.ep === NET.ep && !owner() && d.ow === NET.own) remotePuck(pk, dur, okArr(d.m) && d.pc === d.c ? d.m : null);
+  }
+  // mi lettünk a gazdák: az átadott állapotból folytatjuk (ha közben mi már megütöttük, a miénk érvényes)
+  function takeOver(pk, dur) {
+    NET.pkT = now();
+    if (!pk) return;
+    const S = extrap(pk, dur);
+    if (!NET.live || !(puck.vis > 0)) {
+      Object.assign(puck, S); puck.vis = 1; trail.length = 0; NET.corr.x = NET.corr.y = 0; NET.live = true;
+      return;
+    }
+    if (now() - NET.localHitT < dur + 0.1) return;
+    const ex = S.x - puck.x, ey = S.y - puck.y;
+    const err = hyp(ex, ey);
+    if (err > 1200) { Object.assign(puck, S); NET.corr.x = NET.corr.y = 0; trail.length = 0; NET.stats.hard = (NET.stats.hard || 0) + 1; }
+    else { puck.vx = S.vx; puck.vy = S.vy; NET.corr.x = ex; NET.corr.y = ey; NET.fastCorr = 0.2; NET.fastMax = err > 500 ? 3500 : 2200; }
+  }
+  // a gazda korongja: előrevetítjük a mostani időre, a különbséget fokozatosan pótoljuk
+  function remotePuck(pk, dur, om) {
+    NET.pkT = now();
     NET.stats.snaps++;
+    const S = extrap(pk, dur, om);
+    if (!NET.live || (!(puck.vis > 0) && !(pk[0] > GX1 && pk[0] < GX2 && (pk[1] < PR || pk[1] > TH - PR)))) {
+      Object.assign(puck, S); puck.vis = 1; trail.length = 0; NET.live = true; NET.corr.x = NET.corr.y = 0;
+      return;
+    }
+    const sS = hyp(S.vx, S.vy), sD = hyp(puck.vx, puck.vy);
+    const agree = sS < 150 || sD < 150 || (S.vx * puck.vx + S.vy * puck.vy) / (sS * sD) > 0.5;
+    if (!agree && now() - NET.localHitT < NET.rtt + 0.2) return;   // a gazda még nem látta a mi (előre jelzett) ütésünket
+    const ex = S.x - puck.x, ey = S.y - puck.y, err = hyp(ex, ey);
+    if (err > 1200) {
+      NET.stats.hard = (NET.stats.hard || 0) + 1;
+      Object.assign(puck, S); NET.corr.x = NET.corr.y = 0; trail.length = 0;
+    } else if (!agree || err > 200) {
+      // nagy eltérés (pl. az ellenfél ütése): az irányt átvesszük, a helyet gyorsan, de csúsztatva pótoljuk
+      NET.stats.redir = (NET.stats.redir || 0) + 1;
+      if (err > 500) NET.stats.big = (NET.stats.big || 0) + 1;
+      puck.vx = S.vx; puck.vy = S.vy; NET.corr.x = ex; NET.corr.y = ey; NET.fastCorr = 0.2; NET.fastMax = err > 500 ? 3500 : 2200;
+    } else {
+      NET.corr.x = ex; NET.corr.y = ey;
+      puck.vx += (S.vx - puck.vx) * 0.5; puck.vy += (S.vy - puck.vy) * 0.5;
+    }
+  }
+  // vendég: a házigazda csomagjának meccsadatai (állás, szakasz); igaz, ha játék folyik
+  function hostFields(sn, rt) {
+    sn.rt = rt;
+    NET.snap = sn;
     const ph = PH[sn.ph] || 'play';
     if (Array.isArray(sn.sc)) {
       for (let i = 0; i < 2; i++) {
@@ -819,41 +978,17 @@
       }
       G.score = sn.sc.slice();
     }
-    if (prev && sn.h > prev.h && now() - NET.localHitT > 0.35) sfx.hit(1500);
     if (sn.sr >= 0) G.scorer = sn.sr;
     if (ph !== 'play') {
-      if (G.phase === 'play') { /* gól: a korong még kicsúszik a kapuba */ }
       G.phase = ph; G.timer = sn.tm;
       NET.live = false;
-      return;
+      return false;
     }
-    if (G.phase !== 'play' || !NET.live) {
-      if (G.phase !== 'play') sfx.place();
-      G.phase = 'play';
-      const S = extrap(sn.pk, lead() + sn.late);
-      Object.assign(puck, S);
-      puck.vis = 1;
-      trail.length = 0;
-      NET.live = true; NET.corr.x = NET.corr.y = 0;
-      return;
-    }
-    const S = extrap(sn.pk, lead() + sn.late);
-    const sS = hyp(S.vx, S.vy), sD = hyp(puck.vx, puck.vy);
-    const agree = sS < 150 || sD < 150 || (S.vx * puck.vx + S.vy * puck.vy) / (sS * sD) > 0.5;
-    if (!agree && now() - NET.localHitT < NET.rtt + 0.2) return;   // a házigazda még nem látta a mi (előre jelzett) ütésünket
-    const ex = S.x - puck.x, ey = S.y - puck.y, err = hyp(ex, ey);
-    if (err > 700) {
-      NET.stats.hard = (NET.stats.hard || 0) + 1;
-      Object.assign(puck, S); NET.corr.x = NET.corr.y = 0; trail.length = 0;
-    } else if (!agree || err > 200) {
-      // nagy eltérés (pl. az ellenfél ütése): az irányt átvesszük, a helyet gyorsan, de csúsztatva pótoljuk
-      NET.stats.redir = (NET.stats.redir || 0) + 1;
-      puck.vx = S.vx; puck.vy = S.vy; NET.corr.x = ex; NET.corr.y = ey; NET.fastCorr = 0.12;
-    } else {
-      NET.corr.x = ex; NET.corr.y = ey;
-      puck.vx += (S.vx - puck.vx) * 0.5; puck.vy += (S.vy - puck.vy) * 0.5;
-    }
+    if (G.phase !== 'play') { sfx.place(); G.phase = 'play'; NET.live = false; }
+    return true;
   }
+
+  /* ───── Online: vendég ───── */
   function guestUpdate(dt) {
     const me = mallets[1], opp = mallets[0];
     // billentyűzet (tükrözve)
@@ -861,66 +996,51 @@
     const ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0) + (keys.KeyS ? 1 : 0) - (keys.KeyW ? 1 : 0);
     if (kx || ky) { me.keys = true; me.tx = me.x - Math.sign(kx) * 400; me.ty = me.y - Math.sign(ky) * 400; clampTarget(me); }
     else if (me.keys) { me.tx = me.x; me.ty = me.y; }
-    const sn = NET.snap;
-    // az ellenfél ütője: előrevetítve, simítva
-    if (sn) {
-      const age = Math.min(now() - sn.rt, 0.3), la = Math.min(age + lead() + (sn.late || 0), 0.3);
-      const tx = sn.m[0] + sn.m[2] * la, ty = sn.m[1] + sn.m[3] * la;
+    const sn = NET.snap, o = NET.opp;
+    // az ellenfél ütője: a mostani időre előrevetítve, simítva
+    if (o) {
+      const la = Math.min(now() - o.rt + oneWay() + o.late, 0.15);
+      const tx = o.x + o.vx * la, ty = o.y + o.vy * la;
       const k = Math.min(1, dt * 16);
       opp.x += (tx - opp.x) * k; opp.y += (ty - opp.y) * k;
       constrain(opp);
-      opp.vx = sn.m[2]; opp.vy = sn.m[3];
-      if (G.phase !== 'play') { G.timer = Math.max(0, G.timer - dt); puck.vis = Math.max(0, puck.vis - dt * 5); }
+      opp.vx = o.vx; opp.vy = o.vy;
     }
-    const live = G.phase === 'play' && NET.live && sn && now() - sn.rt < 0.4;
+    if (sn && G.phase !== 'play') { G.timer = Math.max(0, G.timer - dt); puck.vis = Math.max(0, puck.vis - dt * 5); }
+    const live = G.phase === 'play' && NET.live && sn && now() - sn.rt < 0.5;
     const px = puck.x, py = puck.y, h0 = G.hits, svx = Math.sign(puck.vx), svy = Math.sign(puck.vy);
-    if (live) {
-      NET.fastCorr = Math.max(0, (NET.fastCorr || 0) - dt);
-      const kc = Math.min(1, dt * (NET.fastCorr > 0 ? 18 : 7));
-      let cx = NET.corr.x * kc, cy = NET.corr.y * kc;
-      const cl = hyp(cx, cy), cmax = dt * 2200;   // képkockánként legfeljebb ennyit csúszik (nincs ugrás)
-      if (cl > cmax) { cx *= cmax / cl; cy *= cmax / cl; }
-      NET.corr.x -= cx; NET.corr.y -= cy;
-      puck.x += cx; puck.y += cy;
-    }
+    if (live) applyCorr(dt);
     acc += dt;
     const n = Math.min(40, Math.floor(acc / DT));
     for (let i = 0; i < n; i++) {
       moveMallet(me, DT, i, n);
       if (live && puck.vis > 0) {
-        puck.x += puck.vx * DT; puck.y += puck.vy * DT;
-        const f = Math.exp(-FRICTION * DT); puck.vx *= f; puck.vy *= f;
-        collideMallet(me); collideMallet(opp);
-        walls();
-        unstick([me]);
-        // a kapuba csúszott: elrejtjük, a házigazda dönt a gólról
-        if (puck.x > GX1 && puck.x < GX2 && (puck.y < 0 || puck.y > TH)) { puck.vis = 0; puck.vx = puck.vy = 0; }
+        if (owner()) guestOwnerStep(DT, me, opp);
+        else ghostStep(DT, me, opp);
       }
       acc -= DT;
     }
     if (n === 40) acc = 0;
     me.fx = me.tx; me.fy = me.ty;
     for (const m of mallets) m.glow = Math.max(0, m.glow - dt * 3);
-    // küldés ~30/s + késésmérés
+    if (live && NET.goalEp === NET.ep && !(puck.vis > 0)) reportGoal();   // ismétlés, amíg a házigazda nem nyugtázza
     me.svx = (me.svx || 0) * 0.6 + me.vx * 0.4; me.svy = (me.svy || 0) * 0.6 + me.vy * 0.4;
-    NET.sendT -= dt; NET.pingT -= dt;
-    if (NET.room && NET.sendT <= 0) { NET.sendT = SEND_DT; NET.room.fast({ t: 'in', k: NET.key, n: ++NET.outN, x: r1(me.x), y: r1(me.y), vx: r1(me.svx), vy: r1(me.svy) }); }
-    if (NET.room && NET.pingT <= 0) { NET.pingT = 1; NET.room.fast({ t: 'pg', c: now() }); }
-    if (live && G.hits === h0 && svx === Math.sign(puck.vx) && svy === Math.sign(puck.vy)) {
-      // simaság mérése (teszthez; ütközéses képkockák nélkül)
-      const exp = hyp(puck.vx, puck.vy) * dt, got = hyp(puck.x - px, puck.y - py), dev = Math.abs(got - exp);
-      NET.stats.frames++;
-      if (dev > NET.stats.maxJump) NET.stats.maxJump = dev;
-      if (dev > 40) NET.stats.jumps++;
-    }
+    sendPeer(dt);
+    if (live) measure(px, py, h0, svx, svy, dt);
     if (live) {
       trail.push({ x: puck.x, y: puck.y, sp: hyp(puck.vx, puck.vy) });
       if (trail.length > 10) trail.shift();
     } else if (G.phase !== 'play') trail.length = 0;
     fxDecay(dt);
   }
-
-  /* ───── Rajzolás ───── */
+  // simaság mérése (teszthez; ütközéses és falpattanásos képkockák nélkül)
+  function measure(px, py, h0, svx, svy, dt) {
+    if (G.hits !== h0 || svx !== Math.sign(puck.vx) || svy !== Math.sign(puck.vy) || !(puck.vis > 0)) return;
+    const exp = hyp(puck.vx, puck.vy) * dt, got = hyp(puck.x - px, puck.y - py), dev = Math.abs(got - exp);
+    NET.stats.frames++;
+    if (dev > NET.stats.maxJump) NET.stats.maxJump = dev;
+    if (dev > 40) NET.stats.jumps++;
+  }
   function text(str, x, y, size, color, rot, weight = 800) {
     ctx.save();
     ctx.translate(x, y);
@@ -1054,7 +1174,7 @@
     const dt = Math.min(0.05, Math.max(0, (t - last) / 1000));
     last = t;
     if (!G.paused) update(dt);
-    else if (isHostOnline()) { NET.pauseT -= dt; if (NET.pauseT <= 0) { NET.pauseT = 0.2; NET.sendT = 0; hostSend(0); } }   // szünetben is küldünk, ritkábban
+    else if (isHostOnline()) { NET.pauseT -= dt; if (NET.pauseT <= 0) { NET.pauseT = 0.2; NET.sendT = 0; sendPeer(0); } }   // szünetben is küldünk, ritkábban
     draw();
     requestAnimationFrame(frame);
   }
@@ -1263,7 +1383,8 @@
     const guest = room.players.find((p) => !p.host);
     NET.guestPid = guest ? guest.pid : null;
     NET.names = [host ? host.name : 'Házigazda', guest ? guest.name : 'Vendég'];
-    NET.remote = null; NET.snap = null; NET.snapN = -1; NET.inN = -1; NET.outN = 0; NET.key = Math.random().toString(36).slice(2, 7);
+    NET.opp = null; NET.snap = null; NET.inK = ''; NET.inN = -1; NET.outN = 0; NET.base = null; NET.ho = null; NET.goalEp = -1; NET.pkT = 0;
+    NET.ep = room.isHost ? Math.floor(Date.now() / 100) % 1e9 : -1; NET.own = -1; NET.key = Math.random().toString(36).slice(2, 7);
     NET.hold = false; NET.aiTake = false; NET.awayT = 0; NET.over = -1; NET.pausedBy = ''; NET.lastState = '';
     NET.st = null;
     NET.stats = { snaps: 0, jumps: 0, maxJump: 0, frames: 0 };
