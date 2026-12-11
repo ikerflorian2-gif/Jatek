@@ -1,0 +1,40 @@
+C|usa|us|Melyik városban adják át hagyományosan az Oscar-díjakat?|Los Angeles|New York|Las Vegas|San Francisco
+C|usa|us|Ki írta a Tom Sawyer kalandjai című regényt?|Mark Twain|Jack London|Herman Melville|Charles Dickens
+C|usa|us|Ki írta A nagy Gatsby című regényt?|F. Scott Fitzgerald|Ernest Hemingway|John Steinbeck|William Faulkner
+C|usa|us|Ki írta Az öreg halász és a tenger című kisregényt?|Ernest Hemingway|John Steinbeck|Jack London|Herman Melville
+C|usa|us|Ki írta az Elfújta a szél című regényt?|Margaret Mitchell|Harper Lee|Harriet Beecher Stowe|Louisa May Alcott
+C|usa|us|Ki írta a Moby Dick című regényt?|Herman Melville|Mark Twain|Edgar Allan Poe|Nathaniel Hawthorne
+C|usa|us|Ki írta a Ne bántsátok a feketerigót! című regényt?|Harper Lee|Margaret Mitchell|Toni Morrison|Truman Capote
+C|usa|us|Ki írta az Érik a gyümölcs című regényt?|John Steinbeck|Ernest Hemingway|William Faulkner|Upton Sinclair
+C|usa|us|Ki írta a Tamás bátya kunyhója című regényt?|Harriet Beecher Stowe|Margaret Mitchell|Louisa May Alcott|Harper Lee
+C|usa|us|Ki írta A holló című verset?|Edgar Allan Poe|Walt Whitman|Robert Frost|Emily Dickinson
+C|usa|us|Kit neveznek „a rock and roll királyának”?|Elvis Presley|Chuck Berry|Little Richard|Johnny Cash
+C|usa|us|Kit neveznek „a pop királyának”?|Michael Jackson|Prince|Elvis Presley|Frank Sinatra
+C|usa|us|Ki rendezte A cápa és az E.T., a földönkívüli című filmeket?|Steven Spielberg|George Lucas|Francis Ford Coppola|James Cameron
+C|usa|us|Ki alkotta meg a Csillagok háborúja filmsorozatot?|George Lucas|Steven Spielberg|Ridley Scott|James Cameron
+C|usa|us|Ki teremtette meg Mickey egér figuráját?|Walt Disney|Chuck Jones|Hanna és Barbera|Max Fleischer
+C|usa|us|Melyik filmstúdió jelképe a bömbölő oroszlán?|Metro-Goldwyn-Mayer|Paramount|Warner Bros.|Universal
+C|usa|us|Melyik városban játszódik a Jóbarátok című sorozat?|New York|Los Angeles|Chicago|Boston
+C|usa|us|Melyik ünnepen faragnak lámpást tökből az USA-ban?|halloween|hálaadás|függetlenség napja|húsvét
+C|usa|us|Ki festette a Campbell-levesdobozokat ábrázoló pop-art műveket?|Andy Warhol|Roy Lichtenstein|Jackson Pollock|Keith Haring
+C|usa|us|Melyik magyar születésű filmmogul alapította a Paramount stúdiót?|Zukor Adolf|Fox Vilmos|Korda Sándor|Pasternak József
+C|usa|us|Melyik magyar születésű producer nevét viseli a Fox filmstúdió?|Fox Vilmos (William Fox)|Zukor Adolf|Korda Sándor|Lugosi Béla
+C|usa|us|Melyik magyar születésű rendező rendezte a Casablancát?|Curtiz Mihály|Korda Sándor|Fejős Pál|Szabó István
+C|usa|us|Milyen néven született Budapesten Harry Houdini, a híres szabadulóművész?|Weisz Erik|Weisz Ármin|Kiss Ferenc|Klein Ernő
+C|usa|us|Melyik makói születésű újságíróról nevezték el a legrangosabb amerikai újságírói díjat?|Joseph Pulitzer|William Randolph Hearst|Horace Greeley|Adolph Ochs
+C|usa|us|Melyik magyar születésű fizikus fogalmazta meg az Einstein által aláírt, Roosevelt elnöknek szóló 1939-es levelet az atombomba lehetőségéről?|Szilárd Leó|Teller Ede|Wigner Jenő|Neumann János
+C|usa|us|Melyik sportág döntője a Super Bowl?|amerikai futball|baseball|kosárlabda|jégkorong
+C|usa|us|Melyik sportág bajnoki döntősorozata a World Series?|baseball|amerikai futball|kosárlabda|jégkorong
+C|usa|us|Melyik trófeáért játszanak az észak-amerikai profi jégkorongligában?|Stanley-kupa|Larry O'Brien-trófea|Vince Lombardi-trófea|Commissioner's Trophy
+C|usa|us|Melyik csapattal nyerte Michael Jordan hat NBA-bajnoki címét?|Chicago Bulls|Los Angeles Lakers|Boston Celtics|Washington Wizards
+C|usa|us|Melyik sportág legendája Babe Ruth?|baseball|amerikai futball|ökölvívás|golf
+C|usa|us|Melyik városban rendezték az 1996-os nyári olimpiát?|Atlanta|Los Angeles|Chicago|Houston
+C|usa|us|Melyik városban rendezték az 1984-es nyári olimpiát?|Los Angeles|Atlanta|St. Louis|New York
+C|usa|us|Melyik városban rendezték a 2002-es téli olimpiát?|Salt Lake City|Lake Placid|Denver|Squaw Valley
+C|usa|us|Melyik New York állambeli település rendezett két téli olimpiát (1932, 1980)?|Lake Placid|Albany|Buffalo|Saratoga Springs
+C|usa|us|Melyik amerikai úszó nyert nyolc aranyérmet a 2008-as pekingi olimpián?|Michael Phelps|Ryan Lochte|Mark Spitz|Ian Thorpe
+C|usa|us|Melyik ökölvívó mondása: „Úgy lebegek, mint a pillangó, és úgy szúrok, mint a méh”?|Muhammad Ali|Mike Tyson|Joe Frazier|George Foreman
+C|usa|us|Melyik városban rendezik a híres Indy 500 autóversenyt?|Indianapolis|Daytona Beach|Detroit|Chicago
+C|usa|us|Melyik Grand Slam-tenisztornát rendezik New Yorkban?|US Open|Wimbledon|Roland Garros|Australian Open
+C|usa|us|Melyik ligában játszanak az észak-amerikai profi kosárlabdacsapatok?|NBA|NFL|MLB|NHL
+C|usa|us|Melyik amerikai atléta nyert négy aranyérmet az 1936-os berlini olimpián?|Jesse Owens|Carl Lewis|Jim Thorpe|Ralph Metcalfe

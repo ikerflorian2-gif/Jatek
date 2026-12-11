@@ -1,0 +1,118 @@
+C|fold|hu|Melyik folyónak a leghosszabb a magyarországi szakasza?|Tisza|Duna|Dráva|Rába
+C|fold|hu|Melyik hegységben található a Kékes?|Mátra|Bükk|Zempléni-hegység|Börzsöny
+C|fold|hu|Melyik tó nyúlik át Magyarországról Ausztriába?|Fertő|Balaton|Velencei-tó|Tisza-tó
+C|fold|hu|Melyik városban található Európa legnagyobb, fürdésre alkalmas természetes termáltava?|Hévíz|Hajdúszoboszló|Harkány|Bük
+C|fold|hu|Melyik város Komárom-Esztergom vármegye székhelye?|Tatabánya|Esztergom|Komárom|Tata
+C|fold|hu|Melyik város Nógrád vármegye székhelye?|Salgótarján|Balassagyarmat|Szécsény|Pásztó
+C|fold|hu|Melyik város Zala vármegye székhelye?|Zalaegerszeg|Nagykanizsa|Keszthely|Lenti
+C|fold|hu|Melyik város Vas vármegye székhelye?|Szombathely|Sárvár|Kőszeg|Körmend
+C|fold|hu|Melyik város Tolna vármegye székhelye?|Szekszárd|Paks|Dombóvár|Tamási
+C|fold|hu|Melyik város Somogy vármegye székhelye?|Kaposvár|Siófok|Nagyatád|Marcali
+C|fold|hu|Melyik város Békés vármegye székhelye?|Békéscsaba|Gyula|Orosháza|Szarvas
+C|fold|hu|Melyik város Bács-Kiskun vármegye székhelye?|Kecskemét|Baja|Kiskunfélegyháza|Kalocsa
+C|fold|hu|Melyik város Jász-Nagykun-Szolnok vármegye székhelye?|Szolnok|Jászberény|Karcag|Mezőtúr
+C|fold|hu|Melyik város Hajdú-Bihar vármegye székhelye?|Debrecen|Hajdúszoboszló|Berettyóújfalu|Hajdúböszörmény
+C|fold|hu|Melyik város Szabolcs-Szatmár-Bereg vármegye székhelye?|Nyíregyháza|Kisvárda|Mátészalka|Nyírbátor
+C|fold|hu|Melyik város Heves vármegye székhelye?|Eger|Gyöngyös|Hatvan|Füzesabony
+C|fold|hu|Melyik vármegye székhelye Miskolc?|Borsod-Abaúj-Zemplén|Heves|Nógrád|Hajdú-Bihar
+C|fold|hu|Melyik város Baranya vármegye székhelye?|Pécs|Mohács|Komló|Siklós
+C|fold|hu|Melyik város Fejér vármegye székhelye?|Székesfehérvár|Dunaújváros|Mór|Bicske
+C|fold|hu|Melyik város Győr-Moson-Sopron vármegye székhelye?|Győr|Sopron|Mosonmagyaróvár|Csorna
+C|fold|hu|Melyik város Csongrád-Csanád vármegye székhelye?|Szeged|Hódmezővásárhely|Makó|Csongrád
+C|fold|hu|Melyik város Veszprém vármegye székhelye?|Veszprém|Pápa|Ajka|Balatonfüred
+C|fold|hu|Melyik folyó partján fekszik Szeged?|Tisza|Duna|Körös|Zagyva
+C|fold|hu|Melyik folyó partján fekszik Szolnok?|Tisza|Duna|Körös|Maros
+C|fold|hu|Melyik folyó partján fekszik Esztergom?|Duna|Tisza|Rába|Dráva
+C|fold|hu|Melyik két hegység között alakult ki a Dunakanyar?|Börzsöny és Visegrádi-hegység|Mátra és Cserhát|Vértes és Gerecse|Bakony és Keszthelyi-hegység
+C|fold|hu|Melyik hegység legmagasabb csúcsa az Istállós-kő?|Bükk|Mátra|Zempléni-hegység|Bakony
+C|fold|hu|Melyik nemzeti parkban található a Baradla-barlang?|Aggteleki Nemzeti Park|Bükki Nemzeti Park|Hortobágyi Nemzeti Park|Duna–Ipoly Nemzeti Park
+C|fold|hu|Melyik volt Magyarország első nemzeti parkja 1973-ban?|Hortobágyi Nemzeti Park|Kiskunsági Nemzeti Park|Bükki Nemzeti Park|Aggteleki Nemzeti Park
+C|fold|hu|Melyik tájegységünkön áll a Kilenclyukú híd?|Hortobágy|Kiskunság|Nyírség|Hajdúság
+C|fold|hu|Melyik Magyarország legnagyobb kiterjedésű nagytája?|Alföld|Kisalföld|Dunántúli-középhegység|Északi-középhegység
+C|fold|hu|Melyik folyó vezeti le a Balaton vizét a Dunába?|Sió|Zala|Kapos|Rába
+C|fold|hu|Melyik a Balaton legnagyobb befolyója?|Zala|Sió|Marcal|Kapos
+C|fold|hu|Melyik a legrégebbi állandó Duna-híd Budapesten?|Széchenyi Lánchíd|Margit híd|Erzsébet híd|Szabadság híd
+C|fold|hu|Melyik budapesti hegy tetején áll a Szabadság-szobor?|Gellért-hegy|Várhegy|János-hegy|Sas-hegy
+C|fold|hu|Melyik Budapest legmagasabb pontja?|János-hegy|Gellért-hegy|Hármashatár-hegy|Sas-hegy
+C|fold|hu|Melyik vármegyében fekszik Tokaj?|Borsod-Abaúj-Zemplén|Szabolcs-Szatmár-Bereg|Heves|Hajdú-Bihar
+C|fold|hu|Melyik két folyó találkozásánál fekszik Tokaj?|Tisza és Bodrog|Tisza és Sajó|Tisza és Szamos|Sajó és Hernád
+C|fold|hu|Melyik településnél lép be a Tisza Magyarországra?|Tiszabecs|Tokaj|Záhony|Vásárosnamény
+C|fold|hu|Melyik folyó alkotja a magyar–horvát határ jelentős részét?|Dráva|Száva|Rába|Maros
+C|fold|hu|Melyik folyó alkotja a magyar–szlovák határ egy részét az Ipoly mellett?|Duna|Rába|Tisza|Körös
+C|fold|hu|Melyik ország NEM szomszédja Magyarországnak?|Csehország|Szlovénia|Ausztria|Szerbia
+C|fold|hu|Melyik főváros fekszik a legközelebb a magyar határhoz?|Pozsony|Bécs|Zágráb|Ljubljana
+C|fold|*|Melyik hegységben ered a Duna?|Fekete-erdő|Alpok|Kárpátok|Jura
+C|fold|*|Melyik tengerbe ömlik a Duna?|Fekete-tenger|Adriai-tenger|Égei-tenger|Földközi-tenger
+C|fold|hu|Melyik hegység lábánál fekszik Pécs?|Mecsek|Villányi-hegység|Zselic|Bakony
+C|fold|hu|Melyik hegység lábánál fekszik Eger?|Bükk|Mátra|Cserhát|Zempléni-hegység
+C|fold|hu|A 2011-es népszámlálás szerint melyik volt Magyarország második legnépesebb városa?|Debrecen|Szeged|Miskolc|Pécs
+C|fold|hu|Melyik tájegységünk része a Bugaci-puszta?|Kiskunság|Hortobágy|Nyírség|Jászság
+C|fold|hu|Melyik medencében emelkednek a híres tanúhegyek, például a Badacsony és a Szent György-hegy?|Tapolcai-medence|Pápai-medence|Mezőföld|Sárrét
+C|fold|hu|Melyik város közelében van Magyarország legmélyebb pontja, Gyálarét?|Szeged|Mohács|Szolnok|Baja
+C|fold|hu|Melyik hegység legmagasabb csúcsa a Csóványos?|Börzsöny|Pilis|Mátra|Cserhát
+C|fold|hu|Melyik hegység legmagasabb csúcsa a Zengő?|Mecsek|Bakony|Vértes|Zempléni-hegység
+C|fold|hu|Melyik hegységben található a Kőris-hegy?|Bakony|Vértes|Gerecse|Mecsek
+C|fold|hu|Melyik szigeten fekszik Ráckeve?|Csepel-sziget|Szentendrei-sziget|Margit-sziget|Óbudai-sziget
+C|fold|hu|Melyik szigeten fekszik Szigetmonostor?|Szentendrei-sziget|Csepel-sziget|Margit-sziget|Háros-sziget
+C|fold|hu|Melyik folyó torkollik Győrnél a Mosoni-Dunába?|Rába|Lajta|Sió|Zala
+C|fold|hu|Melyik patak folyik át Miskolc belvárosán?|Szinva|Hernád|Bodrog|Zagyva
+C|fold|hu|Melyik hazai tó fekszik Budapest és Székesfehérvár között?|Velencei-tó|Fertő|Tisza-tó|Balaton
+C|fold|hu|Melyik mesterséges tavunk a Tisza duzzasztásával jött létre Kiskörénél?|Tisza-tó|Velencei-tó|Fertő|Rába-tó
+C|fold|*|Melyik a Föld legmagasabb hegycsúcsa?|Mount Everest|K2|Kancsendzönga|Mont Blanc
+C|fold|*|Melyik a legnagyobb területű ország?|Oroszország|Kanada|Kína|Egyesült Államok
+C|fold|*|Melyik a Föld legnagyobb óceánja?|Csendes-óceán|Atlanti-óceán|Indiai-óceán|Északi-Jeges-tenger
+C|fold|*|Melyik a Föld legnagyobb forró sivataga?|Szahara|Góbi|Kalahári|Atacama
+C|fold|*|Mi Ausztrália fővárosa?|Canberra|Sydney|Melbourne|Perth
+C|fold|*|Mi Kanada fővárosa?|Ottawa|Toronto|Montréal|Vancouver
+C|fold|*|Mi Brazília fővárosa?|Brazíliaváros|Rio de Janeiro|São Paulo|Salvador
+C|fold|*|Mi Törökország fővárosa?|Ankara|Isztambul|Izmir|Antalya
+C|fold|*|Mi Svájc fővárosa?|Bern|Zürich|Genf|Bázel
+C|fold|*|Mi Szlovénia fővárosa?|Ljubljana|Zágráb|Maribor|Pozsony
+C|fold|*|Mi Románia fővárosa?|Bukarest|Kolozsvár|Temesvár|Brassó
+C|fold|*|Mi Szerbia fővárosa?|Belgrád|Újvidék|Szabadka|Niš
+C|fold|*|Mi Japán fővárosa?|Tokió|Kiotó|Oszaka|Jokohama
+C|fold|*|Mi Kína fővárosa?|Peking|Sanghaj|Hongkong|Kanton
+C|fold|*|Mi India fővárosa?|Új-Delhi|Mumbai|Kalkutta|Bengaluru
+C|fold|*|Mi Marokkó fővárosa?|Rabat|Casablanca|Marrákes|Fez
+C|fold|*|Mi Nigéria fővárosa?|Abuja|Lagos|Kano|Ibadan
+C|fold|*|Mi Kolumbia fővárosa?|Bogotá|Medellín|Cali|Cartagena
+C|fold|*|Mi Új-Zéland fővárosa?|Wellington|Auckland|Christchurch|Dunedin
+C|fold|*|Mi Finnország fővárosa?|Helsinki|Tampere|Turku|Oulu
+C|fold|*|Mi Lengyelország fővárosa?|Varsó|Krakkó|Gdańsk|Łódź
+C|fold|*|Mi Bulgária fővárosa?|Szófia|Várna|Plovdiv|Burgasz
+C|fold|*|Mi Hollandia fővárosa?|Amszterdam|Rotterdam|Utrecht|Eindhoven
+C|fold|*|Mi Izland fővárosa?|Reykjavík|Akureyri|Oslo|Tórshavn
+C|fold|*|Melyik ország fővárosa Katmandu?|Nepál|Bhután|Banglades|Mianmar
+C|fold|*|Melyik szigetország fővárosa Valletta?|Málta|Ciprus|Írország|Izland
+C|fold|*|Melyik ország fővárosa Lisszabon?|Portugália|Spanyolország|Brazília|Olaszország
+C|fold|*|Melyik a világ legkisebb területű országa?|Vatikán|Monaco|San Marino|Liechtenstein
+C|fold|*|Melyik kontinensen található az Atacama-sivatag?|Dél-Amerika|Afrika|Ausztrália|Ázsia
+C|fold|*|Melyik az Alpok legmagasabb csúcsa?|Mont Blanc|Matterhorn|Großglockner|Zugspitze
+C|fold|*|Mi Ausztria legmagasabb hegycsúcsa?|Großglockner|Zugspitze|Mont Blanc|Triglav
+C|fold|*|Melyik a Kárpátok legmagasabb csúcsa?|Gerlachfalvi-csúcs|Lomnici-csúcs|Moldoveanu|Hoverla
+C|fold|*|Melyik a világ legmélyebb tava?|Bajkál-tó|Tanganyika-tó|Kaszpi-tenger|Felső-tó
+C|fold|*|Melyik tengerszoros partján fekszik Isztambul?|Boszporusz|Dardanellák|Gibraltári-szoros|Hormuzi-szoros
+C|fold|*|Melyik szoros választja el Európát Afrikától nyugaton?|Gibraltári-szoros|Boszporusz|Messinai-szoros|La Manche
+C|fold|*|Melyik csatorna köti össze a Földközi-tengert a Vörös-tengerrel?|Szuezi-csatorna|Panama-csatorna|Korinthoszi-csatorna|Kieli-csatorna
+C|fold|*|Melyik országban található Machu Picchu?|Peru|Bolívia|Mexikó|Chile
+C|fold|*|Melyik országban található Angkor Vat templomegyüttese?|Kambodzsa|Thaiföld|Vietnám|Laosz
+C|fold|*|Melyik országban emelkedik a Kilimandzsáró?|Tanzánia|Kenya|Uganda|Etiópia
+C|fold|*|Melyik folyó partján fekszik Párizs?|Szajna|Loire|Rajna|Rhône
+C|fold|*|Melyik folyó partján fekszik London?|Temze|Severn|Avon|Mersey
+C|fold|*|Melyik folyó partján fekszik Róma?|Tevere|Pó|Arno|Adige
+C|fold|*|Melyik folyó partján fekszik Prága?|Moldva|Elba|Morva|Odera
+C|fold|*|Melyik folyó partján fekszik Varsó?|Visztula|Odera|Bug|Warta
+C|fold|*|Melyik a legnépesebb kontinens?|Ázsia|Afrika|Európa|Dél-Amerika
+C|fold|*|Melyik a legkisebb kontinens?|Ausztrália|Európa|Antarktisz|Dél-Amerika
+C|fold|*|Melyik vulkán kitörése pusztította el Pompejit i. sz. 79-ben?|Vezúv|Etna|Stromboli|Vulcano
+C|fold|*|Melyik országban emelkedik a Fudzsi?|Japán|Kína|Dél-Korea|Fülöp-szigetek
+C|fold|*|Hol található a Föld óceánjainak legmélyebb pontja?|Mariana-árok|Puerto Rico-árok|Jáva-árok|Atacama-árok
+C|fold|*|Melyik ország nevét kapta az Egyenlítőről?|Ecuador|Kolumbia|Gabon|Kenya
+C|fold|*|Melyik városban áll a Megváltó Krisztus-szobor a Corcovado hegyen?|Rio de Janeiro|São Paulo|Buenos Aires|Lima
+C|fold|*|Melyik ország legmagasabb hegye a Triglav?|Szlovénia|Horvátország|Ausztria|Szerbia
+C|fold|*|Melyik folyó partján fekszik Kairó?|Nílus|Kongó|Niger|Eufrátesz
+C|fold|*|Melyik tenger partján fekszik Velence?|Adriai-tenger|Tirrén-tenger|Ligur-tenger|Jón-tenger
+C|fold|*|Melyik hegység választja el Spanyolországot Franciaországtól?|Pireneusok|Alpok|Appenninek|Sierra Nevada
+C|fold|*|Melyik hegység mentén húzódik Európa és Ázsia hagyományos határa Oroszországban?|Urál|Alpok|Kárpátok|Altaj
+C|fold|*|Melyik ország legnagyobb szigete Szicília?|Olaszország|Görögország|Spanyolország|Málta
+C|fold|*|Melyik a Föld legnagyobb szigete?|Grönland|Új-Guinea|Borneó|Madagaszkár

@@ -1,0 +1,71 @@
+C|usa|us|Melyik folyó torkollik New Orleans közelében a Mexikói-öbölbe?|Mississippi|Missouri|Colorado|Ohio
+C|usa|us|Melyik folyó vájta ki a Grand Canyont?|Colorado|Mississippi|Rio Grande|Columbia
+C|usa|us|Melyik folyó alkotja Texas és Mexikó határát?|Rio Grande|Colorado|Pecos|Red River
+C|usa|us|Melyik államban található a Grand Canyon?|Arizona|Utah|Nevada|Új-Mexikó
+C|usa|us|Melyik az Egyesült Államok legmagasabb hegycsúcsa?|Denali|Mount Whitney|Mount Rainier|Mount Elbert
+C|usa|us|Melyik az USA 48 összefüggő államának legmagasabb csúcsa?|Mount Whitney|Mount Rainier|Mount Elbert|Mount Hood
+C|usa|us|Melyik államban található a Mount Rushmore?|Dél-Dakota|Észak-Dakota|Wyoming|Montana
+C|usa|us|Melyik elnök arca NINCS kifaragva a Mount Rushmore-on?|Franklin D. Roosevelt|George Washington|Thomas Jefferson|Abraham Lincoln
+C|usa|us|Melyik volt az USA (és a világ) első nemzeti parkja?|Yellowstone|Yosemite|Grand Canyon|Sequoia
+C|usa|us|Melyik államban található a Yosemite Nemzeti Park?|Kalifornia|Oregon|Nevada|Colorado
+C|usa|us|Melyik államban fekszik a Yellowstone Nemzeti Park legnagyobb része?|Wyoming|Montana|Idaho|Colorado
+C|usa|us|Melyik a Yellowstone Nemzeti Park leghíresebb, rendszeresen kitörő gejzírje?|Old Faithful|Strokkur|Great Geysir|Steamboat Springs
+C|usa|us|Melyik nemzeti parkban áll a General Sherman, a világ legnagyobb térfogatú fája?|Sequoia Nemzeti Park|Yosemite Nemzeti Park|Redwood Nemzeti Park|Olympic Nemzeti Park
+C|usa|us|Melyik floridai nemzeti park híres mocsárvidékéről és aligátorairól?|Everglades|Biscayne|Dry Tortugas|Great Smoky Mountains
+C|usa|us|Melyik Nagy-tó található teljes egészében az USA területén?|Michigan-tó|Felső-tó|Erie-tó|Ontario-tó
+C|usa|us|Melyik a legnagyobb területű a Nagy-tavak közül?|Felső-tó|Michigan-tó|Huron-tó|Erie-tó
+C|usa|us|Melyik az USA legnagyobb területű állama?|Alaszka|Texas|Kalifornia|Montana
+C|usa|us|Melyik az USA legkisebb területű állama?|Rhode Island|Delaware|Connecticut|New Jersey
+C|usa|us|Melyik volt a 2020-as népszámlálás szerint az USA legnépesebb állama?|Kalifornia|Texas|Florida|New York
+C|usa|us|Melyik városban áll a Golden Gate híd?|San Francisco|Los Angeles|Seattle|San Diego
+C|usa|us|Melyik városban áll a Szabadság-szobor?|New York|Boston|Philadelphia|Washington
+C|usa|us|Melyik ország ajándékozta a Szabadság-szobrot az Egyesült Államoknak?|Franciaország|Egyesült Királyság|Spanyolország|Olaszország
+C|usa|us|Melyik városban áll a Space Needle kilátótorony?|Seattle|Portland|Vancouver|San Francisco
+C|usa|us|Melyik várost becézik „Szelek városának” (Windy City)?|Chicago|Boston|Denver|Detroit
+C|usa|us|Melyik várost becézik „Nagy Almának” (Big Apple)?|New York|Los Angeles|Chicago|Boston
+C|usa|us|Melyik várost nevezik „Motor Citynek” az autógyártás miatt?|Detroit|Chicago|Cleveland|Pittsburgh
+C|usa|us|Melyik városban áll a Gateway Arch, a „Nyugat kapuja”?|St. Louis|Kansas City|Chicago|Denver
+C|usa|us|Melyik kaliforniai városban nyílt meg az első Disneyland?|Anaheim|Los Angeles|San Diego|Orlando
+C|usa|us|Melyik városban működik a NASA emberes űrrepüléseit irányító központ?|Houston|Cape Canaveral|Washington|Huntsville
+C|usa|us|Melyik államban található a Kennedy Űrközpont?|Florida|Texas|Kalifornia|Alabama
+C|usa|us|Melyik városban őrzik a Szabadság-harangot (Liberty Bell)?|Philadelphia|Boston|New York|Washington
+C|usa|us|Melyik városban írták alá a Függetlenségi Nyilatkozatot?|Philadelphia|Boston|New York|Washington
+C|usa|us|Melyik város volt az USA első fővárosa az alkotmány hatályba lépésekor?|New York|Philadelphia|Boston|Washington
+C|usa|us|Melyik városban található a Harvard Egyetem?|Cambridge|Boston|New Haven|Princeton
+C|usa|us|Melyik városban található a Yale Egyetem?|New Haven|Cambridge|Princeton|Hartford
+C|usa|us|Melyik államhoz tartozik a Niagara-vízesés amerikai oldala?|New York|Pennsylvania|Ohio|Michigan
+C|usa|us|Melyik államban található Las Vegas?|Nevada|Arizona|Kalifornia|Utah
+C|usa|us|Melyik államban található Miami?|Florida|Georgia|Louisiana|Dél-Karolina
+C|usa|us|Melyik államban van a Halál-völgy (Death Valley) legnagyobb része?|Kalifornia|Arizona|Utah|Új-Mexikó
+C|usa|us|Melyik államot becézik „Napfény államnak” (Sunshine State)?|Florida|Kalifornia|Arizona|Hawaii
+C|usa|us|Melyik állam beceneve „Magányos csillag állam” (Lone Star State)?|Texas|Arizona|Alaszka|Nevada
+C|usa|us|Melyik állam beceneve „Aranyállam” (Golden State)?|Kalifornia|Nevada|Colorado|Alaszka
+C|usa|us|Melyik hegység húzódik az USA keleti részén?|Appalache-hegység|Sziklás-hegység|Sierra Nevada|Kaszkád-hegység
+C|usa|us|Melyik hegységben emelkedik a Mount St. Helens?|Kaszkád-hegység|Sziklás-hegység|Sierra Nevada|Appalache-hegység
+C|usa|us|Melyik vulkán tört ki pusztítóan 1980-ban Washington államban?|Mount St. Helens|Mount Rainier|Mount Hood|Mount Shasta
+C|usa|us|Melyik óceán határolja az USA nyugati partját?|Csendes-óceán|Atlanti-óceán|Indiai-óceán|Északi-Jeges-tenger
+C|usa|us|Melyik szoros választja el Alaszkát Oroszországtól?|Bering-szoros|Hudson-szoros|Davis-szoros|Magellán-szoros
+C|usa|us|Melyik az USA legdélebbre fekvő állama?|Hawaii|Florida|Texas|Louisiana
+C|usa|us|Melyik állam NEM határos Mexikóval?|Nevada|Kalifornia|Arizona|Új-Mexikó
+C|usa|us|Melyik állam NEM tartozik a négy állam közé, amelyek a Four Corners pontban találkoznak?|Wyoming|Utah|Colorado|Arizona
+C|usa|us|Melyik szigeten található Pearl Harbor?|O'ahu|Maui|Hawaii-sziget (Big Island)|Kauai
+C|usa|us|Melyik államban található Mount Rainier vulkán?|Washington|Oregon|Idaho|Montana
+C|usa|us|Melyik város a „Country zene fővárosa” (Music City)?|Nashville|Memphis|Austin|Dallas
+C|usa|us|Melyik város a dzsessz bölcsője?|New Orleans|Chicago|New York|Memphis
+C|usa|us|Melyik városban található Elvis Presley egykori birtoka, a Graceland?|Memphis|Nashville|Tupelo|Las Vegas
+C|usa|us|Melyik államban található Hollywood?|Kalifornia|Nevada|Florida|New York
+C|usa|us|Melyik városban található a Fehér Ház?|Washington, D.C.|New York|Philadelphia|Baltimore
+C|usa|us|Melyik államot nevezik „Első államnak”, mert elsőként ratifikálta az alkotmányt?|Delaware|Pennsylvania|Virginia|Massachusetts
+C|usa|us|Melyik állam lett az USA 49. állama?|Alaszka|Hawaii|Arizona|Új-Mexikó
+C|usa|us|Melyik volt az utolsóként felvett állam a 48 összefüggő állam közül?|Arizona|Új-Mexikó|Oklahoma|Utah
+C|usa|us|Melyik volt az eredeti 13 gyarmat egyike?|Georgia|Vermont|Maine|Florida
+C|usa|us|Melyik volt az eredeti 13 állam közül az utolsó, amely ratifikálta az alkotmányt?|Rhode Island|Delaware|New York|Észak-Karolina
+C|usa|us|Melyik állam volt az USA-hoz csatlakozása előtt kilenc évig független köztársaság?|Texas|Kalifornia|Hawaii|Vermont
+C|usa|us|Melyik állam vált ki Virginiából az amerikai polgárháború idején?|Nyugat-Virginia|Kentucky|Maryland|Tennessee
+C|usa|us|Melyik államot becézik „Centennial State”-nek, mert a függetlenség 100. évfordulóján lett állam?|Colorado|Nebraska|Nevada|Utah
+C|usa|us|Melyik államban található a Kitty Hawk, ahol a Wright fivérek először repültek motoros repülőgéppel?|Észak-Karolina|Ohio|Virginia|Dél-Karolina
+C|usa|us|Melyik államban található Dallas?|Texas|Oklahoma|Louisiana|Arkansas
+C|usa|us|Melyik államban van Chicago?|Illinois|Michigan|Indiana|Wisconsin
+C|usa|us|Melyik államban fekszik Seattle?|Washington|Oregon|Kalifornia|Alaszka
+C|usa|us|Melyik államban fekszik Detroit?|Michigan|Ohio|Illinois|Indiana
+C|usa|us|Melyik államban fekszik Boston?|Massachusetts|Connecticut|New York|Maine

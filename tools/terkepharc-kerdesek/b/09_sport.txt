@@ -1,0 +1,52 @@
+C|sport|*|Ki volt az Aranycsapat csapatkapitánya?|Puskás Ferenc|Hidegkuti Nándor|Kocsis Sándor|Bozsik József
+C|sport|*|Ki volt az Aranycsapat szövetségi kapitánya?|Sebes Gusztáv|Baróti Lajos|Puskás Ferenc|Lóránt Gyula
+C|sport|*|Kit becéztek „Fekete Párducnak”?|Grosics Gyula|Puskás Ferenc|Bozsik József|Lantos Mihály
+C|sport|*|Kit neveztek „Aranyfejűnek” fejjátéka miatt?|Kocsis Sándor|Puskás Ferenc|Hidegkuti Nándor|Czibor Zoltán
+C|sport|*|Melyik csapat ellen veszítette el a magyar válogatott az 1954-es labdarúgó-világbajnokság döntőjét?|NSZK|Brazília|Uruguay|Ausztria
+C|sport|*|Melyik városban rendezték az 1954-es labdarúgó-vb döntőjét?|Bern|Zürich|Genf|Bázel
+C|sport|*|Melyik spanyol klub legendás játékosa lett Puskás Ferenc?|Real Madrid|FC Barcelona|Atlético Madrid|Sevilla
+C|sport|*|Melyik ökölvívó nyert elsőként három olimpiai aranyérmet?|Papp László|Kovács István|Adler Zsigmond|Torma Gyula
+C|sport|*|Melyik úszónő nyert három egymást követő olimpián aranyat 200 m háton (1988, 1992, 1996)?|Egerszegi Krisztina|Hosszú Katinka|Kovács Ágnes|Székely Éva
+C|sport|*|Melyik magyar úszónő beceneve „Iron Lady” (Vasladi)?|Hosszú Katinka|Egerszegi Krisztina|Kovács Ágnes|Jakabos Zsuzsanna
+C|sport|*|Ki volt az első magyar olimpiai bajnok?|Hajós Alfréd|Gerevich Aladár|Papp László|Bauer Rudolf
+C|sport|*|Melyik sportágban szerzett olimpiai bajnoki címeket Kozák Danuta?|kajak|kenu|úszás|evezés
+C|sport|*|Melyik sportágban volt olimpiai bajnok Balczó András?|öttusa|vívás|atlétika|ökölvívás
+C|sport|*|Melyik sportágban nyert olimpiai aranyérmeket Darnyi Tamás?|úszás|vívás|kajak|öttusa
+C|sport|*|Melyik sportágban vált világhírűvé Polgár Judit?|sakk|tenisz|vívás|torna
+C|sport|*|Melyik sportágban nyert olimpiai aranyérmeket Kárpáti Rudolf?|vívás|birkózás|öttusa|ökölvívás
+C|sport|*|Melyik sportágban nyert a magyar férfi válogatott három egymást követő olimpiát 2000 és 2008 között?|vízilabda|kézilabda|labdarúgás|kosárlabda
+C|sport|*|Melyik olimpián játszották a magyar–szovjet „véres vízilabda-mérkőzést”?|1956, Melbourne|1952, Helsinki|1960, Róma|1964, Tokió
+C|sport|*|Melyik városban rendezték az első újkori olimpiát?|Athén|Párizs|London|Olümpia
+C|sport|*|Ki kezdeményezte az újkori olimpiai játékok felélesztését?|Pierre de Coubertin|Avery Brundage|Juan Antonio Samaranch|Kemény Ferenc
+C|sport|*|Melyik sakkfigura léphet csak átlósan?|futó|bástya|huszár|vezér
+C|sport|*|Melyik sakkfigura ugorhat át más figurákat?|huszár|futó|bástya|vezér
+C|sport|*|Melyik az egyetlen füves pályás Grand Slam-tenisztorna?|Wimbledon|Roland Garros|US Open|Australian Open
+C|sport|*|Melyik városban rendezik a Roland Garros teniszbajnokságot?|Párizs|London|New York|Melbourne
+C|sport|*|Melyik település határában található a Hungaroring?|Mogyoród|Fót|Gödöllő|Kerepes
+C|sport|*|Melyik ország nyerte a 2018-as labdarúgó-világbajnokságot?|Franciaország|Horvátország|Németország|Brazília
+C|sport|*|Melyik ország nyerte a 2014-es labdarúgó-világbajnokságot?|Németország|Argentína|Brazília|Hollandia
+C|sport|*|Melyik ország nyerte a 2022-es labdarúgó-világbajnokságot?|Argentína|Franciaország|Horvátország|Marokkó
+C|sport|*|Melyik ország nyert 2022-ig a legtöbb labdarúgó-világbajnokságot?|Brazília|Németország|Olaszország|Argentína
+C|sport|*|Melyik városban rendezték a 2016-os nyári olimpiát?|Rio de Janeiro|London|Tokió|Peking
+C|sport|*|Melyik városban rendezték a 2012-es nyári olimpiát?|London|Peking|Rio de Janeiro|Athén
+C|sport|*|Melyik város rendezte a 2017-es vizes világbajnokságot?|Budapest|Kazany|Barcelona|Kvangdzsu
+C|sport|*|Melyik sportágban olimpiai bajnok Szilágyi Áron?|kardvívás|tőrvívás|párbajtőr|cselgáncs
+C|sport|*|Melyik sportág kiválósága Kásás Tamás?|vízilabda|kézilabda|úszás|kajak-kenu
+C|sport|*|Hogy hívják a Népstadion helyén épült budapesti stadiont?|Puskás Aréna|Groupama Aréna|Bozsik Aréna|Nagyerdei Stadion
+C|sport|*|Melyik klub stadionja a Groupama Aréna?|Ferencváros|Újpest|MTK|Budapest Honvéd
+C|sport|*|Melyik magyar klubban kezdte pályafutását Puskás Ferenc?|Kispest (később Budapest Honvéd)|Ferencváros|Újpest|MTK
+C|sport|*|Melyik sportágban rendeznek Ironman-versenyeket?|triatlon|maraton|kerékpár|úszás
+C|sport|*|Milyen sportágban nyert olimpiai aranyat a magyar férfi váltó 2018-ban Phjongcshangban?|rövidpályás gyorskorcsolya|biatlon|sífutás|bob
+C|sport|*|Melyik sportágban nyert olimpiai aranyat Kovács Antal 1992-ben Barcelonában?|cselgáncs|birkózás|ökölvívás|súlyemelés
+C|sport|*|Melyik sportág része a „tie-break”?|tenisz|labdarúgás|golf|kosárlabda
+C|sport|*|Hány pontot ér egy sikeres büntetődobás a kosárlabdában?|1|2|3|4
+C|sport|*|Melyik nemzet csapata a „Squadra Azzurra”?|Olaszország|Franciaország|Spanyolország|Argentína
+C|sport|*|Melyik versenyen jár a győztesnek a sárga trikó?|Tour de France|Giro d'Italia|Vuelta|Párizs–Roubaix
+C|sport|*|Ki volt a magyar labdarúgó-válogatott szövetségi kapitánya az 1986-os vb-n?|Mezey György|Lakat Károly|Bicskei Bertalan|Baróti Lajos
+C|sport|*|Melyik sportágban nyert olimpiai aranyat Gyurta Dániel 2012-ben?|úszás|vívás|kajak|öttusa
+C|sport|*|Melyik sportágban nyert egyéni olimpiai aranyat Szabó Bence 1992-ben?|kardvívás|cselgáncs|birkózás|ökölvívás
+C|sport|*|Melyik magyar klub nyerte meg 1965-ben a Vásárvárosok Kupáját?|Ferencváros|Újpest|Vasas|Budapest Honvéd
+C|sport|*|Melyik atlétikai számban nyert olimpiai aranyat Pars Krisztián 2012-ben?|kalapácsvetés|diszkoszvetés|súlylökés|gerelyhajítás
+C|sport|*|Melyik sportágban nyert olimpiai aranyat Lőrincz Tamás 2021-ben Tokióban?|birkózás|cselgáncs|ökölvívás|súlyemelés
+C|sport|*|Melyik ország rögbiválogatottjának beceneve „All Blacks”?|Új-Zéland|Ausztrália|Dél-afrikai Köztársaság|Anglia
+C|sport|*|Melyik sportág nemzetközi szövetsége a FIFA?|labdarúgás|kosárlabda|úszás|röplabda

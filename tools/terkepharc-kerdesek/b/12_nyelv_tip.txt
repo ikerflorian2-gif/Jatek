@@ -1,0 +1,15 @@
+T|nyelv|*|Hány betűből áll a magyar ábécé?|44|
+T|nyelv|*|Hány magánhangzó van a magyar ábécében?|14|
+T|nyelv|*|Hány kétjegyű betű van a magyar ábécében?|8|
+T|nyelv|*|Hány hosszú magánhangzó van a magyar ábécében?|7|
+T|nyelv|*|Hány szótagból áll a „Magyarország” szó?|4|
+T|nyelv|*|Hány betűből áll a „dzsungel” szó a magyar ábécé szerint?|6|
+T|nyelv|*|Hány betűből áll a „gyönyörűség” szó a magyar ábécé szerint?|9|
+T|nyelv|*|Melyik évben keletkezett a Tihanyi apátság alapítólevele, amely magyar szavakat is tartalmaz?|1055|
+T|nyelv|*|Melyik évben jelent meg a Vizsolyi Biblia?|1590|
+T|nyelv|*|Melyik évben jelent meg az első magyar nyelvű újság, a Magyar Hírmondó?|1780|
+T|nyelv|*|Melyik évben jelent meg az első Magyarországon nyomtatott magyar nyelvű könyv, Sylvester János Új testamentuma?|1541|
+T|nyelv|*|Melyik évben jelent meg a magyar helyesírás szabályainak 12. kiadása?|2015|
+T|nyelv|*|Melyik évben született Kazinczy Ferenc?|1759|
+T|nyelv|*|Hány mássalhangzót jelölő betű van a magyar ábécében?|30|
+T|nyelv|*|Hány szótagból áll a „kelkáposztafőzelék” szó?|7|

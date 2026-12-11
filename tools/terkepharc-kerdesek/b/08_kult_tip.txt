@@ -1,0 +1,38 @@
+T|kult|*|Melyik évben született Petőfi Sándor?|1823|
+T|kult|*|Melyik évben született Arany János?|1817|
+T|kult|*|Melyik évben született Jókai Mór?|1825|
+T|kult|*|Melyik évben született Ady Endre?|1877|
+T|kult|*|Melyik évben született József Attila?|1905|
+T|kult|*|Melyik évben született Liszt Ferenc?|1811|
+T|kult|*|Melyik évben született Bartók Béla?|1881|
+T|kult|*|Melyik évben született Kodály Zoltán?|1882|
+T|kult|*|Melyik évben keletkezett a Himnusz szövege?|1823|
+T|kult|*|Melyik évben keletkezett a Szózat?|1836|
+T|kult|*|Melyik évben zenésítették meg a Himnuszt?|1844|
+T|kult|*|Melyik évben nyílt meg a budapesti Operaház?|1884|
+T|kult|*|Melyik évben mutatták be a Bánk bán című operát?|1861|
+T|kult|*|Melyik évben nyílt meg a Pesti Magyar Színház, a későbbi Nemzeti Színház?|1837|
+T|kult|*|Melyik évben kapta meg Kertész Imre az irodalmi Nobel-díjat?|2002|
+T|kult|*|Melyik évben kapta meg a Mephisto a legjobb idegen nyelvű filmnek járó Oscar-díjat?|1982|
+T|kult|*|Melyik évben született William Shakespeare?|1564|
+T|kult|*|Melyik évben született Wolfgang Amadeus Mozart?|1756|
+T|kult|*|Melyik évben halt meg Wolfgang Amadeus Mozart?|1791|
+T|kult|*|Melyik évben született Leonardo da Vinci?|1452|
+T|kult|*|Melyik évben készült el az Eiffel-torony?|1889|
+T|kult|*|Hány versszakból áll a Himnusz?|8|
+T|kult|*|Hány versszakból áll a Szózat?|14|
+T|kult|*|Hány énekből áll a Toldi (az előhangot nem számítva)?|12|
+T|kult|*|Hány színből áll Az ember tragédiája?|15|
+T|kult|*|Hány fejezetből áll a János vitéz?|27|
+T|kult|*|Hány billentyűje van egy szabványos zongorának?|88|
+T|kult|*|Hány húrja van egy hegedűnek?|4|
+T|kult|*|Hány húrja van egy klasszikus gitárnak?|6|
+T|kult|*|Hány sorból áll egy szonett?|14|
+T|kult|*|Hány szótagból áll egy hagyományos haiku?|17|
+T|kult|*|Hány éves volt Petőfi Sándor, amikor meghalt?|26|év
+T|kult|*|Hány tagja volt a Beatles együttesnek a legismertebb felállásban?|4|
+T|kult|*|Hány méter magas az Országház kupolája?|96|m
+T|kult|*|Melyik évben alapították a budapesti Zeneakadémiát?|1875|
+T|kult|*|Melyik évben halt meg William Shakespeare?|1616|
+T|kult|*|Melyik évben készült el a Sixtus-kápolna mennyezetfreskója?|1512|
+T|kult|*|Hány ének alkotja az Isteni színjátékot (a bevezető énekkel együtt)?|100|

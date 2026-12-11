@@ -1,0 +1,57 @@
+C|usa|us|Melyik napon ünneplik az amerikai függetlenség napját?|július 4.|július 14.|november 11.|május 30.
+C|usa|us|Ki volt a Függetlenségi Nyilatkozat fő szövegezője?|Thomas Jefferson|Benjamin Franklin|George Washington|John Adams
+C|usa|us|Ki volt az Egyesült Államok első elnöke?|George Washington|John Adams|Thomas Jefferson|Benjamin Franklin
+C|usa|us|Ki volt az Egyesült Államok második elnöke?|John Adams|Thomas Jefferson|James Madison|George Washington
+C|usa|us|Melyik elnök vezette az Uniót az amerikai polgárháborúban?|Abraham Lincoln|Ulysses S. Grant|Andrew Johnson|James Buchanan
+C|usa|us|Ki gyilkolta meg Abraham Lincoln elnököt?|John Wilkes Booth|Lee Harvey Oswald|Charles Guiteau|Leon Czolgosz
+C|usa|us|Melyik városban gyilkolták meg John F. Kennedy elnököt?|Dallas|Houston|Washington|Los Angeles
+C|usa|us|Kit nevezett meg a Warren-bizottság John F. Kennedy gyilkosaként?|Lee Harvey Oswald|Jack Ruby|John Wilkes Booth|James Earl Ray
+C|usa|us|Melyik elnök mondott le a Watergate-botrány miatt?|Richard Nixon|Lyndon B. Johnson|Gerald Ford|Jimmy Carter
+C|usa|us|Melyik elnököt választották meg négyszer?|Franklin D. Roosevelt|Theodore Roosevelt|Woodrow Wilson|Harry S. Truman
+C|usa|us|Ki volt az USA első afroamerikai elnöke?|Barack Obama|Bill Clinton|Colin Powell|Jesse Jackson
+C|usa|us|Melyik elnök idején vásárolta meg az USA Louisianát Franciaországtól?|Thomas Jefferson|George Washington|James Madison|James Monroe
+C|usa|us|Melyik elnök volt korábban hollywoodi filmszínész?|Ronald Reagan|Richard Nixon|Gerald Ford|Dwight D. Eisenhower
+C|usa|us|Melyik elnök adott parancsot az atombomba bevetésére Japán ellen?|Harry S. Truman|Franklin D. Roosevelt|Dwight D. Eisenhower|Herbert Hoover
+C|usa|us|Ki volt a Konföderáció hadseregeinek leghíresebb parancsnoka?|Robert E. Lee|Ulysses S. Grant|William T. Sherman|George McClellan
+C|usa|us|Melyik uniós tábornok lett később az USA elnöke?|Ulysses S. Grant|Robert E. Lee|William T. Sherman|Stonewall Jackson
+C|usa|us|Melyik csatatéren mondta el Abraham Lincoln leghíresebb, rövid emlékbeszédét?|Gettysburg|Antietam|Bull Run|Vicksburg
+C|usa|us|Ki mondta el az „I Have a Dream” (Van egy álmom) beszédet 1963-ban?|Martin Luther King|Malcolm X|John F. Kennedy|Rosa Parks
+C|usa|us|Ki tagadta meg 1955-ben Montgomeryben, hogy átadja helyét egy fehér utasnak a buszon?|Rosa Parks|Harriet Tubman|Coretta Scott King|Maya Angelou
+C|usa|us|Melyik hajóval érkeztek a zarándokatyák Amerikába?|Mayflower|Santa María|Endeavour|Victoria
+C|usa|us|Melyik ünnep eredete a zarándokatyák aratási lakomája?|hálaadás|függetlenség napja|halloween|munka ünnepe
+C|usa|us|Melyik napon ünneplik az USA-ban a hálaadást?|november negyedik csütörtökén|november utolsó péntekén|október második hétfőjén|december első vasárnapján
+C|usa|us|Ki volt az USA elnöke a Wall Street-i „fekete csütörtök” tőzsdekrachjakor?|Herbert Hoover|Calvin Coolidge|Franklin D. Roosevelt|Warren G. Harding
+C|usa|us|Melyik New York-i épületeket döntötték le a terroristák 2001. szeptember 11-én?|a World Trade Center ikertornyait|az Empire State Buildinget|a Chrysler Buildinget|az ENSZ-székházat
+C|usa|us|Ki volt az USA elnöke 2001. szeptember 11-én?|George W. Bush|Bill Clinton|Barack Obama|George H. W. Bush
+C|usa|us|Kit neveztek „Menlo Park varázslójának”?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Henry Ford
+C|usa|us|Ki szabadalmaztatta a telefont az Egyesült Államokban?|Alexander Graham Bell|Thomas Edison|Samuel Morse|Nikola Tesla
+C|usa|us|Melyik alapító atya kísérletezett papírsárkánnyal a villám elektromos természetének bizonyítására?|Benjamin Franklin|Thomas Jefferson|George Washington|Alexander Hamilton
+C|usa|us|Kinek a portréja látható az 1 dolláros bankjegyen?|George Washington|Abraham Lincoln|Thomas Jefferson|Benjamin Franklin
+C|usa|us|Kinek a portréja látható az 5 dolláros bankjegyen?|Abraham Lincoln|George Washington|Alexander Hamilton|Ulysses S. Grant
+C|usa|us|Kinek a portréja látható a 100 dolláros bankjegyen?|Benjamin Franklin|George Washington|Abraham Lincoln|Ulysses S. Grant
+C|usa|us|Mit jelképez az amerikai zászló 13 csíkja?|az eredeti 13 gyarmatot|az első 13 elnököt|a 13 alkotmánymódosítást|a függetlenségi háború 13 csatáját
+C|usa|us|Melyik madár az USA nemzeti jelképe?|fehérfejű rétisas|vándorsólyom|vadpulyka|kondorkeselyű
+C|usa|us|Mi az amerikai himnusz címe?|The Star-Spangled Banner|America the Beautiful|God Bless America|Yankee Doodle
+C|usa|us|Ki tölti be hivatalból az amerikai szenátus elnöki tisztét?|az alelnök|a házelnök|a legfőbb bíró|a külügyminiszter
+C|usa|us|Melyik elnök volt hivatalban, amikor az első ember a Holdra lépett?|Richard Nixon|John F. Kennedy|Lyndon B. Johnson|Gerald Ford
+C|usa|us|Melyik elnök volt hivatalban a kubai rakétaválság idején?|John F. Kennedy|Dwight D. Eisenhower|Lyndon B. Johnson|Richard Nixon
+C|usa|us|Melyik elnök nevéhez fűződik az európai beavatkozást elutasító külpolitikai doktrína 1823-ban?|James Monroe|John Quincy Adams|Andrew Jackson|James Madison
+C|usa|us|Melyik elnök halt meg alig egy hónappal a beiktatása után, így ő töltötte a legrövidebb időt hivatalban?|William Henry Harrison|James A. Garfield|Zachary Taylor|John Tyler
+C|usa|us|Melyik 19. századi elnök töltött be két, nem egymást követő ciklust?|Grover Cleveland|Andrew Jackson|Ulysses S. Grant|Benjamin Harrison
+C|usa|us|Ki volt az első elnök, aki a Fehér Házban lakott?|John Adams|George Washington|Thomas Jefferson|James Madison
+C|usa|us|Melyik későbbi elnök volt a szövetséges erők főparancsnoka a normandiai partraszálláskor?|Dwight D. Eisenhower|Harry S. Truman|George S. Patton|Douglas MacArthur
+C|usa|us|Melyik elnök volt korábban földimogyoró-termesztő farmer Georgiában?|Jimmy Carter|Bill Clinton|Lyndon B. Johnson|Gerald Ford
+C|usa|us|Melyik elnök indította el a nagy gazdasági világválság után a New Deal programot?|Franklin D. Roosevelt|Herbert Hoover|Harry S. Truman|Woodrow Wilson
+C|usa|us|Melyik elnök becenevéről kapta a nevét a teddy mackó?|Theodore Roosevelt|Franklin D. Roosevelt|Thomas Jefferson|Woodrow Wilson
+C|usa|us|Melyik elnöknek volt az apja is az USA elnöke a 19. század elején?|John Quincy Adams|James Madison|Andrew Jackson|Martin Van Buren
+C|usa|us|Melyik elnök javasolta a Népszövetség létrehozását az első világháború után?|Woodrow Wilson|Warren G. Harding|Theodore Roosevelt|Calvin Coolidge
+C|usa|us|Melyik alkotmánykiegészítés biztosította a nők választójogát 1920-ban?|19.|13.|1.|22.
+C|usa|us|Melyik alkotmánykiegészítés törölte el a rabszolgaságot?|13.|1.|19.|15.
+C|usa|us|Hogyan nevezik az amerikai alkotmány első tíz kiegészítését?|Bill of Rights|Federalist Papers|Articles of Confederation|Magna Carta
+C|usa|us|Melyik csatában szenvedett megsemmisítő vereséget Custer tábornok a lakota és sájen harcosoktól?|Little Bighorn|Gettysburg|Alamo|Wounded Knee
+C|usa|us|Melyik texasi missziónál zajlott az 1836-os híres ostrom, ahol Davy Crockett is elesett?|Alamo|San Jacinto|Goliad|El Paso
+C|usa|us|Melyik kaliforniai fűrésztelepnél talált aranyat James Marshall, elindítva a kaliforniai aranylázat?|Sutter's Mill|Fort Ross|Yerba Buena|Sacramento Mill
+C|usa|us|Melyik vállalat alapítója volt Henry Ford?|Ford Motor Company|General Motors|Chrysler|Tesla
+C|usa|us|Melyik amerikai űrprogram juttatott először embert a Holdra?|Apollo|Gemini|Mercury|Artemis
+C|usa|us|Melyik városban áll a Lincoln-emlékmű?|Washington, D.C.|Springfield|Philadelphia|New York
+C|usa|us|Melyik intézmény székhelye a Pentagon?|Védelmi Minisztérium|Külügyminisztérium|CIA|FBI

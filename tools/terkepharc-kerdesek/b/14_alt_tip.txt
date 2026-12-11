@@ -1,0 +1,30 @@
+T|alt|*|Hány napból áll egy szökőév?|366|nap
+T|alt|*|Hány teljes hétből áll egy év?|52|hét
+T|alt|*|Hány oldala (színe) van egy Rubik-kockának?|6|
+T|alt|*|Hány milliméter egy hüvelyk (inch)?|25.4|mm
+T|alt|*|Hány méter egy angol mérföld?|1609|m
+T|alt|*|Hány lapból áll egy magyar kártyacsomag?|32|lap
+T|alt|*|Hány lapból áll egy francia kártyacsomag jokerek nélkül?|52|lap
+T|alt|*|Hány pötty van összesen egy szabályos dobókockán?|21|
+T|alt|*|Hány km/h a megengedett legnagyobb sebesség személyautóval magyar autópályán?|130|km/h
+T|alt|*|Hány km/h a megengedett legnagyobb sebesség lakott területen Magyarországon (ha tábla mást nem jelez)?|50|km/h
+T|alt|*|Hány éves kortól nagykorú valaki Magyarországon?|18|év
+T|alt|*|Hány gyertya van egy hagyományos adventi koszorún?|4|
+T|alt|*|Hány négyzetméter egy hektár?|10000|m²
+T|alt|*|Hány liter egy köbméter?|1000|liter
+T|alt|*|Hány négyszögöl egy katasztrális hold?|1600|négyszögöl
+T|alt|*|Hány négyzetméter egy négyszögöl (egy tizedesre)?|3.6|m²
+T|alt|*|Hány gramm egy dekagramm?|10|g
+T|alt|*|Hány másodperc egy óra?|3600|mp
+T|alt|*|Hány fokos egy teljes kör?|360|°
+T|alt|*|Hány darab egy tucat?|12|
+T|alt|*|Hány éves házassági évfordulót ünnepelnek az aranylakodalommal?|50|év
+T|alt|*|Hány éves házassági évfordulót ünnepelnek az ezüstlakodalommal?|25|év
+T|alt|*|Hány csillag van az Európai Unió zászlaján?|12|
+T|alt|*|Hány perc van egy napban?|1440|perc
+T|alt|*|Hány karakterből áll egy magyar IBAN bankszámlaszám?|28|
+T|alt|*|Hány percig tart egy hagyományos tanítási óra magyar iskolában?|45|perc
+T|alt|*|Hány darab dominókő van egy dupla hatos dominókészletben?|28|
+T|alt|*|Hány óra van egy hétben?|168|óra
+T|alt|*|Melyik évben jelent meg az euró készpénzként a forgalomban?|2002|
+T|alt|*|Hány éves házassági évfordulót ünnepelnek a gyémántlakodalommal?|60|év

@@ -1,0 +1,60 @@
+C|alt|*|Milyen sorrendben követik egymást felülről lefelé a magyar zászló színei?|piros, fehér, zöld|zöld, fehér, piros|fehér, piros, zöld|piros, zöld, fehér
+C|alt|*|Mi a forint nemzetközi pénznemkódja?|HUF|HFT|FOR|HUN
+C|alt|*|Melyik borvidékről származik az aszú?|Tokaji|Egri|Villányi|Szekszárdi
+C|alt|*|Milyen ital a Zwack Unicum?|gyógynövénylikőr|pálinka|vörösbor|sör
+C|alt|*|Milyen gyümölcsből készül a kecskeméti barackpálinka?|kajszibarack|őszibarack|szilva|körte
+C|alt|*|Mi borítja a dobostorta tetejét?|karamell|csokoládémáz|marcipán|darált dió
+C|alt|*|Melyik fűszernövény két híres hazai termőtája Szeged és Kalocsa környéke?|fűszerpaprika|mák|kömény|majoránna
+C|alt|*|Milyen állat a puli?|kutya|macska|ló|juh
+C|alt|*|Milyen állat a racka?|juh|kecske|szarvasmarha|sertés
+C|alt|*|Milyen állat a mangalica?|sertés|juh|szarvasmarha|tyúk
+C|alt|*|Melyik városban rendezik a busójárást?|Mohács|Pécs|Szekszárd|Baja
+C|alt|*|Melyik ünnephez kapcsolódik a locsolkodás népszokása?|húsvét|pünkösd|karácsony|farsang
+C|alt|*|Melyik napon van Mikulás?|december 6.|december 24.|november 30.|december 13.
+C|alt|*|Melyik napon ünnepeljük a magyar kultúra napját?|január 22.|március 15.|augusztus 20.|október 23.
+C|alt|*|Melyik napon van halottak napja?|november 2.|november 1.|október 31.|november 11.
+C|alt|*|Melyik napon van Márton-nap?|november 11.|november 2.|december 6.|október 31.
+C|alt|*|Melyik napon emlékezünk a nemzeti összetartozás napján a trianoni békediktátumra?|június 4.|október 6.|február 25.|április 16.
+C|alt|*|Melyik napon ünnepeljük Szent István királyt és az államalapítást?|augusztus 20.|március 15.|október 23.|május 1.
+C|alt|*|Mi a mentők hagyományos hívószáma Magyarországon?|104|105|107|112
+C|alt|*|Mi az egységes európai segélyhívószám?|112|911|104|107
+C|alt|*|Kinek a portréja látható az 1000 forintos bankjegyen?|Hunyadi Mátyás|Szent István|Bethlen Gábor|Széchenyi István
+C|alt|*|Kinek a portréja látható a 2000 forintos bankjegyen?|Bethlen Gábor|II. Rákóczi Ferenc|Hunyadi Mátyás|Deák Ferenc
+C|alt|*|Kinek a portréja látható az 5000 forintos bankjegyen?|Széchenyi István|Deák Ferenc|Kossuth Lajos|Bethlen Gábor
+C|alt|*|Kinek a portréja látható a 20 000 forintos bankjegyen?|Deák Ferenc|Széchenyi István|Szent István|II. Rákóczi Ferenc
+C|alt|*|Melyik szín van a magyar kártyában?|makk|pikk|káró|treff
+C|alt|*|Melyik szám van egy szabályos dobókockán a 6-os szám átellenes oldalán?|1|2|3|5
+C|alt|*|Melyik hónap 31 napos?|július|április|június|szeptember
+C|alt|*|Mi a STOP tábla alakja?|nyolcszög|hatszög|kör|háromszög
+C|alt|*|Milyen alakú a főútvonalat jelző közlekedési tábla?|csúcsára állított négyzet|nyolcszög|lefelé fordított háromszög|kör
+C|alt|*|Melyik volt a híres magyar autóbuszgyártó márka?|Ikarus|Škoda|Tatra|Zastava
+C|alt|*|Melyik városhoz kötődik a Pick szalámi?|Szeged|Debrecen|Gyula|Kecskemét
+C|alt|*|Melyik Bakony-vidéki településről kapta nevét a világhírű porcelán?|Herend|Hollóháza|Pécs|Kalocsa
+C|alt|*|Melyik pécsi gyár termékei az eozinmázas kerámiák?|Zsolnay|Herendi|Hollóházi|Alföldi Porcelángyár
+C|alt|*|Melyik két szín keverésével kapunk zöldet a festékeknél?|kék és sárga|piros és kék|piros és sárga|fehér és fekete
+C|alt|*|Mit jelent a www rövidítés?|World Wide Web|World Web Wide|Wide World Web|Web World Wide
+C|alt|*|Mi a hagyományos magyar karácsonyi sütemény, amely mákos vagy diós töltelékkel készül?|bejgli|kürtőskalács|lángos|pogácsa
+C|alt|*|Melyik étel a gulyás hagyományos alapanyaga?|marhahús|halhús|csirkemell|bárányhús
+C|alt|*|Melyik hal a halászlé hagyományos fő alapanyaga?|ponty|tőkehal|lazac|pisztráng
+C|alt|*|Melyik étel készül forró olajban kisütött kelt tésztából?|lángos|rétes|pogácsa|kalács
+C|alt|*|Mi a hurka és a kolbász mellett a disznóvágás jellegzetes terméke?|tepertő|túró|tarhonya|lekvár
+C|alt|*|Melyik népművészeti hímzés jellegzetes Mezőkövesd környékén?|matyó|kalocsai|halasi csipke|sárközi
+C|alt|*|Melyik város híres csipkéjéről?|Kiskunhalas|Kalocsa|Mezőkövesd|Hollóháza
+C|alt|*|Mit jelöl az ÁFA rövidítés?|általános forgalmi adó|állami fogyasztási adó|általános fejlesztési alap|állami forgalmi alap
+C|alt|*|Hány szín van a szivárványban a hagyományos felosztás szerint?|7|5|6|8
+C|alt|*|Melyik égtáj felé mutat az iránytű mágnestűje (nagyjából)?|észak|dél|kelet|nyugat
+C|alt|*|Melyik napnév jelentése eredetileg „középső”?|szerda|kedd|csütörtök|péntek
+C|alt|*|Melyik év volt szökőév?|2024|2023|2022|2021
+C|alt|*|Hány napos a február szökőévben?|29|28|30|31
+C|alt|*|Melyik bolygóról kapta a nevét a hét egyik napja az angolban (Saturday)?|Szaturnusz|Mars|Jupiter|Vénusz
+C|alt|*|Hogyan nevezik a sakkban azt a helyzetet, amikor a királyt támadják, és a támadást semmilyen lépéssel nem lehet elhárítani?|matt|patt|sakk|remi
+C|alt|*|Milyen színű a magyar útlevél borítója?|bordó|kék|zöld|fekete
+C|alt|*|Mi a neve a Balatonon nyáron rendezett híres kerülő vitorlásversenynek?|Kékszalag|Ezüstszalag|Balaton Kupa|Aranyhorgony
+C|alt|*|Melyik vasárnap előzi meg közvetlenül a húsvétot?|virágvasárnap|fehérvasárnap|pünkösdvasárnap|advent első vasárnapja
+C|alt|*|Melyik nap a farsang utolsó napja?|húshagyó kedd|hamvazószerda|nagypéntek|vízkereszt
+C|alt|*|Melyik napon van vízkereszt?|január 6.|december 26.|február 2.|január 1.
+C|alt|*|Melyik napon van Valentin-nap?|február 14.|március 8.|május 1.|április 14.
+C|alt|*|Melyik napon ünneplik a nemzetközi nőnapot?|március 8.|február 14.|május 1.|március 15.
+C|alt|*|Melyik hónap első vasárnapján ünnepeljük Magyarországon az anyák napját?|május|április|június|március
+C|alt|*|Mivel teszik krémesebbé a paprikás csirkét, szemben a pörkölttel?|tejföllel|borral|sörrel|mézzel
+C|alt|*|Melyik sütemény kapta nevét egy híres cigányprímásról?|Rigó Jancsi|Dobos torta|Eszterházy torta|Gundel palacsinta

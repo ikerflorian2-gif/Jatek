@@ -1,0 +1,97 @@
+C|tud|*|Melyik elem vegyjele az Au?|arany|ezüst|alumínium|argon
+C|tud|*|Melyik elem vegyjele az Ag?|ezüst|arany|alumínium|higany
+C|tud|*|Melyik elem vegyjele a Fe?|vas|fluor|foszfor|fermium
+C|tud|*|Melyik elem vegyjele a Na?|nátrium|nitrogén|neon|nikkel
+C|tud|*|Melyik elem vegyjele a K?|kálium|kalcium|kripton|kobalt
+C|tud|*|Melyik elem vegyjele a Hg?|higany|hidrogén|hélium|hafnium
+C|tud|*|Melyik elem vegyjele a Pb?|ólom|platina|palládium|foszfor
+C|tud|*|Melyik elem vegyjele a W?|volfrám|vanádium|xenon|ozmium
+C|tud|*|Melyik elem vegyjele az Sn?|ón|szilícium|stroncium|kén
+C|tud|*|Melyik elem vegyjele a Cu?|réz|kalcium|cérium|kobalt
+C|tud|*|Melyik a legkönnyebb kémiai elem?|hidrogén|hélium|lítium|szén
+C|tud|*|Melyik a Naprendszer legnagyobb bolygója?|Jupiter|Szaturnusz|Neptunusz|Uránusz
+C|tud|*|Melyik bolygót nevezik „vörös bolygónak”?|Mars|Vénusz|Jupiter|Merkúr
+C|tud|*|Melyik bolygónak a legfeltűnőbb a gyűrűrendszere?|Szaturnusz|Jupiter|Uránusz|Neptunusz
+C|tud|*|Melyik bolygónak a legforróbb a felszíne a Naprendszerben?|Vénusz|Merkúr|Mars|Jupiter
+C|tud|*|Melyik a Mars egyik holdja?|Phobosz|Titán|Európa|Io
+C|tud|*|Melyik a Szaturnusz legnagyobb holdja?|Titán|Ganümédész|Io|Triton
+C|tud|*|Melyik a Naprendszer legnagyobb holdja?|Ganümédész|Titán|Kallisztó|Io
+C|tud|*|Melyik égitestet sorolták át 2006-ban bolygóból törpebolygóvá?|Plútó|Neptunusz|Merkúr|Uránusz
+C|tud|*|Melyik bolygón található a Nagy Vörös Folt?|Jupiter|Mars|Szaturnusz|Neptunusz
+C|tud|*|Melyik csillagkép része a Göncölszekér?|Nagy Medve|Kis Medve|Orion|Kassziopeia
+C|tud|*|Melyik a Naphoz legközelebbi csillag?|Proxima Centauri|Szíriusz|Sarkcsillag|Vega
+C|tud|*|Melyik a legfényesebb csillag az éjszakai égbolton?|Szíriusz|Sarkcsillag|Vega|Betelgeuze
+C|tud|*|Ki volt az első ember, aki a Holdra lépett?|Neil Armstrong|Buzz Aldrin|Jurij Gagarin|Michael Collins
+C|tud|*|Ki volt az első ember a világűrben?|Jurij Gagarin|Neil Armstrong|German Tyitov|Valentyina Tyereskova
+C|tud|*|Ki volt az első magyar űrhajós?|Farkas Bertalan|Kapu Tibor|Magyari Béla|Simonyi Károly
+C|tud|*|Mi a konyhasó kémiai neve?|nátrium-klorid|kalcium-karbonát|kálium-nitrát|nátrium-hidrogén-karbonát
+C|tud|*|Melyik gáz alkotja a levegő legnagyobb részét?|nitrogén|oxigén|szén-dioxid|argon
+C|tud|*|Melyik gázt bocsátják ki a növények a fotoszintézis során?|oxigén|szén-dioxid|nitrogén|metán
+C|tud|*|Ki dolgozta ki a relativitáselméletet?|Albert Einstein|Isaac Newton|Niels Bohr|Max Planck
+C|tud|*|Ki fogalmazta meg az egyetemes tömegvonzás törvényét?|Isaac Newton|Galileo Galilei|Johannes Kepler|Albert Einstein
+C|tud|*|Ki fedezte fel a penicillint?|Alexander Fleming|Louis Pasteur|Robert Koch|Edward Jenner
+C|tud|*|Kit neveznek „az anyák megmentőjének”?|Semmelweis Ignác|Korányi Frigyes|Szent-Györgyi Albert|Pólya György
+C|tud|*|Melyik magyar tudós kapott Nobel-díjat a C-vitaminnal kapcsolatos kutatásaiért?|Szent-Györgyi Albert|Békésy György|Hevesy György|Oláh György
+C|tud|*|Ki találta fel a golyóstollat?|Bíró László|Rubik Ernő|Irinyi János|Kempelen Farkas
+C|tud|*|Ki találta fel a zajtalan és robbanásmentes gyufát?|Irinyi János|Jedlik Ányos|Bláthy Ottó|Bánki Donát
+C|tud|*|Melyik bencés szerzetes-tudós kísérletezett a villanymotorral és a szódavízgyártással?|Jedlik Ányos|Irinyi János|Eötvös Loránd|Bolyai Farkas
+C|tud|*|Ki építette a 18. században a híres sakkozógépet, a „Törököt”?|Kempelen Farkas|Jedlik Ányos|Neumann János|Puskás Tivadar
+C|tud|*|Ki kapott Nobel-díjat a holográfia feltalálásáért?|Gábor Dénes|Szent-Györgyi Albert|Wigner Jenő|Neumann János
+C|tud|*|Kit tartanak a tárolt programú számítógép elve egyik kidolgozójának?|Neumann János|Kemény János|Gábor Dénes|Szilárd Leó
+C|tud|*|Ki volt Bánki Donát társa a porlasztó (karburátor) feltalálásában?|Csonka János|Jendrassik György|Kandó Kálmán|Puskás Tivadar
+C|tud|*|Ki találta fel a Telefonhírmondót?|Puskás Tivadar|Kandó Kálmán|Bláthy Ottó|Zipernowsky Károly
+C|tud|*|Kiknek a nevéhez fűződik a transzformátor kifejlesztése?|Bláthy, Déri és Zipernowsky|Bánki, Csonka és Jendrassik|Kandó, Puskás és Jedlik|Eötvös, Bolyai és Fejér
+C|tud|*|Melyik magyar fizikus nevéhez fűződik a torziós inga?|Eötvös Loránd|Jedlik Ányos|Gábor Dénes|Wigner Jenő
+C|tud|*|Ki a nemeuklideszi geometria egyik megalkotója?|Bolyai János|Bolyai Farkas|Riesz Frigyes|Fejér Lipót
+C|tud|*|Melyik magyar mérnök nevéhez fűződik a fázisváltós villamos mozdony?|Kandó Kálmán|Bláthy Ottó|Csonka János|Bánki Donát
+C|tud|*|Kit neveznek a „hidrogénbomba atyjának”?|Teller Ede|Szilárd Leó|Wigner Jenő|Neumann János
+C|tud|*|Melyik magyar származású matematikus volt a BASIC programozási nyelv egyik megalkotója?|Kemény János|Neumann János|Teller Ede|Erdős Pál
+C|tud|*|Milyen kutatásokért kapott Karikó Katalin Nobel-díjat?|az mRNS-vakcinák alapjaiért|a holográfiáért|a C-vitaminért|a génszerkesztésért
+C|tud|*|Melyik magyar származású fizikus kapott Nobel-díjat az attoszekundumos fényimpulzusokkal kapcsolatos kutatásaiért?|Krausz Ferenc|Lovász László|Kertész János|Barabási Albert-László
+C|tud|*|Melyik a legnagyobb ma élő állat?|kék bálna|afrikai elefánt|ámbráscet|bálnacápa
+C|tud|*|Melyik a leggyorsabb szárazföldi állat?|gepárd|oroszlán|villásszarvú antilop|agár
+C|tud|*|Melyik szervünk termeli az inzulint?|hasnyálmirigy|máj|vese|lép
+C|tud|*|Melyik az emberi test legnagyobb szerve?|bőr|máj|tüdő|agy
+C|tud|*|Melyik szerv termeli az epét?|máj|epehólyag|hasnyálmirigy|vese
+C|tud|*|Melyik az emberi test legkisebb csontja?|kengyel|kalapács|üllő|ujjperc
+C|tud|*|Melyik az emberi test leghosszabb csontja?|combcsont|sípcsont|felkarcsont|singcsont
+C|tud|*|Melyik vércsoportú vér adható vészhelyzetben bárkinek (általános véradó)?|0 Rh-negatív|AB Rh-pozitív|A Rh-negatív|B Rh-pozitív
+C|tud|*|Melyik vitamin termelődik a bőrben napfény hatására?|D-vitamin|C-vitamin|A-vitamin|B12-vitamin
+C|tud|*|Melyik állat emlős?|delfin|cápa|pingvin|krokodil
+C|tud|*|Melyik madár NEM tud repülni?|kivi|albatrosz|sólyom|gólya
+C|tud|*|Melyik fa termése a makk?|tölgy|nyír|juhar|hárs
+C|tud|*|Mi a fotoszintézishez szükséges zöld színanyag neve?|klorofill|karotin|hemoglobin|melanin
+C|tud|*|Mi az elektromos áramerősség SI-mértékegysége?|amper|volt|ohm|watt
+C|tud|*|Minek a mértékegysége a newton?|erő|energia|teljesítmény|nyomás
+C|tud|*|Minek a mértékegysége a joule?|energia|erő|teljesítmény|elektromos töltés
+C|tud|*|Minek a mértékegysége a pascal?|nyomás|erő|frekvencia|hőmérséklet
+C|tud|*|Minek a mértékegysége a hertz?|frekvencia|teljesítmény|ellenállás|nyomás
+C|tud|*|Minek a mértékegysége a watt?|teljesítmény|energia|feszültség|erő
+C|tud|*|Melyik a legkeményebb természetes ásvány?|gyémánt|korund|kvarc|topáz
+C|tud|*|Ki alkotta meg a kémiai elemek periódusos rendszerét?|Dmitrij Mengyelejev|Antoine Lavoisier|John Dalton|Niels Bohr
+C|tud|*|Ki volt az első ember, aki két Nobel-díjat kapott?|Marie Curie|Albert Einstein|Linus Pauling|Niels Bohr
+C|tud|*|Ki írta A fajok eredete című művet?|Charles Darwin|Jean-Baptiste Lamarck|Gregor Mendel|Carl von Linné
+C|tud|*|Ki fedezte fel az öröklődés törvényeit borsókísérletei alapján?|Gregor Mendel|Charles Darwin|Louis Pasteur|Carl von Linné
+C|tud|*|Ki vezette be az élőlények tudományos elnevezésére a kettős nevezéktant?|Carl von Linné|Charles Darwin|Gregor Mendel|Arisztotelész
+C|tud|*|Melyik a Föld légkörének legalsó rétege?|troposzféra|sztratoszféra|mezoszféra|termoszféra
+C|tud|*|Melyik gáz rétege véd a Nap ultraibolya sugárzásától a sztratoszférában?|ózon|nitrogén|hidrogén|szén-dioxid
+C|tud|*|Melyik élőlény NEM rovar?|pók|hangya|méh|szöcske
+C|tud|*|Hogyan nevezzük a béka lárváját?|ebihal|hernyó|nimfa|kukac
+C|tud|*|Mi a lepke fejlődésében a hernyó utáni szakasz?|báb|lárva|pete|nimfa
+C|tud|*|Melyik vérsejt felelős elsősorban a véralvadásért?|vérlemezke|vörösvérsejt|fehérvérsejt|limfocita
+C|tud|*|Mi a pí értéke két tizedesjegyre kerekítve?|3,14|3,41|3,16|2,72
+C|tud|*|Hogyan nevezzük a derékszögű háromszög oldalai közötti összefüggést leíró tételt?|Pitagorasz-tétel|Thalész-tétel|Euklidész-tétel|Bolyai-tétel
+C|tud|*|Melyik szám prímszám?|17|21|27|15
+C|tud|*|Melyik kontinensen él vadon a koala?|Ausztrália|Afrika|Dél-Amerika|Ázsia
+C|tud|*|Mi az óriáspanda fő tápláléka?|bambusz|eukaliptusz|hal|gyümölcs
+C|tud|*|Melyik halmazállapot-változás neve a szilárdból közvetlenül gázzá válás?|szublimáció|kondenzáció|olvadás|párolgás
+C|tud|*|Mit mér a barométer?|légnyomást|páratartalmat|hőmérsékletet|szélsebességet
+C|tud|*|Mit mér a higrométer?|páratartalmat|légnyomást|hőmérsékletet|csapadékmennyiséget
+C|tud|*|Melyik részecskének negatív az elektromos töltése?|elektron|proton|neutron|atommag
+C|tud|*|Melyik tudósról nevezték el a pasztörözés nevű hőkezelési eljárást?|Louis Pasteur|Robert Koch|Edward Jenner|Alexander Fleming
+C|tud|*|Ki fedezte fel a tuberkulózis kórokozóját?|Robert Koch|Louis Pasteur|Alexander Fleming|Semmelweis Ignác
+C|tud|*|Ki fedezte fel a röntgensugarakat?|Wilhelm Röntgen|Marie Curie|Thomas Edison|Nikola Tesla
+C|tud|*|Melyik szervünkben találhatók a léghólyagocskák (alveolusok)?|tüdő|vese|máj|szív
+C|tud|*|Melyik az emberi szív bal kamrájából kiinduló legnagyobb ér?|aorta|tüdőartéria|felső üres véna|nyaki verőér
+C|tud|*|Melyik hullám NEM elektromágneses hullám?|hang|fény|rádióhullám|röntgensugárzás
+C|tud|*|Melyik fém folyékony szobahőmérsékleten?|higany|ólom|ón|nátrium

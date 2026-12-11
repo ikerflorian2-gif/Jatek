@@ -1,0 +1,27 @@
+T|sport|*|Hány játékos van egyszerre a pályán egy labdarúgócsapatból?|11|fő
+T|sport|*|Melyik évben győzte le a magyar válogatott 6:3-ra Angliát a Wembley-stadionban?|1953|
+T|sport|*|Hány olimpiai aranyérmet nyert Gerevich Aladár?|7|
+T|sport|*|Hány olimpiai aranyérmet nyert Magyarország az 1952-es helsinki olimpián?|16|
+T|sport|*|Hány karika látható az olimpiai zászlón?|5|
+T|sport|*|Hány játékos van egyszerre a pályán egy kosárlabdacsapatból?|5|fő
+T|sport|*|Hány játékos van egyszerre a pályán egy röplabdacsapatból?|6|fő
+T|sport|*|Hány játékos van egyszerre a medencében egy vízilabdacsapatból (kapussal együtt)?|7|fő
+T|sport|*|Hány méter a maratoni futás távja?|42195|m
+T|sport|*|Hány lyukból áll egy szabványos golfpálya?|18|
+T|sport|*|Hány mezőből áll a sakktábla?|64|
+T|sport|*|Melyik évben rendezték az első Formula–1-es Magyar Nagydíjat a Hungaroringen?|1986|
+T|sport|*|Hány perc egy labdarúgó-mérkőzés rendes játékideje?|90|perc
+T|sport|*|Hány méter hosszú egy olimpiai úszómedence?|50|m
+T|sport|*|Hány centiméter magasan van a kosárlabdagyűrű?|305|cm
+T|sport|*|Hány méter egy szabványos atlétikai futópálya belső körének hossza?|400|m
+T|sport|*|Hány perc egy FIBA-szabályok szerinti kosárlabda-mérkőzés rendes játékideje?|40|perc
+T|sport|*|Hány perces egy harmad a jégkorongban?|20|perc
+T|sport|*|Hány centiméter széles egy szabványos labdarúgókapu?|732|cm
+T|sport|*|Hány versenyzőből áll egy evezős nyolcas csapata a kormányossal együtt?|9|fő
+T|sport|*|Hány pontot ér a darts táblán a középső kör (bull's eye)?|50|
+T|sport|*|Melyik évben rendezték az első újkori olimpiát?|1896|
+T|sport|*|Hány bábuval kezdi a játékot egy játékos a sakkban?|16|
+T|sport|*|Melyik évben rendezték Budapesten a szabadtéri atlétikai világbajnokságot?|2023|
+T|sport|*|Hány játékos van egyszerre a pályán egy kézilabdacsapatból (kapussal együtt)?|7|fő
+T|sport|*|Hány nyert szett kell a győzelemhez egy férfi egyes Grand Slam-tenisztornán?|3|
+T|sport|*|Hány méter a leghosszabb olimpiai medencés gyorsúszószám távja?|1500|m

@@ -1,0 +1,102 @@
+T|usa|us|Melyik évben fogadták el az amerikai Függetlenségi Nyilatkozatot?|1776|
+T|usa|us|Melyik évben érkeztek meg a zarándokatyák Plymouth-ba?|1620|
+T|usa|us|Melyik évben volt a bostoni teadélután?|1773|
+T|usa|us|Melyik évben ismerte el Nagy-Britannia a párizsi békében az USA függetlenségét?|1783|
+T|usa|us|Melyik évben írták alá az amerikai alkotmányt Philadelphiában?|1787|
+T|usa|us|Melyik évben iktatták be az USA első elnökét?|1789|
+T|usa|us|Melyik évben vásárolta meg az USA Louisianát Franciaországtól?|1803|
+T|usa|us|Melyik évben kezdődött az amerikai polgárháború?|1861|
+T|usa|us|Melyik évben ért véget az amerikai polgárháború?|1865|
+T|usa|us|Melyik évben vásárolta meg az USA Alaszkát?|1867|
+T|usa|us|Melyik évben készült el az első transzkontinentális vasútvonal?|1869|
+T|usa|us|Melyik évben avatták fel a Szabadság-szobrot?|1886|
+T|usa|us|Melyik évben repültek először motoros repülőgéppel a Wright fivérek?|1903|
+T|usa|us|Melyik évben mutatták be a Ford T-modellt?|1908|
+T|usa|us|Melyik évben lépett be az USA az első világháborúba?|1917|
+T|usa|us|Melyik évben volt a Wall Street-i tőzsdekrach, a nagy gazdasági világválság kezdete?|1929|
+T|usa|us|Melyik évben adták át a New York-i Empire State Buildinget?|1931|
+T|usa|us|Melyik évben adták át a San Franciscó-i Golden Gate hidat?|1937|
+T|usa|us|Melyik évben támadta meg Japán Pearl Harbort?|1941|
+T|usa|us|Melyik évben nyílt meg az első Disneyland?|1955|
+T|usa|us|Melyik évben gyilkolták meg John F. Kennedy elnököt?|1963|
+T|usa|us|Melyik évben mondott le az USA elnöke a Watergate-botrány miatt?|1974|
+T|usa|us|Melyik évben választottak először afroamerikai elnököt az USA-ban?|2008|
+T|usa|us|Melyik évben találtak aranyat Coloma közelében, elindítva a kaliforniai aranylázat?|1848|
+T|usa|us|Melyik évben szenvedett megsemmisítő vereséget Custer tábornok csapata?|1876|
+T|usa|us|Melyik évben született George Washington?|1732|
+T|usa|us|Melyik évben született Abraham Lincoln?|1809|
+T|usa|us|Melyik évben szabadalmaztatták a telefont az Egyesült Államokban?|1876|
+T|usa|us|Melyik évben mutatkozott be Mickey egér a Gőzhajó Willie című rajzfilmben?|1928|
+T|usa|us|Melyik évben adták át az első Oscar-díjakat?|1929|
+T|usa|us|Melyik évben rendezték az első Super Bowlt?|1967|
+T|usa|us|Melyik évben lett Texas az USA állama?|1845|
+T|usa|us|Melyik évben lett Kalifornia az USA állama?|1850|
+T|usa|us|Melyik évben lett Hawaii az USA állama?|1959|
+T|usa|us|Melyik évben lett Utah az USA állama?|1896|
+T|usa|us|Melyik évben lett Arizona az USA állama?|1912|
+T|usa|us|Melyik évben lett Oklahoma az USA állama?|1907|
+T|usa|us|Melyik évben lett Nevada az USA állama?|1864|
+T|usa|us|Melyik évben lett Washington az USA állama?|1889|
+T|usa|us|Melyik évben lett Wyoming az USA állama?|1890|
+T|usa|us|Melyik évben lett Oregon az USA állama?|1859|
+T|usa|us|Melyik évben lett Minnesota az USA állama?|1858|
+T|usa|us|Melyik évben lett Kansas az USA állama?|1861|
+T|usa|us|Melyik évben lett Nyugat-Virginia az USA állama?|1863|
+T|usa|us|Melyik évben lett Nebraska az USA állama?|1867|
+T|usa|us|Melyik évben lett Louisiana az USA állama?|1812|
+T|usa|us|Melyik évben lett Ohio az USA állama?|1803|
+T|usa|us|Melyik évben lett Kentucky az USA állama?|1792|
+T|usa|us|Melyik évben lett Tennessee az USA állama?|1796|
+T|usa|us|Melyik évben lett Michigan az USA állama?|1837|
+T|usa|us|Melyik évben lett Illinois az USA állama?|1818|
+T|usa|us|Melyik évben lett Maine az USA állama?|1820|
+T|usa|us|Melyik évben lett Missouri az USA állama?|1821|
+T|usa|us|Melyik évben lett Wisconsin az USA állama?|1848|
+T|usa|us|Melyik évben lett Iowa az USA állama?|1846|
+T|usa|us|Hányadik államként csatlakozott Texas az Unióhoz?|28|
+T|usa|us|Hányadik államként csatlakozott Kalifornia az Unióhoz?|31|
+T|usa|us|Hányadik államként csatlakozott Utah az Unióhoz?|45|
+T|usa|us|Hányadik államként csatlakozott Oklahoma az Unióhoz?|46|
+T|usa|us|Hányadik államként csatlakozott Ohio az Unióhoz?|17|
+T|usa|us|Hányadik államként csatlakozott Florida az Unióhoz?|27|
+T|usa|us|Hányadik államként csatlakozott Colorado az Unióhoz?|38|
+T|usa|us|Hányadik államként csatlakozott Vermont az Unióhoz?|14|
+T|usa|us|Hányadik államként ratifikálta az alkotmányt New York?|11|
+T|usa|us|Hányadik elnöke volt az USA-nak Abraham Lincoln?|16|
+T|usa|us|Hányadik elnöke volt az USA-nak John F. Kennedy?|35|
+T|usa|us|Hányadik elnöke volt az USA-nak Franklin D. Roosevelt?|32|
+T|usa|us|Hányadik elnöke volt az USA-nak Barack Obama?|44|
+T|usa|us|Hányadik elnöke volt az USA-nak Thomas Jefferson?|3|
+T|usa|us|Hányadik elnöke volt az USA-nak Theodore Roosevelt?|26|
+T|usa|us|Hányadik elnöke volt az USA-nak Ronald Reagan?|40|
+T|usa|us|Hányadik elnöke volt az USA-nak Richard Nixon?|37|
+T|usa|us|Hányadik elnöke volt az USA-nak Dwight D. Eisenhower?|34|
+T|usa|us|Hány államból áll az Egyesült Államok?|50|
+T|usa|us|Hány évre választják az amerikai elnököt?|4|év
+T|usa|us|Hány tagja van az amerikai szenátusnak?|100|fő
+T|usa|us|Hány tagja van az amerikai Képviselőháznak?|435|fő
+T|usa|us|Hány bíró ül az USA Legfelsőbb Bíróságában?|9|fő
+T|usa|us|Legalább hány évesnek kell lennie az amerikai elnöknek?|35|év
+T|usa|us|Legfeljebb hányszor választható meg ugyanaz a személy amerikai elnöknek?|2|
+T|usa|us|Hány kiegészítése van az amerikai alkotmánynak (1992 óta)?|27|
+T|usa|us|Hány elnök arcát faragták a Mount Rushmore sziklájába?|4|
+T|usa|us|Hány méter magas az alaszkai Denali (korábban Mount McKinley)?|6190|m
+T|usa|us|Hány méter magas a Mount Whitney?|4421|m
+T|usa|us|Hány tó alkotja a Nagy-tavakat?|5|
+T|usa|us|Hány amerikai állam határos Kanadával?|13|
+T|usa|us|Hány amerikai állam határos Mexikóval?|4|
+T|usa|us|Hány pontot ér egy touchdown az amerikai futballban?|6|
+T|usa|us|Hány inningből áll egy szabályos baseballmérkőzés?|9|
+T|usa|us|Hány csapat szerepelt az NBA-ben 2020-ban?|30|
+T|usa|us|Hány csapat szerepelt az NFL-ben 2020-ban?|32|
+T|usa|us|Hány aranyérmet nyert összesen pályafutása során Michael Phelps olimpiákon?|23|
+T|usa|us|Hány játékos van egyszerre a pályán egy amerikaifutball-csapatból?|11|fő
+T|usa|us|Hány méter magas a Szabadság-szobor a talapzat nélkül, a talptól a fáklya csúcsáig?|46|m
+T|usa|us|Hány szenátort választ minden állam az amerikai szenátusba?|2|fő
+T|usa|us|Melyik évben lett Florida az USA állama?|1845|
+T|usa|us|Melyik évben lett Montana az USA állama?|1889|
+T|usa|us|Melyik évben lett Idaho az USA állama?|1890|
+T|usa|us|Melyik évben lett Új-Mexikó az USA állama?|1912|
+T|usa|us|Melyik évben lett Indiana az USA állama?|1816|
+T|usa|us|Hányadik államként csatlakozott Michigan az Unióhoz?|26|
+T|usa|us|Hányadik államként csatlakozott Wisconsin az Unióhoz?|30|

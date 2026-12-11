@@ -1,0 +1,8 @@
+T|tud|*|Hány pár bordája van egy embernek?|12|pár
+T|tud|*|Hány százalékát teszi ki az oxigén a száraz levegő térfogatának (kerekítve)?|21|%
+T|kult|*|Hány méter magas a budapesti Szent István-bazilika kupolája?|96|m
+T|kult|*|Melyik évben szentelték fel a budapesti Szent István-bazilikát?|1905|
+T|sport|*|Hány olimpiai aranyérmet nyert Egerszegi Krisztina?|5|
+T|sport|*|Hány olimpiai aranyérmet nyert Kozák Danuta a 2021-es tokiói olimpiával bezárólag?|6|
+T|fold|hu|Hány méter magas a budapesti Hármashatár-hegy?|495|m
+T|fold|hu|Hány méter mély a Hévízi-tó forrásbarlangja (krátere)?|38|m

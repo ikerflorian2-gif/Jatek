@@ -1,0 +1,58 @@
+C|nyelv|*|Egészítsd ki a közmondást: Ki korán kel, …|aranyat lel|messzire jut|sokáig él|jól alszik
+C|nyelv|*|Egészítsd ki a közmondást: Lassan járj, …|tovább érsz|messze jutsz|sokat látsz|el nem fáradsz
+C|nyelv|*|Egészítsd ki a közmondást: Ajándék lónak ne nézd a …|fogát|patáját|sörényét|nyergét
+C|nyelv|*|Egészítsd ki a közmondást: Addig üsd a vasat, amíg …|meleg|fényes|hajlik|kemény
+C|nyelv|*|Egészítsd ki a közmondást: Aki másnak vermet ás, …|maga esik bele|kincset talál|sokat dolgozik|nem alszik nyugodtan
+C|nyelv|*|Egészítsd ki a közmondást: Nem esik messze az alma …|a fájától|a kosártól|a kerítéstől|a háztól
+C|nyelv|*|Egészítsd ki a közmondást: Sok lúd …|disznót győz|kevés tojás|nagy zaj|sok toll
+C|nyelv|*|Egészítsd ki a közmondást: Ki mint vet, úgy …|arat|eszik|él|kapál
+C|nyelv|*|Egészítsd ki a közmondást: Kutyából nem lesz …|szalonna|macska|farkas|bárány
+C|nyelv|*|Egészítsd ki a közmondást: Lassú víz …|partot mos|messze folyik|mélyre ás|sosem fagy be
+C|nyelv|*|Egészítsd ki a közmondást: Madarat tolláról, embert …|barátjáról|ruhájáról|szaváról|járásáról
+C|nyelv|*|Egészítsd ki a közmondást: Jobb ma egy veréb, mint holnap egy …|túzok|galamb|sas|fácán
+C|nyelv|*|Egészítsd ki a közmondást: Sok beszédnek sok az …|alja|vége|haszna|ára
+C|nyelv|*|Egészítsd ki a közmondást: Vak tyúk is talál …|szemet|kukacot|tojást|utat
+C|nyelv|*|Egészítsd ki a közmondást: Amelyik kutya ugat, az …|nem harap|nem fél|nem alszik|nem eszik
+C|nyelv|*|Egészítsd ki a közmondást: Nincsen rózsa …|tövis nélkül|illat nélkül|levél nélkül|víz nélkül
+C|nyelv|*|Mit jelent a szólás: „eben gubát cserél”?|rossz cserét csinál|jó vásárt köt|veszekszik|ajándékot ad
+C|nyelv|*|Mit jelent a szólás: „kákán is csomót keres”?|mindenben hibát keres|nagyon szorgalmas|elveszít valamit|ügyetlenül dolgozik
+C|nyelv|*|Mit jelent a szólás: „hátravan még a feketeleves”?|a kellemetlen rész még hátravan|a vacsora még nincs kész|késő este van|mindjárt vége a mulatságnak
+C|nyelv|*|Mit jelent a szólás: „bakot lő”?|hibát követ el|sikeresen vadászik|nagy szerencséje van|elmenekül
+C|nyelv|*|Mit jelent a szólás: „fűbe harap”?|meghal|elalszik|megbotlik|éhes
+C|nyelv|*|Mit jelent a szólás: „falra hányt borsó”?|hiábavaló beszéd|pazarlás|rendetlenség|szerencse
+C|nyelv|*|Mit jelent a szólás: „kosarat ad”?|visszautasítja a kérőt|ajándékot ad|elmegy a piacra|segítséget nyújt
+C|nyelv|*|Mit jelent a szólás: „ég a keze alatt a munka”?|gyorsan és ügyesen dolgozik|megégeti magát|nem szeret dolgozni|túlórázik
+C|nyelv|*|Mit jelent a szólás: „szemet huny valami fölött”?|elnézi, nem veszi észre szándékosan|elalszik|megsirat valamit|alaposan megvizsgál
+C|nyelv|*|Mit jelent a szólás: „nagy fába vágja a fejszéjét”?|nehéz feladatba kezd|favágó lesz|haragszik valakire|kertet rendez
+C|nyelv|*|Mit jelent a szólás: „nyúlcipőt húz”?|elmenekül|felöltözik|vadászni megy|táncolni kezd
+C|nyelv|*|Mit jelent a szólás: „pünkösdi királyság”?|rövid ideig tartó dicsőség|örökletes hatalom|nagy ünnepség|tavaszi időjárás
+C|nyelv|*|Mit jelent a „tiszavirág-életű” kifejezés?|nagyon rövid ideig tartó|vízparti|nagyon törékeny|nyáron virágzó
+C|nyelv|*|Mit jelent a „lajtorja” szó?|létra|szekér|hordó|kút
+C|nyelv|*|Mit jelent a „kelengye” szó?|a menyasszony által vitt ruhanemű és háztartási holmi|esküvői torta|keresztelői ajándék|ünnepi viselet
+C|nyelv|*|Mit jelent a „csapodár” szó?|állhatatlan, hűtlen a szerelemben|gyáva|fukar|lusta
+C|nyelv|*|Mit jelent a „szemérmes” szó?|szégyenlős|szemtelen|figyelmes|kíváncsi
+C|nyelv|*|Mit jelent a „pertu” kifejezés?|tegeződés|magázódás|kézfogás|koccintás
+C|nyelv|*|Melyik a helyes írásmód (’most még, ideiglenesen’ jelentésben)?|egyelőre|egyenlőre|egyelöre|eggyelőre
+C|nyelv|*|Melyik a helyes írásmód (’kötelező, elkerülhetetlen’ jelentésben)?|muszáj|muszály|muszálj|musszály
+C|nyelv|*|Melyik a helyes írásmód (’üreg, nyílás’ jelentésben)?|lyuk|juk|lyukk|jukk
+C|nyelv|*|Melyik a helyes írásmód (’gyanakvó, nem bízó’ jelentésben)?|bizalmatlan|bizalmmatlan|bizalomatlan|bizallmatlan
+C|nyelv|*|Melyik szófaj a „gyorsan” szó?|határozószó|melléknév|ige|névmás
+C|nyelv|*|Melyik szófaj a „szép” szó?|melléknév|határozószó|főnév|ige
+C|nyelv|*|Mi a magyarban a főnév többes számának jele?|-k|-t|-n|-ban
+C|nyelv|*|Mi a tárgy ragja a magyarban?|-t|-k|-ra|-nak
+C|nyelv|*|Melyik mássalhangzó zöngés?|b|p|t|k
+C|nyelv|*|Melyik szó vegyes hangrendű?|tányér|alma|kefe|utca
+C|nyelv|*|Mi a „ló” szó többes száma?|lovak|lók|lovok|lóvak
+C|nyelv|*|Mi a „kő” szó tárgyesete?|követ|kőt|kövt|kövat
+C|nyelv|*|Mi a „tó” szó többes száma?|tavak|tók|tavok|tóak
+C|nyelv|*|Mi a „víz” szó többes száma?|vizek|vízek|vizzek|vizák
+C|nyelv|*|Melyik nyelvcsaládba tartozik a magyar nyelv?|uráli (finnugor)|indoeurópai|török|szláv
+C|nyelv|*|Melyik nyelv a magyar legközelebbi nyelvrokona?|manysi (vogul)|finn|észt|török
+C|nyelv|*|Melyik a legrégebbi fennmaradt összefüggő magyar nyelvű szövegemlék?|Halotti beszéd és könyörgés|Ómagyar Mária-siralom|Tihanyi alapítólevél|Jókai-kódex
+C|nyelv|*|Melyik a legrégebbi ismert magyar nyelvű vers?|Ómagyar Mária-siralom|Halotti beszéd és könyörgés|Szózat|Himnusz
+C|nyelv|*|Ki volt a 18–19. századi nyelvújítás vezéralakja?|Kazinczy Ferenc|Kölcsey Ferenc|Bessenyei György|Csokonai Vitéz Mihály
+C|nyelv|*|Ki fordította le elsőként teljes egészében magyarra a Bibliát (Vizsolyi Biblia)?|Károli Gáspár|Sylvester János|Heltai Gáspár|Pázmány Péter
+C|nyelv|*|Melyik nyelvből került a magyarba a „szauna” szó?|finn|svéd|orosz|német
+C|nyelv|*|Mi a „bátor” szó ellentéte?|gyáva|erős|vakmerő|óvatlan
+C|nyelv|*|Melyik szó hangutánzó?|csattan|fut|ház|piros
+C|nyelv|*|Melyik betű kétjegyű?|gy|dzs|q|ö

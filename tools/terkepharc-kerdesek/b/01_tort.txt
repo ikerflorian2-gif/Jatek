@@ -1,0 +1,103 @@
+C|tort|*|Melyik évben volt a mohácsi csata?|1526|1514|1541|1456
+C|tort|*|Ki volt Magyarország első királya?|I. István|Géza fejedelem|I. László|Könyves Kálmán
+C|tort|*|Melyik évben ünnepelték a honfoglalás ezredik évfordulóját, a millenniumot?|1896|1867|1900|1873
+C|tort|*|Melyik napon tört ki a pesti forradalom 1848-ban?|március 15.|október 6.|október 23.|augusztus 20.
+C|tort|*|Melyik napon végezték ki az aradi vértanúkat 1849-ben?|október 6.|március 15.|június 4.|október 23.
+C|tort|*|Melyik napon tört ki az 1956-os forradalom?|október 23.|november 4.|március 15.|október 6.
+C|tort|*|Melyik napon indult meg 1956-ban a szovjet csapatok második, döntő támadása Budapest ellen?|november 4.|október 23.|október 30.|december 1.
+C|tort|*|Melyik magyar királyt nevezik „második honalapítónak”?|IV. Béla|I. István|I. Lajos|Hunyadi Mátyás
+C|tort|*|Melyik Anjou-házi királyunk kapta a „Nagy” melléknevet?|I. Lajos|I. Károly|Mária királynő|Zsigmond
+C|tort|*|Ki vezette a magyar sereget a nándorfehérvári diadalnál?|Hunyadi János|Hunyadi Mátyás|Kinizsi Pál|Zrínyi Miklós
+C|tort|*|Melyik városban halt meg Hunyadi Mátyás?|Bécs|Buda|Visegrád|Székesfehérvár
+C|tort|*|Ki volt Eger várának kapitánya a híres török ostrom idején?|Dobó István|Zrínyi Miklós|Jurisics Miklós|Losonczy István
+C|tort|*|Ki védte sikeresen Kőszeg várát a török ellen?|Jurisics Miklós|Dobó István|Szondi György|Zrínyi Miklós
+C|tort|*|Ki védte Szigetvárat, és esett el a várból kitörve a török ostrom végén?|Zrínyi Miklós|Dobó István|Jurisics Miklós|Thury György
+C|tort|*|Melyik vár védője volt Szondi György 1552-ben?|Drégely|Eger|Temesvár|Szigetvár
+C|tort|*|Ki vezette a 16. század eleji nagy magyar parasztháborút?|Dózsa György|II. Rákóczi Ferenc|Thököly Imre|Bocskai István
+C|tort|*|Ki volt az első felelős magyar kormány miniszterelnöke 1848-ban?|Batthyány Lajos|Kossuth Lajos|Széchenyi István|Deák Ferenc
+C|tort|*|Kit nevezett Kossuth Lajos „a legnagyobb magyarnak”?|Széchenyi István|Deák Ferenc|Wesselényi Miklós|Batthyány Lajos
+C|tort|*|Kit neveztek „a haza bölcsének”?|Deák Ferenc|Széchenyi István|Eötvös József|Kölcsey Ferenc
+C|tort|*|Ki ajánlotta fel birtokai egyévi jövedelmét a Magyar Tudományos Akadémia megalapítására?|Széchenyi István|Wesselényi Miklós|Kossuth Lajos|Esterházy Pál
+C|tort|*|Kiről nevezték el a Lánchíd budai hídfőjénél lévő teret?|Clark Ádám|Széchenyi István|Ybl Miklós|Hild József
+C|tort|*|Ki tette le a fegyvert Világosnál 1849 augusztusában?|Görgei Artúr|Bem József|Klapka György|Damjanich János
+C|tort|*|Ki volt Komárom várának parancsnoka, aki 1849 őszén csak szabad elvonulás fejében adta fel az erődöt?|Klapka György|Görgei Artúr|Perczel Mór|Guyon Richárd
+C|tort|*|Milyen nemzetiségű volt Bem József, az erdélyi magyar hadsereg tábornoka?|lengyel|osztrák|olasz|cseh
+C|tort|*|Melyik csatában tűnt el Petőfi Sándor 1849-ben?|segesvári csata|isaszegi csata|piski csata|tápióbicskei csata
+C|tort|*|Kit szabadítottak ki börtönéből a forradalmárok 1848. március 15-én?|Táncsics Mihály|Kossuth Lajos|Wesselényi Miklós|Vasvári Pál
+C|tort|*|Melyik uralkodó szentesítette az áprilisi törvényeket 1848-ban?|V. Ferdinánd|Ferenc József|I. Ferenc|II. Lipót
+C|tort|*|Ki volt Magyarország kormányzója 1920 és 1944 között?|Horthy Miklós|Bethlen István|Teleki Pál|Gömbös Gyula
+C|tort|*|Kit végeztek ki 1958-ban az 1956-os forradalom miniszterelnökeként?|Nagy Imre|Maléter Pál|Kádár János|Losonczy Géza
+C|tort|*|Ki vezette az MSZMP-t az 1956-os forradalom leverésétől 1988-ig?|Kádár János|Rákosi Mátyás|Gerő Ernő|Nagy Imre
+C|tort|*|Ki volt a rendszerváltás után az első szabadon választott országgyűlés által megválasztott miniszterelnök?|Antall József|Horn Gyula|Németh Miklós|Boross Péter
+C|tort|*|Melyik évben kiáltották ki a Magyar Köztársaságot október 23-án?|1989|1990|1956|1991
+C|tort|*|Melyik város mellett rendezték 1989-ben a páneurópai pikniket?|Sopron|Győr|Kőszeg|Szombathely
+C|tort|*|Melyik várost nevezik „a hűség városának” az 1921-es népszavazás miatt?|Sopron|Kőszeg|Pécs|Szombathely
+C|tort|*|Melyik királyunkat tisztelték „lovagkirályként”?|I. László|Könyves Kálmán|III. Béla|II. András
+C|tort|*|Melyik királyunknak tulajdonítják a „Boszorkányok pedig nincsenek” kijelentést?|Könyves Kálmán|I. László|I. István|IV. Béla
+C|tort|*|Ki volt az utolsó Árpád-házi király?|III. András|IV. László|V. István|II. András
+C|tort|*|Melyik királyunk alapította a pécsi egyetemet?|I. Lajos|Zsigmond|Hunyadi Mátyás|Károly Róbert
+C|tort|*|Hogyan nevezik Hunyadi Mátyás könyvtárának díszes kódexeit?|corvinák|krónikák|gesták|legendák
+C|tort|*|Ki volt Hunyadi Mátyás második felesége?|Aragóniai Beatrix|Podjebrád Katalin|Jagelló Anna|Habsburg Mária
+C|tort|*|Hogyan nevezték Hunyadi Mátyás zsoldos hadseregét?|fekete sereg|vörös sereg|vasas sereg|kuruc sereg
+C|tort|*|Hogyan nevezték a Rákóczi-szabadságharc idején a Habsburg-párti katonákat?|labancok|kurucok|hajdúk|szegénylegények
+C|tort|*|Melyik erdélyi fejedelem telepítette le a hajdúkat?|Bocskai István|Bethlen Gábor|II. Rákóczi Ferenc|Apafi Mihály
+C|tort|*|Melyik erdélyi fejedelmet választották lengyel királlyá 1576-ban?|Báthory István|Bethlen Gábor|Bocskai István|I. Rákóczi György
+C|tort|*|Melyik város volt az Erdélyi Fejedelemség fővárosa?|Gyulafehérvár|Kolozsvár|Nagyvárad|Segesvár
+C|tort|*|Melyik magyar király esett el a mohácsi csatában?|II. Lajos|II. Ulászló|I. Lajos|Szapolyai János
+C|tort|*|Melyik szultán vezette a török sereget a mohácsi csatában?|I. Szulejmán|II. Mehmed|I. Szelim|II. Murád
+C|tort|*|Hány pontból állt a márciusi ifjak 1848-as követeléslistája?|12|10|14|21
+C|tort|*|Ki lett az őszirózsás forradalom után Magyarország ideiglenes köztársasági elnöke?|Károlyi Mihály|Kun Béla|Horthy Miklós|Tildy Zoltán
+C|tort|*|Ki volt I. István felesége?|Gizella|Sarolt|Adelheid|Ilona
+C|tort|*|Hogy hívták I. István fiát, akit később szentté avattak?|Imre|László|Vazul|Péter
+C|tort|*|Melyik somogyi vezér lázadt fel István ellen Géza fejedelem halála után?|Koppány|Ajtony|Vazul|Aba Sámuel
+C|tort|*|Ki volt Álmos fia, a honfoglaló magyarok vezére?|Árpád|Géza|Taksony|Zoltán
+C|tort|*|Melyik városban őrzik a hagyomány szerint Lehel vezérhez kötött kürtöt?|Jászberény|Esztergom|Kecskemét|Székesfehérvár
+C|tort|*|Hol őrzik Szent István király ereklyéjét, a Szent Jobbot?|Szent István-bazilika|Mátyás-templom|esztergomi bazilika|Magyar Nemzeti Múzeum
+C|tort|*|Hol őrzik 2000 óta a Szent Koronát?|Országház|Magyar Nemzeti Múzeum|Budavári Palota|Szent István-bazilika
+C|tort|*|Melyik csatavesztés vetett véget a magyar kalandozásoknak nyugaton?|augsburgi csata|merseburgi csata|pozsonyi csata|muhi csata
+C|tort|*|Melyik vértanú püspökről nevezték el Budapest egyik hegyét?|Szent Gellért|Szent Adalbert|Szent Mór|Szent Asztrik
+C|tort|*|Mi volt Pécs római kori neve?|Sopianae|Savaria|Aquincum|Arrabona
+C|tort|*|Mi volt Szombathely római kori neve?|Savaria|Scarbantia|Sopianae|Brigetio
+C|tort|*|Melyik mai budapesti városrész helyén állt a római Aquincum?|Óbuda|Kőbánya|Csepel|Pesterzsébet
+C|tort|*|Hol halt meg Rudolf trónörökös 1889-ben?|Mayerling|Gödöllő|Schönbrunn|Bad Ischl
+C|tort|*|Melyik kastély volt Erzsébet királyné (Sisi) kedvelt magyarországi tartózkodási helye?|gödöllői Királyi Kastély|fertődi Esterházy-kastély|keszthelyi Festetics-kastély|martonvásári Brunszvik-kastély
+C|tort|*|Hol halt meg II. Rákóczi Ferenc a száműzetésben?|Rodostó|Párizs|Varsó|Bécs
+C|tort|*|Melyik városban halt meg Kossuth Lajos 1894-ben?|Torino|London|Párizs|Genf
+C|tort|*|Hol halt meg Széchenyi István 1860-ban?|Döbling|Nagycenk|Pest|Pozsony
+C|tort|*|Ki nyomtatta az első Magyarországon készült könyvet, a Budai Krónikát 1473-ban?|Hess András|Heltai Gáspár|Johannes Gutenberg|Sylvester János
+C|tort|*|Kit neveztek „kalapos királynak”, mert nem koronáztatta meg magát?|II. József|II. Lipót|I. Ferenc|III. Károly
+C|tort|*|Ki volt az utolsó magyar király?|IV. Károly|Ferenc József|V. Ferdinánd|II. Lipót
+C|tort|*|Ki volt Ferenc József felesége?|Erzsébet|Mária Terézia|Zita|Sarolta
+C|tort|*|Kit gyilkoltak meg Szarajevóban 1914 júniusában?|Ferenc Ferdinánd trónörököst|Rudolf trónörököst|Ferenc József császárt|II. Vilmos császárt
+C|tort|*|Melyik várost pusztította el az 1879-es nagy tiszai árvíz?|Szeged|Szolnok|Tokaj|Csongrád
+C|tort|*|Melyik főúr mentette csónakkal az embereket a nagy pesti árvízben, ezért „árvízi hajósnak” is nevezték?|Wesselényi Miklós|Széchenyi István|Batthyány Lajos|Andrássy Gyula
+C|tort|*|Ki lett a kiegyezés után az első magyar miniszterelnök?|Andrássy Gyula|Deák Ferenc|Tisza Kálmán|Eötvös József
+C|tort|*|Melyik ókori hadvezér volt Arisztotelész tanítványa?|Nagy Sándor|Julius Caesar|Hannibál|Xerxész
+C|tort|*|Ki volt az első római császár?|Augustus|Julius Caesar|Nero|Tiberius
+C|tort|*|Melyik római hadvezér győzte le Hannibált Zámánál?|Scipio Africanus|Julius Caesar|Pompeius|Marcus Antonius
+C|tort|*|Az ókori világ hét csodája közül melyik maradt fenn napjainkig?|gízai nagy piramis|rodoszi kolosszus|alexandriai világítótorony|Szemiramisz függőkertje
+C|tort|*|Melyik fáraó szinte érintetlen sírját tárta fel Howard Carter 1922-ben?|Tutanhamon|II. Ramszesz|Kheopsz|Ehnaton
+C|tort|*|Ki szegezte ki 95 tételét a wittenbergi vártemplom kapujára a hagyomány szerint?|Luther Márton|Kálvin János|Huldrych Zwingli|Husz János
+C|tort|*|Kit neveztek „Napkirálynak”?|XIV. Lajos|XVI. Lajos|XV. Lajos|XIII. Lajos
+C|tort|*|Melyik francia királyt végezték ki 1793-ban?|XVI. Lajos|XIV. Lajos|XV. Lajos|X. Károly
+C|tort|*|Melyik szigeten halt meg Napóleon?|Szent Ilona|Elba|Korzika|Málta
+C|tort|*|Melyik szigeten született Napóleon?|Korzika|Szardínia|Elba|Szicília
+C|tort|*|Melyik csatában szenvedte el Napóleon végső vereségét?|Waterloo|Austerlitz|Lipcse|Borogyino
+C|tort|*|Ki találta meg a tengeri utat Európából Indiába 1498-ban?|Vasco da Gama|Kolumbusz Kristóf|Bartolomeu Dias|Ferdinand Magellan
+C|tort|*|Ki vezette az első Föld körüli hajóutat elindító expedíciót 1519-ben?|Ferdinand Magellan|Kolumbusz Kristóf|James Cook|Francis Drake
+C|tort|*|Ki uralkodott Angliában 1558 és 1603 között?|I. Erzsébet|Viktória|Tudor Mária|Stuart Mária
+C|tort|*|Kit neveztek „vaskancellárnak”?|Otto von Bismarck|Klemens von Metternich|II. Vilmos|Paul von Hindenburg
+C|tort|*|Ki volt a Szovjetunió utolsó vezetője?|Mihail Gorbacsov|Borisz Jelcin|Leonyid Brezsnyev|Jurij Andropov
+C|tort|*|Melyik évben egyesült újra Németország?|1990|1989|1991|1992
+C|tort|*|Melyik évben történt a csernobili atomkatasztrófa?|1986|1984|1989|1979
+C|tort|*|Melyik uralkodó győzött a hastingsi csatában?|Hódító Vilmos|Oroszlánszívű Richárd|Nagy Alfréd|VIII. Henrik
+C|tort|*|Melyik angol királynak hat felesége volt?|VIII. Henrik|VII. Henrik|I. Jakab|II. Károly
+C|tort|*|Melyik egyiptomi királynő volt Julius Caesar, majd Marcus Antonius szövetségese és szerelme?|VII. Kleopátra|Nofertiti|Hatsepszut|Tutanhamon
+C|tort|*|Melyik évben vezették be a pengőt Magyarországon?|1927|1946|1920|1892
+C|tort|*|Melyik római császár írta az Elmélkedések című művet, részben a Duna menti hadjáratai idején?|Marcus Aurelius|Hadrianus|Traianus|Diocletianus
+C|tort|*|Melyik évben hagyták el az utolsó szovjet katonák Magyarországot?|1991|1989|1990|1993
+C|tort|*|Melyik királyunk adta ki az Aranybullát?|II. András|IV. Béla|III. Béla|Könyves Kálmán
+C|tort|*|Melyik királyunk uralkodása idején dúlta fel az országot a tatárjárás?|IV. Béla|II. András|V. István|IV. László
+C|tort|*|Hogyan nevezik a Gesta Hungarorum ismeretlen nevű szerzőjét?|Anonymus|Kézai Simon|Kálti Márk|Thuróczy János
+C|tort|*|Melyik ország királya lett Könyves Kálmán 1102-ben, perszonáluniót létrehozva?|Horvátország|Lengyelország|Csehország|Ausztria
+C|tort|*|Melyik magyar király lett német-római császár is, és alapította a Sárkányrendet?|Luxemburgi Zsigmond|I. Lajos|Habsburg Albert|V. László

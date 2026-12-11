@@ -1,0 +1,38 @@
+T|tud|*|Hány csontból áll egy felnőtt ember csontváza?|206|
+T|tud|*|Hány kromoszóma van egy egészséges ember testi sejtjeiben?|46|
+T|tud|*|Hány bolygója van a Naprendszernek?|8|
+T|tud|*|Hány holdja van a Marsnak?|2|
+T|tud|*|Hány lába van egy rovarnak?|6|
+T|tud|*|Hány lába van egy póknak?|8|
+T|tud|*|Hány éle van egy kockának?|12|
+T|tud|*|Hány fok egy háromszög belső szögeinek összege?|180|°
+T|tud|*|Mennyi 2 a tizedik hatványon?|1024|
+T|tud|*|Hány ezer kilométer másodpercenként a fény sebessége vákuumban (kerekítve)?|300|ezer km/s
+T|tud|*|Hány perc alatt ér a Nap fénye a Földre?|8.3|perc
+T|tud|*|Hány méter másodpercenként a hang terjedési sebessége levegőben, 20 °C-on (kerekítve)?|343|m/s
+T|tud|*|Hány Fahrenheit-fokon fagy meg a víz?|32|°F
+T|tud|*|Hány Fahrenheit-fokon forr a víz normál légköri nyomáson?|212|°F
+T|tud|*|Hány Celsius-fok az abszolút nulla fok (egészre kerekítve)?|-273|°C
+T|tud|*|Melyik évben szállt le az első ember a Holdon?|1969|
+T|tud|*|Melyik évben jutott ki az első ember a világűrbe?|1961|
+T|tud|*|Melyik évben repült a világűrbe Farkas Bertalan?|1980|
+T|tud|*|Melyik évben kapta meg Szent-Györgyi Albert a Nobel-díjat?|1937|
+T|tud|*|Melyik évben kapott Nobel-díjat Karikó Katalin?|2023|
+T|tud|*|Hány ezer kilométer a Föld és a Hold átlagos távolsága?|384|ezer km
+T|tud|*|Hány millió kilométer a Föld átlagos távolsága a Naptól?|150|millió km
+T|tud|*|Hány foga van egy felnőtt embernek bölcsességfogakkal együtt?|32|
+T|tud|*|Hány tejfoga van egy gyermeknek?|20|
+T|tud|*|Hány üregből áll az emberi szív?|4|
+T|tud|*|Hány elem szerepel a periódusos rendszerben (2016 óta, a hivatalosan elnevezett elemek)?|118|
+T|tud|*|Mi az arany rendszáma?|79|
+T|tud|*|Mi a szén rendszáma?|6|
+T|tud|*|Mi az oxigén rendszáma?|8|
+T|tud|*|Mi a vas rendszáma?|26|
+T|tud|*|Hány milliárd éves a Föld (egy tizedesre)?|4.5|milliárd év
+T|tud|*|Hány Celsius-fokon a legnagyobb a víz sűrűsége?|4|°C
+T|tud|*|Hány hektopascal a normál légköri nyomás (kerekítve)?|1013|hPa
+T|tud|*|Hány nap alatt kerüli meg a Mars a Napot?|687|nap
+T|tud|*|Hány nap egy szinodikus holdhónap (újholdtól újholdig, egy tizedesre)?|29.5|nap
+T|tud|*|Hány nap alatt kerüli meg a Föld a Napot (egy tizedesre)?|365.2|nap
+T|tud|*|Melyik évben született Neumann János?|1903|
+T|tud|*|Melyik évben találta fel Rubik Ernő a bűvös kockát?|1974|

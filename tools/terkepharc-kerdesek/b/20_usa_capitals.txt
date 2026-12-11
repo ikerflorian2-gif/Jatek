@@ -1,0 +1,50 @@
+C|usa|us|Mi Kalifornia fővárosa?|Sacramento|Los Angeles|San Francisco|San Diego
+C|usa|us|Mi Texas fővárosa?|Austin|Houston|Dallas|San Antonio
+C|usa|us|Mi New York állam fővárosa?|Albany|New York|Buffalo|Rochester
+C|usa|us|Mi Florida fővárosa?|Tallahassee|Miami|Orlando|Tampa
+C|usa|us|Mi Illinois fővárosa?|Springfield|Chicago|Peoria|Rockford
+C|usa|us|Mi Pennsylvania fővárosa?|Harrisburg|Philadelphia|Pittsburgh|Scranton
+C|usa|us|Mi Washington állam fővárosa?|Olympia|Seattle|Spokane|Tacoma
+C|usa|us|Mi Nevada fővárosa?|Carson City|Las Vegas|Reno|Henderson
+C|usa|us|Mi Arizona fővárosa?|Phoenix|Tucson|Flagstaff|Mesa
+C|usa|us|Mi Colorado fővárosa?|Denver|Colorado Springs|Boulder|Aspen
+C|usa|us|Mi Georgia állam fővárosa?|Atlanta|Savannah|Augusta|Macon
+C|usa|us|Mi Massachusetts fővárosa?|Boston|Cambridge|Worcester|Salem
+C|usa|us|Mi Michigan fővárosa?|Lansing|Detroit|Grand Rapids|Ann Arbor
+C|usa|us|Mi Ohio fővárosa?|Columbus|Cleveland|Cincinnati|Toledo
+C|usa|us|Mi Louisiana fővárosa?|Baton Rouge|New Orleans|Shreveport|Lafayette
+C|usa|us|Mi Oregon fővárosa?|Salem|Portland|Eugene|Bend
+C|usa|us|Mi Hawaii fővárosa?|Honolulu|Hilo|Kailua|Lahaina
+C|usa|us|Mi Alaszka fővárosa?|Juneau|Anchorage|Fairbanks|Nome
+C|usa|us|Mi Utah fővárosa?|Salt Lake City|Provo|Ogden|St. George
+C|usa|us|Mi Minnesota fővárosa?|Saint Paul|Minneapolis|Duluth|Rochester
+C|usa|us|Mi Missouri fővárosa?|Jefferson City|St. Louis|Kansas City|Springfield
+C|usa|us|Mi Kentucky fővárosa?|Frankfort|Louisville|Lexington|Bowling Green
+C|usa|us|Mi Tennessee fővárosa?|Nashville|Memphis|Knoxville|Chattanooga
+C|usa|us|Mi Wisconsin fővárosa?|Madison|Milwaukee|Green Bay|Kenosha
+C|usa|us|Mi New Jersey fővárosa?|Trenton|Newark|Jersey City|Atlantic City
+C|usa|us|Mi Virginia fővárosa?|Richmond|Virginia Beach|Norfolk|Arlington
+C|usa|us|Mi Maryland fővárosa?|Annapolis|Baltimore|Frederick|Rockville
+C|usa|us|Mi Észak-Karolina fővárosa?|Raleigh|Charlotte|Durham|Greensboro
+C|usa|us|Mi Dél-Karolina fővárosa?|Columbia|Charleston|Greenville|Myrtle Beach
+C|usa|us|Mi Montana fővárosa?|Helena|Billings|Missoula|Bozeman
+C|usa|us|Mi Idaho fővárosa?|Boise|Pocatello|Idaho Falls|Coeur d'Alene
+C|usa|us|Mi Új-Mexikó fővárosa?|Santa Fe|Albuquerque|Las Cruces|Roswell
+C|usa|us|Mi Vermont fővárosa?|Montpelier|Burlington|Rutland|Bennington
+C|usa|us|Mi Maine fővárosa?|Augusta|Portland|Bangor|Lewiston
+C|usa|us|Mi Delaware fővárosa?|Dover|Wilmington|Newark|Lewes
+C|usa|us|Mi Iowa fővárosa?|Des Moines|Cedar Rapids|Davenport|Iowa City
+C|usa|us|Mi Nebraska fővárosa?|Lincoln|Omaha|Grand Island|Kearney
+C|usa|us|Mi Kansas fővárosa?|Topeka|Wichita|Kansas City|Lawrence
+C|usa|us|Mi Oklahoma fővárosa?|Oklahoma City|Tulsa|Norman|Lawton
+C|usa|us|Mi Arkansas fővárosa?|Little Rock|Fayetteville|Fort Smith|Hot Springs
+C|usa|us|Mi Connecticut fővárosa?|Hartford|New Haven|Bridgeport|Stamford
+C|usa|us|Mi Indiana fővárosa?|Indianapolis|Fort Wayne|South Bend|Bloomington
+C|usa|us|Mi Wyoming fővárosa?|Cheyenne|Casper|Laramie|Jackson
+C|usa|us|Mi Észak-Dakota fővárosa?|Bismarck|Fargo|Grand Forks|Minot
+C|usa|us|Mi Dél-Dakota fővárosa?|Pierre|Sioux Falls|Rapid City|Aberdeen
+C|usa|us|Mi Alabama fővárosa?|Montgomery|Birmingham|Mobile|Huntsville
+C|usa|us|Mi Mississippi állam fővárosa?|Jackson|Biloxi|Gulfport|Tupelo
+C|usa|us|Mi Nyugat-Virginia fővárosa?|Charleston|Huntington|Morgantown|Wheeling
+C|usa|us|Mi New Hampshire fővárosa?|Concord|Manchester|Nashua|Portsmouth
+C|usa|us|Mi Rhode Island fővárosa?|Providence|Newport|Warwick|Cranston

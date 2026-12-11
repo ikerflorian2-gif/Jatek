@@ -1,0 +1,54 @@
+T|tort|*|Melyik évben volt a muhi csata?|1241|
+T|tort|*|Melyik évben adták ki az Aranybullát?|1222|
+T|tort|*|Melyik évben volt a nándorfehérvári diadal?|1456|
+T|tort|*|Melyik évben választották királlyá Hunyadi Mátyást?|1458|
+T|tort|*|Melyik évben halt meg Hunyadi Mátyás?|1490|
+T|tort|*|Melyik évben foglalta el Budát a török?|1541|
+T|tort|*|Melyik évben foglalták vissza Budát a töröktől?|1686|
+T|tort|*|Melyik évben kötötték a Rákóczi-szabadságharcot lezáró szatmári békét?|1711|
+T|tort|*|Melyik évben kezdődött a Rákóczi-szabadságharc?|1703|
+T|tort|*|Melyik évben jött létre az osztrák–magyar kiegyezés?|1867|
+T|tort|*|Melyik évben egyesítették Pestet, Budát és Óbudát?|1873|
+T|tort|*|Melyik évben írták alá a trianoni békeszerződést?|1920|
+T|tort|*|Melyik évben adták át a forgalomnak a budapesti Lánchidat?|1849|
+T|tort|*|Melyik évben alapították a Magyar Tudományos Akadémiát?|1825|
+T|tort|*|Melyik évben halt meg I. (Szent) István király?|1038|
+T|tort|*|Melyik évben halt ki az Árpád-ház férfiága?|1301|
+T|tort|*|Melyik évben alapították a pécsi egyetemet?|1367|
+T|tort|*|Melyik évben volt Eger várának híres, sikertelen török ostroma?|1552|
+T|tort|*|Melyik évben esett el Szigetvár vára a török ostrom végén?|1566|
+T|tort|*|Melyik évben ostromolta meg sikertelenül a török Kőszeg várát?|1532|
+T|tort|*|Melyik évben robbant ki a keresztes hadjáratnak indult nagy magyar parasztháború?|1514|
+T|tort|*|Melyik évben halt meg Ferenc József?|1916|
+T|tort|*|Melyik évben volt a Magyarországi Tanácsköztársaság?|1919|
+T|tort|*|Melyik évben hozták vissza a Szent Koronát az Egyesült Államokból?|1978|
+T|tort|*|Melyik évben lett Magyarország az Európai Unió tagja?|2004|
+T|tort|*|Melyik évben lett Magyarország a NATO tagja?|1999|
+T|tort|*|Melyik évben érte el Kolumbusz Amerikát?|1492|
+T|tort|*|Melyik évben ostromolták meg a Bastille-t Párizsban?|1789|
+T|tort|*|Melyik évben volt a waterlooi csata?|1815|
+T|tort|*|Melyik évben omlott le a berlini fal?|1989|
+T|tort|*|Melyik évben foglalták el a törökök Konstantinápolyt?|1453|
+T|tort|*|Melyik évre teszik a Nyugatrómai Birodalom bukását?|476|
+T|tort|*|Melyik évben adták ki Angliában a Magna Cartát?|1215|
+T|tort|*|Melyik évben volt a hastingsi csata?|1066|
+T|tort|*|Melyik évben kezdődött a reformáció a 95 tétel közzétételével?|1517|
+T|tort|*|Melyik évben süllyedt el a Titanic?|1912|
+T|tort|*|Melyik évben dobták le az atombombát Hirosimára?|1945|
+T|tort|*|Melyik évben bomlott fel a Szovjetunió?|1991|
+T|tort|*|Melyik évben volt az augsburgi (Lech-mezei) csata?|955|
+T|tort|*|Melyik évben győzték le a magyarok a bajor sereget Pozsonynál?|907|
+T|tort|*|Melyik évben alapították a pannonhalmi bencés apátságot?|996|
+T|tort|*|Melyik évben volt a nagy pesti árvíz?|1838|
+T|tort|*|Melyik évben volt a kubai rakétaválság?|1962|
+T|tort|*|Melyik évben kezdődött az első világháború?|1914|
+T|tort|*|Melyik évben kezdődött a második világháború?|1939|
+T|tort|*|Melyik évben volt a lepantói tengeri csata?|1571|
+T|tort|*|Melyik évben győzte le Savoyai Jenő a törököket Zentánál?|1697|
+T|tort|*|Melyik évben kötötték a karlócai békét?|1699|
+T|tort|*|Melyik évben temették újra ünnepélyesen Nagy Imrét és mártírtársait?|1989|
+T|tort|*|Melyik évben tartották a rendszerváltás első szabad országgyűlési választását?|1990|
+T|tort|*|Melyik évben vezették be a forintot?|1946|
+T|tort|*|Hány aradi vértanút végeztek ki Aradon 1849. október 6-án?|13|fő
+T|tort|*|Hány évig volt Buda török uralom alatt?|145|év
+T|tort|*|Hány évig uralkodott Ferenc József?|68|év

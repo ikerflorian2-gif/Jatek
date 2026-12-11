@@ -1,0 +1,92 @@
+C|kult|*|Ki írta a Himnusz szövegét?|Kölcsey Ferenc|Vörösmarty Mihály|Petőfi Sándor|Arany János
+C|kult|*|Ki zenésítette meg a Himnuszt?|Erkel Ferenc|Egressy Béni|Liszt Ferenc|Kodály Zoltán
+C|kult|*|Ki írta a Szózatot?|Vörösmarty Mihály|Kölcsey Ferenc|Petőfi Sándor|Kazinczy Ferenc
+C|kult|*|Ki zenésítette meg a Szózatot?|Egressy Béni|Erkel Ferenc|Liszt Ferenc|Mosonyi Mihály
+C|kult|*|Melyik Petőfi-mű főhőse Kukorica Jancsi?|János vitéz|A helység kalapácsa|Az apostol|Szeptember végén
+C|kult|*|Ki írta a Toldit?|Arany János|Petőfi Sándor|Vörösmarty Mihály|Jókai Mór
+C|kult|*|Ki írta Az ember tragédiáját?|Madách Imre|Katona József|Vörösmarty Mihály|Arany János
+C|kult|*|Ki írta az Egri csillagokat?|Gárdonyi Géza|Jókai Mór|Mikszáth Kálmán|Herczeg Ferenc
+C|kult|*|Ki írta A Pál utcai fiúkat?|Molnár Ferenc|Móricz Zsigmond|Gárdonyi Géza|Karinthy Frigyes
+C|kult|*|Ki írta A kőszívű ember fiai című regényt?|Jókai Mór|Mikszáth Kálmán|Eötvös József|Gárdonyi Géza
+C|kult|*|Melyik regény főhőse Tímár Mihály?|Az arany ember|A kőszívű ember fiai|Egri csillagok|Szent Péter esernyője
+C|kult|*|Ki írta a Légy jó mindhalálig című regényt?|Móricz Zsigmond|Molnár Ferenc|Kosztolányi Dezső|Gárdonyi Géza
+C|kult|*|Ki írta a Szent Péter esernyője című regényt?|Mikszáth Kálmán|Jókai Mór|Gárdonyi Géza|Krúdy Gyula
+C|kult|*|Ki írta a Tüskevár című regényt?|Fekete István|Móra Ferenc|Gárdonyi Géza|Molnár Ferenc
+C|kult|*|Ki írta a Sorstalanság című regényt?|Kertész Imre|Esterházy Péter|Márai Sándor|Nádas Péter
+C|kult|*|Ki írta A kis herceget?|Antoine de Saint-Exupéry|Jules Verne|Victor Hugo|Albert Camus
+C|kult|*|Ki írta a Rómeó és Júliát?|William Shakespeare|Christopher Marlowe|Molière|Charles Dickens
+C|kult|*|Ki írta a Don Quijotét?|Miguel de Cervantes|Lope de Vega|Dante Alighieri|Giovanni Boccaccio
+C|kult|*|Ki írta a Háború és béke című regényt?|Lev Tolsztoj|Fjodor Dosztojevszkij|Anton Csehov|Ivan Turgenyev
+C|kult|*|Ki festette a Mona Lisát?|Leonardo da Vinci|Michelangelo|Raffaello|Botticelli
+C|kult|*|Ki festette a Sixtus-kápolna mennyezetfreskóit?|Michelangelo|Leonardo da Vinci|Raffaello|Tiziano
+C|kult|*|Ki festette a Csillagos éj című képet?|Vincent van Gogh|Claude Monet|Paul Gauguin|Paul Cézanne
+C|kult|*|Ki festette a Krisztus Pilátus előtt című képet?|Munkácsy Mihály|Csontváry Kosztka Tivadar|Szinyei Merse Pál|Benczúr Gyula
+C|kult|*|Ki festette a Majális című képet?|Szinyei Merse Pál|Munkácsy Mihály|Rippl-Rónai József|Mednyánszky László
+C|kult|*|Ki festette A magányos cédrus című képet?|Csontváry Kosztka Tivadar|Munkácsy Mihály|Szinyei Merse Pál|Egry József
+C|kult|*|Ki festette A magyarok bejövetele című körképet?|Feszty Árpád|Munkácsy Mihály|Benczúr Gyula|Than Mór
+C|kult|*|Hol látható ma a Feszty-körkép?|Ópusztaszer|Budapest|Szeged|Székesfehérvár
+C|kult|*|Ki írta a Bánk bán című drámát?|Katona József|Kisfaludy Károly|Madách Imre|Vörösmarty Mihály
+C|kult|*|Ki komponálta a Bánk bán című operát?|Erkel Ferenc|Liszt Ferenc|Mosonyi Mihály|Doppler Ferenc
+C|kult|*|Ki komponálta a Magyar rapszódiákat?|Liszt Ferenc|Bartók Béla|Kodály Zoltán|Erkel Ferenc
+C|kult|*|Ki komponálta A kékszakállú herceg vára című operát?|Bartók Béla|Kodály Zoltán|Erkel Ferenc|Dohnányi Ernő
+C|kult|*|Ki komponálta a Háry János című daljátékot?|Kodály Zoltán|Bartók Béla|Lehár Ferenc|Kálmán Imre
+C|kult|*|Ki komponálta a Csárdáskirálynő című operettet?|Kálmán Imre|Lehár Ferenc|Huszka Jenő|Jacobi Viktor
+C|kult|*|Ki komponálta A víg özvegy című operettet?|Lehár Ferenc|Kálmán Imre|Jacques Offenbach|Ábrahám Pál
+C|kult|*|Ki komponálta A kék Duna című keringőt?|ifj. Johann Strauss|id. Johann Strauss|Franz Schubert|Joseph Haydn
+C|kult|*|Ki komponálta A varázsfuvola című operát?|Wolfgang Amadeus Mozart|Ludwig van Beethoven|Joseph Haydn|Giuseppe Verdi
+C|kult|*|Beethoven melyik szimfóniájának zárótételében hangzik el az Örömóda?|IX. szimfónia|V. szimfónia|VI. szimfónia|III. szimfónia
+C|kult|*|Ki komponálta A négy évszak című hegedűversenyeket?|Antonio Vivaldi|Johann Sebastian Bach|Georg Friedrich Händel|Arcangelo Corelli
+C|kult|*|Melyik zenekar tagja volt John Lennon?|The Beatles|The Rolling Stones|Queen|The Who
+C|kult|*|Ki rendezte A tanú című filmet?|Bacsó Péter|Jancsó Miklós|Szabó István|Fábri Zoltán
+C|kult|*|Ki rendezte az Oscar-díjas Mephisto című filmet?|Szabó István|Jancsó Miklós|Makk Károly|Bacsó Péter
+C|kult|*|Melyik magyar film nyerte el 2016-ban a legjobb idegen nyelvű filmnek járó Oscar-díjat?|Saul fia|Testről és lélekről|Kincsem|Napszállta
+C|kult|*|Ki írta a Szeptember végén című verset?|Petőfi Sándor|Arany János|Vörösmarty Mihály|Ady Endre
+C|kult|*|Ki írta A walesi bárdok című balladát?|Arany János|Petőfi Sándor|Vörösmarty Mihály|Kölcsey Ferenc
+C|kult|*|Ki írta a Nem tudhatom… kezdetű verset?|Radnóti Miklós|József Attila|Babits Mihály|Pilinszky János
+C|kult|*|Ki írta a Születésnapomra című verset?|József Attila|Radnóti Miklós|Ady Endre|Kosztolányi Dezső
+C|kult|*|Ki írta a Góg és Magóg fia vagyok én… kezdetű verset?|Ady Endre|Babits Mihály|Juhász Gyula|Tóth Árpád
+C|kult|*|Ki írta az Édes Anna című regényt?|Kosztolányi Dezső|Móricz Zsigmond|Karinthy Frigyes|Babits Mihály
+C|kult|*|Ki írta A gyertyák csonkig égnek című regényt?|Márai Sándor|Szabó Magda|Kosztolányi Dezső|Németh László
+C|kult|*|Ki írta Az ajtó című regényt?|Szabó Magda|Márai Sándor|Németh László|Örkény István
+C|kult|*|Ki írta az Egyperces novellákat?|Örkény István|Karinthy Frigyes|Mándy Iván|Esterházy Péter
+C|kult|*|Ki írta a Tóték című kisregényt?|Örkény István|Karinthy Frigyes|Rejtő Jenő|Déry Tibor
+C|kult|*|Ki írta az Iliászt?|Homérosz|Vergilius|Szophoklész|Hésziodosz
+C|kult|*|Ki írta az Isteni színjátékot?|Dante Alighieri|Francesco Petrarca|Giovanni Boccaccio|Torquato Tasso
+C|kult|*|Ki írta a Faustot?|Johann Wolfgang von Goethe|Friedrich Schiller|Heinrich Heine|Thomas Mann
+C|kult|*|Ki írta A nyomorultak című regényt?|Victor Hugo|Alexandre Dumas|Honoré de Balzac|Émile Zola
+C|kult|*|Ki írta a Bűn és bűnhődés című regényt?|Fjodor Dosztojevszkij|Lev Tolsztoj|Nyikolaj Gogol|Alekszandr Puskin
+C|kult|*|Ki írta az 1984 című regényt?|George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells
+C|kult|*|Ki írta a Harry Potter-regényeket?|J. K. Rowling|J. R. R. Tolkien|C. S. Lewis|Roald Dahl
+C|kult|*|Ki írta A Gyűrűk Ura című regényt?|J. R. R. Tolkien|C. S. Lewis|J. K. Rowling|Terry Pratchett
+C|kult|*|Ki írta a Szigeti veszedelem című eposzt?|Zrínyi Miklós|Balassi Bálint|Tinódi Lantos Sebestyén|Janus Pannonius
+C|kult|*|Melyik humanista költő volt pécsi püspök?|Janus Pannonius|Balassi Bálint|Vitéz János|Zrínyi Miklós
+C|kult|*|Ki tervezte az Országházat?|Steindl Imre|Ybl Miklós|Hauszmann Alajos|Lechner Ödön
+C|kult|*|Ki tervezte a budapesti Operaházat?|Ybl Miklós|Steindl Imre|Lechner Ödön|Hild József
+C|kult|*|Ki tervezte az Iparművészeti Múzeum épületét?|Lechner Ödön|Ybl Miklós|Steindl Imre|Hauszmann Alajos
+C|kult|*|Ki a magyar organikus építészet legismertebb képviselője?|Makovecz Imre|Lechner Ödön|Ybl Miklós|Steindl Imre
+C|kult|*|Ki írta a Csongor és Tünde című drámát?|Vörösmarty Mihály|Madách Imre|Katona József|Kisfaludy Károly
+C|kult|*|Ki írta a Ludas Matyi című elbeszélő költeményt?|Fazekas Mihály|Csokonai Vitéz Mihály|Arany János|Petőfi Sándor
+C|kult|*|Melyik zenepedagógiai módszer viseli egy magyar zeneszerző nevét?|Kodály-módszer|Bartók-módszer|Liszt-módszer|Erkel-módszer
+C|kult|*|Hol született Petőfi Sándor?|Kiskőrös|Kiskunfélegyháza|Szalkszentmárton|Aszód
+C|kult|*|Hol született Arany János?|Nagyszalonta|Debrecen|Nagykőrös|Nagyvárad
+C|kult|*|Hol született Liszt Ferenc?|Doborján|Sopron|Pozsony|Kismarton
+C|kult|*|Hol született Bartók Béla?|Nagyszentmiklós|Pozsony|Budapest|Nagyvárad
+C|kult|*|Hol született Kodály Zoltán?|Kecskemét|Galánta|Nagyszombat|Szeged
+C|kult|*|Ki volt Petőfi Sándor felesége?|Szendrey Júlia|Csapó Etelka|Prielle Kornélia|Laborfalvi Róza
+C|kult|*|Ki írta a Micimackó történeteit?|A. A. Milne|Lewis Carroll|Rudyard Kipling|Beatrix Potter
+C|kult|*|Ki írta A Mester és Margarita című regényt?|Mihail Bulgakov|Borisz Paszternak|Anton Csehov|Nyikolaj Gogol
+C|kult|*|Ki írta a Robinson Crusoe című regényt?|Daniel Defoe|Jonathan Swift|Robert Louis Stevenson|Walter Scott
+C|kult|*|Melyik operát komponálta Giuseppe Verdi?|Aida|Carmen|Tosca|A varázsfuvola
+C|kult|*|Ki komponálta a Carmen című operát?|Georges Bizet|Giacomo Puccini|Giuseppe Verdi|Charles Gounod
+C|kult|*|Ki festette a Guernica című képet?|Pablo Picasso|Salvador Dalí|Joan Miró|Henri Matisse
+C|kult|*|Ki rendezte a Titanic című filmet (1997)?|James Cameron|Steven Spielberg|Ridley Scott|Martin Scorsese
+C|kult|*|Ki alakította Vito Corleonét A keresztapa (1972) című filmben?|Marlon Brando|Al Pacino|Robert De Niro|Jack Nicholson
+C|kult|*|Ki írta A Noszty fiú esete Tóth Marival című regényt?|Mikszáth Kálmán|Jókai Mór|Gárdonyi Géza|Krúdy Gyula
+C|kult|*|Ki írta az Esti Kornél történeteit?|Kosztolányi Dezső|Karinthy Frigyes|Krúdy Gyula|Babits Mihály
+C|kult|*|Ki írta az Így írtok ti című paródiagyűjteményt?|Karinthy Frigyes|Kosztolányi Dezső|Örkény István|Heltai Jenő
+C|kult|*|Ki írta a Piszkos Fred, a kapitány című regényt?|Rejtő Jenő|Karinthy Frigyes|Örkény István|Molnár Ferenc
+C|kult|*|Ki írta a Rab ember fiai és a Kincskereső kisködmön című regényeket?|Móra Ferenc|Fekete István|Gárdonyi Géza|Móricz Zsigmond
+C|kult|*|Ki írta a Jónás könyve című művet?|Babits Mihály|Ady Endre|Kosztolányi Dezső|Juhász Gyula
+C|kult|*|Ki írta a Törökországi leveleket?|Mikes Kelemen|Bethlen Miklós|Apor Péter|Rákóczi Ferenc
+C|kult|*|Melyik magyar zeneszerző gyűjtött népdalokat fonográffal Bartók Bélával együtt?|Kodály Zoltán|Lehár Ferenc|Dohnányi Ernő|Weiner Leó
+C|kult|*|Melyik magyar színész vált világhírűvé Drakula megformálásával?|Lugosi Béla|Latabár Kálmán|Jávor Pál|Kabos Gyula

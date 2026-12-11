@@ -1,0 +1,46 @@
+T|fold|hu|Hány méter magas a Kékes?|1014|m
+T|fold|hu|Hány méter magas az Istállós-kő?|959|m
+T|fold|hu|Hány méter magas a Csóványos?|938|m
+T|fold|hu|Hány méter magas a Mátra második legmagasabb csúcsa, a Galya-tető?|964|m
+T|fold|hu|Hány méter magas a Kőris-hegy?|709|m
+T|fold|hu|Hány méter magas a Zengő?|682|m
+T|fold|hu|Hány méter magas a Pilis-tető?|756|m
+T|fold|hu|Hány méter magas a Dobogó-kő?|699|m
+T|fold|hu|Hány méter magas a budapesti Gellért-hegy?|235|m
+T|fold|hu|Hány vármegyéje van Magyarországnak?|19|
+T|fold|hu|Hány kerületből áll Budapest?|23|
+T|fold|hu|Hány országgal határos Magyarország?|7|
+T|fold|hu|Hány nemzeti parkja van Magyarországnak?|10|
+T|fold|hu|Hány négyzetkilométer Magyarország területe?|93030|km²
+T|fold|hu|A 2011-es népszámlálás szerint hány millió lakosa volt Magyarországnak?|9.9|millió fő
+T|fold|hu|Hány kilométer hosszú a Duna magyarországi szakasza?|417|km
+T|fold|*|Hány kilométer hosszú a Duna?|2850|km
+T|fold|*|Hány ország fővárosán folyik át a Duna?|4|
+T|fold|*|Hány méter magas a Gerlachfalvi-csúcs?|2655|m
+T|fold|*|Hány méter magas a Lomnici-csúcs?|2634|m
+T|fold|*|Hány méter magas a Mount Everest?|8849|m
+T|fold|*|Hány méter magas a K2?|8611|m
+T|fold|*|Hány méter magas a Matterhorn?|4478|m
+T|fold|*|Hány méter magas a Kilimandzsáró?|5895|m
+T|fold|*|Hány méter magas az Elbrusz?|5642|m
+T|fold|*|Hány méter magas a Fudzsi?|3776|m
+T|fold|*|Hány méter magas a Großglockner?|3798|m
+T|fold|*|Hány méter magas a Zugspitze, Németország legmagasabb csúcsa?|2962|m
+T|fold|*|Hány méter magas a Triglav?|2864|m
+T|fold|*|Hány méter magas Ausztrália szárazföldjének legmagasabb csúcsa, a Kosciuszko?|2228|m
+T|fold|*|Hány méter mély a Bajkál-tó a legmélyebb pontján?|1642|m
+T|fold|*|Hány méter magas a világ legmagasabb vízesése, az Angel-vízesés?|979|m
+T|fold|*|Hány kilométer az Egyenlítő hossza?|40075|km
+T|fold|*|Hány országgal határos Ausztria?|8|
+T|fold|*|Hány országgal határos Németország?|9|
+T|fold|*|Hány szövetségi tartományból áll Németország?|16|
+T|fold|*|Hány szövetségi tartományból áll Ausztria?|9|
+T|fold|*|Hány kantonból áll Svájc?|26|
+T|fold|*|Hány tartománya van Kanadának (a territóriumokat nem számítva)?|10|
+T|fold|*|Hány államból áll az Ausztrál Államszövetség (a territóriumokat nem számítva)?|6|
+T|fold|*|Hány tagállama volt az Európai Uniónak 2021-ben?|27|
+T|fold|*|Hány tagállama volt az ENSZ-nek 2020-ban?|193|
+T|fold|*|Hány méter magas a dubaji Burdzs Kalifa?|828|m
+T|fold|*|Hány kilométer magasan húzódik a Föld és a világűr hagyományos határának tekintett Kármán-vonal?|100|km
+T|fold|*|Hány kilométer a Föld átlagos sugara?|6371|km
+T|fold|*|Hány szélességi fokon fekszik az Északi-sark?|90|°
