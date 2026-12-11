@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <div id="app">
@@ -87,7 +87,7 @@
     <div class="panel rules">
       <p class="big">A snapszer szabályai</p>
       <div class="rules-body">
-        <p><b>Pakli:</b> 20 magyar kártya, négy szín: <span class="si" data-s="p"></span> piros, <span class="si" data-s="t"></span> tök, <span class="si" data-s="z"></span> zöld, <span class="si" data-s="m"></span> makk. Lapok értéke és erőssége: <b>Ász (Á) 11</b>, <b>Tízes (X) 10</b>, <b>Király (K) 4</b>, <b>Felső (F) 3</b>, <b>Alsó (A) 2</b>. Összesen 120 pont van a pakliban.</p>
+        <p><b>Pakli:</b> 20 magyar kártya, négy szín: <span class="si" data-s="p"></span> piros, <span class="si" data-s="t"></span> tök, <span class="si" data-s="z"></span> zöld, <span class="si" data-s="m"></span> makk. Lapok értéke és erőssége: <b>Ász (Á) 11</b>, <b>Tízes (X) 10</b>, <b>Király (K) 4</b>, <b>Felső (F) 3</b>, <b>Alsó (A) 2</b>. Összesen 120 pont van a pakliban. A lapok kétfejűek: a bal felső sarokban (és fejjel lefelé a jobb alsóban) a rang betűje, a színjel és a lap pontértéke látható.</p>
         <p><b>Osztás:</b> mindketten 3+2 lapot kaptok, a következő lap felfordítva a talon alá kerül — ennek színe az <b>adu</b>. Az osztó ellenfele hív először.</p>
         <p><b>Cél:</b> elsőként <b>66 pontot</b> gyűjteni az ütésekben lévő lapokból és a bemondásokból. A játék ezt automatikusan figyeli: amint valaki eléri, vége a leosztásnak.</p>
         <p><b>Ütés:</b> a hívott szín nagyobb lapja visz, de az adu minden más színt üt. Az ütés nyertese húz először a talonból, majd a másik; az utolsó húzott lap a felfordított adu. Az ütés nyertese hív legközelebb.</p>
@@ -141,7 +141,8 @@
   <script src="../anaconda/net.js?v=3"></script>
   <script src="../shared/online.js?v=3"></script>
   <script src="engine.js?v=3"></script>
-  <script src="game.js?v=6"></script>
+  <script src="cards.js?v=1"></script>
+  <script src="game.js?v=8"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

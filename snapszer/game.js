@@ -13,30 +13,14 @@
   const opts = Object.assign({ showPts: true, quick: false }, store.get('opts', {}));
 
   // ---------- rajzok ----------
-  const SUIT_SVG = {
-    p: '<svg viewBox="0 0 100 100"><path d="M50 90C22 68 6 50 6 31 6 17 17 7 30 7c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 19-16 37-44 59z" fill="#DC2626" stroke="#7F1D1D" stroke-width="4" stroke-linejoin="round"/><path d="M24 22c-6 3-9 9-8 16" stroke="#fff" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
-    t: '<svg viewBox="0 0 100 100"><circle cx="50" cy="18" r="7" fill="none" stroke="#92400E" stroke-width="4"/><circle cx="50" cy="57" r="35" fill="#F59E0B" stroke="#92400E" stroke-width="4"/><path d="M16 50q34 14 68 0" fill="none" stroke="#92400E" stroke-width="5"/><path d="M18 58q32 13 64 0" fill="none" stroke="#92400E" stroke-width="2.5"/><circle cx="50" cy="76" r="6" fill="#78350F"/><path d="M50 81v11" stroke="#78350F" stroke-width="4.5" stroke-linecap="round"/><path d="M30 36c4-6 10-9 16-10" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
-    z: '<svg viewBox="0 0 100 100"><path d="M50 4C80 20 92 48 74 72 66 83 57 86 50 90 43 86 34 83 26 72 8 48 20 20 50 4z" fill="#22A04B" stroke="#14532D" stroke-width="4" stroke-linejoin="round"/><path d="M50 14v84" stroke="#14532D" stroke-width="4" stroke-linecap="round"/><path d="M50 36L35 26M50 36l15-10M50 54L31 43M50 54l19-11M50 70l-14-8M50 70l14-8" stroke="#14532D" stroke-width="3" stroke-linecap="round"/></svg>',
-    m: '<svg viewBox="0 0 100 100"><path d="M29 46c0 26 11 43 21 47 10-4 21-21 21-47z" fill="#C2711E" stroke="#78350F" stroke-width="4" stroke-linejoin="round"/><path d="M40 56c0 12 4 22 8 27" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M17 49c0-21 14-32 33-32s33 11 33 32z" fill="#6B3410" stroke="#3B1806" stroke-width="4" stroke-linejoin="round"/><path d="M26 41l8-12M38 44l7-17M50 45V25M62 44l-7-17M74 41l-8-12" stroke="#3B1806" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><path d="M50 17c0-6 4-11 11-13" stroke="#3B1806" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
-  };
-  const MARK = {
-    4: '<svg viewBox="0 0 60 32"><path d="M6 28L4 8l13 10L30 3l13 15L56 8l-2 20z" fill="currentColor"/><circle cx="4" cy="7" r="3" fill="currentColor"/><circle cx="30" cy="3" r="3" fill="currentColor"/><circle cx="56" cy="7" r="3" fill="currentColor"/></svg>',
-    3: '<svg viewBox="0 0 60 32"><path d="M30 2l20 26H10z" fill="currentColor"/></svg>',
-    2: '<svg viewBox="0 0 60 32"><path d="M30 30L10 4h40z" fill="currentColor"/></svg>',
-  };
-  const RANK_LABEL = { 11: 'Á', 10: 'X', 4: 'K', 3: 'F', 2: 'A' };
+  // A lapképek a cards.js-ben készülnek (magyar kártya, Tell-minta, kétfejű lapok).
+  const CARDS = window.SZCards;
+  const SUIT_SVG = { p: CARDS.suit('p'), t: CARDS.suit('t'), z: CARDS.suit('z'), m: CARDS.suit('m') };
   const RANK_NM = { 11: 'Ász', 10: 'Tízes', 4: 'Király', 3: 'Felső', 2: 'Alsó' };
 
   function cardHTML(c, extra) {
-    if (!c) return '<div class="card back' + (extra ? ' ' + extra : '') + '"><span class="emb"></span></div>';
-    const sym = '<span class="sym">' + SUIT_SVG[c.s] + '</span>';
-    let ctr;
-    if (c.v === 11) ctr = sym;
-    else if (c.v === 10) ctr = '<span class="two">' + sym + sym + '</span>';
-    else if (c.v === 4 || c.v === 3) ctr = '<span class="mark">' + MARK[c.v] + '</span>' + sym;
-    else ctr = sym + '<span class="mark">' + MARK[2] + '</span>';
-    const corner = '<b>' + RANK_LABEL[c.v] + '</b><i>' + SUIT_SVG[c.s] + '</i>';
-    return '<div class="card s-' + c.s + ' r-' + c.v + (extra ? ' ' + extra : '') + '"><span class="cn tl">' + corner + '</span><span class="ctr">' + ctr + '<span class="nm">' + RANK_NM[c.v] + '</span></span><span class="cn br">' + corner + '</span><span class="pv">' + c.v + '</span></div>';
+    if (!c) return '<div class="card back' + (extra ? ' ' + extra : '') + '"><img class="face" src="' + CARDS.back() + '" alt="" draggable="false"></div>';
+    return '<div class="card s-' + c.s + ' r-' + c.v + (extra ? ' ' + extra : '') + '" title="' + E.SUIT_NAME[c.s] + ' ' + RANK_NM[c.v].toLowerCase() + ' (' + c.v + ' pont)"><img class="face" src="' + CARDS.face(c.s, c.v) + '" alt="" draggable="false"></div>';
   }
 
   document.querySelectorAll('.si').forEach((el) => { el.innerHTML = SUIT_SVG[el.dataset.s]; });
@@ -150,7 +134,7 @@
     else ts.innerHTML = '';
     const stackN = Math.max(0, visualN - 1);
     let h = '';
-    for (let i = 0; i < Math.min(stackN, 5); i++) h += '<div class="card back" style="transform:translate(' + (-i * 1.5) + 'px,' + (-i * 1.5) + 'px)"><span class="emb"></span></div>';
+    for (let i = 0; i < Math.min(stackN, 5); i++) h += cardHTML(null).replace('class="card back"', 'class="card back" style="transform:translate(' + (-i * 1.5) + 'px,' + (-i * 1.5) + 'px)"');
     $('talon-stack').innerHTML = h;
     $('talon-n').textContent = visualN ? (visualN + ' lap') : 'Talon üres';
     $('closed-tag').hidden = !S.closed;
