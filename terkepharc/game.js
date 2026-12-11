@@ -232,8 +232,9 @@
   const ptrs = new Map();
   let gest = null;
   function toVb(cx, cy) { const { s, ox, oy, rc } = vbScale(); return [(cx - rc.left - ox) / s, (cy - rc.top - oy) / s]; }
+  let lastPtrType = 'mouse';
   svg.addEventListener('pointerdown', (e) => {
-    ac();
+    ac(); lastPtrType = e.pointerType;
     try { svg.setPointerCapture(e.pointerId); } catch (err) {}
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, tgt: e.target });
     if (ptrs.size === 1) gest = { type: 'tap', k: Z.k, tx: Z.tx, ty: Z.ty, moved: false };
@@ -281,7 +282,7 @@
     Z.user = true;
     zoomAt(vx, vy, Z.k * Math.exp(-e.deltaY * 0.0022));
   }, { passive: false });
-  svg.addEventListener('dblclick', (e) => { const [vx, vy] = toVb(e.clientX, e.clientY); Z.user = true; zoomAt(vx, vy, Z.k < 2.5 ? Z.k * 2 : 1); });
+  svg.addEventListener('dblclick', (e) => { if (lastPtrType !== 'mouse') return; const [vx, vy] = toVb(e.clientX, e.clientY); Z.user = true; zoomAt(vx, vy, Z.k < 2.5 ? Z.k * 2 : 1); });
   window.addEventListener('resize', () => applyZoom());
   if (window.ResizeObserver) new ResizeObserver(() => applyZoom()).observe($('mapwrap'));
 
@@ -564,7 +565,7 @@
       const dot = c.querySelector('.dot');
       const wi = (v.st === 'tq' || v.st === 'cq') ? v.who.indexOf(i) : -1;
       dot.hidden = wi < 0;
-      if (wi >= 0) dot.classList.toggle('ans', !!v.ansd[wi]);
+      if (wi >= 0) dot.classList.toggle('did', !!v.ansd[wi]);
     });
   }
   function renderHead(v) {
@@ -724,6 +725,7 @@
     updateTipDisp(V);
   }
   function submitTip() {
+    if (!V || V.st !== 'tq' || V.who.indexOf(me) < 0 || myAns.qn === V.qn) return;
     if (!/\d/.test(buf)) return;
     const v = parseFloat(buf.replace(',', '.'));
     if (!isFinite(v)) return;
@@ -771,7 +773,7 @@
     if (rev && w) {
       const d = v.duel;
       w.innerHTML = `${pn(d.a)} ${mark(v.ans[d.a] === v.q.c && v.ans[d.a] != null)} · ${pn(d.d)} ${mark(v.ans[d.d] === v.q.c && v.ans[d.d] != null)}` +
-        (v.who.some((p) => v.ans[p] == null) ? ' · <span style="color:#71717A">(aki nem felelt, az rossz válasz)</span>' : '');
+        (v.who.some((p) => v.ans[p] == null) ? ' · <span style="color:#71717A">(aki nem felelt, az hibásnak számít)</span>' : '');
     } else waitLine(v);
   }
 

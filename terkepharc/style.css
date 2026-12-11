@@ -47,7 +47,7 @@ button { font: inherit; color: inherit; }
 .pc-tag { flex: none; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 1px 5px; border-radius: 6px; background: rgba(251,191,36,.18); color: #FBBF24; }
 .pc-tag.off { background: rgba(248,113,113,.18); color: #F87171; }
 .pc .dot { position: absolute; right: 6px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #3F3F46; transition: background .2s; }
-.pc .dot.ans { background: var(--acc); box-shadow: 0 0 8px var(--acc); }
+.pc .dot.did { background: var(--acc); box-shadow: 0 0 8px var(--acc); }
 .pc .dot[hidden] { display: none; }
 
 /* --- térkép --- */
@@ -62,6 +62,7 @@ button { font: inherit; color: inherit; }
 .texture { pointer-events: none; }
 #world.selmode .rg { opacity: .5; }
 #world.selmode .rg.can { opacity: 1; cursor: pointer; }
+@media (hover: hover) { #world.selmode .rg.can:hover { filter: brightness(1.18); } }
 .glow { fill: none; stroke: var(--acc); stroke-width: 2.4; vector-effect: non-scaling-stroke; pointer-events: none; animation: glow 1.1s ease-in-out infinite; }
 .glow.pick { stroke: #fff; stroke-width: 3.2; animation: none; }
 .glow.tgt { stroke: #FDE68A; stroke-width: 3; animation: glow .7s ease-in-out infinite; }
