@@ -1,8 +1,9 @@
-# Build questions.js from batch files. Line format:
+# Build questions.js from batch files (futtatás: python3 tools/terkepharc-kerdesek/build.py). Line format:
 # C|cat|map|question|correct|wrong1|wrong2|wrong3
 # T|cat|map|question|value|unit
 import glob, json, sys, os
-B = '/tmp/claude-0/s/693358567948/scratchpad/th/b/*.txt'
+HERE = os.path.dirname(os.path.abspath(__file__))
+B = os.path.join(HERE, 'b', '*.txt')
 choice, tip, errs = [], [], []
 for f in sorted(glob.glob(B)):
     for n, line in enumerate(open(f, encoding='utf-8'), 1):
@@ -31,6 +32,6 @@ out += ['    ' + js(o) + ',' for o in choice]
 out += ['  ],', '  tip: [']
 out += ['    ' + js(o) + ',' for o in tip]
 out += ['  ],', '};', '']
-open('/home/user/jatek/terkepharc/questions.js', 'w', encoding='utf-8').write('\n'.join(out))
-json.dump({'choice': choice, 'tip': tip}, open('/tmp/claude-0/s/693358567948/scratchpad/th/all.json', 'w'), ensure_ascii=False)
+open(os.path.join(HERE, '..', '..', 'terkepharc', 'questions.js'), 'w', encoding='utf-8').write('\n'.join(out))
+json.dump({'choice': choice, 'tip': tip}, open(os.path.join(HERE, 'all.json'), 'w'), ensure_ascii=False)
 print(f'built: {len(choice)} choice, {len(tip)} tip')
