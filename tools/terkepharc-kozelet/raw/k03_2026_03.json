@@ -11,7 +11,8 @@
    "y": 2026,
    "s": "https://euronews.com/2026/03/22/hungarian-minister-shared-eu-confidential-information-with-russia-for-years-report-claims",
    "n": "Euronews és az Al Jazeera is a Washington Post március 21-i cikkére hivatkozik.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "A Washington Post 2026. márciusi cikke szerint mikor telefonált Szijjártó Péter Szergej Lavrovnak, hogy beszámoljon neki?",
@@ -24,20 +25,22 @@
    "y": 2026,
    "s": "https://www.aljazeera.com/news/2026/3/23/eu-calls-for-clarification-after-hungary-accused-of-leaking-info-to-russia",
    "n": "Al Jazeera és Euronews: az EU-ülések szüneteiben hívta Lavrovot.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
-   "q": "Mit ismert el Szijjártó Péter egy 2026. március 24-én közzétett videóban a Washington Post cikke után?",
+   "q": "Mit ismert el Szijjártó Péter 2026. március 24-én a Washington Post cikke után?",
    "a": [
-    "Hogy uniós ülések szünetében is telefonál Lavrovval",
-    "Hogy lemond külügyminiszteri posztjáról",
-    "Hogy soha nem beszélt Lavrovval",
-    "Hogy a telefonját lehallgatta a Tisza"
+    "Hogy uniós ülések szünetében is hívja Lavrovot",
+    "Hogy lemond a külügyminiszteri posztjáról",
+    "Hogy sosem beszélt telefonon Lavrovval",
+    "Hogy a telefonját a Tisza hallgatta le"
    ],
    "y": 2026,
    "s": "https://www.euronews.com/2026/03/24/hungarys-foreign-minister-admits-calling-lavrov-during-key-eu-meetings",
    "n": "Euronews és Kyiv Post: Szijjártó megerősítette a hívásokat, diplomáciának nevezve azokat.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik uniós intézmény kért magyarázatot Magyarországtól 2026 márciusában a Szijjártó–Lavrov telefonokról szóló hírek után?",
@@ -50,20 +53,22 @@
    "y": 2026,
    "s": "https://www.aljazeera.com/news/2026/3/23/eu-calls-for-clarification-after-hungary-accused-of-leaking-info-to-russia",
    "n": "Al Jazeera és NV.ua: a Bizottság magyarázatot kért.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "A Washington Post 2026. márciusi cikke szerint melyik orosz szolgálat belső jelentése javasolta, hogy egy megrendezett merénylettel fordítsák meg Orbán Viktor kampányát?",
    "a": [
-    "SZVR (külső hírszerzés)",
-    "FSZB",
-    "GRU",
-    "Roszgvargyija"
+    "SZVR (külföldi hírszerzés)",
+    "FSZB (belbiztonsági szolgálat)",
+    "GRU (katonai hírszerzés)",
+    "Roszgvargyija (nemzeti gárda)"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/21/washington-post-orosz-kulso-hirszerzo-szolgalat-szvr-belso-jelentes-magyar-valasztas-orban-viktor-tamogatas-allitolagos-merenylet",
    "n": "Telex és Economx is a Washington Post SZVR-jelentésről szóló cikkét ismertette.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "A Washington Post szerint mit javasolt egy orosz hírszerzési jelentés 2026-ban Orbán Viktor választási esélyeinek javítására?",
@@ -76,7 +81,8 @@
    "y": 2026,
    "s": "https://www.economx.hu/kulfold/2026/03/21/washington-post-az-orosz-hirszerzes-szerint-orban-viktor-elleni-merenylet-hirevel-lehetne-megforditani-a-kampany-menetet/",
    "n": "Economx és Telex: a jelentés megrendezett merényletet javasolt; a magyar kormány cáfolta.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Milyen fedőnéven említette a Washington Post azt az orosz hírszerzési tervet, amely a magyar kampányt a gazdaságról a biztonságra terelte volna?",
@@ -89,7 +95,8 @@
    "y": 2026,
    "s": "https://euromaidanpress.com/2026/03/21/media-russian-intelligence-planned-to-stage-an-assassination-attempt-on-orban-to-influence-the-election-results/",
    "n": "Euromaidan Press és Ukrajinszka Pravda (a WP alapján): „Gamechanger”.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "A Washington Post által ismertetett orosz hírszerzési dokumentum szerint kinek a „bábjaként” kellett beállítani Magyar Pétert?",
@@ -102,7 +109,8 @@
    "y": 2026,
    "s": "https://euromaidanpress.com/2026/03/21/media-russian-intelligence-planned-to-stage-an-assassination-attempt-on-orban-to-influence-the-election-results/",
    "n": "Euromaidan Press és Pravda: „Brüsszel bábja”.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik kormányközeli lap tett közzé 2026 márciusában egy felvételt, amelyen Panyi Szabolcs egy forrásával Szijjártó Péter telefonszámáról beszél?",
@@ -115,7 +123,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/23/panyi-szabolcs-szergej-lavrov-szijjarto-peter-mandiner-hangfelvetel-titkosszolgalat-lehallgatas",
    "n": "Telex és 444: a Mandiner hozta le a felvételt.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Milyen bűncselekmény miatt tett feljelentést a kormány 2026 márciusában Panyi Szabolcs oknyomozó újságíró ellen?",
@@ -128,20 +137,22 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/26/gulyas-gergely-kemkedes-miatt-tett-feljelentest-a-kormany-panyi-szabolcs-ellen",
    "n": "Telex és CPJ: kémkedés miatti feljelentés (Panyi tagadta).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik nemzetközi újságíróvédő szervezet sürgette 2026 tavaszán, hogy a magyar hatóságok ejtsék a Panyi Szabolcs elleni kémvádat?",
    "a": [
     "CPJ (Committee to Protect Journalists)",
-    "FIFA",
-    "OPEC",
-    "Amnesty Sport"
+    "Interpol (Nemzetközi Bűnügyi Rendőrség)",
+    "OECD (Gazdasági Együttműködési Szervezet)",
+    "UEFA (Európai Labdarúgó-szövetség)"
    ],
    "y": 2026,
    "s": "https://cpj.org/2026/04/hungary-files-espionage-charges-against-investigative-journalist-szabolcs-panyi/",
    "n": "CPJ és Jurist számolt be róla.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Kit utasított Orbán Viktor 2026 márciusában, hogy haladéktalanul vizsgálja ki Szijjártó Péter lehallgatását?",
@@ -154,10 +165,11 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/23/panyi-szabolcs-szergej-lavrov-szijjarto-peter-mandiner-hangfelvetel-titkosszolgalat-lehallgatas",
    "n": "Telex és Hungary Today: az igazságügyi minisztert utasította.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
-   "q": "Melyik mondattal zárta Szijjártó Péter a 2026. március 31-én nyilvánosságra került felvétel szerint a Lavrovval folytatott beszélgetését?",
+   "q": "Mit mondott Szijjártó Péter Szergej Lavrovnak a 2026. március 31-én nyilvánosságra került hangfelvétel szerint?",
    "a": [
     "„Mindig a rendelkezésedre állok”",
     "„Ezt még megbeszéljük Viktorral”",
@@ -167,20 +179,22 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/31/mindig-a-rendelkezesedre-allok-mar-hangfelvetelen-is-hallhato-szijjarto-hogyan-igert-segitseget-lavrovnak",
    "n": "444 és Kyiv Post: „I am always at your disposal”.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Mihez hasonlította Magyar Péter 2026 márciusában a Direkt36 által feltárt, a Tisza informatikusai elleni titkosszolgálati akciót?",
    "a": [
-    "Súlyosabbnak nevezte a Watergate-botránynál",
-    "Az őszödi beszédhez",
-    "A BKV-ügyhöz",
-    "A Pegasus-botrány kistestvérének nevezte"
+    "A Watergate-botránynál súlyosabbnak",
+    "Az őszödi beszéddel egyenértékűnek",
+    "A BKV-ügynél is nagyobb csalásnak",
+    "A Pegasus-botrány kistestvérének"
    ],
    "y": 2026,
    "s": "https://444.hu/2026/03/24/magyar-ez-az-ugy-a-legrosszabb-kommunista-idoket-idezi-es-sulyosabb-a-watergate-botranynal",
    "n": "444 és Telex: „a legrosszabb kommunista időket idézi, súlyosabb a Watergate-botránynál”.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik izraeli kémszoftvert – a Pegasus „utódját” – nevezte meg Magyar Péter 2026 márciusában, mondván, hogy a Tisza informatikusai ezt találták meg a gépeiken?",
@@ -193,7 +207,8 @@
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260326_magyar-peter-tisza-part-informatikus-titkosszolgalat-izraeli-kemszoftver-pegasus-candiru",
    "n": "hvg és 444: Magyar Péter állítása a Candiruról.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Milyen rendfokozatú volt Szabó Bence, a Nemzeti Nyomozó Iroda nyomozója, aki 2026 márciusában névvel nyilatkozott a Direkt36-nak?",
@@ -206,7 +221,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/25/hogy-lehet-az-hogy-egy-magyar-titkosszolgalat-egy-partot-be-akar-donteni-kerdezi-a-nemzeti-nyomozo-iroda-szazadosa",
    "n": "444 és hvg is századosként említi.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Kiről mondta Szijjártó Péter 2026 márciusában, hogy „nem hős”, csak nem tudott egy kémelhárítási akcióról?",
@@ -219,46 +235,50 @@
    "y": 2026,
    "s": "https://www.origo.hu/kulpol/2026/03/szijjarto-peter-kemelharitasi-akcio",
    "n": "Origo; a hvg is beszámolt Szijjártó Szabó Bencéről tett megszólalásáról.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
-   "q": "Kikre vonatkozott a 2026. március 9-én bevezetett védett üzemanyagár?",
+   "q": "Kikre vonatkozott a 2026. március 9-én bejelentett védett üzemanyagár?",
    "a": [
     "A magyar rendszámú járművekre",
-    "Csak a taxisokra és a mezőgazdasági gépekre",
+    "Csak a taxikra és a mezőgazdasági gépekre",
     "Minden uniós rendszámú autóra",
     "Csak a nyugdíjasok autóira"
    ],
    "y": 2026,
    "s": "https://444.hu/2026/03/09/uzemanyag-arstop-kormanydontes-benzin-gazolaj-dizel",
    "n": "444 és Telex: magyar rendszámú járművek tankolhattak védett áron.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Mivel indokolta a kormány 2026 márciusában a védett üzemanyagár bevezetését?",
    "a": [
-    "A Barátság kőolajvezeték leállásával és az iráni háború miatti áremelkedéssel",
-    "A forint euróhoz kötésével",
-    "A Mol csődjével",
-    "Az uniós szén-dioxid-adó bevezetésével"
+    "A Barátság-vezeték leállásával és az iráni háborúval",
+    "A forint gyengülésével és a jegybanki kamatemeléssel",
+    "A Mol finanszírozási gondjaival és egy sztrájkkal",
+    "Az uniós szén-dioxid-adó bevezetésével és a jövedéki adóval"
    ],
    "y": 2026,
    "s": "https://telex.hu/gazdasag/2026/03/10/koolaj-dizel-benzin-arstop-horvatorszag-ukrajna-baratsag-adria",
    "n": "Telex és Origo: Barátság-vezeték és iráni háború.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Honnan fedezte a kormány 2026 márciusában a védett áras üzemanyagot?",
    "a": [
     "A stratégiai kőolajkészletből",
-    "Szlovákiai vásárlásból",
-    "Amerikai LNG-ből",
-    "A MÁV tartályaiból"
+    "Szlovákiai finomítói vásárlásból",
+    "Amerikai cseppfolyós földgázból",
+    "A honvédség üzemanyag-tartalékából"
    ],
    "y": 2026,
    "s": "https://telex.hu/gazdasag/2026/03/09/benzin-dizel-gazolaj-kormanyrendelet-vedett-ar-tartalekok-felszabaditasa",
    "n": "Telex és NAV: stratégiai készlet felszabadítása.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik ukrán állami bank pénzszállító autóit tartóztatták fel a magyar hatóságok 2026. március 5-én?",
@@ -271,7 +291,8 @@
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260306_ukrajna-delegacio-jegybank-penzszallito",
    "n": "hvg és Interfax-Ukrajina: az Oscsadbank két pénzszállítója.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik magyar különleges egység vett részt (a NAV-val együtt) a 2026. március 5-i ukrán pénzszállító-akcióban?",
@@ -284,7 +305,8 @@
    "y": 2026,
    "s": "https://en.interfax.com.ua/news/general/1149723.html",
    "n": "Interfax-Ukrajina és hvg: TEK-művelet a NAV-val.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Hogyan nevezte Andrij Szibiha ukrán külügyminiszter a 2026. március 5-i magyar akciót, amelyben ukrán pénzszállítókat tartottak fel?",
@@ -297,7 +319,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/06/het-ukran-allampolgart-ejtettek-tuszul-a-magyar-hatosagok-budapesten-allitja-andrij-szibiha-kulugyminiszter",
    "n": "444 és Wikipedia (2026 in Hungary): Kijev túszejtésnek nevezte.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Milyen névre keresztelte Lázár János 2026 márciusában a felpörgetett kampánykörútját?",
@@ -310,7 +333,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/13/lazar-expressz-balatonboglar-alufolia-sisakos-resztvevok",
    "n": "Telex és Economx: „Lázárinfó Expressz”.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Ki fogadta személyesen Szijjártó Pétert Moszkvában 2026 márciusában, mielőtt két kárpátaljai magyar hadifoglyot hazahozhatott?",
@@ -323,7 +347,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/05/amikor-putyin-szemelyesen-fogad-egy-kulugyminisztert-az-jelzi-hogy-moszkvanak-ez-kiemelten-fontos-ugy",
    "n": "444 és hvg: Putyin fogadta és jelentette be az elengedést.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Szijjártó Péter szerint mit kért Putyin cserébe a két magyar hadifogoly 2026. márciusi elengedéséért?",
@@ -336,59 +361,64 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/05/szijjarto-peter-szerint-putyin-nem-kert-semmit-cserebe-a-ket-hadifogolyert",
    "n": "Telex és Infostart: Szijjártó szerint semmit.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hogyan reagált Ukrajna arra, hogy 2026 márciusában Oroszország két ukrán–magyar kettős állampolgárságú hadifoglyot adott át Magyarországnak?",
    "a": [
-    "Bekérette a magyar ügyvivőt",
+    "Nemzetközi jogsértésnek nevezte",
+    "Megköszönte Budapest közvetítését",
     "Lezárta a magyar határt",
-    "Megköszönte Budapestnek",
     "Kiutasította a magyar nagykövetet"
    ],
    "y": 2026,
    "s": "https://telex.hu/kulfold/2026/03/04/ukrajna-bekerette-az-ukrajnai-magyar-ugyvivot-az-elengedett-hadifoglyok-miatt",
    "n": "Telex; a 444 szerint Kijev nemzetközi jogsértésnek nevezte az átadást.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Hogyan folytatódott Orbán Viktor 2026. március 25-i mondata: „Amíg Ukrajna nem ad olajat, …”?",
    "a": [
     "„Magyarország irányából nem kap gázt”",
-    "„addig mi sem adunk áramot”",
-    "„addig nincs uniós tagság”",
-    "„addig nincs béke”"
+    "„addig mi sem adunk neki áramot”",
+    "„addig nem lesz uniós tagság”",
+    "„addig nem tárgyalunk vele békéről”"
    ],
    "y": 2026,
    "s": "https://444.hu/2026/03/25/orban-amig-ukrajna-nem-ad-olajat-magyarorszag-iranyabol-nem-kap-gazt",
    "n": "444, Telex és Infostart: a gázszállítás fokozatos leállítása.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Mit jelentett be Orbán Viktor 2026. március 25-én Ukrajnával kapcsolatban?",
    "a": [
     "A gázszállítások fokozatos leállítását",
-    "Az ukrán áramimport tilalmát",
-    "A határátkelők lezárását",
+    "Az ukrán áramimport teljes tilalmát",
+    "A közös határátkelők lezárását",
     "Az ukrán nagykövet kiutasítását"
    ],
    "y": 2026,
    "s": "https://telex.hu/gazdasag/2026/03/25/orban-ukrajna-gaz-magyarorszag-olaj",
    "n": "Telex és Euronews: fokozatosan leállítják a gázszállítást.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
-   "q": "Melyik kormányfő mellett blokkolta Orbán Viktor a 2026. március 19-i EU-csúcson az Ukrajnának szánt 90 milliárd eurós hitelt?",
+   "q": "Orbán Viktoron kívül melyik kormányfő nem támogatta a 2026. március 19-i EU-csúcs Ukrajnáról szóló következtetéseit?",
    "a": [
     "Robert Fico",
     "Andrej Babiš",
     "Giorgia Meloni",
-    "Karol Nawrocki"
+    "Andrej Plenković"
    ],
    "y": 2026,
    "s": "https://euromaidanpress.com/2026/03/19/eu-summit-backs-ukraines-e90-billion-loan-and-opens-all-accession-clusters-but-orban-and-fico-still-block-the-money/",
-   "n": "Euromaidan Press és Al Jazeera: Orbán és Fico.",
-   "v2": "ok"
+   "n": "Ukrajinszka Pravda, RFE/RL: a következtetéseket 25 vezető fogadta el, Magyarország és Szlovákia nélkül; a 90 milliárdos hitelt Orbán blokkolta.",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik uniós vezető mondta a 2026. március 19–20-i csúcs után, hogy a vezetők világosan elítélték Orbán Viktor hozzáállását?",
@@ -401,10 +431,11 @@
    "y": 2026,
    "s": "https://telex.hu/kulfold/2026/03/20/eu-europai-tanacs-iran-migracio-versenykepesseg-antonio-costa",
    "n": "Telex és Ukrajinszka Pravda: Costa „elfogadhatatlannak” nevezte.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
-   "q": "Honnan indult a Tisza 2026. március 15-i Nemzeti Menete, amely a Hősök terén ért véget?",
+   "q": "Honnan indult a Tisza 2026. március 15-i Nemzeti Menete?",
    "a": [
     "A Deák térről",
     "A Széll Kálmán térről",
@@ -414,7 +445,8 @@
    "y": 2026,
    "s": "https://balkaninsight.com/2026/03/16/a-tale-of-two-rallies-orban-and-magyar-square-off-in-hungarian-capital/rd/",
    "n": "BIRN; a hvg és a 444 is a Deák téri gyülekezőről írt az ukrán zászlós incidensnél.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Hogyan folytatta Orbán Viktor 2026. március 15-én: „Választanunk kell, ki alakítson kormányt, én vagy …”?",
@@ -427,7 +459,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/15/orban-lazar-szijjarto-beszedek-bekemenet",
    "n": "Telex; az Euronews is a választás „háború vagy béke” keretezéséről írt.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik két miniszter szólalt fel Orbán Viktor mellett a 2026. március 15-i Kossuth téri rendezvényen?",
@@ -440,7 +473,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/15/orban-lazar-szijjarto-beszedek-bekemenet",
    "n": "Telex és Economx.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Lázár János 2026. március 15-i beszéde szerint a Békemenet tömege nem elég: többen kell legyenek még hol?",
@@ -453,20 +487,22 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/15/orban-lazar-szijjarto-beszedek-bekemenet",
    "n": "Telex és Economx beszámolója.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Kiknek a kedvéért ismételte meg Magyar Péter 2026. március 15-én, hogy Magyarország a NATO és az európai közösség része?",
    "a": [
     "A „sehonnai bitang janicsárok” kedvéért",
-    "A külföldi újságírók kedvéért",
-    "Az amerikai alelnök kedvéért",
-    "A fiatal szavazók kedvéért"
+    "A teremben ülő külföldi újságírók kedvéért",
+    "Az amerikai külügyminiszter kedvéért",
+    "A határon túli magyar szavazók kedvéért"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/15/marcius-15-bekemenet-orban-viktor-tisza-nemzeti-menet-magyar-peter-kepes-osszefoglalo",
    "n": "Telex („janicsározással ünnepelte”); az Economx is beszámolt a beszédről.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Milyen uralkodói címmel illette Magyar Péter Orbán Viktort 2026. március 15-i beszédében a Telex és a 444 kiemelései szerint?",
@@ -479,7 +515,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/15/magyar-peter-nemzeti-menet-legfontosabb-gondolatok",
    "n": "Telex: „wannabe császár”; 444: „áruló öreg császár”.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Kiket „hív be hiába” Magyar Péter 2026. március 15-i mondata szerint a „wannabe császár”?",
@@ -492,7 +529,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/15/magyar-peter-nemzeti-menet-legfontosabb-gondolatok",
    "n": "Telex; a 444 is a „császár” motívumot emelte ki.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Melyik mondat lett a Telex főcíme Magyar Péter 2026. március 15-i Hősök téri beszédéből?",
@@ -505,7 +543,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/15/marcius-15-megemlekezes-bekemenet-nemzeti-menet-orban-viktor-magyar-peter-tisza-fidesz",
    "n": "Telex; az Economx szerint arra kért mindenkit, úgy küzdjön, hogy nincs második esély.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik állami szervezet közölt mobilcella-adatok alapján létszámbecslést a 2026. március 15-i felvonulásokról?",
@@ -518,10 +557,11 @@
    "y": 2026,
    "s": "https://telex.hu/techtud/2026/03/18/marcius-15-politikai-gyules-bekemenet-tisza-part-fidesz-cellainformacio-magyar-turisztikai-ugynokseg",
    "n": "Telex és BIRN: a turisztikai ügynökség (MTÜ) számai.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
-   "q": "Mit tiltott meg a kormány a Tisza 2026. március 15-i rendezvényén, amit a párt ennek ellenére megtett?",
+   "q": "Mire nem kapott engedélyt a Tisza 2026. március 15-i rendezvényén, amit ennek ellenére megtett?",
    "a": [
     "A drónozást",
     "A zászlók használatát",
@@ -531,7 +571,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/09/magyar-peter-a-kormanyzati-tiltas-ellenere-dronozni-fog-a-tisza-marcius-15-en",
    "n": "444 és Telex: drónok repültek a menet felett.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik Kossuth-díjas rockénekes énekelte el más előadókkal a Nemzeti dalt a 2026. március 15-i Kossuth téri ünnepségen?",
@@ -544,7 +585,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/16/marcius-15-nagy-nap-volt-az-allampart-celebistallojanak",
    "n": "444; az Economx is felsorolta a rendezvény hírességeit.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Mi bukkant fel váratlanul a Tisza 2026. március 15-i Nemzeti Menetén, amiről a kormányközeli sajtó azonnal beszámolt?",
@@ -557,20 +599,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/15/hirtelen-felbukkant-par-ember-hatalmas-ukran-zaszloval-a-tisza-rendezvenyen-a-kormanykozeli-sajto-azonnal-ott-volt",
    "n": "Telex, 444 és hvg; Magyar Péter provokációnak nevezte.",
-   "v2": "ok"
-  },
-  {
-   "q": "A 444 és a Telex szerint melyik Fidesz-közeli szervezet munkatársaihoz köthető az ukrán zászló kifeszítése a Tisza 2026. március 15-i menetén?",
-   "a": [
-    "Digitális Demokráciafejlesztési Ügynökség",
-    "Nemzeti Ellenállás Mozgalom",
-    "Megafon Központ",
-    "Alapjogokért Központ"
-   ],
-   "y": 2026,
-   "s": "https://444.hu/2026/03/17/a-digitalis-demokraciafejlesztesi-ugynokseg-harom-munkatarsa-koordinalta-az-ukran-zaszlot-kiterito-akciot",
-   "n": "444 és Telex cikkei a DDU szerepéről (a szervezet álláspontja nem ismert).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Mit jósolt Toroczkai László 2026. március 15-én a következő Országgyűlésről – ami be is igazolódott?",
@@ -583,12 +613,13 @@
    "y": 2026,
    "s": "https://infostart.hu/belfold/2026/03/15/toroczkai-laszlo-haromparti-lesz-a-kovetkezo-parlament",
    "n": "Infostart; a választás után Tisza, Fidesz és Mi Hazánk jutott be (meglévő kérdések szerint is).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Milyen összetételű parlamentet valószínűsített a Medián 2026. márciusi felmérése?",
    "a": [
-    "Kétpártit (Tisza és Fidesz)",
+    "Kétpártit",
     "Hárompártit",
     "Négypártit",
     "Ötpártit"
@@ -596,7 +627,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/25/median-kutatas-2026-marcius-tisza-part-elonye-nott-ketharmad-fidesz-kdnp-ketparti-parlament",
    "n": "Telex és Infostart: „kétpárti parlamentre van esély”.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Kiket nevezett Orbán Viktor a valódi ellenfelének, amikor 2026 tavaszán elutasította a vitát Magyar Péterrel?",
@@ -609,20 +641,22 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/17/magyar-peter-nagykoros-miniszterelnok-jelolti-vita-meghivas",
    "n": "Telex; az Infostart is beszámolt Magyar vitafelhívásáról.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
-   "q": "Melyik párt listája került az első helyre a 2026-os országgyűlési választás szavazólapján?",
+   "q": "Melyik párt listája került a második helyre a 2026-os országgyűlési választás szavazólapján?",
    "a": [
-    "Magyar Kétfarkú Kutya Párt",
     "Tisza",
+    "Magyar Kétfarkú Kutya Párt",
     "Fidesz–KDNP",
     "Mi Hazánk"
    ],
    "y": 2026,
-   "s": "https://infostart.hu/belfold/2026/03/07/fontos-dontest-hozott-a-valasztasi-bizottsag-itt-a-partok-sorrendje-a-szavazolapon",
-   "n": "Infostart, Telex és 444 a március 7-i sorsolásról.",
-   "v2": "ok"
+   "s": "https://telex.hu/belfold/2026/03/07/partlistak-sorrendje-sorsolas-tisza-fidesz-nemzeti-valasztasi-bizottsag",
+   "n": "Telex címe (2026.03.07.): „A Tisza a második, a Fidesz az utolsó”.",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Hová sorsolták a Fidesz–KDNP listáját a 2026-os szavazólapon?",
@@ -635,20 +669,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/07/partlistak-sorrendje-sorsolas-tisza-fidesz-nemzeti-valasztasi-bizottsag",
    "n": "Telex és 444: a Fidesz az utolsó lett.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik hetilap megbízásából készült a Medián 2026. március 17–20. között készült pártpreferencia-felmérése?",
-   "a": [
-    "HVG",
-    "Magyar Narancs",
-    "Mandiner",
-    "Jelen"
-   ],
-   "y": 2026,
-   "s": "https://infostart.hu/belfold/2026/03/25/ketparti-parlamentre-van-esely-a-median-szerint",
-   "n": "Infostart és Telex: HVG-megbízás.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hogyan vett részt Donald Trump a 2026. március 21-i budapesti CPAC Hungary konferencián?",
@@ -661,10 +683,11 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/21/donald-trump-amerikai-elnok-2026-cpac-hungary-videouzenet-orban-viktor",
    "n": "Telex, Euronews és Daily News Hungary.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
-   "q": "Melyik dél-amerikai elnök tartotta a záróbeszédet a CPAC Hungary 2026 konferencián?",
+   "q": "Melyik dél-amerikai elnök volt a 2026. márciusi budapesti CPAC Hungary sztárvendége?",
    "a": [
     "Javier Milei",
     "Jair Bolsonaro",
@@ -674,10 +697,11 @@
    "y": 2026,
    "s": "https://dailynewshungary.com/milei-argentina-hungary-europe-cpac/",
    "n": "Daily News Hungary és El Debate.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
-   "q": "Melyik német politikus táncolt a DJ-pultnál a CPAC Hungary 2026-on?",
+   "q": "Melyik német politikus táncolt a 2026. márciusi CPAC Hungary konferencián?",
    "a": [
     "Alice Weidel",
     "Friedrich Merz",
@@ -687,7 +711,8 @@
    "y": 2026,
    "s": "https://www.bluewin.ch/en/news/international/weidel-dances-orban-advertises-trump-sends-love-greetings-3158971.html",
    "n": "Bluewin és El Debate a CPAC-ről.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Orbán Viktor 2026. március 21-i CPAC-beszéde szerint mennyi idő múlva vehetik át a „patrióták” Brüsszelt?",
@@ -700,20 +725,8 @@
    "y": 2026,
    "s": "https://telex.hu/english/2026/03/21/according-to-orban-now-it-s-really-down-to-just-a-year-or-two-before-the-patriots-take-over-brussels",
    "n": "Telex; az Euronews is idézte, hogy „betörik a progresszívek kapuit”.",
-   "v2": "ok"
-  },
-  {
-   "q": "Mit mondott Donald Trump Orbán Viktorról a CPAC Hungary 2026-ra küldött videóüzenetében?",
-   "a": [
-    "„Remélem, nagyot nyer”",
-    "„Remélem, visszavonul”",
-    "„Döntsenek a magyarok, nekem mindegy”",
-    "„Jövőre Washingtonban várom”"
-   ],
-   "y": 2026,
-   "s": "https://dailynewshungary.com/trump-backs-orban-in-video-message-cpac",
-   "n": "Daily News Hungary és Origo: Trump támogatásáról biztosította Orbánt.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hogyan folytatta Orbán Viktor 2026. március 27-én Győrben az ellentüntetőknek szóló mondatát: „Erre fütyüljetek ott hátul, kedves …”?",
@@ -726,20 +739,22 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/27/orban-viktor-beszed-gyor-orszagjaras",
    "n": "Telex; a 444 és a hvg is beszámolt a győri rendezvényről.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Kik szorították távol az ellentüntetőket Orbán Viktor 2026. március 27-i győri kampányrendezvényén?",
    "a": [
     "Fekete kabátos férfiak",
-    "Lovasrendőrök",
-    "Tűzoltók",
-    "Katonák"
+    "Lovas rendőrök",
+    "Önkéntes tűzoltók",
+    "Egyenruhás katonák"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/27/orban-viktor-orszagjaras-gyor-fekete-kabatosok-ellentuntetok",
    "n": "Telex és 444.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik polgármester tett feljelentést a fekete kabátosok miatt Orbán Viktor 2026. márciusi győri rendezvénye után?",
@@ -752,20 +767,22 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/31/pinter-bence-gyori-polgarmester-feljelentest-tesz-a-fekete-kabatos-alakok-miatt",
    "n": "444 és Noviny.sk.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik DK-s jelöltet zárta ki a párt 2026 márciusában, miután visszalépett a kecskeméti (Bács-Kiskun 1.) választókerületben?",
    "a": [
     "Kopping Rita",
     "Ternyák András",
-    "Czeglédy Csaba",
+    "Komáromi Zoltán",
     "Godó Beatrix"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/20/kopping-rita-dk-visszalepes-kecskemet-tisza",
    "n": "Telex, hvg és Infostart.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik budapesti kerület DK-s jelöltje, Ternyák András lépett vissza 2026 márciusában?",
@@ -778,7 +795,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/24/visszalepett-a-dk-kispesti-jeloltje-is",
    "n": "444 és Telex.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik politikus jelentette be 2026. március 31-én, hogy 72 óra múlva visszalép a jelöltségtől?",
@@ -791,7 +809,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/31/tordai-bence-visszalepes-valasztas-aprilis-12",
    "n": "Telex; a 444 április 3-án megírta, hogy visszalépett.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Ki volt a Magyar Kétfarkú Kutya Párt listavezetője a 2026-os választáson?",
@@ -804,7 +823,8 @@
    "y": 2026,
    "s": "https://infostart.hu/belfold/2026/03/17/nagy-david-indul-a-kutyapartos-kampany",
    "n": "Infostart és Telex.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik nagykövetség előtt tartott tüntetést 2026. március 6-án a Fidesz-közeli Nemzeti Ellenállás Mozgalom?",
@@ -817,7 +837,8 @@
    "y": 2026,
    "s": "https://www.pravda.com.ua/eng/news/2026/03/06/8024266",
    "n": "Ukrajinszka Pravda és Wikipedia (2026 in Hungary).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Melyik országon keresztül hozták haza 2026 márciusában a Közel-Keleten rekedt magyarok nagy részét az iráni háború kitörése után?",
@@ -830,7 +851,8 @@
    "y": 2026,
    "s": "https://www.hungarianconservative.com/articles/current/hungary-evacuation-flight-jordan-stranded-citizens-middle-east/",
    "n": "Hungarian Conservative és 444 / Economx (Jordánia és Egyiptom).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Melyik két öböl menti városban tartózkodott Szijjártó Péter szerint 2026 márciusának elején még több mint négyezer magyar?",
@@ -843,10 +865,11 @@
    "y": 2026,
    "s": "https://www.economx.hu/gazdasag/2026/03/02/szijjarto-peter-magyarok-irakban-es-a-tersegben-beszamolo-824685/",
    "n": "Economx és Daily News Hungary.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
-   "q": "Melyik tárgyba öntötte Zelenszkij, von der Leyen és Magyar Péter a magyarok pénzét a Fidesz 2026-os kampányplakátjain?",
+   "q": "Mibe öntötte Zelenszkij, von der Leyen és Magyar Péter a magyarok pénzét a 2026-os kormánypárti kampány egyik óriásplakátja szerint?",
    "a": [
     "Egy aranyvécébe",
     "Egy feneketlen kútba",
@@ -856,19 +879,11 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/06/03/fidesz-ukrajna-kampany-narrativa-zelenszkij-magyar-peter-ellenzek-haboru-brusszel-europai-unio",
    "n": "Telex („Az aranybuditól az aranykonvojig”) és RBC-Ukraine.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   }
  ],
  "tip": [
-  {
-   "q": "Legfeljebb hány forint lehetett a gázolaj literje a 2026. március 9-én bevezetett védett ár szerint?",
-   "v": 615,
-   "u": "Ft",
-   "y": 2026,
-   "s": "https://telex.hu/gazdasag/2026/03/09/benzin-dizel-gazolaj-kormanyrendelet-vedett-ar-tartalekok-felszabaditasa",
-   "n": "Telex, 444 és NAV: benzin 595, gázolaj 615 Ft.",
-   "v2": "ok"
-  },
   {
    "q": "Hány ukrán állampolgárt tartóztattak fel a magyar hatóságok a 2026. március 5-i pénzszállító-akcióban?",
    "v": 7,
@@ -876,7 +891,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/03/06/het-ukran-allampolgart-ejtettek-tuszul-a-magyar-hatosagok-budapesten-allitja-andrij-szibiha-kulugyminiszter",
    "n": "444 és Interfax (NAV-közlés).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány kilogramm aranyat szállított az Oscsadbank szerint a 2026. márciusban Magyarországon feltartóztatott pénzszállító konvoj?",
@@ -885,34 +901,18 @@
    "y": 2026,
    "s": "https://en.interfax.com.ua/news/general/1149723.html",
    "n": "Interfax-Ukrajina és Euromaidan Press.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
-   "q": "Hány kárpátaljai magyar hadifoglyot hozott haza Szijjártó Péter Moszkvából 2026. március 5-én?",
-   "v": 2,
-   "u": "fő",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/03/05/szijjarto-peter-szerint-putyin-nem-kert-semmit-cserebe-a-ket-hadifogolyert",
-   "n": "Telex, Infostart és 444.",
-   "v2": "ok"
-  },
-  {
-   "q": "A 27 uniós vezetőből hányan támogatták 2026. március 19-én az Ukrajnának szánt 90 milliárd eurós hitelt?",
+   "q": "Hány uniós vezető fogadta el a 2026. március 19-i EU-csúcs Ukrajnáról szóló következtetéseit?",
    "v": 25,
    "u": "fő",
    "y": 2026,
    "s": "https://euromaidanpress.com/2026/03/19/eu-summit-backs-ukraines-e90-billion-loan-and-opens-all-accession-clusters-but-orban-and-fico-still-block-the-money/",
-   "n": "Euromaidan Press és Al Jazeera (Orbán és Fico nem).",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány milliárd eurós ukrajnai hitelt blokkolt Magyarország 2026 tavaszán a Barátság vezeték leállása miatt?",
-   "v": 90,
-   "u": "milliárd euró",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/02/20/szijjarto-peter-magyarorszag-blokkolja-az-ukrajnanak-szant-90-milliard-euros-tamogatast",
-   "n": "Telex, 444 és Al Jazeera.",
-   "v2": "ok"
+   "n": "Ukrajinszka Pravda és RFE/RL: 25 vezető, Magyarország és Szlovákia nélkül.",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Hány ezer főre becsülte a Magyar Turisztikai Ügynökség mobilcella-adatok alapján a 2026. március 15-i Békemenet létszámát?",
@@ -921,7 +921,8 @@
    "y": 2026,
    "s": "https://telex.hu/techtud/2026/03/18/marcius-15-politikai-gyules-bekemenet-tisza-part-fidesz-cellainformacio-magyar-turisztikai-ugynokseg",
    "n": "Telex és BIRN.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány ezer főre becsülte a Magyar Turisztikai Ügynökség a Tisza 2026. március 15-i Nemzeti Menetének létszámát?",
@@ -930,25 +931,8 @@
    "y": 2026,
    "s": "https://telex.hu/techtud/2026/03/18/marcius-15-politikai-gyules-bekemenet-tisza-part-fidesz-cellainformacio-magyar-turisztikai-ugynokseg",
    "n": "Telex és BIRN.",
-   "v2": "ok"
-  },
-  {
-   "q": "Egy szociológuscsoport becslése szerint nagyjából hányszor annyian hallgatták a helyszínen Magyar Péter 2026. március 15-i beszédét, mint Orbán Viktorét?",
-   "v": 3,
-   "u": "-szor",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/03/18/szociologus-tomegbecsles-bekemenet-nemzeti-menet-marcius-15-orban-viktor-magyar-peter",
-   "n": "Telex és Átlátszó: „csaknem háromszor annyian”.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány párt országos listájára lehetett szavazni a 2026. április 12-i választáson?",
-   "v": 5,
-   "u": "lista",
-   "y": 2026,
-   "s": "https://infostart.hu/belfold/2026/03/10/mar-biztos-csak-ot-part-listaja-kozul-lehet-majd-valasztani-aprilisban",
-   "n": "Infostart; a Telex sorsolásos cikke szerint a Tea Párt kiesett.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány százalékon állt a Tisza a választani tudó biztos szavazók között a Medián 2026. március 17–20-i felmérésében?",
@@ -957,25 +941,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/25/median-kutatas-2026-marcius-tisza-part-elonye-nott-ketharmad-fidesz-kdnp-ketparti-parlament",
    "n": "Telex és Infostart: 58–35.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalékon állt a Tisza a biztos szavazó pártválasztók között a 21 Kutatóközpont 2026. március 23–28-i mérésében?",
-   "v": 56,
-   "u": "%",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/01/21-kutatokozpont-partpreferencia-tisza-fidesz-56-37",
-   "n": "Telex és 444: 56–37.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalékot mért a Fidesznek a Nézőpont Intézet 2026 március végén?",
-   "v": 46,
-   "u": "%",
-   "y": 2026,
-   "s": "https://infostart.hu/belfold/2026/03/26/nezopont-tovabbra-is-hat-szazalekpontos-a-fidesz-elonye/amp",
-   "n": "Infostart (46–40, hatpontos Fidesz-előny) és Telex.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Hány választókerületben léptette vissza jelöltjét a DK vezetése 2026. március 25-én?",
@@ -984,16 +951,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/03/25/harom-korzetben-visszalepteti-jeloltjet-a-dk",
    "n": "Telex, 444 és Infostart.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány órával a bejelentése után lépett vissza Tordai Bence a 2026. március 31-i közlése szerint?",
-   "v": 72,
-   "u": "óra",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/03/31/tordai-bence-visszalepes-valasztas-aprilis-12",
-   "n": "Telex és 444.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   }
  ]
 }
