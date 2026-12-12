@@ -8,7 +8,7 @@ import hashlib, json, os, re, time, urllib.parse, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get('FP_YT_CACHE') or os.path.join(HERE, 'cache')
-DELAY = 3.0
+DELAY = {'search': 3.0, 'watch': 3.0, 'oembed': 0.6}  # mp két kérés között (keresés: ≤ 1 / 3 s)
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 _last = [0.0]
 
@@ -28,7 +28,7 @@ def _get(url, kind):
     if os.path.exists(path):
         with open(path, encoding='utf-8') as fh:
             return json.load(fh)
-    wait = _last[0] + DELAY - time.time()
+    wait = _last[0] + DELAY.get(kind, 3.0) - time.time()
     if wait > 0:
         time.sleep(wait)
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9,hu;q=0.8'})

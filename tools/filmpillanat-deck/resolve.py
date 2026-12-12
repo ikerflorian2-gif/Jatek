@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Filmpillanat pakli: films.csv -> ../../filmpillanat/deck.js (YouTube hivatalos előzetesek).
+"""Filmpillanat pakli, 1. lépés: films.csv -> resolved.json (YouTube hivatalos előzetesek).
+A ../../filmpillanat/deck.js-t a 2. lépés, a frames.py írja (képkockákkal); a report.md-t mindkettő.
 
 Bemenet: films.csv (pontosvesszővel tagolt, UTF-8)
   f   magyar cím (ahogy Magyarországon ismert)   fo  eredeti cím
@@ -12,8 +13,8 @@ Bemenet: films.csv (pontosvesszővel tagolt, UTF-8)
 
 Menet: a keresési találatoldal (ytInitialData) jelöltjeit pontozza (csatorna, cím, év, hossz),
 a legjobbat oEmbeddel ellenőrzi (200 = beágyazható; 401/404 -> következő jelölt).
-Kimenet: ../../filmpillanat/deck.js, resolved.json (diagnosztika), report.md.
-Futtatás: python3 resolve.py   (a YouTube-válaszok a cache/ mappába kerülnek – vagy a FP_YT_CACHE mappába –,
+Kimenet: resolved.json, report.md (a frames.py kiegészíti).
+Futtatás: python3 resolve.py && python3 frames.py   (a YouTube-válaszok a cache/ mappába kerülnek – vagy a FP_YT_CACHE mappába –,
   így az újrafuttatás gyors; a cache/ nem része a repónak, ~3 MB)
 """
 import csv, json, os, re, sys, unicodedata, collections
@@ -123,8 +124,9 @@ def aggregator(channel):
     return any((' ' + w + ' ') in (' ' + c + ' ') for w in AGGREGATOR)
 
 
-def evaluate(film, cand, rank):
-    """(score, tier, reason) – score None = elutasítva"""
+def evaluate(film, cand, rank, extra=False):
+    """(score, tier, reason) – score None = elutasítva.
+    extra=True (frames.py, kiegészítő videók): hivatalos csatornás jelenet/részlet külföldi filmnél is elfogadható."""
     t = norm(cand['title'])
     ch = cand['channel']
     hu = film['hu']
@@ -165,14 +167,16 @@ def evaluate(film, cand, rank):
         return None, '', 'nincs hossz'
     is_trailer = bool(has(TRAILER_WORDS, t))
     off = official(ch)
+    # jelenet/részlet: hivatalos csatornáról; kiegészítő videónál ellenőrzött gyűjtőcsatornáról is (pl. JoBlo Movie Clips)
+    clip_ok = off or (extra and aggregator(ch) and cand['verified'])
     if not is_trailer:
-        if not (hu and off and has(CLIP_WORDS + ['film', 'filmreszlet'], t)):
+        if not ((hu or extra) and clip_ok and has(CLIP_WORDS + (['film', 'filmreszlet'] if hu else []), t)):
             return None, '', 'nem előzetes'
         if s < 30 or s > 600:
             return None, '', f'hossz {s}s'
     elif s < 25 or s > 420:
         return None, '', f'hossz {s}s'
-    if not is_trailer and not off:
+    if not is_trailer and not clip_ok:
         return None, '', 'nem előzetes'
     if off:
         score, tier = 100, 'A'
@@ -304,18 +308,9 @@ def build(out):
             continue
         deck.append(r)
     deck.sort(key=lambda r: (r['y'], r['f']))
-    lines = ['// Filmpillanat pakli – generálta: tools/filmpillanat-deck/resolve.py (films.csv alapján).',
-             '// f: magyar cím, fo: eredeti cím, y: bemutató éve, hu: magyar film, yt: hivatalos előzetes YouTube-azonosítója',
-             'window.FP_DECK = [']
-    for i, r in enumerate(deck):
-        e = {'f': r['f'], 'fo': r['fo'], 'y': r['y'], 'hu': r['hu'], 'yt': r['chosen']['id']}
-        lines.append('  ' + json.dumps(e, ensure_ascii=False) + (',' if i < len(deck) - 1 else ''))
-    lines.append('];')
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, 'w', encoding='utf-8') as fh:
-        fh.write('\n'.join(lines) + '\n')
     report(out, deck, dropped, reserve)
-    print(f'deck.js: {len(deck)} film ({sum(r["hu"] for r in deck)} magyar), kiesett {len(dropped)}, tartalék {len(reserve)}')
+    print(f'előzetesek: {len(deck)} film ({sum(r["hu"] for r in deck)} magyar), kiesett {len(dropped)}, tartalék {len(reserve)}'
+          ' – a deck.js-t a frames.py írja (képkockákkal)')
 
 
 def report(out, deck, dropped, reserve):
