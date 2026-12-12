@@ -337,7 +337,7 @@
       }
       if (ph === 'listen') hint = ui.sel == null ? 'Koppints egy + helyre' : 'Ide kerül? Erősítsd meg lent';
       if (ph === 'placed') hint = S.solo ? '' : (S.ch.length ? S.ch.length + ' támadás' : 'Most lehet támadni');
-      if (ph === 'chgap') { title = S.players[ui.chp].name + ' tippje'; hint = 'Válassz egy másik helyet ' + me.name + ' idővonalán'; }
+      if (ph === 'chgap') { title = S.players[ui.chp].name + ' tippje'; hint = 'Válassz egy másik helyet'; }
     }
     box.innerHTML = h;
     $('tl-title').textContent = title;
