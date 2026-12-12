@@ -7,7 +7,7 @@
   const DUR = { intro: 3200, tq: 15000, trev: 5200, pick: 10000, phase: 3000, atk: 10000, cq: 12000, crev: 3800, res: 2800 };
   const RULES = {
     hu: { picks: [2, 1, 0], battleRounds: 4, freeVal: 200, castleVal: 500, capBonus: 100, defBonus: 100, towers: 3 },
-    us: { picks: [4, 2, 0], battleRounds: 5, freeVal: 200, castleVal: 500, capBonus: 100, defBonus: 100, towers: 3 },
+    us: { picks: [2, 1, 0], battleRounds: 5, freeVal: 200, castleVal: 500, capBonus: 100, defBonus: 100, towers: 3 },
   };
   const NO_CASTLE = { us: ['AK', 'HI'] };
   // gépi játékosok: [könnyű, közepes, nehéz]
@@ -406,7 +406,7 @@
       return (pools[k] = { gen: idx, us: usOnly });
     }
     function draw(G, kind) {
-      const P = pool(kind, G.map);
+      const P = pool(kind, 'hu'); // az USA-térképen is ugyanazok a kérdések, mint a magyaron
       const used = G.used[kind === 'tip' ? 'tip' : 'ch'];
       const usedS = new Set(used);
       const src = (kind === 'tip' ? bank.tip : bank.choice) || [];
@@ -429,10 +429,8 @@
         return f[Math.floor(rng() * f.length)];
       };
       let i = -1;
-      if (G.map === 'us' && P.us.length && rng() < 0.45) i = pickFrom(P.us);
       if (i < 0) i = pickFrom(P.gen);
-      if (i < 0) i = pickFrom(P.us);
-      if (i < 0) { used.length = 0; const all = P.gen.concat(P.us); i = all[Math.floor(rng() * all.length)]; }
+      if (i < 0) { used.length = 0; const all = P.gen; i = all[Math.floor(rng() * all.length)]; }
       used.push(i);
       return i;
     }
