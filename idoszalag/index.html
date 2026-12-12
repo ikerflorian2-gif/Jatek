@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Időszalag</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <button class="icon-btn" id="menu-btn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      <div class="top-mid"><b id="top-t">Időszalag</b><small id="top-s">&nbsp;</small></div>
+      <button class="icon-btn" id="all-btn" aria-label="Idővonalak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="5" height="6" rx="1.4"/><rect x="10" y="5" width="5" height="6" rx="1.4"/><rect x="17" y="5" width="4" height="6" rx="1.4"/><path d="M3 16h18M7 14v4M12 14v4M17 14v4"/></svg></button>
+    </header>
+
+    <section class="pbar" id="pbar"></section>
+
+    <section class="stage" id="stage">
+      <div class="player-view" id="pview">
+        <div class="disc-wrap" id="disc-wrap">
+          <svg class="disc" id="disc" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="dg" cx="50%" cy="50%" r="50%"><stop offset=".3" stop-color="#26262E"/><stop offset="1" stop-color="#0B0B0E"/></radialGradient>
+              <linearGradient id="dl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58AC5"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+            </defs>
+            <g class="vinyl">
+              <circle cx="100" cy="100" r="97" fill="url(#dg)" stroke="#33333D" stroke-width="2"/>
+              <g fill="none" stroke="#fff" stroke-opacity=".06"><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="54"/><circle cx="100" cy="100" r="46"/></g>
+              <path d="M40 52a75 75 0 0 1 40-26" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="44" fill="url(#dl)"/>
+              <circle cx="100" cy="100" r="40" fill="none" stroke="#fff" stroke-opacity=".18"/>
+              <circle cx="100" cy="100" r="3.5" fill="#0B0B0E"/>
+            </g>
+            <g class="reel">
+              <circle cx="100" cy="100" r="96" fill="#1C1C23" stroke="#3A3A46" stroke-width="3"/>
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#2A2A33" stroke-width="10"/>
+              <g fill="#0F0F13" stroke="#4A4A57" stroke-width="2">
+                <circle cx="100" cy="52" r="20"/><circle cx="141.6" cy="76" r="20"/><circle cx="141.6" cy="124" r="20"/>
+                <circle cx="100" cy="148" r="20"/><circle cx="58.4" cy="124" r="20"/><circle cx="58.4" cy="76" r="20"/>
+              </g>
+              <circle cx="100" cy="100" r="15" fill="url(#dl)"/><circle cx="100" cy="100" r="4" fill="#0B0B0E"/>
+            </g>
+          </svg>
+          <button class="play-btn" id="play-btn" aria-label="Lejátszás"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg><svg class="i-load" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="30 20" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="kind" id="kind"></div>
+        <div class="tbar-row">
+          <button class="mini-btn" id="replay-btn" aria-label="Újra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/></svg></button>
+          <div class="tbar"><i id="tbar-fill"></i></div>
+          <span class="tnum" id="tnum">0:30</span>
+        </div>
+        <div class="tok-row" id="tok-row">
+          <button class="chip-btn" id="skip-btn"><span>Kihagyom</span><em class="cost">−1<i class="coin"></i></em></button>
+          <button class="chip-btn" id="buy-btn"><span>Kártyát veszek</span><em class="cost">−3<i class="coin"></i></em></button>
+        </div>
+      </div>
+      <div class="reveal-view" id="rview" hidden>
+        <a class="rv-art" id="rv-art" target="_blank" rel="noopener"><img id="rv-img" alt=""><span class="rv-am">Apple Music ›</span></a>
+        <div class="rv-info">
+          <div class="rv-year" id="rv-year"></div>
+          <div class="rv-t" id="rv-t"></div>
+          <div class="rv-a" id="rv-a"></div>
+          <div class="rv-x" id="rv-x"></div>
+        </div>
+        <div class="rv-res" id="rv-res"></div>
+      </div>
+    </section>
+
+    <section class="tlwrap">
+      <div class="tl-head"><span id="tl-title">Idővonal</span><small id="tl-hint"></small></div>
+      <div class="tl" id="tl"></div>
+    </section>
+
+    <footer class="bar" id="bar"></footer>
+  </div>
+
+  <div class="toast-layer" id="toasts"></div>
+  <audio id="aud" preload="none" playsinline></audio>
+
+  <!-- Kezdőképernyő -->
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <div class="logo">
+        <svg viewBox="0 0 160 92" aria-hidden="true">
+          <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58AC5"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+          <path d="M6 70H154" stroke="#3A3A46" stroke-width="4" stroke-linecap="round"/>
+          <g><rect x="12" y="22" width="34" height="42" rx="7" fill="#25252E" stroke="#3A3A46" stroke-width="2"/><rect x="18" y="29" width="22" height="5" rx="2.5" fill="#60A5FA"/><rect x="18" y="39" width="16" height="4" rx="2" fill="#52525B"/><rect x="18" y="47" width="20" height="4" rx="2" fill="#52525B"/></g>
+          <g><rect x="114" y="22" width="34" height="42" rx="7" fill="#25252E" stroke="#3A3A46" stroke-width="2"/><rect x="120" y="29" width="22" height="5" rx="2.5" fill="#4ADE80"/><rect x="120" y="39" width="16" height="4" rx="2" fill="#52525B"/><rect x="120" y="47" width="20" height="4" rx="2" fill="#52525B"/></g>
+          <g transform="translate(80 40)">
+            <circle r="30" fill="#141419" stroke="#3A3A46" stroke-width="2"/>
+            <circle r="22" fill="none" stroke="#fff" stroke-opacity=".07"/><circle r="16" fill="none" stroke="#fff" stroke-opacity=".07"/>
+            <circle r="11" fill="url(#lg1)"/><circle r="2" fill="#0B0B0E"/>
+          </g>
+          <path d="M98 10v15a4.5 4.5 0 1 1-2.6-4.1V8l12-3v13a4.5 4.5 0 1 1-2.6-4.1V8.4z" fill="#FACC15" transform="translate(4 -2)"/>
+          <circle cx="29" cy="70" r="5" fill="#60A5FA"/><circle cx="80" cy="70" r="6" fill="url(#lg1)"/><circle cx="131" cy="70" r="5" fill="#4ADE80"/>
+        </svg>
+      </div>
+      <h1 class="brand">Időszalag</h1>
+      <p class="sub">Szól egy dal — mikor jelent meg? Tedd a jó helyre az idővonaladon, és gyűjts kártyákat elsőként!</p>
+      <button class="btn btn-secondary" id="continue-btn" hidden><span>Folytatás</span><small id="continue-sub"></small></button>
+      <button class="btn btn-primary" id="party-btn">Társasjáték (1–8 fő)</button>
+      <button class="btn btn-secondary" id="solo-btn">Egyedül</button>
+      <div class="row2">
+        <button class="btn btn-secondary" id="settings-btn">Beállítások</button>
+        <button class="btn btn-secondary rules-open">Szabályok</button>
+      </div>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <div class="best" id="best"></div>
+      <p class="src-note">Zenei előnézetek: Apple iTunes</p>
+    </div>
+  </div>
+
+  <!-- Új játék beállítása -->
+  <div class="overlay" id="ov-setup" hidden>
+    <div class="panel">
+      <p class="big" id="setup-title">Új játék</p>
+      <div id="names-box">
+        <p class="opts-title">Játékosok</p>
+        <div class="names" id="names"></div>
+        <button class="btn btn-ghost" id="add-name">+ Játékos hozzáadása</button>
+      </div>
+      <div class="opt">
+        <label>Mód</label>
+        <div class="seg" data-opt="mode"><button data-v="zene">Zene</button><button data-v="film">Filmzene</button><button data-v="mix">Vegyes</button></div>
+      </div>
+      <div class="opt" id="target-opt">
+        <label>Győzelem</label>
+        <div class="seg" data-opt="target"><button data-v="8">8</button><button data-v="10">10</button><button data-v="12">12</button><span class="seg-u">kártya</span></div>
+      </div>
+      <p class="setup-info" id="setup-info"></p>
+      <button class="btn btn-primary" id="go-btn">Indulás</button>
+      <button class="btn btn-link" id="setup-back">Vissza</button>
+    </div>
+  </div>
+
+  <!-- Beállítások -->
+  <div class="overlay" id="ov-settings" hidden>
+    <div class="panel">
+      <p class="big">Beállítások</p>
+      <div class="opt">
+        <label>Évektől</label>
+        <div class="step" data-step="from"><button data-d="-10" aria-label="Korábbról">−</button><b>1960</b><button data-d="10" aria-label="Későbbről">+</button></div>
+      </div>
+      <div class="opt">
+        <label>Évekig</label>
+        <div class="step" data-step="to"><button data-d="-10" aria-label="Korábbig">−</button><b>2025</b><button data-d="10" aria-label="Későbbig">+</button></div>
+      </div>
+      <div class="opt">
+        <label>Dalok<small>Csak a Zene módra (és a Vegyes dalaira)</small></label>
+        <div class="seg" data-opt="src"><button data-v="hu">magyar</button><button data-v="int">külföldi</button><button data-v="mix">vegyes</button></div>
+      </div>
+      <div class="opt">
+        <label>Hangeffektek</label>
+        <button class="tgl" id="sfx-tgl" aria-label="Hangeffektek"><i></i></button>
+      </div>
+      <p class="setup-info" id="settings-info"></p>
+      <button class="btn btn-primary" id="settings-close">Kész</button>
+    </div>
+  </div>
+
+  <!-- Szabályok -->
+  <div class="overlay" id="ov-rules" hidden>
+    <div class="panel rules">
+      <p class="big">Hogyan kell játszani?</p>
+      <div class="rules-body">
+        <p>Egy telefon, egy hangszóró, körbeadjátok. Mindenki egy <b>idővonalat</b> épít, amin a kártyák évszám szerint sorban állnak. Mindenki egy felfordított kezdőkártyával indul.</p>
+        <p><b>A kör.</b> Az aktuális játékos megnyomja a ▶ gombot, és szól egy 30 másodperces részlet. Cím, előadó és évszám nem látszik. Koppints arra a helyre az idővonaladon, ahová szerinted a dal kerül (elé, két kártya közé vagy a végére), majd: <b>Ide teszem</b>.</p>
+        <p><b>Filmzene:</b> a filmnek egy ismert dala vagy főcímzenéje szól, de a <b>film bemutatójának éve</b> számít. Vegyes módban a lemez vagy a filmtekercs jelzi, melyikről van szó.</p>
+        <p><b>Megtámadom.</b> A felfedés előtt bárki, akinek van zsetonja, 1 zsetonért megtámadhatja a lerakást, és megmutathat egy <i>másik</i> helyet az aktív játékos idővonalán.</p>
+        <ul>
+          <li>Ha az aktív játékos jó helyre tette, megtartja a kártyát.</li>
+          <li>Ha tévedett, de egy támadó eltalálta, a kártya a <b>támadóé</b> lesz (a saját idővonalán a helyére kerül).</li>
+          <li>Különben a kártya kiesik.</li>
+        </ul>
+        <p>Ha két kártyán ugyanaz az év, a mellettük lévő hely bármelyik oldalon jó.</p>
+        <p><b>Bónusz.</b> Felfedés után a társaság dönt: kimondta-e a játékos a felfedés előtt a dal címét és előadóját (filmnél a film címét)? Ha igen: <b>+1 zseton</b>. Becsületbeli ügy!</p>
+        <p><b>Zsetonok</b> (mindenki 2-vel indul, legfeljebb 5 lehet):</p>
+        <ul>
+          <li>1 zseton: <b>Kihagyom</b> — új dalt kérsz.</li>
+          <li>3 zseton: <b>Kártyát veszek</b> — egy új kártya magától a helyére kerül.</li>
+          <li>1 zseton: <b>Megtámadom</b> — lásd fent.</li>
+        </ul>
+        <p><b>Győzelem:</b> aki a kör végén elsőként éri el a kitűzött kártyaszámot (8 / 10 / 12), nyer.</p>
+        <p><b>Egyedül:</b> 3 életed van, minden jó helyre tett dal 1 pont. Minden tévedés egy életbe kerül. Döntsd meg a rekordodat!</p>
+        <p class="muted">A Beállításokban szűkítheted az éveket, és választhatsz magyar vagy külföldi dalokat. A játék állása mentődik, a „Folytatás” gombbal később is folytathatjátok. A zenei előnézeteket az Apple iTunes szolgáltatja.</p>
+      </div>
+      <button class="btn btn-primary" id="rules-close">Értem</button>
+    </div>
+  </div>
+
+  <!-- Menü -->
+  <div class="overlay" id="ov-menu" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <div class="score-table" id="menu-table"></div>
+      <button class="btn btn-primary" id="resume-btn">Vissza a játékba</button>
+      <button class="btn btn-secondary rules-open">Szabályok</button>
+      <button class="btn btn-secondary" id="quit-btn">Kilépés a főmenübe</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+      <p class="src-note">A játék állása mentve van.</p>
+    </div>
+  </div>
+
+  <!-- Átadás -->
+  <div class="overlay" id="ov-hand" hidden>
+    <div class="panel">
+      <div class="hand-dot" id="hand-dot"></div>
+      <p class="sub">Add át a telefont:</p>
+      <p class="big hand-name" id="hand-name"></p>
+      <p class="sub" id="hand-sub"></p>
+      <button class="btn btn-primary" id="hand-go">Én jövök!</button>
+      <button class="btn btn-link" id="hand-menu">Menü</button>
+    </div>
+  </div>
+
+  <!-- Támadó kiválasztása -->
+  <div class="overlay" id="ov-ch" hidden>
+    <div class="panel">
+      <p class="big">Ki támad?</p>
+      <p class="sub">1 zsetonba kerül. Utána a támadó egy másik helyet választ.</p>
+      <div class="pick" id="ch-list"></div>
+      <button class="btn btn-link" id="ch-cancel">Mégse</button>
+    </div>
+  </div>
+
+  <!-- Idővonalak -->
+  <div class="overlay" id="ov-all" hidden>
+    <div class="panel wide">
+      <p class="big">Idővonalak</p>
+      <div class="all" id="all-list"></div>
+      <button class="btn btn-primary" id="all-close">Bezárás</button>
+    </div>
+  </div>
+
+  <!-- Megerősítés -->
+  <div class="overlay" id="ov-confirm" hidden>
+    <div class="panel">
+      <p class="big" id="cf-title"></p>
+      <p class="sub" id="cf-sub"></p>
+      <button class="btn btn-primary" id="cf-yes"></button>
+      <button class="btn btn-secondary" id="cf-no">Mégse</button>
+    </div>
+  </div>
+
+  <!-- Vége -->
+  <div class="overlay" id="ov-end" hidden>
+    <div class="panel">
+      <div class="trophy" id="end-icon"></div>
+      <p class="big" id="end-title">Vége</p>
+      <p class="sub" id="end-sub"></p>
+      <div class="end-table" id="end-table"></div>
+      <button class="btn btn-primary" id="again-btn">Visszavágó</button>
+      <button class="btn btn-secondary" id="end-all">Idővonalak megtekintése</button>
+      <button class="btn btn-secondary" id="end-menu">Főmenü</button>
+      <a class="btn btn-link" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <script src="decks.js?v=1" onerror="window.IDO_DMISS=1"></script>
+  <script src="engine.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>

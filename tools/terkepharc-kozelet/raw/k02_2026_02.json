@@ -1,0 +1,1004 @@
+{
+ "choice": [
+  {
+   "q": "Melyik napon tartotta Orbán Viktor a 2026-os választás előtti utolsó évértékelő beszédét?",
+   "a": [
+    "február 14.",
+    "február 22.",
+    "március 1.",
+    "február 7."
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/14/orban-viktor-evertekelo-beszed-2026-februar",
+   "n": "Telex és Infostart: 2026. február 14., Várkert Bazár.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol mondta el Orbán Viktor 2026. február 14-i évértékelő beszédét?",
+   "a": [
+    "a Várkert Bazárban",
+    "a Bálnában",
+    "a Hungexpón",
+    "a Millenárison"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/02/14/orban-viktor-evertekelo",
+   "n": "Infostart és 444: idén is a Várkert Bazárban tartotta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik két céget nevezte Orbán Viktor 2026-os évértékelőjében „a halál vámszedőinek”?",
+   "a": [
+    "a Shellt és az Erstét",
+    "a Samsungot és a BYD-t",
+    "a Molt és az OTP-t",
+    "a BlackRockot és a Raiffeisent"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/zacc/2026/02/14/nemreg-egeszen-barati-hangnemben-beszelt-a-kormany-a-most-a-halal-vamszedoinek-hivott-shellrol-es-erste-bankrol",
+   "n": "Telex és hvg: Shell és Erste – „a halál vámszedői, a háború kutyái”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Orbán 2026-os évértékelője szerint miért „delegált képviselőt a Tisza pártba” a Shell és az Erste?",
+   "a": [
+    "Hogy visszakapják a pénzüket",
+    "Hogy megszerezzék a Molt",
+    "Hogy bevezessék az eurót",
+    "Hogy leállítsák a paksi bővítést"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/14/orban-viktor-evertekelo-beszed-2026-februar",
+   "n": "Telex és hvg összefoglalója Orbán állításáról (állítás, nem tény).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan reagált az Erste Bank arra, hogy Orbán Viktor 2026 februárjában „a halál vámszedőinek” nevezte?",
+   "a": [
+    "Közölte, hogy nem vesz részt a politikai kampányban",
+    "Beperelte Orbán Viktort",
+    "Kivonult Magyarországról",
+    "Bocsánatot kért a kormánytól"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/english/2026/02/15/shell-and-erste-bank-react-to-orban-calling-them-tax-collectors-of-death",
+   "n": "Telex English és 444: az Erste szerint nem vesz részt a kampányban, a Shell nem kommentált.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik későbbi Tisza-miniszter korábbi Shell-es múltjára utaltak Orbán „halál vámszedői” beszéde után?",
+   "a": [
+    "Kapitány István",
+    "Kármán András",
+    "Vitézy Dávid",
+    "Tarr Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/14/szijjarto-peter-reakcio-shell-kapitany-istvan",
+   "n": "Telex: Szijjártó reakciója Kapitány István Shell-es múltjára; hvg/Telex: Kármán Andrást az Erstéhez kötötték.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik későbbi pénzügyminiszterre utalt Magyar Péter, mint aki egy ideig az Erste banknál dolgozott, amikor Orbán „delegált képviselőkről” beszélt?",
+   "a": [
+    "Kármán András",
+    "Kapitány István",
+    "Ruff Bálint",
+    "Orbán Anita"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260214_magyar-peter-tisza-reakcio-orban-viktor-evertekelo",
+   "n": "hvg és Telex összefoglalója: Kármán András egy ideig az Erste banknál dolgozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Orbán 2026-os évértékelője szerint mi a „közvetlen veszélyforrás” Magyarország számára (miközben a putyinozást komolytalannak nevezte)?",
+   "a": [
+    "Brüsszel",
+    "Moszkva",
+    "Washington",
+    "Peking"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/14/valasztas-elott-egy-nehez-het-vegen-evet-ertekel-orban-viktor",
+   "n": "444 címe és Euronews: „A putyinozás komolytalan, a közvetlen veszélyforrás Brüsszel”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen mondattal zárta Orbán Viktor 2026. február 14-i évértékelőjét?",
+   "a": [
+    "„2026 a győzelem éve lesz”",
+    "„Most vagy soha!”",
+    "„Árad a Tisza!”",
+    "„Isten óvja a Fideszt!”"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/02/14/orban-viktor-evertekelo",
+   "n": "Infostart és Telex: a beszédet azzal zárta, hogy 2026 a győzelem éve lesz.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex elemzése szerint melyik korábbi választási vereségének emléke „sejlett fel” Orbánban a 2026-os évértékelőn?",
+   "a": [
+    "2002",
+    "1994",
+    "2010",
+    "1998"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/14/orban-viktor-evertekelo-beszed-fidesz-kampany-valasztas",
+   "n": "Telex: „Orbánban felsejlett a 2002-es vereség, és déjà vu érzése lett”; a Telex hírlevele is ezt idézte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik RTL-es műsorból ismert influenszer, Kaszás Márk ült Orbán Viktor háta mögött a 2026-os évértékelőn?",
+   "a": [
+    "Sztárbox",
+    "Survivor",
+    "A Nagy Duett",
+    "Exatlon Hungary"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/cimke/evertekelo",
+   "n": "hvg: „sztárboxos Kaszás Márk”; 444: az RTL-en futó Sztárboxban állt ki egy meccsre.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kik ültek a 444 tudósítása szerint a 2026-os évértékelőn közvetlenül Orbán Viktor mögött az első sorokban?",
+   "a": [
+    "Celebek és influenszerek",
+    "A kormány tagjai",
+    "Külföldi nagykövetek",
+    "Fideszes polgármesterek"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/14/valasztas-elott-egy-nehez-het-vegen-evet-ertekel-orban-viktor",
+   "n": "444: nem a Fidesz vezetői, hanem „celebek és úgynevezett influenszerek tömkelege”; hvg Kaszás Márkról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartotta Magyar Péter 2026. február 15-én az évértékelő beszédét, egy nappal Orbán után?",
+   "a": [
+    "a Hungexpón",
+    "a Várkert Bazárban",
+    "a Papp László Sportarénában",
+    "a Bálnában"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/15/magyar-peter-evertekelo-god-sorkatonasag-gazdasag-repulorajt-kormanyalakitas-igeretek",
+   "n": "Telex: a Hungexpón tartotta második évértékelőjét; 444 is beszámolt a február 15-i beszédről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit írna a Tisza az Alaptörvénybe Magyar Péter 2026. februári évértékelője szerint?",
+   "a": [
+    "Hogy nem lesz sorkatonaság",
+    "Hogy a határon túliak nem szavazhatnak",
+    "Hogy a Fideszt be kell tiltani",
+    "Hogy Budapest külön vármegye legyen"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/15/magyar-peter-evertekelo-god-sorkatonasag-gazdasag-repulorajt-kormanyalakitas-igeretek",
+   "n": "Telex és Daily News Hungary: alkotmányos garancia a sorkatonaság ellen.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mire figyeljen Magyar Péter szerint, „aki a halál vámszedőit keresi” – így reagálva Orbán évértékelőjére?",
+   "a": [
+    "A gödi Samsung-gyárra és a többi akkugyárra",
+    "A Shellre és az Erstére",
+    "Brüsszelre",
+    "A közmédiára"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260214_magyar-peter-tisza-reakcio-orban-viktor-evertekelo",
+   "n": "hvg és Infostart („Göddel reagált Orbán Viktorra”).",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit „növelhet” Volodimir Zelenszkij szerint Orbán Viktor a hadserege helyett, mert az ukránok Budapestet is védik – hangzott el Münchenben 2026 februárjában?",
+   "a": [
+    "a hasát",
+    "a vagyonát",
+    "a kerítést",
+    "a stadionjait"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/14/viktor-a-hasat-novelheti-a-hadsereg-helyett-mert-az-ukranok-budapestet-is-vedik-putyin-tankjaitol-mondta-zelenszkij-munchenben",
+   "n": "444 és Telex, 2026. február 14., Müncheni Biztonsági Konferencia.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta 2026 februárjában a müncheni biztonsági konferencián, hogy azért „rúgta ki” Orbán Viktort, mert ami sok, az sok?",
+   "a": [
+    "Manfred Weber",
+    "Friedrich Merz",
+    "Ursula von der Leyen",
+    "Donald Tusk"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/kulfold/2026/02/14/manfred-weber-orban-viktor-muncheni-biztonsagi-konferencia-ursula-von-der-leyen",
+   "n": "Telex és 444 (utóbbi: „ami elég, az elég”), 2026. február 14.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik lengyel miniszterelnökkel tárgyalt Magyar Péter 2026 februárjában a müncheni biztonsági konferencián?",
+   "a": [
+    "Donald Tusk",
+    "Mateusz Morawiecki",
+    "Andrzej Duda",
+    "Karol Nawrocki"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/13/magyar-peter-donald-tuskkal-es-a-friedrich-merzcel-is-targyal-munchenben",
+   "n": "444 és Caliber.az: Tusk–Magyar találkozó Münchenben.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik német kancellárral is találkozott Magyar Péter a 2026. februári müncheni konferencián?",
+   "a": [
+    "Friedrich Merz",
+    "Olaf Scholz",
+    "Angela Merkel",
+    "Markus Söder"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/14/magyar-peter-merz-kancellarral-jot-nevettunk-azon-hogy-orban-szerint-a-tiszat-a-nemetek-krealtak",
+   "n": "444 és CEPA/Caliber: február 14–15-i találkozók, köztük Merz.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen „tengely” jött létre Orbán Viktor szerint – „megbízható forrásokra” hivatkozva – a 2026-os müncheni biztonsági konferencián?",
+   "a": [
+    "Brüsszel–Kijev–Tisza",
+    "Berlin–Varsó–DK",
+    "Washington–Brüsszel–Momentum",
+    "Moszkva–Pozsony–Mi Hazánk"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/english/2026/02/20/orban-sees-no-possibility-for-resolving-ukrainian-hungarian-relationship-as-long-as-war-continues",
+   "n": "Telex és Origo ismertette Orbán állítását (független bizonyíték nincs rá).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik útjára utalt név nélkül Friedrich Merz 2026-os müncheni beszédében, amikor egy egyedül Moszkvába utazó uniós miniszterelnököt hozott példának?",
+   "a": [
+    "Orbán Viktor 2024-es moszkvai útjára",
+    "Robert Fico 2025-ös pekingi útjára",
+    "Orbán Viktor 2025-ös washingtoni útjára",
+    "Andrej Babiš kijevi útjára"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/kulfold/2026/02/13/friedrich-merz-orban-viktor-orosz-ukran-haboru-valasztas-2026",
+   "n": "Telex és Euronews: Merz Orbánra utaló történettel illusztrálta, hogy Oroszország nem akar tárgyalni.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi „nem létezik már” Friedrich Merz 2026. februári müncheni beszéde szerint?",
+   "a": [
+    "a szabályokon alapuló világrend",
+    "a NATO",
+    "a schengeni övezet",
+    "az euróövezet"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/13/merz-szerint-vege-a-szabalyokon-alapulo-vilagrendnek-macron-geopolitikai-tenyezove-tenne-europat",
+   "n": "444 és Telex, 2026. február 13.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik fővárosban járt Marco Rubio a müncheni konferencia után, közvetlenül budapesti látogatása előtt, 2026 februárjában?",
+   "a": [
+    "Pozsonyban",
+    "Bécsben",
+    "Varsóban",
+    "Prágában"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/kulfold/2026/02/16/marco-rubio-europai-ut-munchen-pozsony-budapest-orban-viktor-transzatlanti-kapcsolatok-nato-eu",
+   "n": "Telex és Euronews: München után Szlovákiába, majd Magyarországra látogatott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartott közös sajtótájékoztatót Orbán Viktor és Marco Rubio 2026. február 16-án?",
+   "a": [
+    "a Karmelita kolostorban",
+    "a Sándor-palotában",
+    "a Parlamentben",
+    "a Várkert Bazárban"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260216_orban-rubio-sajtotajekoztato-karmelita-kolostor",
+   "n": "hvg és Telex (URL-ben: karmelita).",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen megállapodást írt alá Marco Rubio és Szijjártó Péter Budapesten 2026. február 16-án?",
+   "a": [
+    "polgári nukleáris együttműködési megállapodást",
+    "F-35-ös vadászgépvásárlásról szóló szerződést",
+    "vízummentességi megállapodást",
+    "LNG-terminál építéséről szóló szerződést"
+   ],
+   "y": 2026,
+   "s": "https://www.neimagazine.com/news/hungary-us-sign-civil-nuclear-pact/",
+   "n": "Nuclear Engineering International, Fox News és Infostart.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik amerikai televízió riportere kérdezte meg Orbán Viktort a 2026. február 16-i Rubio-sajtótájékoztatón, hogy elfogadná-e a választási vereséget?",
+   "a": [
+    "CBS",
+    "CNN",
+    "Fox News",
+    "NBC"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/16/orban-rubio-valasztas-kerdes-vereseg",
+   "n": "Telex és Economx: a CBS kérdezett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta 2026 februárjában: „A magyar miniszterelnöknél demokratikusabb politikus nemhogy Európában, a világon nincsen”?",
+   "a": [
+    "Szijjártó Péter",
+    "Gulyás Gergely",
+    "Kocsis Máté",
+    "Orbán Balázs"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/16/szijjarto-peter-egyenes-beszed-orban-valasztas-shell",
+   "n": "Telex (magyar és angol kiadás) és hotnews.ro: a CBS-kérdésre reagált.",
+   "v2": "ok"
+  },
+  {
+   "q": "Marco Rubio 2026. februári budapesti szavai szerint min múlik, hogy Trump mennyit segít Magyarországnak (például az olajszankciók alóli mentességben)?",
+   "a": [
+    "Orbán és Trump személyes kapcsolatán",
+    "A NATO-hozzájárulás mértékén",
+    "Az Európai Bizottság döntésén",
+    "A paksi szerződés felbontásán"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/kulfold/2026/02/16/marco-rubio-orban-viktor-sajtotajekoztato-karmelita",
+   "n": "Telex és 444 („fantasztikusan jók a személyes kapcsolatai Orbán Viktorral”).",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen testület első, washingtoni vezetői ülésén vett részt Orbán Viktor 2026. február 19-én?",
+   "a": [
+    "Donald Trump Béketanácsa (Board of Peace)",
+    "A G20",
+    "A NATO-tanács",
+    "Az ENSZ Biztonsági Tanácsa"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/english/2026/02/20/orban-at-board-of-peace-meeting-our-participation-not-merely-a-matter-of-principle-but-also-of-our-own-security-interests",
+   "n": "Telex English, CBS és Bloomberg.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex 2026. februári cikke szerint mely szervek jelentése állapította meg, hogy a gödi Samsung-gyárban sok dolgozót ért mérgező, rákkeltő anyag?",
+   "a": [
+    "az Alkotmányvédelmi Hivatal és a Nemzeti Információs Központ",
+    "a NAV és a Kormányzati Ellenőrzési Hivatal",
+    "az Állami Számvevőszék és a Kúria",
+    "a Greenpeace és a WWF"
+   ],
+   "y": 2026,
+   "s": "https://english.atlatszo.hu/2026/02/19/for-years-the-government-has-fiercely-defended-the-god-samsung-sdi-factory/",
+   "n": "Átlátszó English és Telex English összefoglalója a Telex-cikkről.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex 2026. februári cikkének címe szerint melyik miniszter „küldte rá” a titkosszolgálatot a gödi Samsung-gyárra?",
+   "a": [
+    "Rogán Antal",
+    "Pintér Sándor",
+    "Szijjártó Péter",
+    "Lázár János"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/komplex/2026/02/09/szoltak-hogy-a-viktor-levette-a-vedelmet-a-gyarrol-rogan-antal-rakuldte-a-titkosszolgalatot-a-samsung-godi-gyarara",
+   "n": "Telex (magyar és angol), Reuters/Yahoo is idézte; a kormány cáfolta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan folytatódik a Telex 2026. februári gödi cikkének címe: „Szóltak, hogy a Viktor levette …”?",
+   "a": [
+    "a védelmet a gyárról",
+    "a kezét a Samsungról",
+    "a gyárat a listáról",
+    "a titkot a gyárról"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/komplex/2026/02/09/szoltak-hogy-a-viktor-levette-a-vedelmet-a-gyarrol-rogan-antal-rakuldte-a-titkosszolgalatot-a-samsung-godi-gyarara",
+   "n": "Telex cím; angolul: „Viktor stripped the factory of protection”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit üzent Szijjártó Péter a Telexnek a gödi Samsung-gyárról szóló cikk után, 2026 februárjában?",
+   "a": [
+    "„A bíróságon találkozunk”",
+    "„Köszönöm a jelzést”",
+    "„Lemondok, ha igaz”",
+    "„Bezáratom a gyárat”"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/10/szijjarto-a-telexnek-a-birosagon-talalkozunk",
+   "n": "444 és Telex: álhírnek nevezte a cikket, jogi lépéseket ígért.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik független (korábban párbeszédes) országgyűlési képviselő jelentette be 2026. február 9-én, hogy feljelentést tesz a gödi Samsung-gyár ügyében?",
+   "a": [
+    "Tordai Bence",
+    "Hadházy Ákos",
+    "Szabó Szabolcs",
+    "Jámbor András"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/09/god-samsung-gyar-tordai-bence-feljelentes-vegyianyag-szennyezes",
+   "n": "Telex és 444, 2026. február 9.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki nevezte 2026 februárjában a gödi mérgezés eltitkolását az Orbán-kormány egyik legsúlyosabb bűnének?",
+   "a": [
+    "Karácsony Gergely",
+    "Dobrev Klára",
+    "Toroczkai László",
+    "Vitézy Dávid"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/10/karacsony-gergely-reakcio-godi-akkumulatorgyar-budapest-levego",
+   "n": "Telex és 444, 2026. február 10.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztérium épülete előtt tüntettek civilek (köztük a Greenpeace) 2026. február 15-én a gödi akkugyár miatt?",
+   "a": [
+    "a Külgazdasági és Külügyminisztérium előtt",
+    "a Belügyminisztérium előtt",
+    "a Pénzügyminisztérium előtt",
+    "a Miniszterelnökség előtt"
+   ],
+   "y": 2026,
+   "s": "https://dailynewshungary.com/civilians-protest-samsung-pollution-budapest/",
+   "n": "Daily News Hungary és Telex: néhány száz tüntető a Bem téri KKM előtt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett a kormány álláspontja 2026 február végére a gödi Samsung-gyár szennyezéséről?",
+   "a": [
+    "Csak a gyáron belül, zárt térben történt szennyezés",
+    "A gyár sosem szennyezett semmit",
+    "A szennyezést Ukrajna okozta",
+    "A gyárat azonnal bezárják"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/23/samsung-sdi-god-szigoru-szabalyok-szennyezes-mergezes-akkumulatorgyar-orban",
+   "n": "Telex (magyar és angol kiadás), 2026. február 23–24.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kőolajvezetéken nem érkezett olaj Magyarországra 2026. január vége óta, ami a februári magyar–ukrán vita középpontjába került?",
+   "a": [
+    "Barátság",
+    "Adria (JANAF)",
+    "Török Áramlat",
+    "Déli Áramlat"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/18/az-europai-bizottsag-nyomast-gyakorol-ukrajnara-a-baratsag-koolajvezetek-helyreallitasaval-kapcsolatban",
+   "n": "444 és VG: január 27. óta nem érkezik olaj a Barátságon.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi okozta 2026 januárjában a Barátság kőolajvezeték leállását a tudósítások szerint, amit a magyar kormány ukrán politikai zsarolásnak nevezett?",
+   "a": [
+    "Orosz dróntámadás a brodi létesítménynél",
+    "Ukrán szabotázs Csapnál",
+    "Egy földrengés",
+    "Magyar karbantartás"
+   ],
+   "y": 2026,
+   "s": "https://www.vg.hu/nemzetkozi-gazdasag/2026/02/baratsag-koolajvezetek-ukran-unios-hitel-magyar-veto",
+   "n": "VG és Telex: orosz drón találta el a vezeték brodi létesítményét.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit állított le Magyarország azonnali hatállyal 2026. február 18-án Ukrajna felé, a Barátság-vezeték leállására hivatkozva?",
+   "a": [
+    "A dízelüzemanyag-szállítást",
+    "A földgázszállítást",
+    "A vasúti személyforgalmat",
+    "Az ukrán gabona tranzitját"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/gazdasag/20260218_szijjarto-dizel-ukrajna-baratsag-olaj",
+   "n": "hvg, 444 és Telex, 2026. február 18.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ország kormányfője jelentette be Szijjártó Péter február 18-i lépése után, hogy országa is leállítja a dízelexportot Ukrajnába?",
+   "a": [
+    "Robert Fico (Szlovákia)",
+    "Andrej Plenković (Horvátország)",
+    "Ilie Bolojan (Románia)",
+    "Donald Tusk (Lengyelország)"
+   ],
+   "y": 2026,
+   "s": "https://www.penzcentrum.hu/gazdasag/20260218/azonnali-hatallyal-leallitotta-magyarorszag-az-uzemanyag-szallitast-ukrajnaba-1193836",
+   "n": "Pénzcentrum és Telex: a Slovnaft is leállítja a dízelexportot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit cáfolt Gulyás Gergely a 2026. február 26-i kormányinfón?",
+   "a": [
+    "Hogy szükségállapotot rendelnek el és elhalasztják a választást",
+    "Hogy Orbán lemond",
+    "Hogy bezárják a gödi gyárat",
+    "Hogy bevezetik az eurót"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/26/gulyas-gergely-az-aprilisi-valasztasokat-meg-fogjak-tartani-szuksegallapot-elrendelese-fel-sem-merult",
+   "n": "444 és Telex: „nem lesz szükségállapot, az áprilisi választásokat meg lehet tartani”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kiket vezényelt ki a kormány 2026 február végén a magyar energetikai infrastruktúra védelmére a Barátság-vita idején?",
+   "a": [
+    "A honvédséget és a rendőrséget",
+    "A TEK-et és a NAV-ot",
+    "Polgárőröket",
+    "Magán-biztonsági cégeket"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/26/kormanyinfo-gulyas-gergely-vitalyos-eszter-februar-26-kampany-valasztas-ukrajna",
+   "n": "Telex és Infostart, 2026. február 26.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott Orbán Viktor Ukrajnáról 2026. február 7-én Szombathelyen a 444 címe szerint?",
+   "a": [
+    "„Ukrajna az ellenségünk”",
+    "„Ukrajna a szövetségesünk”",
+    "„Ukrajna Európa pajzsa”",
+    "„Ukrajna nem a mi gondunk”"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/07/orban-ukrajna-az-ellensegunk",
+   "n": "444; az RBC-Ukraine is írta, hogy Orbán ellenségnek nevezte Ukrajnát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Orbán Viktor 2026. február 7-i szombathelyi DPK-gyűlése szerint ki ellen lázadjanak a fiatalok a magyar kormány helyett?",
+   "a": [
+    "Brüsszel ellen",
+    "A szüleik ellen",
+    "A Tisza ellen",
+    "Washington ellen"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/07/dpk-gyules-szombathely-orban-viktor-szijjarto-peter-nemeth-zsolt-kovacs-koko-istvan",
+   "n": "Telex és Magyar Nemzet English.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban tartották a Digitális Polgári Körök háborúellenes gyűlését Orbán Viktorral 2026. február 21-én, a hivatalos kampány első napján?",
+   "a": [
+    "Békéscsabán",
+    "Szegeden",
+    "Pécsett",
+    "Győrben"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/21/orban-viktor-mindent-teljesitettunk-amit-vallaltunk-sot-meg-annal-tobbet-is",
+   "n": "444 és Telex: Békéscsaba, Városi Sportcsarnok.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon kezdődött hivatalosan a 2026-os országgyűlési választás kampányidőszaka?",
+   "a": [
+    "február 21.",
+    "február 14.",
+    "március 1.",
+    "január 12."
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/24/valasztasi-hirlevel-kampany-indulas-fidesz-tisza",
+   "n": "Telex és 444: ötven nappal a választás előtt, február 21-én.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan folytatta Magyar Péter 2026. február 22-i posztját az ajánlásgyűjtés első napjáról: „A TISZA jött, látott és …”?",
+   "a": [
+    "tarolt",
+    "győzött",
+    "aláírt",
+    "maradt"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260222_magyar-peter-a-tisza-jott-latott-es-tarolt-a-fidesz-panikolt-vergodott-es-hazudott",
+   "n": "hvg; az Economx is a kampány első napi „számháborúról” írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt hirdetett a Telex szerint „nem létező számok alapján” győzelmet az ajánlásgyűjtés első napja után, 2026 februárjában?",
+   "a": [
+    "Fidesz",
+    "Tisza",
+    "DK",
+    "Mi Hazánk"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/21/valasztas-ajanloivek-nemzeti-valasztasi-iroda-fidesz-orban-viktor",
+   "n": "Telex; Economx: számháború a kampány első napján.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelentette be 2026. február 7-én, hogy nem indul az áprilisi országgyűlési választáson?",
+   "a": [
+    "Párbeszéd–Zöldek",
+    "Mi Hazánk",
+    "Magyar Kétfarkú Kutya Párt",
+    "Demokratikus Koalíció"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/07/nem-indul-a-parbeszed-zoldek-az-aprilisi-valasztason",
+   "n": "Telex és 444, 2026. február 7.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit akart elvenni a határon túli magyaroktól a DK 2026 februárjában közel 800 óriásplakáton hirdetett kampánya szerint?",
+   "a": [
+    "A szavazati jogot",
+    "Az állampolgárságot",
+    "A nyugdíjat",
+    "Az anyanyelvi oktatást"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/22/demokratikus-koalicio-hataron-tuliak-valasztojoga-oriasplakat-dobrev-klara-levelszavazas",
+   "n": "Telex és Economx: a DK az egyetlen párt, amely ezt akarta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik nemzetközi szervezethez fordult Dobrev Klára 2026. február 8-án a határon túli levélszavazatok miatt?",
+   "a": [
+    "EBESZ",
+    "ENSZ",
+    "Európa Tanács",
+    "NATO"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/02/08/dobrev-klara-mar-nemzetkozi-szervezethez-fordul-a-hataron-tuli-levelszavazatok-miatt",
+   "n": "Infostart és Economx (2026. február 8.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik lap megbízásából készült a Medián 2026. február 18–23. közötti felmérése, amely 20 pontos Tisza-előnyt mért a biztos szavazók között?",
+   "a": [
+    "HVG",
+    "Telex",
+    "Népszava",
+    "444"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/02/25/novekvo-tisza-elonyt-mert-a-median",
+   "n": "Infostart és 444, 2026. február 25.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit posztolt Orbán Balázs a Medián 2026. február végi felmérésére, amit Hann Endre „kétségbeesett erőfeszítésnek” nevezett?",
+   "a": [
+    "Egy röhögő (nevető) emojit",
+    "Egy sírós emojit",
+    "Egy bohócfotót",
+    "Egy közvélemény-kutatási grafikont a Nézőponttól"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/25/hann-endre-median-meres-reszveteli-arany-orban-balazs",
+   "n": "Telex és 444, 2026. február 25.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kormánypárti influenszer vádolta hamisítással a Mediánt 2026 februárjában egy állítólagos Medián-dokumentumra hivatkozva?",
+   "a": [
+    "Deák Dániel",
+    "Bayer Zsolt",
+    "Pörzse Sándor",
+    "Rákay Philip"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/26/deak-daniel-median-hann-endre-meres-tisza-fidesz-januar",
+   "n": "Telex és 444; Hann: „Azt mértük, amit közzétettünk”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki vezette a Medián közvélemény-kutatót, amelyet 2026 februárjában kormánypárti „össztűz” ért egy 20 pontos Tisza-előnyt mutató mérés után?",
+   "a": [
+    "Hann Endre",
+    "Mráz Ágoston Sámuel",
+    "Závecz Tibor",
+    "Pulai András"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/25/hann-endre-szerint-orban-balazs-ketsegbeeseset-mutatja-a-median-hitelteleniteset-celzo-rohogofejezes",
+   "n": "444 és Telex.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki hozta nyilvánosságra 2026. február 18-án a Lázár János minisztériuma és a fuvarozók egyeztetéséről készült hangfelvételt?",
+   "a": [
+    "Hadházy Ákos",
+    "Magyar Péter",
+    "Tordai Bence",
+    "Toroczkai László"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/18/ekm-hadhazy-akos-lazar-janos-hangfelvetel-fuvarozok-targyalas",
+   "n": "Telex és 444, 2026. február 18.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit tett az Építési és Közlekedési Minisztérium 2026 februárjában, miután kiszivárgott egy hangfelvétel a fuvarozókkal tartott egyeztetésről?",
+   "a": [
+    "Nem tárgyalt tovább a fuvarozókkal",
+    "Eltörölte az útdíjat",
+    "Lázár János lemondott",
+    "Feljelentette Hadházyt kémkedésért"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/18/nem-targyalnak-tovabb-lazarek-a-fuvarozokkal-miutan-kiszivargott-egy-hangfelvetel-egy-korabbi-egyeztetesukrol",
+   "n": "444 és Telex, 2026. február 18.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit tiltott meg a kormány 2026. február elején kiadott, visszamenőleges hatályú rendelete a szolidaritási hozzájárulásról?",
+   "a": [
+    "Hogy az önkormányzatok pereljenek miatta",
+    "Hogy a főváros adót emeljen",
+    "Hogy a BKV jegyárat emeljen",
+    "Hogy Karácsony Gergely külföldre utazzon"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/04/rendeletben-tiltotta-meg-a-kormany-hogy-a-szolidaritasi-ado-miatt-pert-lehessen-inditani",
+   "n": "444 és Telex: a folyamatban lévő pereket is meg kellett szüntetni.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik uniós intézményhez fordult Karácsony Gergely 2026 februárjában a szolidaritási hozzájárulásról szóló kormányrendelet miatt?",
+   "a": [
+    "Európai Bizottság",
+    "Európai Parlament",
+    "Európai Központi Bank",
+    "Európai Számvevőszék"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/04/karacsony-gergely-az-europai-bizottsaghoz-a-kormany-friss-rendelete-miatt-mert-az-a-jogbiztonsagot-kezdi-ki",
+   "n": "444, Telex és Infostart, 2026. február 4.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik nemzetközi egyezményre hivatkozott a Gyermekjogi Civil Koalíció a Fidesz 2026. februári, mesterséges intelligenciával készült „fejbelövős” kampányvideója miatt?",
+   "a": [
+    "Az ENSZ gyermekjogi egyezményére",
+    "Az Isztambuli Egyezményre",
+    "A Genfi Egyezményekre",
+    "A Schengeni Egyezményre"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/27/gyermekjogi-civil-koalicio-a-fidesz-fejbe-lovos-kampanyvideojanak-megjelentetese-ellentetes-az-ensz-gyermekjogi-egyezmenyevel",
+   "n": "444; az AOL/Reuters is beszámolt az ellenzéki felháborodásról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon mutatta be a Tisza Párt a 240 oldalas választási programját?",
+   "a": [
+    "2026. február 7.",
+    "2026. március 15.",
+    "2026. január 10.",
+    "2026. február 21."
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/02/07/a-tisza-part-bemutatta-240-oldalas-programjat",
+   "n": "Infostart, Telex és Index, 2026. február 7.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a behozatalát függesztené fel 2026. június 1-jétől a Tisza februárban bemutatott programja?",
+   "a": [
+    "Az Európán kívüli vendégmunkásokét",
+    "Az orosz olajét",
+    "Az ukrán gabonáét",
+    "A kínai elektromos autókét"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/07/tisza-part-teljes-program-vagyonado-euro-egeszsegugy-gyermekvedelem-propagandastop",
+   "n": "Telex és Economx összefoglalója a programról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit vizsgálna felül a Tisza 2026 februárjában bemutatott programja a közlekedésben?",
+   "a": [
+    "A 35 évre szóló autópálya-koncessziós szerződést",
+    "A budapesti metróépítést",
+    "A MÁV privatizációját",
+    "A Ferihegyi gyorsvasutat"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/07/tisza-part-teljes-program-vagyonado-euro-egeszsegugy-gyermekvedelem-propagandastop",
+   "n": "Telex és Economx programösszefoglaló.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik jegybankelnök vezetésével csökkentette az MNB az alapkamatot 2026. február 24-én?",
+   "a": [
+    "Varga Mihály",
+    "Matolcsy György",
+    "Virág Barnabás",
+    "Kármán András"
+   ],
+   "y": 2026,
+   "s": "https://www.mnb.hu/letoltes/hu-sajtotajekoztato-a-monetaris-tanacs-2026-februar-24-i-dontese-utan-final-final.pdf",
+   "n": "MNB sajtótájékoztató és VG, 2026. február 24.",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Hány nappal a 2026. április 12-i választás előtt tartotta Orbán Viktor az évértékelőjét (február 14-én)?",
+   "v": 57,
+   "u": "nap",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/14/orban-viktor-evertekelo-beszed-fidesz-kampany-valasztas",
+   "n": "Telex: kampánybeszéd 57 nappal a választás előtt; naptár szerint is 57 nap.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány választókerületet ígért végigjárni Magyar Péter a 2026. február 16-án induló országjárásán?",
+   "v": 106,
+   "u": "körzet",
+   "y": 2026,
+   "s": "https://444.hu/2026/02/04/februar-15-en-tart-evertekelot-magyar-peter",
+   "n": "444 és Economx: mind a 106 egyéni választókerületbe elmegy.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány napig tartott Magyar Péter február 16-án kezdődő, április 12-ig tartó 2026-os országjárása?",
+   "v": 56,
+   "u": "nap",
+   "y": 2026,
+   "s": "https://444.hu/2026/02/04/februar-15-en-tart-evertekelot-magyar-peter",
+   "n": "444: február 16-tól 56 napon át; Economx is beszámolt az országjárásról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd eurós, Ukrajnának szánt uniós hitelt blokkolt Magyarország 2026 februárjában, amíg nem indul újra az olaj a Barátság-vezetéken?",
+   "v": 90,
+   "u": "milliárd euró",
+   "y": 2026,
+   "s": "https://444.hu/2026/02/20/szijjarto-magyarorszag-addig-blokkolja-az-ukrajnanak-szant-90-milliard-euros-tamogatast-amig-nem-jon-koolaj-a-baratsag-vezeteken",
+   "n": "444 és PBS NewsHour, 2026. február 20.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hányadik Oroszország elleni uniós szankciós csomag elfogadását akasztotta meg Magyarország (Szlovákiával) 2026 februárjában?",
+   "v": 20,
+   "u": "",
+   "y": 2026,
+   "s": "https://www.newsonair.gov.in/hungary-threatens-to-block-eus-20th-sanctions-package-against-russia-over-oil-disruption",
+   "n": "News on Air és Insurance Journal/Bloomberg: a 20. szankciós csomag.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány ezer tonna stratégiai kőolajkészlet felszabadítását kérte a Mol 2026 februárjában a Barátság-vezeték leállása miatt?",
+   "v": 250,
+   "u": "ezer tonna",
+   "y": 2026,
+   "s": "https://444.hu/2026/02/16/gond-van-az-olajellatassal-a-baratsag-kilovese-miatt-a-mol-a-strategiai-koolajkeszletek-felszabaditasat-keri",
+   "n": "444 és VG összefoglalója.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány nappal a választás előtt kezdődött hivatalosan a 2026-os kampányidőszak (február 21-én)?",
+   "v": 50,
+   "u": "nap",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/24/valasztasi-hirlevel-kampany-indulas-fidesz-tisza",
+   "n": "Telex és 444: kerek ötven nappal a választás előtt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány választópolgár ajánlását kellett összegyűjtenie egy egyéni jelöltnek a 2026-os választáson?",
+   "v": 500,
+   "u": "ajánlás",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/24/ajanlasgyujtes-nemzeti-valasztasi-iroda-dk-mi-hazank-kutyapart",
+   "n": "Telex és hvg: 500 ajánlás kell a választókerületben.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány határon túli választót említettek a DK 2026. februári óriásplakátjai („… már regisztrált a választásra, hogy hatalomban tartsák Orbánt”)?",
+   "v": 500,
+   "u": "ezer fő",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/22/demokratikus-koalicio-hataron-tuliak-valasztojoga-oriasplakat-dobrev-klara-levelszavazas",
+   "n": "Telex és Economx: „500 000 határon túli már regisztrált…”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékpont volt a Tisza előnye a teljes népesség körében a Medián 2026. februári mérésében (42:31)?",
+   "v": 11,
+   "u": "százalékpont",
+   "y": 2026,
+   "s": "https://444.hu/2026/02/25/median-mar-20-szazalekpont-a-tisza-elonye-a-biztos-szavazok-kozott",
+   "n": "444 és Infostart: teljes népesség 42:31.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot mért a Fidesznek a Nézőpont Intézet 2026. február végén, közvetlenül a Medián nagy Tisza-előnyt mutató felmérése után?",
+   "v": 46,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/25/nezopont-median-utan-fidesz-elony",
+   "n": "Telex és Economx: Fidesz 46, Tisza 40.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékra csökkentette az MNB az alapkamatot 2026. február 24-én?",
+   "v": 6.25,
+   "u": "%",
+   "y": 2026,
+   "s": "https://www.vg.hu/velemeny/2026/02/alapkamatot-magyar-jegybank-csokkent",
+   "n": "MNB jegyzőkönyv és VG: 25 bázispontos csökkentés 6,25 százalékra.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalék volt a KSH szerint az éves infláció 2026 januárjában (a februárban közölt adat)?",
+   "v": 2.1,
+   "u": "%",
+   "y": 2026,
+   "s": "https://www.economx.hu/magyar-gazdasag/2026/02/12/ksh-inflacio-fogyasztoi-arak-2026-januar-823790/",
+   "n": "Economx és az MNB gyorselemzése: 2,1 százalék.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalék volt az éves infláció 2026 februárjában – tíz éve nem látott alacsony szint?",
+   "v": 1.4,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/03/10/inflacio-2026-februar-ksh-fogyasztoi-arak",
+   "n": "Telex és Infostart (KSH-adat, márciusban közölve).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány havi illetménynek megfelelő „fegyverpénzt” kaptak a fegyveres testületek tagjai 2026 elején (a kifizetés határideje február 16. volt)?",
+   "v": 6,
+   "u": "hónap",
+   "y": 2026,
+   "s": "https://www.portfolio.hu/en/economy/20250224/hungary-to-pay-firearms-money-again-in-2026-743467",
+   "n": "Portfolio és Origo/MÁV-csoport: hathavi fegyverpénz.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány évre szól az az autópálya-koncessziós szerződés, amelyet a Tisza 2026. februári programja felülvizsgálna?",
+   "v": 35,
+   "u": "év",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/07/tisza-part-teljes-program-vagyonado-euro-egeszsegugy-gyermekvedelem-propagandastop",
+   "n": "Telex és Economx programösszefoglaló.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány bázisponttal csökkentette az MNB az alapkamatot 2026. február 24-én?",
+   "v": 25,
+   "u": "bázispont",
+   "y": 2026,
+   "s": "https://www.mnb.hu/letoltes/roviditett-jegyzokonyv-a-monetaris-tanacs-2026-februar-24-i-uleserol.pdf",
+   "n": "MNB rövidített jegyzőkönyv és VG.",
+   "v2": "ok"
+  }
+ ]
+}
