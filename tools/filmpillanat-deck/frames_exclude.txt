@@ -1,0 +1,18 @@
+# Kézi kizárások a képkocka-ellenőrzés (szemrevételezés) alapján: <videó>/<kocka>  <ok>
+# A frames.py ezeket a kockákat elveti (a felirat-/logószűrő ezeket nem ismerte fel).
+BwA_ar7_qUw/sd1      A rózsaszín párduc – a rajzolt párduc a főcímből
+TFXboWBab1c/sd1      A dzsungel könyve – Disney VHS-nyitány (Varázsló Miki)
+vMbW-1d66_o/sd1      Volt egyszer egy Vadnyugat – tévés ajánló-grafika
+Bv17aj5GU1Y/maxres1  Superman – a cím fényeffektje
+jQ5lPt9edzQ/maxres1  A nyolcadik utas: a Halál – széthúzott „A L I E N” cím
+tK4Qb51ftd4/maxres1  Brian élete – „BRIAN” címlogó
+GeKzBQnAq5I/maxres1  Brian élete – „BRIAN” címlogó
+Nq7_y1CzzL8/maxres1  Aranyszem – 007-logó
+yxQmJXZOZ30/maxres1  Harcosok klubja – forgalmazói logó
+zp_YGmAoht0/maxres1  Eredet – Warner Bros.-logó
+_8C6x5k52h4/maxres1  Az ember tragédiája – Mozinet-logó
+xlnPHQ3TLX8/maxres1  Coco – Disney-logó
+mP0VHJYFOAU/maxres1  Bohém rapszódia – 20th Century Fox-logó
+PDX_jmlKIq8/maxres1  Rossz versek – kézzel írt cím
+PDX_jmlKIq8/maxres3  Rossz versek – kézzel írt cím
+m5fMyIImwEY/maxres1  Lilo & Stitch – Disney-kastély homokvárként (logó)

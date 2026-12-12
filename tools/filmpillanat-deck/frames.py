@@ -6,22 +6,30 @@ A YouTube minden videóhoz automatikusan kivág 3 képkockát a hossz kb. 25/50/
 (Az egyedi bélyegképet – hqdefault/maxresdefault – NEM használjuk: gyakran rajta a cím.)
 
 Menet filmenként (a resolve.py által elfogadott filmekre, resolved.json alapján):
- 1. a fő előzetes (yt) mellé 1–2 (ha kell, legfeljebb 3) további hivatalos videó ugyanarról a filmről
-    (második előzetes, teaser, nemzetközi előzetes, hivatalos jelenet/részlet) – a resolve.py szabályaival
-    (resolve.evaluate(..., extra=True)); előbb a meglévő keresési találatokból, ha kevés, egy új kereséssel
-    ("<eredeti cím> <év> movie clip", magyarnál "<cím> <év> részlet"); mindegyik oEmbed-ellenőrzött (200).
-    Remake/folytatás ellen: 2010 előtti filmnél a kiegészítő videó címében szerepelnie kell az évnek
-    (vagy a Movieclips/Rotten Tomatoes Classic Trailers csatornáról való); a folytatás-szűrő a resolve.py-é.
+ 1. a fő előzetes (yt) mellé 1–2 (ha kell, legfeljebb 3, végső esetben 4) további videó ugyanarról a filmről
+    (második előzetes, teaser, nemzetközi / évfordulós előzetes, hivatalos jelenet/részlet) a resolve.py
+    szabályaival (resolve.evaluate(..., extra=True): hivatalos csatornás jelenet külföldi filmnél is jó).
+    Sorrend: A (hivatalos) / B (ellenőrzött) szint, a fő előzetestől eltérő hosszúságú (= más tartalmú) előre;
+    C (egyéb feltöltés) csak végső tartaléknak, évszámmal a címben (magyarnál "<film> előzetes"-szerű címmel).
+    Forrás: előbb a meglévő keresési találatok, ha kevés, új keresés ("<eredeti cím> <év> movie clip" /
+    "... teaser trailer", magyarnál "<cím> <év> részlet" / "... teaser előzetes"); ha így sincs 5 jó kocka,
+    még egy kör ("... clip", "... trailer 2", magyarnál "<cím> film"). Mindegyik oEmbed-ellenőrzött (200).
+    Remake / más feldolgozás ellen: más évszám a címben -> elvetve; 2010 előtti külföldi filmnél évszám
+    nélkül csak klasszikus-csatornáról (Movieclips, Park Circus, Warner Bros. Rewind, ...) vagy
+    "original / restoration / anniversary / re-release" jellegű címmel; a folytatás-szűrő a resolve.py-é;
+    videojáték, werkfilm, vetítés-beszámoló kizárva.
  2. videónként a 3 kocka a legjobb elérhető felbontásban (FP_FRAMES mappába, alapból ./frames/).
  3. szűrés (PIL + numpy; szövegfelismerés: RapidOCR, ha telepítve van):
     - fekete sávok levágása (letterbox/pillarbox), utána a tartalomra:
     - sötét / lapos: átlagos fényesség < 22, szórás < 14, vagy > 80% közel fekete pixel
-    - felirat (RapidOCR): a film címének egy szava (1 betű OCR-tűréssel) vagy bármilyen magabiztosan olvasható
+    - kártya: fényesség-szórás > 105 (szinte csak fekete és fehér: felirat-/logókártya)
+    - felirat (RapidOCR, a teljes kockán): a film címének egy szava (1 betű OCR-tűréssel) vagy bármilyen magabiztosan olvasható
       szöveg (szereplőnév, szlogen, stúdiólogó, feliratozás, végkártya); a csatorna-vízjelek (Movieclips stb.)
       nem számítanak. (Egy "sötét háttér + világos sáv" címkártya-heurisztika túl sok sötét filmjelenetet dobott
       el, a tesseract pedig a stilizált címlogókat nem ismerte fel, ezért lett RapidOCR.)
-    - közel-duplikátum: dHash (64 bit) Hamming-távolság ≤ 12, vagy a 12×12-es kicsinyítések korrelációja ≥ 0,9
+    - közel-duplikátum: dHash (64 bit) Hamming-távolság ≤ 12, vagy a 12×12-es kicsinyítések korrelációja ≥ 0,78
       egy már megtartott kockával (ugyanannál a filmnél)
+    - gyűjtőcsatornás (pl. JoBlo) jelenetklip 3. kockája (gyakran végkártya); frames_exclude.txt: kézzel kizárt kockák
  4. a film akkor marad, ha ≥ 5 jó kocka van; legfeljebb 6-ot tárolunk, a legkevésbé árulkodó
     (sötétebb, kontrasztszegényebb, színtelenebb) elöl, a legjellegzetesebb a végén.
  5. a pakli: az eredeti (nem tartalék) filmek, a kiesettek helyére tartalékok (azonos magyar/külföldi
@@ -29,7 +37,9 @@ Menet filmenként (a resolve.py által elfogadott filmekre, resolved.json alapj�
 
 Kimenet: ../../filmpillanat/deck.js ({f, fo, y, hu, yt, fr}), frames.json (diagnosztika), report.md.
 Futtatás: python3 resolve.py && python3 frames.py
-  (FP_YT_CACHE: YouTube-válaszok gyorsítótára; FP_FRAMES: letöltött kockák; mindkettő újrafuttatáskor újrahasznosul)
+  (FP_YT_CACHE: YouTube-válaszok gyorsítótára; FP_FRAMES: letöltött kockák + elemzésük (index.json, analysis.json),
+   alapból ./frames/, ~150 MB, nem része a repónak; mindkettő újrafuttatáskor újrahasznosul.
+   Függőségek: Pillow, numpy, rapidocr_onnxruntime (pip install rapidocr_onnxruntime).)
 """
 import collections, hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -48,7 +58,9 @@ IMG_DELAY = 0.55          # ≤ 2 kérés/s az i.ytimg.com felé
 MIN_FRAMES, MAX_FRAMES = 5, 6
 MAX_EXTRAS = 3
 HASH_DIST = 12
-THUMB_CORR = 0.9
+THUMB_CORR = 0.78
+OCR_VERSION = 2   # a gyorsítótárban tárolt elemzés változata (más érték: újraszámolás)
+HARD_STD = 105   # e fölötti szórás: szinte csak fekete és fehér – felirat-/logókártya
 RES = ['maxres', 'sd', 'hq']
 CLASSIC_CH = ['classic trailers', 'movieclips', 'park circus', 'criterion', 'janus films', 'arrow video', 'kino lorber',
               'bfi', 'turner classic movies', 'nemzeti filmintezet', 'mtva', 'filmarchivum', 'warner bros rewind']
@@ -81,16 +93,43 @@ def secs(c):
     return resolve.secs(c.get('length')) or 0
 
 
+EXTRA_REJECT = (r'\b(ps[345]|playstation|xbox|nintendo|games?|remastered announce|igy keszult|making|werkfilm|'
+                r'vetites|szabadteri|unboxing|premiere|red carpet)\b')
+
+
+def plain_title(film, title):
+    """a videócím a film nevén kívül csak általános szavakat tartalmaz (pl. "Üvegtigris előzetes")"""
+    rest = ' ' + norm(title) + ' '
+    for n in sorted({norm(film['f']), norm(film['fo'])} | {norm(a) for a in film['alt']}, key=len, reverse=True):
+        if n:
+            rest = rest.replace(' ' + n + ' ', ' ')
+    return all(w in resolve.GENERIC or w in ('vhs', 'eredeti', 'nyelven') or re.fullmatch(r'(19|20)\d\d', w)
+               for w in rest.split())
+
+
 def extra_ok(film, c, rank):
     """kiegészítő videó: A/B szint (hivatalos / ellenőrzött); C (egyéb feltöltés) csak évszámmal a címben, végső tartaléknak"""
     title = re.sub(r'\(\s*\d+\s*/\s*\d+\s*\)', ' ', c['title'])  # Movieclips "(3/10)" sorszám ne tűnjön folytatásnak
     sc, tier, why = resolve.evaluate(film, dict(c, title=title), rank, extra=True)
     if sc is None:
         return None
+    namew = set(norm(' '.join([film['f'], film['fo']] + film['alt'])).split())
+    t = ' '.join(w for w in norm(c['title'] + ' ' + c['channel']).split() if w not in namew)
+    if re.search(EXTRA_REJECT, t):
+        return None  # videojáték, werkfilm, vetítés-beszámoló stb.
+    names = ' '.join([film['f'], film['fo']] + film['alt'])
+    years = {int(y) for y in re.findall(r'\b(1[89]\d\d|20[0-3]\d)\b', title) if y not in names}
+    if years and film['y'] not in years:
+        return None  # más évszám a címben (pl. egy korábbi/későbbi feldolgozás)
     has_year = re.search(r'\b%d\b' % film['y'], c['title'])
-    if tier[:1] == 'C' and not has_year:
-        return None
-    if film['y'] < 2010 and not has_year and not any(w in norm(c['channel']) for w in CLASSIC_CH) \
+    if re.fullmatch(r'\d{4}', norm(film['f'])) and not plain_title(film, title):
+        return None  # évszám-című film (pl. 1945): a cím csak évszámként ne egyezzen
+    if film['hu'] and not has_year and tier[:1] != 'A' and not plain_title(film, title):
+        return None  # magyar film, nem hivatalos csatorna, évszám nélkül: csak "<film> előzetes"-szerű cím
+    if tier[:1] == 'C' and not has_year and not film['hu']:
+        return None  # egyéb feltöltés évszám nélkül csak magyar filmnél, és csak ha a cím "<film> előzetes"-szerű
+    # (magyar filmnél nincs remake-veszély: ott évszám nélkül is elfogadjuk)
+    if not film['hu'] and film['y'] < 2010 and not has_year and not any(w in norm(c['channel']) for w in CLASSIC_CH) \
             and not re.search(CLASSIC_WORDS, norm(c['title'])):
         return None  # évszám nélkül remake / más azonos című film lehet
     return dict(c, tier=tier, score=sc)
@@ -134,13 +173,16 @@ def n_distinct(cands, main_len):
     return n
 
 
-def find_extras(film, rec):
-    main = rec['chosen']
-    main_len = resolve.secs(main.get('length')) or 0
-    cands, seen = pool(film, main['id'])
-    searched = []
-    for q in extra_queries(film):
-        if n_distinct(cands, main_len) >= 2:
+def deep_queries(film):
+    """második kör, csak ha a film a fenti videókkal sem éri el az 5 jó kockát"""
+    if film['hu']:
+        return [f"{film['f']} film"]
+    return [f"{film['fo']} {film['y']} clip", f"{film['fo']} {film['y']} trailer 2"]
+
+
+def search_into(film, queries, cands, seen, main_len, searched, need=2):
+    for q in queries:
+        if need and n_distinct(cands, main_len) >= need:
             break
         searched.append(q)
         for rank, c in enumerate(yt.search(q)):
@@ -150,7 +192,15 @@ def find_extras(film, rec):
             e = extra_ok(film, c, rank)
             if e:
                 cands.append(e)
-    return rank_extras(cands, main_len), searched
+
+
+def find_extras(film, rec):
+    main = rec['chosen']
+    main_len = resolve.secs(main.get('length')) or 0
+    cands, seen = pool(film, main['id'])
+    searched = []
+    search_into(film, extra_queries(film), cands, seen, main_len, searched)
+    return cands, seen, searched
 
 
 # ---------------------------------------------------------------- képkockák
@@ -268,16 +318,22 @@ def ocr_engine():
     return _ocr[0]
 
 
-def ocr_words(img):
-    """-> [[szöveg, megbízhatóság 0–1, doboz magassága px], ...]"""
+def ocr_words(img, box):
+    """szövegfelismerés a teljes kockán (a levágott sávban egy szélig érő felirat nem ismerhető fel);
+    -> [[szöveg, megbízhatóság 0–1, doboz magassága px, [x0, y0, x1, y1] a tartalomterület arányában], ...]"""
     eng = ocr_engine()
     if eng is None:
         return []
     res, _ = eng(np.asarray(img.convert('RGB'))[:, :, ::-1].copy())
+    r0, r1, c0, c1 = box
+    w, h = max(1, c1 - c0), max(1, r1 - r0)
     out = []
-    for box, text, score in res or []:
-        ys = [pt[1] for pt in box]
-        out.append([text, round(float(score), 3), int(max(ys) - min(ys))])
+    for pts, text, score in res or []:
+        xs = [pt[0] for pt in pts]
+        ys = [pt[1] for pt in pts]
+        out.append([text, round(float(score), 3), int(max(ys) - min(ys)),
+                    [round((min(xs) - c0) / w, 3), round((min(ys) - r0) / h, 3),
+                     round((max(xs) - c0) / w, 3), round((max(ys) - r0) / h, 3)]])
     return out
 
 
@@ -287,7 +343,7 @@ def analyze(path):
     r0, r1, c0, c1 = content_box(a)
     res = {'size': im.size, 'box': [r0, r1, c0, c1]}
     if (r1 - r0) * (c1 - c0) < 0.15 * a.size:
-        res.update(bad='fekete')
+        res.update(bad='fekete', ocr=[], ocrv=OCR_VERSION)
         return res
     c = a[r0:r1, c0:c1]
     crop = im.crop((c0, r0, c1, r1))
@@ -301,22 +357,44 @@ def analyze(path):
                med=float(np.median(c)), bright=float(bright.mean()), band=float(rows.mean()),
                hash=dhash(crop), aspect=round((c1 - c0) / max(1, r1 - r0), 2), h=int(r1 - r0),
                thumb=[int(x) for x in np.asarray(crop.convert('L').resize((12, 12), Image.BILINEAR)).flatten()])
-    res['ocr'] = ocr_words(crop)
+    res['ocr'] = ocr_words(im, (r0, r1, c0, c1))
+    res['ocrv'] = OCR_VERSION
     return res
 
 
 DARK_MEAN, DARK_STD, DARK_BLACK = 22, 14, 0.8
 # vízjelek / csatornalogók szövege: nem árulkodó, nem számít feliratnak
 WATERMARK = set('moviecl movieclips movieclipscom fandango com kinocheck trailers hd tm nfi mnfa rtl hbo max netflix '
-                'mtva intercom'.split())
+                'mtva intercom magyarorszag filmarchivum filmintezet nemzeti'.split())
+
+
+def load_exclude():
+    """frames_exclude.txt: szemrevételezéssel kizárt kockák (<videó>/<kocka>  <ok>)"""
+    ex = {}
+    path = os.path.join(HERE, 'frames_exclude.txt')
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as fh:
+            for line in fh:
+                line = line.strip()
+                if line and not line.startswith('#'):
+                    ref, _, why = line.partition(' ')
+                    ex[ref] = why.strip()
+    return ex
+
+
+EXCLUDE = load_exclude()
 
 
 def verdict(film, a):
     """a kocka elvetésének oka, vagy None"""
+    if a.get('ref') in EXCLUDE:
+        return 'kézi kizárás: ' + EXCLUDE[a['ref']]
     if a.get('bad'):
         return a['bad']
     if a['mean'] < DARK_MEAN or a['std'] < DARK_STD or a['black'] > DARK_BLACK:
         return 'sötét/lapos'
+    if a['std'] > HARD_STD:
+        return 'kártya (fekete-fehér grafika)'
     return text_verdict(film, a.get('ocr'))
 
 
@@ -353,7 +431,9 @@ def text_verdict(film, boxes):
         return None
     tw = title_words(film)
     texts = []
-    for text, score, hh in boxes:
+    for text, score, hh, (x0, y0, x1, y1) in boxes:
+        # kis felirat a sarokban: csatornalogó / vízjel (NFI, Movieclips, tévécsatorna) – csak ha nem a film címe
+        corner = (y1 - y0) < 0.08 and (x1 < 0.35 or x0 > 0.65) and (y1 < 0.25 or y0 > 0.75)
         toks = [t for t in norm(text).split() if t not in WATERMARK]
         letters = sum(len(re.sub(r'[^a-z]', '', t)) for t in toks)
         if not toks:
@@ -363,7 +443,9 @@ def text_verdict(film, boxes):
               [w for w in tw if len(w) >= 4 and w in joined and len(toks) > 0 and w not in toks]
         if hit and score >= 0.5:
             return 'cím a képen: ' + text
-        if score >= 0.7 and letters >= 3:
+        if corner:
+            continue
+        if (score >= 0.7 and letters >= 3) or (score >= 0.55 and letters >= 4):
             texts.append(text)
     if texts:
         return 'felirat: ' + ' | '.join(texts)[:60]
@@ -393,7 +475,9 @@ def dedup(frames):
 
 def process(film, rec, store, cache):
     main = rec['chosen']
-    extras, searched = find_extras(film, rec)
+    cands, seen, searched = find_extras(film, rec)
+    main_len = resolve.secs(main.get('length')) or 0
+    extras = rank_extras(cands, main_len)
     videos = [dict(id=main['id'], title=main.get('title'), channel=main.get('channel') or main.get('author'),
                    length=main.get('length'), tier=main.get('tier'), role='main')]
     frames = []  # {'ref','video','n','res', ...analysis}
@@ -402,7 +486,7 @@ def process(film, rec, store, cache):
 
     def add_video(v, vi):
         got = [(n, store.get(v['id'], n)) for n in (1, 2, 3)]
-        todo = [g[0] for n, g in got if g and (g[0] not in cache or 'ocr' not in cache[g[0]])]
+        todo = [g[0] for n, g in got if g and cache.get(g[0], {}).get('ocrv') != OCR_VERSION]
         for ref, a in zip(todo, POOL.map(lambda ref: analyze(store.path(ref)), todo)):
             cache[ref] = a
         for n, g in got:
@@ -413,13 +497,26 @@ def process(film, rec, store, cache):
             a = dict(cache[ref])
             a.update(video=vi, n=n, ref=ref, res=ref.split('/')[1][:-1])
             a['bad'] = verdict(film, a)
+            if not a['bad'] and n == 3 and v.get('tier') == 'B-clip':
+                a['bad'] = 'gyűjtőcsatornás klip vége (végkártya)'  # pl. JoBlo Movie Clips
             if not a['bad']:
                 del a['bad']
             frames.append(a)
 
     add_video(videos[0], 0)
     good = dedup(frames)
-    while len(good) < MAX_FRAMES and used_extras < MAX_EXTRAS and ei < len(extras):
+    deep = False
+    while True:
+        if len(good) >= MAX_FRAMES or ei >= len(extras) or used_extras >= MAX_EXTRAS + (1 if deep else 0):
+            if len(good) >= MIN_FRAMES or deep:
+                break
+            # második kör: új keresés, és legfeljebb egy további videó, hogy meglegyen az 5 jó kocka
+            deep = True
+            used = {v['id'] for v in videos}
+            search_into(film, deep_queries(film), cands, seen, main_len, searched, need=0)
+            extras = [e for e in rank_extras(cands, main_len) if e['id'] not in used]
+            ei = 0
+            continue
         c = extras[ei]
         ei += 1
         st, body = yt.oembed(c['id'])
@@ -562,8 +659,8 @@ def report_frames(out, deck, dropped, promoted):
     L = ['', '## Képkockák (frames.py)', '',
          'A játék videó helyett 5–6 állóképet mutat. Forrás: a YouTube automatikus kockái (a videó kb. 25/50/75%-ánál), '
          '`https://i.ytimg.com/vi/<ID>/{maxres,sd,hq}{1,2,3}.jpg`; az egyedi bélyegképet nem használjuk. '
-         'A fő előzetes mellé filmenként 1–3 további hivatalos videó (előzetes, teaser, hivatalos jelenet/részlet) '
-         'került, oEmbed-ellenőrzéssel.', '',
+         'A fő előzetes mellé filmenként 1–4 (többnyire 1–2) további videó (második / nemzetközi / évfordulós előzetes, '
+         'teaser, hivatalos jelenet/részlet) került, oEmbed-ellenőrzéssel; a választás szabályai a frames.py fejlécében.', '',
          f'- vizsgált film: {len(withf)}, letöltött kocka: {total}',
          f'- a pakliban: **{len(deck)}** film, **{sum(r["hu"] for r in deck)} magyar** '
          f'({100 * sum(r["hu"] for r in deck) / max(1, len(deck)):.0f}%)',
@@ -573,11 +670,14 @@ def report_frames(out, deck, dropped, promoted):
          '### Szűrés', '',
          f'- fekete sávok levágása után: átlagos fényesség < {DARK_MEAN}, szórás < {DARK_STD} vagy > {DARK_BLACK:.0%} '
          'közel fekete pixel → *sötét/lapos*',
+         f'- fényesség-szórás > {HARD_STD} (szinte csak fekete és fehér pixel) → *kártya* (felirat-/logókártya)',
          '- RapidOCR szövegfelismerés (a Movieclips/Fandango stb. vízjelek nem számítanak): a film címének szava '
-         '(1 betű OCR-tűréssel) → *cím a képen*; bármilyen magabiztosan olvasható szöveg (név, szlogen, stúdiólogó, '
+         '(1 betű OCR-tűréssel) → *cím a képen*; bármilyen olvasható szöveg (≥ 3 betű 0,7 vagy ≥ 4 betű 0,55 megbízhatósággal: név, szlogen, stúdiólogó, '
          'feliratozás, végkártya) → *felirat*',
          f'- dHash Hamming-távolság ≤ {HASH_DIST} vagy a 12×12-es kicsinyítések korrelációja ≥ {THUMB_CORR} '
          'egy már megtartott kockával → *duplikátum*',
+         '- gyűjtőcsatornás (pl. JoBlo) jelenetklip 3. kockája → *végkártya*; szemrevételezéssel kizárt kockák '
+         '(`frames_exclude.txt`) → *kézi kizárás*',
          '- sorrend: a kevésbé árulkodó (sötétebb, kontrasztszegényebb, színtelenebb) kockák elöl', '',
          'Elvetett kockák okai: ' + ', '.join(f'{k}: {v}' for k, v in reasons.most_common()), '']
     fd = [r for r in dropped if 'képkocka' in r.get('reason', '')]

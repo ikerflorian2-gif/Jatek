@@ -9,7 +9,8 @@ Bemenet: films.csv (pontosvesszővel tagolt, UTF-8)
   yt  kézi felülbírálás: videoId (kézzel ellenőrzött), vagy "skip" (kihagyás, ok a note-ban)
   note megjegyzés
   alt további címváltozatok '|'-lel (a videócím-egyeztetéshez)
-  x   reserve = működik, de a pakliméret / magyar arány miatt most kimarad
+  x   reserve = működik, de a pakliméret / magyar arány miatt most kimarad (a frames.py a kevés jó képkocka miatt
+      kieső filmek helyére innen hoz be, azonos magyar/külföldi kategóriából)
 
 Menet: a keresési találatoldal (ytInitialData) jelöltjeit pontozza (csatorna, cím, év, hossz),
 a legjobbat oEmbeddel ellenőrzi (200 = beágyazható; 401/404 -> következő jelölt).
@@ -321,7 +322,7 @@ def report(out, deck, dropped, reserve):
     clips = [r for r in deck if 'clip' in (r['chosen'].get('tier') or '')]
     nhu = sum(r['hu'] for r in deck)
     L = ['# Filmpillanat pakli – jelentés', '',
-         f'Generálta: `resolve.py` a `films.csv` alapján. Jelöltlista: {len(out)} film; a pakliban **{len(deck)}** film '
+         f'Generálta: `resolve.py` + `frames.py` a `films.csv` alapján. Jelöltlista: {len(out)} film; a pakliban **{len(deck)}** film '
          f'(**{nhu} magyar**, {len(deck) - nhu} külföldi, a magyar arány {100 * nhu / max(1, len(deck)):.0f}%).', '',
          'Minden `yt` azonosítót oEmbeddel ellenőriztünk (HTTP 200 = beágyazható).', '',
          '## Évtizedek szerint', '', '| Évtized | Magyar | Külföldi | Összesen |', '|---|---:|---:|---:|']
