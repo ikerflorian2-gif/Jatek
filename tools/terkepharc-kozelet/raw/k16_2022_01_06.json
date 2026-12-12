@@ -1,0 +1,1810 @@
+{
+ "choice": [
+  {
+   "q": "Melyik YouTube-csatornának adott hosszú interjút Márki-Zay Péter 2022. február 13-án?",
+   "a": [
+    "Partizán",
+    "Hír TV",
+    "Mandiner",
+    "Ultrahang"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/02/13/marki-zay-peter-miniszterelnok-jelolt-partizan-interju-kormanyzas-igeretek",
+   "n": "A Telex a Partizán vasárnap esti interjújáról számolt be; az Origo szerint Gulyás Mártonnak nyilatkozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit számolna fel Márki-Zay Péter a 444 szerint a 2022. februári Partizán-interjúja alapján?",
+   "a": [
+    "A trafikok monopóliumát",
+    "A rezsicsökkentést",
+    "A családi adókedvezményt",
+    "A megyerendszert"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/02/13/marki-zay-felszamolna-a-trafikok-monopoliumat-es-elkobozna-a-korrupcios-vagyonbol-szerzett-foldeket",
+   "n": "A 444 címe: Márki-Zay felszámolná a trafikok monopóliumát.",
+   "v2": "ok"
+  },
+  {
+   "q": "A hvg 2022. februári címe szerint mire tette volna fel az életét Márki-Zay Péter?",
+   "a": [
+    "Arra, hogy az ellenzék megnyeri a választást",
+    "Arra, hogy Orbán kiáll vele vitázni",
+    "Arra, hogy a Fidesz nem szerez kétharmadot",
+    "Arra, hogy a Mi Hazánk nem jut be"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220213_marki_zay_peter_partizan_interju",
+   "n": "hvg: „Az életét tenné arra Márki-Zay Péter, hogy az ellenzék megnyeri a választást”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hová akart Márki-Zay Péter a háború kitörése után szolidaritásból elutazni, amit ukrán források a Telex szerint erősen nem tanácsoltak neki?",
+   "a": [
+    "Kárpátaljára",
+    "Kijevbe",
+    "Odesszába",
+    "Harkivba"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/02/26/marki-zay-peter-partizan-interju-orosz-ukran-haboru-nato",
+   "n": "Telex-cím: „Márki-Zay szolidaritásból el akart menni Kárpátaljára, de ukrán források erősen nem tanácsolták ezt neki”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik pártot nevezte Márki-Zay Péter 2022 februárjában – a hvg szerint viccből – „a Fidesz náci alosztályának”?",
+   "a": [
+    "Mi Hazánk",
+    "Jobbik",
+    "Magyar Kétfarkú Kutya Párt",
+    "Normális Élet Pártja"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220203_MarkiZay_Peter_viccbol_a_Fidesz_naci_alosztalyanak_nevezte_a_Mi_Hazankat",
+   "n": "A hvg címe szerint viccből nevezte így a Mi Hazánkat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt a kormánypárti Hollik István egyszavas válasza a Telex címe szerint, amikor Márki-Zay Péter 2022 januárjában vitára hívta Orbán Viktort?",
+   "a": [
+    "„Gyurcsány”",
+    "„Brüsszel”",
+    "„Soros”",
+    "„Háború”"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/01/17/hollik-istvan-marki-zay-peter-vita-orban-viktor",
+   "n": "Telex-cím: „Hollik válasza Márki-Zay meghívójára: Gyurcsány”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mivel indokolta Orbán Viktor 2022 márciusában, hogy nem áll ki vitázni Márki-Zay Péterrel?",
+   "a": [
+    "Szerinte nem a főnököt indította el az ellenzék",
+    "A háború miatt nincs ideje kampányolni",
+    "A közmédia nem vállalta a közvetítést",
+    "Márki-Zay nem parlamenti képviselő"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/03/11/orban-viktor-parlament-marki-zay-vita-valasztas-tordai-bence",
+   "n": "Telex: Orbán azért nem áll ki, mert szerinte nem a főnököt indította el az ellenzék.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben volt utoljára miniszterelnök-jelölti tévévita Orbán Viktor részvételével a 2022-es választás előtt?",
+   "a": [
+    "2006",
+    "2010",
+    "2014",
+    "2018"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/03/11/orban-viktor-parlament-marki-zay-vita-valasztas-tordai-bence",
+   "n": "A 2006-os Gyurcsány–Orbán vita volt az utolsó, azóta a Fidesz elnöke nem vitázott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit üzentek a Mindenki Magyarországa Mozgalom 2022. februári óriásplakátjai Orbán Viktorról a 444 szerint?",
+   "a": [
+    "Hogy fél vitázni",
+    "Hogy Putyin barátja",
+    "Hogy elszegényítette a nyugdíjasokat",
+    "Hogy nem beszél angolul"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/02/04/marki-zay-nem-turi-a-lopast-ezert-tamadjak-orban-viktor-pedig-fel-vitazni-ilyeneket-uzen-oriasplakatokon-az-mmm",
+   "n": "444-cím: „…Orbán Viktor pedig fél vitázni – ilyeneket üzen óriásplakátokon az MMM”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt a neve Márki-Zay Péter mozgalmának, amely 2022 februárjában óriásplakát-kampányt indított?",
+   "a": [
+    "Mindenki Magyarországa Mozgalom",
+    "Új Kezdet",
+    "Szikra Mozgalom",
+    "Hazáért Mozgalom"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/02/04/marki-zay-nem-turi-a-lopast-ezert-tamadjak-orban-viktor-pedig-fel-vitazni-ilyeneket-uzen-oriasplakatokon-az-mmm",
+   "n": "A 444 szerint az MMM, azaz a Mindenki Magyarországa Mozgalom plakátjai.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik szlogennel kampányolt a Fidesz–KDNP 2022-ben?",
+   "a": [
+    "„Magyarország előre megy, nem hátra”",
+    "„Most a család!”",
+    "„Csak a Fidesz!”",
+    "„Itt az idő!”"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/ellenorzo/2022/03/21/fact-checking-elore-megy-nem-hatra-kituzo-puzser-robert-landauer-gabor-uttoro-jelveny",
+   "n": "A Telex tényellenőrzése a Fidesz „előre megy, nem hátra” szlogenjéről szól.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex 2022. márciusi tényellenőrzése szerint mi volt a valóság a „előre megy, nem hátra” feliratú, állítólagos úttörőjelvényről terjedő képpel kapcsolatban?",
+   "a": [
+    "A képet manipulálták",
+    "Valódi, 1950-es évekbeli jelvény volt",
+    "Egy 1990-es Fidesz-kitűző volt",
+    "Egy MSZMP-plakátról vágták ki"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/ellenorzo/2022/03/21/fact-checking-elore-megy-nem-hatra-kituzo-puzser-robert-landauer-gabor-uttoro-jelveny",
+   "n": "Telex: „A Fidesz nem egy úttörőkitűzőről szedte” – a jelvényes kép szerkesztett volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex tényellenőrzése szerint melyik kommunista vezető mondott a Fidesz 2022-es szlogenjéhez hasonló mondatot?",
+   "a": [
+    "Rákosi Mátyás",
+    "Kádár János",
+    "Gerő Ernő",
+    "Grósz Károly"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/ellenorzo/2022/03/21/fact-checking-elore-megy-nem-hatra-kituzo-puzser-robert-landauer-gabor-uttoro-jelveny",
+   "n": "A tényellenőrzés szerint hasonló mondatot Rákosi Mátyás is mondott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol beszélt Orbán Viktor 2022. március 15-én, a választás előtti utolsó nemzeti ünnepen?",
+   "a": [
+    "A Kossuth téren",
+    "A Hősök terén",
+    "A Múzeumkertben",
+    "A budai Várban"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/15/2022-marcius-15-i-megemlekezesek-bekemenet-ellenzeki-nagygyules-percrol-percre",
+   "n": "Telex: „Orbán a Kossuth téren, Márki-Zay a Műegyetem rakparton fordult rá az országgyűlési választásra”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartotta az ellenzék Márki-Zay Péterrel a 2022. március 15-i nagygyűlését?",
+   "a": [
+    "A Műegyetem rakparton",
+    "A Kossuth téren",
+    "A Hősök terén",
+    "Az Andrássy úton"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/15/2022-marcius-15-i-megemlekezesek-bekemenet-ellenzeki-nagygyules-percrol-percre",
+   "n": "Telex: Márki-Zay a Műegyetem rakparton beszélt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban tartotta a Fidesz 2022. április 1-jén azt a nagygyűlést, amelyet Orbán szerint nem kampányzárónak, hanem a hajrá nyitányának szántak?",
+   "a": [
+    "Székesfehérvárott",
+    "Debrecenben",
+    "Győrben",
+    "Kecskeméten"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/01/orban-viktor-szekesfehervar-kampanyzaro-fidesz-beszed",
+   "n": "Telex: Orbán Viktor a székesfehérvári kampányzárón.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik mondat került a Telex és a 444 címébe Orbán Viktor 2022. április 1-jei székesfehérvári beszédéből?",
+   "a": [
+    "„A világnak elment az esze”",
+    "„Mindenki hozzon el mindenkit”",
+    "„Menet közben nem cserélünk lovat”",
+    "„Ez nem a mi háborúnk”"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/01/orban-a-vilagnak-elment-az-esze",
+   "n": "A 444 és a Telex is ezt a mondatot tette címbe.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány percet kapott Márki-Zay Péter 2022. március 16-án az M1-en, hogy megszakítás nélkül beszéljen?",
+   "a": [
+    "Öt percet",
+    "Egy percet",
+    "Tíz percet",
+    "Fél órát"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/03/16/marki-zay-megkapta-az-ot-percet-a-kozmediaban",
+   "n": "444-cím: „Márki-Zay megkapta az öt percet a közmédiában”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik mondattal szólt Márki-Zay Péter a köztévé nézőihez a 2022. márciusi ötperces M1-es szereplésén a hvg címe szerint?",
+   "a": [
+    "„Önök előtt elhallgatják az igazságot”",
+    "„Itt az idő, most vagy soha”",
+    "„Ne féljenek a változástól”",
+    "„Én nem hazudok önöknek”"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220316_marki_zay_peter_m1_magyar_televizio_kozteve_kozmedia",
+   "n": "hvg-cím: „Önök előtt elhallgatják az igazságot – Márki-Zay Péter öt percig megszakítás nélkül beszélhetett az M1-en”.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex címe szerint mit mondott Márki-Zay Péter Orbán Viktorról egy 2022. március 29-i kampányrendezvényen?",
+   "a": [
+    "„Orbán szerelmes a háborúba, de eddig mindegyiket elvesztette”",
+    "„Orbán Putyin pincére”",
+    "„Orbán fél a saját árnyékától”",
+    "„Orbán a béke angyala”"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/03/29/marki-zay-moszkva-ter-kampany-csardi-hajnal-tordai",
+   "n": "Telex-cím: „Márki-Zay: Orbán szerelmes a háborúba, de eddig mindegyiket elvesztette”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Minek nevezte Márki-Zay Péter a Fidesz „programját” 2022. április 1-jei ATV-interjújában?",
+   "a": [
+    "Pegasusnak",
+    "Megafonnak",
+    "Rezsicsökkentésnek",
+    "Soros-tervnek"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/01/marki-zay-peter-atv-interju-pentek-este-kampanyhajra",
+   "n": "Telex: „Nekünk van programunk, de persze a Fidesznek is, csak azt úgy hívják, hogy Pegasus”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen bibliai párhuzammal írta le Márki-Zay Péter a 2022-es választás tétjét a kampány utolsó napjaiban?",
+   "a": [
+    "Dávid és Góliát harca",
+    "Mózes és a fáraó",
+    "Noé bárkája",
+    "Jerikó falai"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220401_marki_zay_peter_kampanybeszed",
+   "n": "hvg-cím: „Dávid és Góliát harcáról szól a választás, Dávid a hitével győzött, én pedig hiszek”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik mondat került a 444 címébe Márki-Zay Péter 2022. április 1-jei kampánybeszédéből?",
+   "a": [
+    "„Itt állunk a győzelem kapujában”",
+    "„Vége a NER-nek”",
+    "„Holnaptól új ország épül”",
+    "„Most vagy soha”"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/01/marki-zay-itt-allunk-a-gyozelem-kapujaban",
+   "n": "444-cím: „Márki-Zay: Itt állunk a győzelem kapujában”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartotta az ellenzéki összefogás az eredményváróját 2022. április 3-án?",
+   "a": [
+    "A Városligeti Műjégpályánál",
+    "A Bálnában",
+    "A Millenárison",
+    "Az Erzsébet téren"
+   ],
+   "y": 2022,
+   "s": "https://privatbankar.hu/cikkek/makro/marki-zay-peter-nehez-idok-jonnek.html",
+   "n": "A Privátbankár fotója az Egységben Magyarországért városligeti műjégpályás eredményváróján készült; a 444 is Városligetből tudósított.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt feltűnő a Telex szerint Márki-Zay Péter 2022. április 3-i esti beszédénél?",
+   "a": [
+    "Egyetlen ellenzéki párt képviselője sem állt ki mellé a színpadra",
+    "Gyurcsány Ferenc konferálta fel",
+    "Csak videóüzenetben szólalt meg",
+    "Angolul mondta el"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/03/marki-zay-peter-ellenzek-beszed-valasztas-2022",
+   "n": "Telex-cím: „…egyetlen ellenzéki párt képviselője sem állt ki mellé a színpadra”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kiről mondta Márki-Zay Péter a választás éjszakáján, hogy „valószínűleg ő is kétharmaddal nyert volna 1945 áprilisában”?",
+   "a": [
+    "Hitlerről",
+    "Sztálinról",
+    "Rákosi Mátyásról",
+    "Szálasi Ferencről"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/03/marki-zay-valoszinuleg-hitler-is-ketharmaddal-nyert-volna-1945-aprilisaban",
+   "n": "444-cím: „Márki-Zay: Valószínűleg Hitler is kétharmaddal nyert volna 1945 áprilisában”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit jelentett be Márki-Zay Péter 2022. április 6-án?",
+   "a": [
+    "Nem veszi fel a parlamenti mandátumát",
+    "Lemond a polgármesterségről",
+    "Visszavonul a politikától",
+    "Belép a DK-ba"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/06/marki-zay-peter-nem-veszi-fel-a-mandatumat-nem-ul-be-a-parlamentbe",
+   "n": "Telex-cím: „Márki-Zay Péter nem veszi fel a mandátumát, nem ül be a parlamentbe”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városra akart „fókuszálni” Márki-Zay Péter a 2022-es választási vereség után?",
+   "a": [
+    "Hódmezővásárhelyre",
+    "Makóra",
+    "Szegedre",
+    "Szentesre"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/04/marki-zay-hodmezovasarhelyre-akar-fokuszalni-aligha-ul-be-a-parlamentbe",
+   "n": "Telex: Márki-Zay Hódmezővásárhelyre akar fókuszálni, ahol polgármester maradt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki győzte le Márki-Zay Pétert a hódmezővásárhelyi központú Csongrád-Csanád megyei 4-es választókerületben 2022-ben?",
+   "a": [
+    "Lázár János",
+    "Kósa Lajos",
+    "Farkas Sándor",
+    "B. Nagy László"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/03/lazar-janos-legyozte-marki-zayt-hozta-a-valasztokeruletet",
+   "n": "Telex-cím: „Lázár János legyőzte Márki-Zayt, hozta a választókerületét”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kiket hibáztatott Lázár János 2022 áprilisában azért, mert szerinte „történelmi bukásba hajszolták” az ellenzéket?",
+   "a": [
+    "Karácsony Gergelyt és Márki-Zay Pétert",
+    "Gyurcsány Ferencet és Dobrev Klárát",
+    "Jakab Pétert és Toroczkai Lászlót",
+    "Tóth Bertalant és Szabó Tímeát"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220414_Lazar_Janos_Karacsony_es_MarkiZay_tortenelmi_bukasba_hajszoltak_az_ellenzeket",
+   "n": "hvg-cím: „Lázár János: Karácsony és Márki-Zay történelmi bukásba hajszolták az ellenzéket”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik mondattal értékelte Lázár János a 2022-es választást az Infostart április 4-i címe szerint?",
+   "a": [
+    "„A polgárháborúnak vége, a háborút megnyertük”",
+    "„A Holdról is látszik”",
+    "„A végén mindig a szív győz”",
+    "„Hódmezővásárhely sosem volt az övék”"
+   ],
+   "y": 2022,
+   "s": "https://infostart.hu/valasztas-2022/2022/04/04/lazar-janos-a-polgarhaborunak-vege-a-haborut-megnyertuk",
+   "n": "Az Infostart cikkének címe Lázár idézete.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mekkora győzelemről beszélt Orbán Viktor a 2022. április 3-i esti beszédében?",
+   "a": [
+    "Akkoráról, hogy a Holdról is látszik, de Brüsszelből egészen biztosan",
+    "Akkoráról, hogy a Marsról is látszik",
+    "Akkoráról, hogy Washingtonban is beleremeg a föld",
+    "Akkoráról, hogy Moszkvában is megtapsolják"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/03/orban-akkora-gyozelmet-arattunk-hogy-meg-a-holdrol-is-letszik",
+   "n": "444 és Infostart: „Akkorát, hogy még a Holdról is látszik, de Brüsszelből egészen biztosan”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit sorolt fel Orbán Viktor a 2022-es győzelmi beszéde végén az ellenfelei között, a brüsszeli bürokraták és a Soros-birodalom mellett?",
+   "a": [
+    "Az ukrán elnököt",
+    "Az amerikai elnököt",
+    "A német kancellárt",
+    "A pápát"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/04/orban-elso-dolga-volt-hogy-beszoljon-brusszelnek-es-zelenszkijnek",
+   "n": "A 444 szerint a felsorolás végén „még az ukrán elnök is” szerepelt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a „legrosszabb befektetésének” nevezte Orbán a magyar baloldalt a 2022-es győzelmi beszédében?",
+   "a": [
+    "„Gyuri bácsié” (Soros Györgyé)",
+    "Brüsszelé",
+    "Joe Bidené",
+    "Gyurcsány Ferencé"
+   ],
+   "y": 2022,
+   "s": "https://infostart.hu/valasztas-2022/2022/04/03/orban-viktor-hatalmas-gyozelmet-arattunk",
+   "n": "Infostart: „a magyar baloldal volt Gyuri bácsi legrosszabb befektetése”.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 444 2022. április 10-i cikke szerint milyen rekordot döntött a Fidesz–KDNP a választáson?",
+   "a": [
+    "Soha nem szavaztak annyian egy pártra Magyarországon",
+    "Először nyert minden budapesti körzetet",
+    "Először lépte át listán a 60 százalékot",
+    "Minden településen első lett"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/10/soha-nem-szavaztak-annyian-egy-partra-magyarorszagon-mint-most-a-fideszre",
+   "n": "444-cím: „Soha nem szavaztak annyian egy pártra Magyarországon, mint most a Fideszre”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti egyéni választókerületben győzött egyedül a Fidesz jelöltje 2022-ben?",
+   "a": [
+    "A XVII. kerületiben (Rákosmente)",
+    "A XII. kerületiben (Hegyvidék)",
+    "A II. kerületiben",
+    "A XXII. kerületiben"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/04/ellenzek-budapesti-eredmenyei-2018-ben-es-2022-ben",
+   "n": "Telex: Rákosmente, a XVII. kerület kivételével az ellenzék minden budapesti körzetben nyert.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik két vidéki városban szerzett egyéni mandátumot az ellenzéki összefogás 2022-ben?",
+   "a": [
+    "Szegeden és Pécsen",
+    "Szegeden és Miskolcon",
+    "Pécsen és Debrecenben",
+    "Miskolcon és Szombathelyen"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2022",
+   "n": "A 444 választási oldala szerint vidéken csak Szegeden (Szabó Sándor) és Pécsen (Mellár Tamás) nyert az ellenzék.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki nyerte meg 2022-ben az ellenzék színeiben a pécsi egyéni választókerületet?",
+   "a": [
+    "Mellár Tamás",
+    "Szabó Sándor",
+    "Tóth Bertalan",
+    "Ungár Péter"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2022",
+   "n": "A 444 szerint Pécsen Mellár Tamás nyert.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki nyerte meg 2022-ben az ellenzék színeiben a szegedi egyéni választókerületet?",
+   "a": [
+    "Szabó Sándor",
+    "Mellár Tamás",
+    "Botka László",
+    "Márki-Zay Péter"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2022",
+   "n": "A 444 szerint Szegeden Szabó Sándor nyert.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 444 2022. április 4-i elemzése szerint melyik ellenzéki párt „bukta a legnagyobbat” a választáson?",
+   "a": [
+    "A Jobbik",
+    "A DK",
+    "A Momentum",
+    "A Párbeszéd"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/04/a-jobbik-bukta-a-legnagyobbat-az-ellenzeki-partok-kozul",
+   "n": "444-cím: „A Jobbik bukta a legnagyobbat az ellenzéki pártok közül”.",
+   "v2": "ok"
+  },
+  {
+   "q": "A hvg szerint melyik Békés megyei városban nyert „választási kakukktojásként” az ellenzék 2022-ben?",
+   "a": [
+    "Mezőhegyesen",
+    "Gyulán",
+    "Békéscsabán",
+    "Orosházán"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220411_Valasztasi_kakukktojas_Mezohegyesen_nyert_az_ellenzek",
+   "n": "hvg-cím: „Választási kakukktojás: Mezőhegyesen nyert az ellenzék”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen néven indult közös listával a hatpárti ellenzéki összefogás a 2022-es választáson?",
+   "a": [
+    "Egységben Magyarországért",
+    "Mindenki Magyarországa",
+    "Összefogás a Hazáért",
+    "Új Közös Ország"
+   ],
+   "y": 2022,
+   "s": "https://privatbankar.hu/cikkek/makro/marki-zay-peter-nehez-idok-jonnek.html",
+   "n": "A Privátbankár az „Egységben Magyarországért” eredményváróját említi; ez volt a közös lista neve.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kiről mondta Gyurcsány Ferenc 2022 áprilisában, hogy vele „győztünk volna”?",
+   "a": [
+    "Dobrev Kláráról",
+    "Karácsony Gergelyről",
+    "Jakab Péterről",
+    "Fekete-Győr Andrásról"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/09/gyurcsany-dobrev-klaraval-gyoztunk-volna",
+   "n": "444-cím: „Gyurcsány: Dobrev Klárával győztünk volna”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kiről mondta Márki-Zay Péter a választás után, hogy baloldali jelöltként ő sem nyerhetett volna 2022-ben?",
+   "a": [
+    "Dobrev Kláráról",
+    "Karácsony Gergelyről",
+    "Jakab Péterről",
+    "Kunhalmi Ágnesről"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/04/marki-zay-senki-masnak-nem-lett-volna-eselye-a-fidesszel-szemben",
+   "n": "444: „Márki-Zay: Senki másnak nem lett volna esélye a Fidesszel szemben”; a beszámolók szerint Dobrev Klárát hozta példának.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan folytatódik Gyurcsány Ferenc 2022. áprilisi mondata: „… nem attól lesz valaki, hogy megválasztják”?",
+   "a": [
+    "Kapitány",
+    "Vezér",
+    "Miniszterelnök",
+    "Király"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/360/20220404_gyurcsany_ferenc_valasztas_ertekeles_marki_zay_peter",
+   "n": "hvg-cím: „Gyurcsány Ferenc: »Kapitány nem attól lesz valaki, hogy megválasztják«”.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex 2022. április 11-i összefoglalója szerint miben értett egyet az ellenzék a vereség után?",
+   "a": [
+    "Abban, hogy senki nem mond le",
+    "Abban, hogy Márki-Zay a hibás",
+    "Abban, hogy újra lesz előválasztás",
+    "Abban, hogy közös frakciót alakítanak"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/11/valasztas-2022-marki-zay-peter-dk-mszp-momentum-parbeszed-jobbik-reakcio",
+   "n": "Telex-cím: „Csak abban van egyetértés, hogy senki nem mond le”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt az LMP 2022. április 4-i „rendkívüli bejelentése” a hvg címe szerint?",
+   "a": [
+    "„Vesztettünk, de folytatjuk”",
+    "Kilépnek az összefogásból",
+    "Feloszlatják a pártot",
+    "Egyesülnek a Párbeszéddel"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220404_Rendkivuli_bejelentes_az_LMPnel_Vesztettunk_de_folytatjuk",
+   "n": "hvg-cím: „Ez lett az LMP rendkívüli bejelentése: Vesztettünk, de folytatjuk”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ellenzéki párt adott át egy helyet az LMP-nek a közös listán, hogy az frakciót alakíthasson 2022-ben?",
+   "a": [
+    "A DK",
+    "A Jobbik",
+    "Az MSZP",
+    "A Momentum"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/04/lmp-parbeszed-valasztas",
+   "n": "Telex-cím: „A DK segíti ki az LMP-t…”; a DK kvótájából kaptak plusz egy helyet.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex szerint melyik párt alakíthatta 2022-ben a DK után a második legnagyobb ellenzéki frakciót?",
+   "a": [
+    "A Momentum",
+    "A Jobbik",
+    "Az MSZP",
+    "A Mi Hazánk"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/04/momentum-valasztas-kepviselok-szel-bernadett",
+   "n": "Telex-cím: „…a DK után a második legnagyobb ellenzéki frakciót alakíthatják”.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Direkt36 2022. májusi cikke szerint mit akart Márki-Zay Péter személyesen ellenőrizni a kampányban?",
+   "a": [
+    "A plakátokon lévő nyíl szögét",
+    "A Fidesz plakátjainak helyét",
+    "A közmédia műsorrendjét",
+    "A szavazólapok nyomtatását"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/direkt36/2022/05/17/ilyen-volt-belulrol-az-ellenzeki-kampany-osszeomlasa",
+   "n": "A Direkt36 szerint mikromenedzselt: a plakátok nyilának szögét és a kampányújságok szövegét is ellenőrizte.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Direkt36 2022-es cikke szerint kinek kiabálta Gyurcsány Ferenc, hogy ő hozta a nyakukra Márki-Zay Pétert?",
+   "a": [
+    "Karácsony Gergelynek",
+    "Jakab Péternek",
+    "Dobrev Klárának",
+    "Tóth Bertalannak"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/direkt36/2022/05/17/a-tiz-legmeghokkentobb-dolog-ami-az-ellenzeki-kampanyban-tortent",
+   "n": "A Direkt36 egyik forrása szerint Gyurcsány kiabált Karácsonnyal, hogy ő hozta a nyakukra ezt az embert.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen színű cetlikkel jelölik a Direkt36 2022. márciusi cikke szerint az Orbán Viktor asztalára kerülő kormányzati javaslatokat?",
+   "a": [
+    "Zöld, sárga és piros",
+    "Kék, fehér és piros",
+    "Fekete és fehér",
+    "Narancs és lila"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/direkt36/2022/03/11/orban-asztalan-sorakozo-szines-cetlik-mutatjak-hogyan-ujitotta-meg-a-kampanyat-a-fidesz",
+   "n": "Direkt36: a javaslatokra zöld, sárga vagy piros post-it kerül.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Direkt36 2022. március 29-i cikke szerint melyik ország hekkerei láthattak bele évek óta a magyar Külügyminisztérium rendszereibe?",
+   "a": [
+    "Oroszországé",
+    "Kínáé",
+    "Észak-Koreáé",
+    "Iráné"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/direkt36/2022/03/29/putyin-hackerei-is-latjak-a-magyar-kulugy-titkait-az-orban-kormany-evek-ota-nem-birja-elharitani-oket",
+   "n": "Cím: „Putyin hekkerei is látják a magyar külügy titkait…”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan reagált a Külügyminisztérium 2022 márciusában a Direkt36 orosz hekkertámadásról szóló cikkére?",
+   "a": [
+    "„Kampányhazugságokkal nem foglalkozunk.”",
+    "„Minősített adat, nem nyilatkozunk.”",
+    "„Köszönjük a jelzést, vizsgáljuk.”",
+    "„Nem volt semmilyen támadás, ez Soros-propaganda.”"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2024/05/16/igy-hazudtak-kampanyhazugsagnak-az-orosz-kibertamadast-a-valasztas-elott",
+   "n": "A 444 szerint a külügy 2022 márciusában ezzel a rövid mondattal reagált.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik Direkt36-újságíró írta 2022 márciusában a külügyet ért orosz hekkertámadásról szóló cikket?",
+   "a": [
+    "Panyi Szabolcs",
+    "Pethő András",
+    "Gulyás Márton",
+    "Pálinkás Szüts Róbert"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2024/05/16/igy-hazudtak-kampanyhazugsagnak-az-orosz-kibertamadast-a-valasztas-elott",
+   "n": "A 444 szerint Panyi Szabolcs 2022. március 29-én írta meg a cikket.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik szervezet Facebook-hirdetési költése lépte át összesítve az egymilliárd forintot 2022 márciusában?",
+   "a": [
+    "A Megafon Központé",
+    "A Fidesz–KDNP-é",
+    "A DK-é",
+    "A Momentumé"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/28/ujabb-alomhatart-ertunk-el-egymilliard-forint-felett-a-megafon-facebookos-reklamkoltese",
+   "n": "Telex: „egymilliárd forint felett a Megafon facebookos reklámköltése”.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex 2022. márciusi elemzése szerint kikhez képest költött többet Facebook-hirdetésre a kampány első 30 napjában a Megafon és köre (Aktuális, Budapest beszél)?",
+   "a": [
+    "Mint a választáson induló pártok összesen",
+    "Mint a Fidesz egymagában",
+    "Mint a közmédia reklámra",
+    "Mint a kormány plakátokra"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/18/szinte-teljesen-kiszervezte-a-szurkezonaba-az-online-kampanyt-a-politika",
+   "n": "Telex: a kör 324 millió forintot költött, többet, mint a pártok összesen.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hírügynökségről írta a Telex 2022. április 7-én, hogy „még nem merte leírni”, hogy érvénytelen lett a gyermekvédelminek nevezett népszavazás?",
+   "a": [
+    "Az MTI-ről",
+    "A Reutersről",
+    "Az APA-ról",
+    "Az AFP-ről"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/07/mti-ervenytelen-nepszavazas-kozmedia",
+   "n": "Telex-cím: „Az MTI még nem merte leírni, hogy érvénytelen lett…”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt az EBESZ-megfigyelők legfőbb kritikája a 2022-es magyar választásról?",
+   "a": [
+    "Hiányoztak az egyenlő versenyfeltételek",
+    "Tömeges szavazatvásárlás bizonyosodott be",
+    "Rosszul számolták meg a szavazatokat",
+    "Nem lehetett külföldről szavazni"
+   ],
+   "y": 2022,
+   "s": "https://www.oscepa.org/en/news-a-media/press-releases/2022/hungary-s-parliamentary-elections-well-run-and-offered-distinct-alternatives-but-undermined-by-absence-of-level-playing-field-international-observers-say",
+   "n": "EBESZ PA: jól lebonyolított, de az egyenlő versenyfeltételek hiánya („absence of level playing field”) rontotta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott Gulyás Gergely 2022 márciusában arról, mi lenne Magyarország, ha a baloldal kormányozna?",
+   "a": [
+    "Hadviselő fél",
+    "Brüsszel gyarmata",
+    "Csődben lévő ország",
+    "Bevándorlóország"
+   ],
+   "y": 2022,
+   "s": "https://www.origo.hu/itthon/2022/03/gulyas-ha-ma-a-baloldal-lenne-kormanyon-akkor-hadviselo-fel-lenne-magyarorszag",
+   "n": "Origo-cím: „Gulyás: Ha ma a baloldal lenne kormányon, akkor hadviselő fél lenne Magyarország”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik mondat került a Telex címébe Orbán Viktor 2022. április 2-i, Magyar Nemzetnek adott interjújából?",
+   "a": [
+    "„A magyarok a legbonyolultabb nemzetközi összefüggéseket is kristálytisztán átlátják”",
+    "„A háború nem a mi ügyünk, de a béke igen”",
+    "„Brüsszel nem fogja megmondani, kire szavazzunk”",
+    "„Nincs olyan, hogy ingyen ebéd”"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/04/02/orban-viktor-interju-magyar-nemzet-haboru-beke",
+   "n": "Telex-cím az interjú idézetével.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mikor tárgyalt Orbán Viktor Moszkvában Vlagyimir Putyinnal, három héttel a háború kitörése előtt?",
+   "a": [
+    "2022. február 1-jén",
+    "2022. január 15-én",
+    "2022. február 20-án",
+    "2021. december 10-én"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/02/01/orban-viktor-vlagyimir-putyin-oroszorszag-moszkva-sajtotajekoztato",
+   "n": "A Telex 2022. február 1-jén tudósított a moszkvai találkozóról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik mondat lett a Telex címe Orbán Viktor 2022. február 1-jei moszkvai sajtótájékoztatójáról?",
+   "a": [
+    "„Ha van orosz gáz, van rezsicsökkentés”",
+    "„Béke nélkül nincs gáz”",
+    "„Oroszország a barátunk”",
+    "„A gáz nem politika”"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/02/01/orban-viktor-vlagyimir-putyin-oroszorszag-moszkva-sajtotajekoztato",
+   "n": "Telex-cím: „Orbán: Ha van orosz gáz, van rezsicsökkentés”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Minek nevezte Orbán Viktor – részben – a 2022. február 1-jei moszkvai útját?",
+   "a": [
+    "Békemissziónak",
+    "Gázzarándoklatnak",
+    "Keleti nyitásnak",
+    "Udvariassági látogatásnak"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/kulfold/2022/02/01/vlagyimir-putyin-orban-viktor-talalkozo-moszkva-oroszorszag",
+   "n": "Orbán a bevezetőjében azt mondta, látogatása „részben egy békemisszió” is.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki jelentette be 2022. február 28-án, hogy Magyarországon keresztül nem szállítanak fegyvert Ukrajnának?",
+   "a": [
+    "Szijjártó Péter",
+    "Benkő Tibor",
+    "Gulyás Gergely",
+    "Novák Katalin"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/02/28/a-kormany-nem-engedi-hogy-magyarorszagon-keresztul-szallitsak-ukrajnaba-az-unios-fegyvereket",
+   "n": "Telex: Szijjártó Péter jelentette be, hogy nem engedik át a fegyverszállítmányokat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mivel indokolta a kormány 2022 elején, hogy nem enged át fegyverszállítmányokat Ukrajnába?",
+   "a": [
+    "Kárpátalján magyarok élnek",
+    "A NATO megtiltotta",
+    "A magyar vasút nem bírná a terhelést",
+    "Az EU nem fizetné meg a szállítást"
+   ],
+   "y": 2022,
+   "s": "https://2015-2022.miniszterelnok.hu/hungary-will-not-supply-arms/",
+   "n": "A Miniszterelnökség szerint azért nem engedik át, mert Kárpátalján magyarok élnek.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan nevezte Orbán Viktor 2022. február végén azt a magatartást, amelyre szerinte háborús helyzetben szükség van?",
+   "a": [
+    "Stratégiai nyugalom",
+    "Aktív semlegesség",
+    "Harcos béke",
+    "Nemzeti egység"
+   ],
+   "y": 2022,
+   "s": "https://2015-2022.miniszterelnok.hu/?p=23498",
+   "n": "Orbán: „I call this strategic calm” – stratégiai nyugalom.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mivel indokolta Orbán Viktor 2022 februárjában, hogy Magyarország nem küld fegyvert Ukrajnának?",
+   "a": [
+    "A Honvédségnek minden meglévő fegyverére szüksége van",
+    "Az ENSZ tiltja",
+    "Nincs rá költségvetési fedezet",
+    "Ukrajna nem kért"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/02/27/orban-azert-nem-kuldene-fegyvereket-ukrajnanak-mert-a-honvedsegnek-minden-meglevore-szuksege-van",
+   "n": "444-cím: „Orbán azért nem küldene fegyvereket…, mert a Honvédségnek minden meglévőre szüksége van”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ostromlott ukrán városra kérdezett rá Zelenszkij a 2022. március 24-i uniós csúcson: „Figyelj, Viktor, tudod te, mi megy most …?”",
+   "a": [
+    "Mariupolban",
+    "Harkivban",
+    "Herszonban",
+    "Csernyihivben"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/03/25/zelenszkij-odaszolt-orbannak-az-eu-csucson-figyelj-viktor-tudod-te-mi-megy-most-mariupolban",
+   "n": "444-cím: „Figyelj, Viktor, tudod te, mi megy most Mariupolban?”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti emlékművet hozta szóba Zelenszkij a 2022. márciusi uniós csúcson, Orbánt arra kérve, menjen el és nézze meg?",
+   "a": [
+    "A Duna-parti cipőket",
+    "A Szabadság téri német megszállási emlékművet",
+    "A Hősök terét",
+    "A Terror Házát"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/kulfold/2022/03/25/zelenszkij-felszolitotta-orban-viktor-hogy-donton-mar-arrol-hogyan-kezeli-magyarorszag-oroszorszagot-europa-tanacs-1",
+   "n": "Zelenszkij: menjen a rakpartra, nézze meg azokat a cipőket.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen formában szólalt fel Zelenszkij az Európai Tanács 2022. március 24-i ülésén, ahol Orbán Viktornak is odaszólt?",
+   "a": [
+    "Videókapcsolaton keresztül",
+    "Személyesen Brüsszelben",
+    "Nyílt levélben",
+    "Twitter-üzenetben"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/kulfold/2022/03/25/zelenszkij-felszolitotta-orban-viktor-hogy-donton-mar-arrol-hogyan-kezeli-magyarorszag-oroszorszagot-europa-tanacs-1",
+   "n": "A Telex szerint videón szólt az uniós vezetőkhöz.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex címe szerint mit kért Zelenszkij Orbántól 2022. március 25-én: „egyszer és mindenkorra el kell döntenetek, …”",
+   "a": [
+    "„… kivel vagytok”",
+    "„… mit akartok”",
+    "„… hol a helyetek”",
+    "„… mennyit ér a béke”"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/kulfold/2022/03/25/zelenszkij-felszolitotta-orban-viktor-hogy-donton-mar-arrol-hogyan-kezeli-magyarorszag-oroszorszagot-europa-tanacs-1",
+   "n": "Telex-cím: „Nincs idő tétovázni, egyszer és mindenkorra el kell döntenetek, kivel vagytok”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit tett a magyar kormány Zelenszkij 2022. március 24-i, uniós csúcson elhangzott kéréseivel?",
+   "a": [
+    "Elutasította a fegyverszállításra és az orosz energia tilalmára vonatkozó kéréseket",
+    "Mindet elfogadta",
+    "Fegyvert küldött, de szankciót nem támogatott",
+    "Népszavazást írt ki róluk"
+   ],
+   "y": 2022,
+   "s": "https://www.portfolio.hu/en/economy/20220325/hungary-orban-turns-down-zelenskys-demand-for-weapons-sanctions-535651",
+   "n": "Portfolio: Orbán elutasította Zelenszkij fegyver- és szankciós követeléseit.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott Orbán Viktor a 2022. április 6-i nemzetközi sajtótájékoztatóján az orosz gáz kifizetéséről?",
+   "a": [
+    "Ha Oroszország kéri, rubelben fizetnek érte",
+    "Azonnal leállítják az orosz gáz vásárlását",
+    "Csak dollárban hajlandók fizetni",
+    "Az EU fizesse ki helyettük"
+   ],
+   "y": 2022,
+   "s": "https://www.bloomberg.com/news/articles/2022-04-06/victorious-orban-mulls-paying-for-gas-in-rubles-after-putin-call",
+   "n": "Bloomberg és mások: Orbán kész rubelben fizetni, ha Moszkva kéri.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti csarnokban nyílt tranzitváró az Ukrajnából menekülőknek 2022. március 21-től?",
+   "a": [
+    "A BOK-csarnokban",
+    "A Papp László Sportarénában",
+    "A Puskás Arénában",
+    "A Millenárison"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/18/tranzitvaro-budapest-ukrajna-keleti-palyaudvar",
+   "n": "Telex: a Fővárosi Védelmi Bizottság a BOK „B” csarnokban alakított ki tranzitvárót.",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány ukrajnai menekült érkezett Magyarországra a háború első egy hónapjában a hvg 2022. március 28-i cikke szerint?",
+   "a": [
+    "Több mint 530 ezer",
+    "Körülbelül 50 ezer",
+    "Több mint 2 millió",
+    "Körülbelül 10 ezer"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220328_Magyarorszagramar_tobb_mint_530_ezer_menekult_erkezett",
+   "n": "hvg-cím: „530 ezernél is több ukrajnai menekült érkezett Magyarországra”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit döntött az Európai Unió Bírósága 2022. február 16-án a magyar és lengyel keresetekről?",
+   "a": [
+    "Elutasította őket, a jogállamisági feltételességi rendelet maradt",
+    "Megsemmisítette a rendeletet",
+    "Felfüggesztette a rendeletet két évre",
+    "Az Alkotmánybírósághoz utalta az ügyet"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/kulfold/2022/02/16/europai-unio-birosaga-jogallamisagi-mechanizmus-itelet",
+   "n": "Telex-cím: „Elbukta Magyarország a jogállamisági pert az EU Bíróságán”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik országgal együtt támadta meg Magyarország az EU Bíróságán a jogállamisági feltételességi rendeletet (ítélet: 2022. február 16.)?",
+   "a": [
+    "Lengyelországgal",
+    "Szlovákiával",
+    "Csehországgal",
+    "Szlovéniával"
+   ],
+   "y": 2022,
+   "s": "https://infostart.hu/kulfold/2022/02/16/visszatarthato-penzek-elutasitotta-magyarorszag-es-lengyelorszag-keresetet-az-europai-birosag",
+   "n": "Infostart: elutasította Magyarország és Lengyelország keresetét.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik orosz egyházi vezető került le Magyarország kérésére az EU hatodik szankciós csomagjának listájáról 2022 júniusában?",
+   "a": [
+    "Kirill pátriárka",
+    "Hilarion metropolita",
+    "Tyihon metropolita",
+    "Bartolomaiosz pátriárka"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/kulfold/2022/06/02/kirill-patriarka-szankcio-csomag",
+   "n": "Telex: az EU kihagyja Kirill pátriárkát, így Magyarország is elfogadta a csomagot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mire hivatkozott a magyar kormány, amikor 2022-ben ellenezte, hogy Kirill pátriárka uniós szankciós listára kerüljön?",
+   "a": [
+    "A vallásszabadságra",
+    "A gázellátásra",
+    "A paksi bővítésre",
+    "A kárpátaljai magyarokra"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/06/02/orban-viktor-nyomasara-kirill-orosz-patriarka-lekerult-az-europai-unios-szankcios-listarol",
+   "n": "A kormány szerint egyházi vezetők szankcionálása a vallásszabadság kérdését érinti.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki dicsérte meg Magyarországot 2022 júniusában, amiért Kirill pátriárka kikerült az EU szankciós csomagjából?",
+   "a": [
+    "Oroszország",
+    "Ukrajna",
+    "Lengyelország",
+    "A Vatikán"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/06/02/oroszorszag-megdicserte-magyarorszagot-amiert-kiszedettek-kirill-patriarkat-az-eu-s-szankcios-csomagbol",
+   "n": "444-cím: „Oroszország megdicsérte Magyarországot…”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit tett lehetővé az Alaptörvény 2022. május 24-én elfogadott tizedik módosítása?",
+   "a": [
+    "Veszélyhelyzetet lehet hirdetni szomszédos országban zajló háború miatt is",
+    "Megszüntette a köztársasági elnök közvetlen választását",
+    "Kétharmados törvénnyé tette a katát",
+    "Kötelezővé tette a sorkatonai szolgálatot"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/05/24/most-mar-akkor-is-veszelyhelyzetet-hirdethet-a-kormany-ha-szomszedos-orszagban-van-haboru",
+   "n": "444-cím: „Most már akkor is veszélyhelyzetet hirdethet a kormány, ha szomszédos országban van háború”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon tették le az esküt az ötödik Orbán-kormány miniszterei?",
+   "a": [
+    "2022. május 24-én",
+    "2022. április 4-én",
+    "2022. május 2-án",
+    "2022. június 15-én"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/24/parlament-miniszteri-esku-orban-viktor-kormany",
+   "n": "Telex: 2022. május 24-én megalakult Orbán Viktor ötödik kormánya.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hányadszor választotta miniszterelnökké az Országgyűlés Orbán Viktort 2022. május 16-án?",
+   "a": [
+    "Ötödször",
+    "Negyedszer",
+    "Harmadszor",
+    "Hatodszor"
+   ],
+   "y": 2022,
+   "s": "https://infostart.hu/belfold/2022/05/16/miniszterelnokot-valaszt-az-orszaggyules-percrol-percre",
+   "n": "A parlament 2022. május 16-án ötödször választotta miniszterelnökké.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztériumhoz került a közoktatás az ötödik Orbán-kormányban 2022-ben?",
+   "a": [
+    "A Belügyminisztériumhoz",
+    "A Kulturális és Innovációs Minisztériumhoz",
+    "A Miniszterelnökséghez",
+    "A Pénzügyminisztériumhoz"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/18/uj-kormanyzati-struktura-otodik-orban-kormany",
+   "n": "Az új struktúrában a közoktatás Pintér Sándor belügyi tárcájához került.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett honvédelmi miniszter az ötödik Orbán-kormányban 2022 májusában?",
+   "a": [
+    "Szalay-Bobrovniczky Kristóf",
+    "Benkő Tibor",
+    "Hende Csaba",
+    "Simicskó István"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/24/igy-nez-ki-az-otodik-orban-kormany",
+   "n": "Az ötödik Orbán-kormány honvédelmi minisztere Szalay-Bobrovniczky Kristóf lett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett 2022-ben a területfejlesztésért és az uniós források felhasználásáért felelős miniszter?",
+   "a": [
+    "Navracsics Tibor",
+    "Lázár János",
+    "Varga Judit",
+    "Csák János"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/24/igy-nez-ki-az-otodik-orban-kormany",
+   "n": "Navracsics Tibor visszatért, területfejlesztésért és uniós forrásokért felelt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter távozott a kormányból 2022-ben, amikor megszűnt az Emberi Erőforrások Minisztériuma?",
+   "a": [
+    "Kásler Miklós",
+    "Pintér Sándor",
+    "Varga Mihály",
+    "Nagy István"
+   ],
+   "y": 2022,
+   "s": "https://eduline.hu/kozoktatas/20220513_otodik_Orbankormany",
+   "n": "Eduline-cím: „Megvan az ötödik Orbán-kormány névsora: Kásler távozik…”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit választott újra az Országgyűlés házelnöknek 2022. május 2-án?",
+   "a": [
+    "Kövér Lászlót",
+    "Latorcai Jánost",
+    "Jakab Istvánt",
+    "Gulyás Gergelyt"
+   ],
+   "y": 2022,
+   "s": "https://infostart.hu/belfold/2022/05/02/hazelnoknek-valasztottak-kover-laszlot",
+   "n": "Infostart: házelnöknek választották Kövér Lászlót.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik képviselő nem tette le az esküt az Országgyűlés 2022. május 2-i alakuló ülésén, tiltakozásul?",
+   "a": [
+    "Hadházy Ákos",
+    "Jakab Péter",
+    "Toroczkai László",
+    "Gyurcsány Ferenc"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/02/parlament-alakulo-ules-2022-orban-viktor-fidesz-frakcio",
+   "n": "Telex-cím: „Ma megalakul az új Országgyűlés, Hadházy Ákos kivételével mindenki leteszi az esküt”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tett Hadházy Ákos „alternatív” esküt 2022. május 2-án a parlamenti alakuló ülés helyett?",
+   "a": [
+    "Kisvaszaron",
+    "Felcsúton",
+    "Ópusztaszeren",
+    "Bicskén"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/05/02/hadhazy-a-parlament-helyett-kisvaszaron-tesz-eskut",
+   "n": "444-cím: „Hadházy a parlament helyett Kisvaszaron tesz esküt”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ellenzéki párt döntött úgy 2022 áprilisában, hogy az alakuló ülésen leteszi az esküt, de utána bojkottálja az ülést?",
+   "a": [
+    "A Momentum",
+    "A DK",
+    "Az MSZP",
+    "A Mi Hazánk"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/28/a-momentum-ugy-bojkottalja-az-alakulo-ulest-hogy-az-elejen-az-eskut-azert-leteszik",
+   "n": "444-cím: „A Momentum úgy bojkottálja az alakuló ülést, hogy az elején az esküt azért leteszik”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik település polgármesteri székéből távozott Toroczkai László, miután 2022-ben parlamenti képviselő lett?",
+   "a": [
+    "Ásotthalom",
+    "Mórahalom",
+    "Kistelek",
+    "Röszke"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/05/idokozi-valasztas-mezotur-keszthely-asotthalom",
+   "n": "A Telex szerint Ásotthalmon időközi választás jön; az összeférhetetlenség miatt távozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon jelentette be Jakab Péter, hogy lemond a Jobbik elnöki tisztségéről?",
+   "a": [
+    "2022. június 8-án",
+    "2022. április 4-én",
+    "2022. május 7-én",
+    "2022. március 15-én"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/06/08/jakab-peter-lemondott-a-jobbik-elnoki-tisztsegerol",
+   "n": "Telex, 2022. június 8.: „Jakab Péter lemondott a Jobbik elnöki tisztségéről”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki vette át ügyvezető elnökként a Jobbik vezetését Jakab Péter 2022. júniusi lemondása után?",
+   "a": [
+    "Potocskáné Kőrösi Anita",
+    "Gyöngyösi Márton",
+    "Stummer János",
+    "Brenner Koloman"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/06/09/jobbik-potocskane-korosi-anita-ugyvezeto-elnok-jakab-peter",
+   "n": "Telex: a Jobbik vezetését Potocskáné Kőrösi Anita vette át.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit választott elnökké a Jobbik 2022. május 7-i tisztújító kongresszusa?",
+   "a": [
+    "Jakab Pétert",
+    "Gyöngyösi Mártont",
+    "Potocskáné Kőrösi Anitát",
+    "Lukács László Györgyöt"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/22/majus-7-en-tartja-tisztujitasat-a-jobbik",
+   "n": "A május 7-i kongresszuson Jakab Pétert újraválasztották, júniusban mondott le.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit jelentett be Tóth Bertalan, az MSZP társelnöke 2022. április 24-én?",
+   "a": [
+    "Nem indul újra a társelnöki posztért",
+    "Átül a DK-frakcióba",
+    "Visszaadja a mandátumát",
+    "Új pártot alapít"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/04/24/toth-bertalan-nem-indul-ujra-az-mszp-tarselnoki-tisztsegeert",
+   "n": "444-cím: „Tóth Bertalan nem indul újra az MSZP társelnöki tisztségéért”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen két alapba szánta a kormány a 2022 májusában bejelentett extraprofitadók bevételét?",
+   "a": [
+    "Rezsivédelmi Alap és Honvédelmi Alap",
+    "Nemzeti Vagyonalap és Családi Alap",
+    "Nyugdíjalap és Egészségügyi Alap",
+    "Oktatási Alap és Klímaalap"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/25/haborus-veszelyhelyzet-orban-viktor-kormany",
+   "n": "Orbán bejelentése szerint a különadókból rezsivédelmi és honvédelmi alapot töltenek fel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Az alábbiak közül melyik ágazatot sújtotta a 2022 májusában bejelentett extraprofitadó?",
+   "a": [
+    "A légitársaságokat",
+    "Az autógyártókat",
+    "A mezőgazdasági termelőket",
+    "Az egyházakat"
+   ],
+   "y": 2022,
+   "s": "https://www.portfolio.hu/en/economy/20220526/hungarys-orban-to-take-away-extra-profits-of-companies-547083",
+   "n": "Orbán a légitársaságokat is megnevezte; a gyártó cégek, köztük az autógyártók kimaradtak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Főszabály szerint milyen rendszámú autókba lehetett 2022. május 27-től a 480 forintos hatósági áron tankolni?",
+   "a": [
+    "Magyar rendszámúakba",
+    "Uniós rendszámúakba",
+    "Bármilyen személyautóba",
+    "Csak taxikba és buszokba"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/gazdasag/2022/05/27/kozzetettek-a-benzinarstop-uj-szabalyait-pentektol-ketfele-arat-lathatunk-a-kutakon",
+   "n": "Telex: péntektől kétféle ár; a hatósági ár csak magyar rendszámú autóknak jár.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen jelenségre hivatkozva szigorította a kormány 2022 májusában a hatósági üzemanyagár igénybevételét?",
+   "a": [
+    "A határ menti benzinturizmusra",
+    "Az üzemanyag-csempészetre Ukrajnába",
+    "A kanna-felvásárlásra",
+    "A benzinkutak csődjeire"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/05/27/megsem-csak-magyar-rendszamu-autokba-tankolhatnak-hatosagi-aras-benzint-magyarorszagon",
+   "n": "Gulyás a határ menti benzinturizmusra hivatkozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik naptól nem kellett 2022-ben maszkot viselni a boltokban és a tömegközlekedésen?",
+   "a": [
+    "Március 7-től",
+    "Február 1-jétől",
+    "Április 4-től",
+    "Május 1-jétől"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/koronavirus/2022/03/07/jarvanyugyi-szabalyok-maszkviseles-marcius-07",
+   "n": "Telex: hétfőtől, március 7-től nem kell maszkot viselni a boltokban és a tömegközlekedésen.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki jelentette be 2022. március 3-án a kormányinfón a járványügyi korlátozások – köztük a maszkviselés – megszüntetését?",
+   "a": [
+    "Gulyás Gergely",
+    "Müller Cecília",
+    "Kásler Miklós",
+    "Pintér Sándor"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220303_Megszuntetik_a_jarvanyugyi_korlatozasokat",
+   "n": "hvg-cím: „Gulyás: Megszüntetik a járványügyi korlátozásokat…”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit kaptak vissza 2022 februárjában a gyermeket nevelő szülők?",
+   "a": [
+    "A 2021-ben befizetett személyi jövedelemadójukat (legfeljebb az átlagbér adójáig)",
+    "A 2021-es áfájukat",
+    "A rezsiszámlájuk felét",
+    "A gépjárműadójukat"
+   ],
+   "y": 2022,
+   "s": "https://www.vg.hu/kozelet/2022/02/tallai-februar-14-ig-megerkezik-a-csaladi-adovisszaterites",
+   "n": "VG: február 14-ig megérkezik a családi adó-visszatérítés.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen pluszjuttatást kézbesítettek a postások 2022 februárjában a nyugdíjasoknak?",
+   "a": [
+    "A teljes 13. havi nyugdíjat",
+    "Egy 50 ezres Erzsébet-utalványt",
+    "A 14. havi nyugdíjat",
+    "Ingyenes gázpalackot"
+   ],
+   "y": 2022,
+   "s": "https://www.economx.hu/magyar-gazdasag/2022/01/29/nyugdij-nyugdijemeles-13-havi-nyugdij-szja-visszaterites-minimalber-745019/",
+   "n": "A februári ellátással együtt fizették ki a 13. havi nyugdíjat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik korosztály lett személyijövedelemadó-mentes 2022. január 1-jétől?",
+   "a": [
+    "A 25 év alattiak",
+    "A 30 év alattiak",
+    "A 65 év felettiek",
+    "A 18 év alattiak"
+   ],
+   "y": 2022,
+   "s": "https://www.economx.hu/magyar-gazdasag/2022/01/03/kereset-jovedelem-vasarlas-szja-nyugdij-743313/",
+   "n": "Január 1-jétől szja-mentes lett a 25 év alattiak jövedelme.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt a jegybanki alapkamat a Monetáris Tanács 2022. június 28-i döntése után?",
+   "a": [
+    "7,75 százalék",
+    "5,4 százalék",
+    "13 százalék",
+    "3,4 százalék"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/gazdasag/2022/06/28/kamat-inflacio-mnb-nemzeti-bank-kamatemeles-forint",
+   "n": "Telex: 7,75 százalék, majdnem 2 százalékpontot emelt az MNB.",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány forintot kellett fizetni egy euróért 2022. június 27-én, a forint akkori rekordgyengeségekor?",
+   "a": [
+    "Közel 405-öt",
+    "Körülbelül 360-at",
+    "Körülbelül 330-at",
+    "Körülbelül 450-et"
+   ],
+   "y": 2022,
+   "s": "https://www.economx.hu/magyar-gazdasag/2022/06/30/az-mnb-megigerte-az-mnb-teljesitette-itt-az-ujabb-kamatemeles-755272/",
+   "n": "A beszámolók szerint június 27-én közel 405 forint volt egy euró.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon tartották a pedagógusok kétórás figyelmeztető sztrájkját 2022-ben?",
+   "a": [
+    "Január 31-én",
+    "Március 15-én",
+    "Április 1-jén",
+    "Május 9-én"
+   ],
+   "y": 2022,
+   "s": "https://eduline.hu/kozoktatas/20220226_marcius-16i-pedagogussztrajk-elsofoku",
+   "n": "A szakszervezetek január 31-re hirdettek kétórás figyelmeztető sztrájkot, március 16-tól határozatlan idejűt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit határozott meg a kormány 36/2022. (II. 11.) rendelete?",
+   "a": [
+    "A pedagógussztrájk alatti „elégséges szolgáltatást”",
+    "A hatósági üzemanyagárat",
+    "A 13. havi nyugdíj összegét",
+    "A népszavazás kérdéseit"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/07/a-pdsz-a-sztrajkot-lathatatlanna-tevo-rendelet-visszavonasat-koveteli-a-kormanytol",
+   "n": "A rendelet a veszélyhelyzet idejére szabta meg az iskolai elégséges szolgáltatást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik pedagógus-szakszervezet követelte 2022 márciusában a sztrájkot szerinte „láthatatlanná tevő” rendelet visszavonását?",
+   "a": [
+    "A PDSZ",
+    "A MOSZ",
+    "A Liga",
+    "A Vasas"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/07/a-pdsz-a-sztrajkot-lathatatlanna-tevo-rendelet-visszavonasat-koveteli-a-kormanytol",
+   "n": "Telex-cím: „A pedagógussztrájkot láthatatlanná tevő rendelet visszavonását követeli a kormánytól a PDSZ”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon kezdődött a pedagógusok határozatlan idejű sztrájkja 2022 tavaszán?",
+   "a": [
+    "Március 16-án",
+    "Január 31-én",
+    "Április 4-én",
+    "Május 24-én"
+   ],
+   "y": 2022,
+   "s": "https://eduline.hu/kozoktatas/20220226_marcius-16i-pedagogussztrajk-elsofoku",
+   "n": "Az eduline a március 16-i pedagógussztrájkról ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen tiltakozási formát választottak 2022. február 24-én több tucat iskola tanárai?",
+   "a": [
+    "Polgári engedetlenséget, megtagadták a munkát",
+    "Éhségsztrájkot",
+    "Csak fekete ruhát viseltek",
+    "Felmondtak"
+   ],
+   "y": 2022,
+   "s": "https://eduline.hu/kozoktatas/20220224_polgari_engedetlenseg_tudositas_percrol_percre_csutortok",
+   "n": "Eduline: országszerte több tucat iskolában tagadták meg a munkát csütörtökön a tanárok.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik bíróság utasította el első fokon 2022 februárjában a pedagógus-szakszervezetek kérelmét a márciusi sztrájk elégséges szolgáltatásáról?",
+   "a": [
+    "A Fővárosi Törvényszék",
+    "A Kúria",
+    "Az Alkotmánybíróság",
+    "A Szegedi Ítélőtábla"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/02/26/a-fovarosi-torvenyszek-elso-fokon-visszautasitotta-a-pedagogus-szakszervezetek-kerelmet",
+   "n": "444: a Fővárosi Törvényszék első fokon visszautasította a kérelmet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik múzeum új épületét adták át 2022. május 22-én a Városligetben?",
+   "a": [
+    "A Néprajzi Múzeumét",
+    "A Nemzeti Galériáét",
+    "A Közlekedési Múzeumét",
+    "A Szépművészeti Múzeumét"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/22/hivatalosan-is-atadtak-a-neprajzi-muzeumot-a-varosligetben",
+   "n": "Telex: hivatalosan is átadták a Néprajzi Múzeumot a Városligetben.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott Orbán Viktor a Néprajzi Múzeum 2022. májusi átadásán a Városliget beépítéséről a hvg címe szerint?",
+   "a": [
+    "„Még, még, még”",
+    "„Elég volt”",
+    "„Ennyi és nem több”",
+    "„Majd a főváros eldönti”"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220522_liget_projekt_magyar_neprajzi_muzeum_atado_orban_viktor",
+   "n": "hvg-cím: „»Még, még, még« – mondta Orbán Viktor a Városliget beépítéséről”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik diákcsoport jelent meg 2022 februárjában a sztrájkoló tanárok támogatására?",
+   "a": [
+    "Diákok a Tanárokért",
+    "Tanítanék Mozgalom",
+    "Független Diákparlament",
+    "Hallgatói Szakszervezet"
+   ],
+   "y": 2022,
+   "s": "https://eduline.hu/kozoktatas/20221221_tuntetesek_2022es_osszefoglalo",
+   "n": "Az eduline 2022-es összefoglalója szerint február végén jelent meg a Diákok a Tanárokért.",
+   "v2": "ok"
+  },
+  {
+   "q": "Miért nem kapott kampánytámogatást 2022-ben a Kétfarkú Kutya Párt a Telex szerint?",
+   "a": [
+    "Nem jött össze a 71 egyéni jelölt az országos listához",
+    "Nem nyújtotta be időben a pályázatot",
+    "Elutasította a pénzt elvi okokból",
+    "Az ÁSZ letiltotta"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/cimke/magyar-ketfarku-kutya-part",
+   "n": "A Telex szerint nem érték el a minimum 71 jelöltet, ezért nem kapták meg a támogatást.",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Hány óriásplakáttal indított kampányt a Mindenki Magyarországa Mozgalom 2022 februárjában, hogy Orbánt vitára sürgesse?",
+   "v": 1300,
+   "u": "db",
+   "y": 2022,
+   "s": "https://xpatloop.com/channels/2022/02/billboards-call-attention-to-orbans-unwillingness-to-debate-peter-marki-zay.html",
+   "n": "Az MMM 1300 plakáttal hívta fel a figyelmet a miniszterelnök-jelölti vita fontosságára.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 444 szerint a 106 egyéni választókerületből hányban kampányolt Márki-Zay Péter legalább egyszer 2022-ben?",
+   "v": 102,
+   "u": "körzet",
+   "y": 2022,
+   "s": "https://444.hu/2022/03/31/marki-zay-felszantotta-az-orszagot-foleg-a-sajat-korzetet",
+   "n": "444: Márki-Zay 102 körzetben kampányolt legalább egyszer.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány budapesti egyéni választókerületet nyert az ellenzéki összefogás 2022-ben (a 18-ból)?",
+   "v": 17,
+   "u": "körzet",
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/04/ellenzek-budapesti-eredmenyei-2018-ben-es-2022-ben",
+   "n": "Telex: a XVII. kerület kivételével minden budapesti körzetet az ellenzék nyert.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány egyéni választókerületet nyert országosan a hatpárti ellenzéki összefogás 2022-ben?",
+   "v": 19,
+   "u": "körzet",
+   "y": 2022,
+   "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2022",
+   "n": "444 választási oldal: Fidesz–KDNP 87, összefogás 19 egyéni mandátum.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány egyéni választókerületet nyert a Fidesz–KDNP 2022-ben (a 106-ból)?",
+   "v": 87,
+   "u": "körzet",
+   "y": 2022,
+   "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2022",
+   "n": "444 választási oldal: 87 egyéni győzelem.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd köbméter többletgázt kért Orbán Viktor 2022. február 1-jén Putyintól?",
+   "v": 1,
+   "u": "milliárd m³",
+   "y": 2022,
+   "s": "https://telex.hu/kulfold/2022/02/01/vlagyimir-putyin-orban-viktor-talalkozo-moszkva-oroszorszag",
+   "n": "A Telex szerint Orbán 1 milliárd köbméteres többletgázt kért.",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány órán át tárgyalt Orbán Viktor Putyinnal Moszkvában 2022. február 1-jén a saját elmondása szerint?",
+   "v": 5,
+   "u": "óra",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/02/01/orban-viktor-vlagyimir-putyin-oroszorszag-moszkva-sajtotajekoztato",
+   "n": "Orbán szerint közel öt órán át tárgyaltak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hányadik módosításaként fogadta el az Országgyűlés 2022. május 24-én az Alaptörvénybe a háborús veszélyhelyzetet?",
+   "v": 10,
+   "u": "",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/24/10-alkotmanymodositas-fidesz-haboru-ukrajna-veszhelyzet",
+   "n": "Telex: elfogadták a háborús veszélyhelyzetről szóló (tizedik) alaptörvény-módosítást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forint bevételt várt a kormány 2022 májusában a különadókból?",
+   "v": 800,
+   "u": "milliárd Ft",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/05/26/kormanyinfo-gulyas-gergely-multik-bankok-kulonado",
+   "n": "Telex-cím: „A kormány 800 milliárdot vár a különadókból…”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány gazdasági szektorra vetett ki különadót a kormány 2022 májusában a Telex összefoglalója szerint?",
+   "v": 8,
+   "u": "szektor",
+   "y": 2022,
+   "s": "https://telex.hu/gazdasag/2022/05/26/kulonado-szektor-bank-biztosito-mol-telekommunikacio-gyogyszer-reklam-ado",
+   "n": "Telex-cím: „Minden, amit a nyolc szektorra kivetett különadóról eddig tudni lehet”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forintot bukott az állam a Telex szerint 2022 első öt hónapjában azon, hogy hatósági árassá tette az üzemanyagot?",
+   "v": 42,
+   "u": "milliárd Ft",
+   "y": 2022,
+   "s": "https://telex.hu/g7/penz/2022/06/21/5-honap-alatt-42-milliardot-bukott-az-allam-azon-hogy-hatosagi-arassa-tette-az-uzemanyagot",
+   "n": "Telex/G7: 5 hónap alatt 42 milliárdot bukott az állam.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány tonna feletti járműveket csak a piaci áron tankolhattak a 2022. május végi üzemanyag-szabályok szerint (a nagynyomású kutaknál)?",
+   "v": 7.5,
+   "u": "tonna",
+   "y": 2022,
+   "s": "https://444.hu/2022/05/27/megsem-csak-magyar-rendszamu-autokba-tankolhatnak-hatosagi-aras-benzint-magyarorszagon",
+   "n": "A 7,5 tonna feletti járművek csak a piaci áras nagynyomású kútoszlopoknál tankolhattak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány forint volt a bruttó minimálbér 2022. január 1-jétől?",
+   "v": 200000,
+   "u": "Ft",
+   "y": 2022,
+   "s": "https://www.economx.hu/magyar-gazdasag/2022/01/29/nyugdij-nyugdijemeles-13-havi-nyugdij-szja-visszaterites-minimalber-745019/",
+   "n": "A minimálbér 2022 januárjától 200 ezer forintra emelkedett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány havi illetménynek megfelelő „fegyverpénzt” kaptak a fegyveres és rendvédelmi testületek tagjai 2022 elején?",
+   "v": 6,
+   "u": "hónap",
+   "y": 2022,
+   "s": "https://www.economx.hu/magyar-gazdasag/2022/01/29/nyugdij-nyugdijemeles-13-havi-nyugdij-szja-visszaterites-minimalber-745019/",
+   "n": "2022 elején hathavi fegyverpénzt fizettek ki.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány órás figyelmeztető sztrájkot tartottak a pedagógusok 2022. január 31-én?",
+   "v": 2,
+   "u": "óra",
+   "y": 2022,
+   "s": "https://eduline.hu/kozoktatas/20220226_marcius-16i-pedagogussztrajk-elsofoku",
+   "n": "A szakszervezetek kétórás figyelmeztető sztrájkot hirdettek.",
+   "v2": "ok"
+  },
+  {
+   "q": "A kormány elégséges szolgáltatásról szóló 2022. februári rendelete szerint a tanórák hány százalékát kellett sztrájk alatt is megtartani?",
+   "v": 50,
+   "u": "%",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/07/a-pdsz-a-sztrajkot-lathatatlanna-tevo-rendelet-visszavonasat-koveteli-a-kormanytol",
+   "n": "A rendelet minden tantárgyból a tanórák 50 százalékának megtartását írta elő.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány millió forintot költött Facebook-hirdetésre a Megafon és köre (Aktuális, Budapest beszél) a 2022-es kampány első 30 napjában a Telex szerint?",
+   "v": 324,
+   "u": "millió Ft",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/03/18/szinte-teljesen-kiszervezte-a-szurkezonaba-az-online-kampanyt-a-politika",
+   "n": "Telex: 324 millió forint, többet, mint az induló pártok összesen.",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány millió forint Facebook-költéssel a háta mögött kezdte a 2022-es évet a Megafon a Telex szerint?",
+   "v": 504,
+   "u": "millió Ft",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/01/03/elertunk-egy-ujabb-alomhatart-atlepte-az-500-millio-forintot-a-megafon-facebookos-reklamkoltese",
+   "n": "Telex: pontosan 503 782 484 forint elköltésével kezdte az évet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forintot ért el 2022 februárjára a magyar politikai szereplők összesített Facebook-hirdetési költése (az adatszolgáltatás 2019-es kezdete óta)?",
+   "v": 5,
+   "u": "milliárd Ft",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/02/22/elerte-az-5-milliard-forintot-a-magyar-politika-facebookos-reklamkoltese",
+   "n": "Telex-cím: „Elérte az 5 milliárd forintot a magyar politika facebookos reklámköltése”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Átlagosan hány százalék volt az érvénytelen szavazatok aránya a 2022-es „gyermekvédelmi” népszavazás négy kérdésén?",
+   "v": 20.4,
+   "u": "%",
+   "y": 2022,
+   "s": "https://telex.hu/valasztas-2022/2022/04/04/nepszavazas-ervenytelen-szavazat-aranya-szazalek-hatter-tarsasag-kampany-lmbtq",
+   "n": "Telex: a négy kérdésen átlagosan 20,41 százalék volt az érvénytelen szavazat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Legalább hány egyéni jelöltet kellett állítania egy pártnak 2022-ben az országos lista állításához?",
+   "v": 71,
+   "u": "jelölt",
+   "y": 2022,
+   "s": "https://telex.hu/cimke/magyar-ketfarku-kutya-part",
+   "n": "A Telex szerint az MKKP nem érte el a minimum 71 jelöltet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Magyar Kétfarkú Kutya Párt listája a 2022-es országgyűlési választáson? (egy tizedesre)",
+   "v": 3.3,
+   "u": "%",
+   "y": 2022,
+   "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2022",
+   "n": "A 2022-es választáson az MKKP 3,3 százalékot kapott (2018-ban 1,7-et).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Mi Hazánk listája a 2022-es országgyűlési választáson? (egy tizedesre)",
+   "v": 5.9,
+   "u": "%",
+   "y": 2022,
+   "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2022",
+   "n": "A Mi Hazánk 5,88 százalékkal jutott be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány bázisponttal emelte az MNB az alapkamatot 2022. június 28-án?",
+   "v": 185,
+   "u": "bázispont",
+   "y": 2022,
+   "s": "https://telex.hu/gazdasag/2022/06/28/kamat-inflacio-mnb-nemzeti-bank-kamatemeles-forint",
+   "n": "A Monetáris Tanács 185 bázisponttal, 7,75 százalékra emelt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány ellenzéki frakció alakult az Országgyűlésben 2022 tavaszán (a Mi Hazánkat is beleszámítva)?",
+   "v": 7,
+   "u": "frakció",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2024/09/29/parlament-oszi-ulesszak-frakciok-lmp-parbeszed-mszp-jobbik-momentum",
+   "n": "Telex: 2022-ben már hét ellenzéki képviselőcsoport volt (DK, Jobbik, MSZP, Momentum, LMP, Párbeszéd, Mi Hazánk).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány fős lett az MSZP frakciója a 2022-es választás után?",
+   "v": 10,
+   "u": "fő",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2024/09/29/parlament-oszi-ulesszak-frakciok-lmp-parbeszed-mszp-jobbik-momentum",
+   "n": "Telex: a 2014-es 29 fős frakció 2018-ra 15, 2022-re 10 fősre fogyott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány évig volt Toroczkai László Ásotthalom polgármestere, mielőtt 2022-ben a parlament miatt távozott?",
+   "v": 9,
+   "u": "év",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/08/07/asotthalom-idokozi-valasztas-toroczkai-laszlo-mi-hazank-mozgalom",
+   "n": "Kilenc év polgármesterség után távozott az összeférhetetlenség miatt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány ezren léptek be Magyarországra az ukrán és a román határszakaszon 2022. március 21-én a háború elől menekülve?",
+   "v": 11,
+   "u": "ezer fő",
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220322_menekultek_budapest",
+   "n": "hvg: összesen 11 ezren érkeztek Magyarországra hétfőn (10 990 fő).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány képviselő szavazott igennel Kövér László házelnökké választására 2022. május 2-án?",
+   "v": 170,
+   "u": "fő",
+   "y": 2022,
+   "s": "https://infostart.hu/belfold/2022/05/02/hazelnoknek-valasztottak-kover-laszlot",
+   "n": "Infostart: 183 érvényes szavazatból 170 igen, 13 nem.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forint került volna összesen a rezsivédelmi és a honvédelmi alapba Nagy Márton 2022. május 26-i közlése szerint?",
+   "v": 900,
+   "u": "milliárd Ft",
+   "y": 2022,
+   "s": "https://www.portfolio.hu/en/economy/20220527/hungary-development-minister-sheds-light-on-crucial-details-about-special-taxes-547339",
+   "n": "Nagy Márton: összesen 900 milliárd, ebből 700 a rezsivédelmi, 200 a honvédelmi alapba.",
+   "v2": "ok"
+  }
+ ]
+}
