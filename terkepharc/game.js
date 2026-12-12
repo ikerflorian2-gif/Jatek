@@ -44,7 +44,7 @@
     if (window.TH_QPOL) return Promise.resolve();
     if (!polReady) polReady = new Promise((res) => {
       const s = document.createElement('script');
-      s.src = 'questions-kozelet.js?v=1';
+      s.src = 'questions-kozelet.js?v=2';
       s.onload = () => res(); s.onerror = () => { polReady = null; res(); };
       document.head.appendChild(s);
     });
@@ -56,7 +56,7 @@
     if (qs === 'pol') { await loadPol(); if (window.TH_QPOL) return window.TH_QPOL; }
     return window.TH_Q;
   }
-  const mapName = (v) => (v.qs === 'pol' ? 'Közélet 2006–2026' : MAPS[v.map].name);
+  const mapName = (v) => (v.qs === 'pol' ? 'Közélet 2021–2026' : MAPS[v.map].name);
 
   // ---------- hang ----------
   let AC = null, muted = store.get('mute', false);

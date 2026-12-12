@@ -3,6 +3,7 @@
 A forrás (s), az év (y) és az indoklás (n) itt marad a tools mappában ellenőrzéshez;
 a játékba csak a kérdés kerül. A drop.txt-ben felsorolt kérdésszövegek kimaradnak."""
 import json, glob, os, re
+MIN_YEAR = 2021  # a társaság kérése: csak 2021-től
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'terkepharc', 'questions-kozelet.js')
 drop = set()
@@ -15,17 +16,17 @@ for f in sorted(glob.glob(os.path.join(HERE, 'raw', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
     for q in d.get('choice', []):
         k = norm(q['q'])
-        if q['q'] in drop or k in seen: continue
+        if q['q'] in drop or k in seen or q.get('y', 0) < MIN_YEAR: continue
         a = q['a']
         assert len(a) == 4 and len(set(a)) == 4, (f, q['q'])
         seen.add(k); ch.append({'q': q['q'], 'a': a, 'c': 'pol', 'm': 'hu'})
     for q in d.get('tip', []):
         k = norm(q['q'])
-        if q['q'] in drop or k in seen: continue
+        if q['q'] in drop or k in seen or q.get('y', 0) < MIN_YEAR: continue
         v = q['v']; assert isinstance(v, (int, float)), (f, q['q'])
         seen.add(k); tp.append({'q': q['q'], 'v': v, 'u': q.get('u', ''), 'c': 'pol', 'm': 'hu'})
 with open(OUT, 'w', encoding='utf-8') as o:
-    o.write('// Térképharc – Közélet 2006–2026 kérdéscsomag. Generált fájl (tools/terkepharc-kozelet/build.py).\n')
+    o.write('// Térképharc – Közélet 2021–2026 kérdéscsomag. Generált fájl (tools/terkepharc-kozelet/build.py).\n')
     o.write('// Az első válasz a helyes. Források: tools/terkepharc-kozelet/raw/*.json\n')
     o.write('window.TH_QPOL = {\n  choice: [\n')
     o.write(',\n'.join('    ' + json.dumps(q, ensure_ascii=False) for q in ch))
