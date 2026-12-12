@@ -105,7 +105,7 @@
   function resetTimer() { $('tbar-fill').style.width = '0%'; $('tnum').textContent = '0:30'; }
 
   function loadCard(c) {
-    audKey = cardKey(c); audTried = false; ui.failed = false;
+    audKey = cardKey(c); audTried = false; ui.failed = false; errSrc = null;
     if (c.p) aud.src = c.p; else aud.removeAttribute('src');
     resetTimer();
   }
@@ -125,9 +125,14 @@
     startTick();
   }
   function stopAudio() { try { aud.pause(); } catch (e) {} setLoading(false); setPlayUI(); }
+  let errSrc = null;
   function onAudError() {
     const c = S && S.card;
     if (!c || audKey !== cardKey(c)) return;
+    // ugyanarra a forrásra a hibaesemény és a play() elutasítása is jöhet: csak egyszer kezeljük
+    const src = aud.getAttribute('src') || '';
+    if (src && src === errSrc) return;
+    errSrc = src;
     if (!audTried && c.id) { audTried = true; refreshUrl(c); return; }
     failed();
   }
@@ -158,7 +163,7 @@
     toast('Ez a dal most nem tölthető be. Kérj helyette másikat (ingyen).', 'bad');
     renderStage();
   }
-  aud.addEventListener('playing', () => { setLoading(false); setPlayUI(); startTick(); });
+  aud.addEventListener('playing', () => { setLoading(false); setPlayUI(); startTick(); if (ui.failed && S && S.phase === 'listen') { ui.failed = false; renderStage(); } });
   aud.addEventListener('waiting', () => setLoading(true));
   aud.addEventListener('pause', setPlayUI);
   aud.addEventListener('ended', () => { setPlayUI(); tick(); });
@@ -207,7 +212,8 @@
     if (!S) return;
     if (S.solo) {
       $('top-t').textContent = 'Egyedül · ' + MODE_NAME[S.mode];
-      $('top-s').innerHTML = 'Pont: <b>' + S.score + '</b>';
+      const best = store.get('best:' + S.mode, 0);
+      $('top-s').textContent = best ? 'Rekord: ' + best + ' pont' : 'Építsd a leghosszabb idővonalat!';
     } else {
       $('top-t').textContent = P().name + ' köre';
       $('top-s').textContent = MODE_NAME[S.mode] + ' · ' + S.target + ' kártyáig';
@@ -518,7 +524,7 @@
       t.innerHTML = '<div class="srow" style="--pc:#C084FC"><i></i><span>Idővonalad</span><b>' + S.players[0].tl.length + ' kártya</b></div>';
     } else {
       const w = S.winners.map((i) => S.players[i].name);
-      $('end-title').textContent = w.length === 1 ? w[0] + ' nyert!' : 'Döntetlen!';
+      $('end-title').textContent = S.players.length === 1 ? w[0] + ' célba ért!' : w.length === 1 ? w[0] + ' nyert!' : 'Döntetlen!';
       $('end-sub').textContent = (S.empty ? 'Elfogyott a pakli. ' : '') + (w.length === 1 ? S.players[S.winners[0]].tl.length + ' kártyával.' : w.join(', ') + ' holtversenyben.');
       const order = S.players.map((p, i) => i).sort((a, b) => S.players[b].tl.length - S.players[a].tl.length || S.players[b].tok - S.players[a].tok);
       t.innerHTML = order.map((i) => {

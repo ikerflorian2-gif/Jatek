@@ -14,42 +14,42 @@
   <g fill="#fff" opacity=".5"><circle cx="40" cy="22" r="1"/><circle cx="355" cy="18" r="1.2"/><circle cx="300" cy="40" r=".8"/><circle cx="110" cy="14" r=".8"/><circle cx="250" cy="12" r="1"/></g>
 
   <!-- bakelit balra -->
-  <g transform="translate(58 66)" filter="url(#sh)">
+  <g transform="translate(104 60) scale(.9)" filter="url(#sh)">
     <circle r="52" fill="url(#vin)" stroke="#34343F" stroke-width="1.5"/>
     <g fill="none" stroke="#fff" stroke-opacity=".07"><circle r="45"/><circle r="39"/><circle r="33"/><circle r="27"/></g>
     <path d="M-30 -28a42 42 0 0 1 22-14" stroke="#fff" stroke-opacity=".2" stroke-width="3.5" fill="none" stroke-linecap="round"/>
     <circle r="17" fill="url(#gr)"/><circle r="2.5" fill="#0B0B0E"/>
   </g>
   <!-- filmtekercs jobbra -->
-  <g transform="translate(346 64)" filter="url(#sh)">
+  <g transform="translate(300 58) scale(.9)" filter="url(#sh)">
     <circle r="48" fill="#1C1C23" stroke="#3A3A46" stroke-width="2.5"/>
     <circle r="40" fill="none" stroke="#2A2A33" stroke-width="6"/>
     <g fill="#0F0F13" stroke="#4A4A57" stroke-width="1.5"><circle cy="-23" r="10"/><circle cx="20" cy="-11.5" r="10"/><circle cx="20" cy="11.5" r="10"/><circle cy="23" r="10"/><circle cx="-20" cy="11.5" r="10"/><circle cx="-20" cy="-11.5" r="10"/></g>
     <circle r="7" fill="url(#gr)"/><circle r="2" fill="#0B0B0E"/>
-    <path d="M10 46 C 4 70, -30 78, -60 80" fill="none" stroke="#2A2A33" stroke-width="12"/>
-    <path d="M10 46 C 4 70, -30 78, -60 80" fill="none" stroke="#52525B" stroke-width="12" stroke-dasharray="3 6" opacity=".6"/>
+    <path d="M14 44 C 26 60, 40 66, 56 68" fill="none" stroke="#2A2A33" stroke-width="12"/>
+    <path d="M14 44 C 26 60, 40 66, 56 68" fill="none" stroke="#52525B" stroke-width="12" stroke-dasharray="3 6" opacity=".6"/>
   </g>
 
   <!-- idővonal -->
   <path d="M14 128H386" stroke="#3A3A46" stroke-width="4" stroke-linecap="round"/>
-  <g fill="#52525B"><circle cx="112" cy="128" r="4"/><circle cx="160" cy="128" r="4"/><circle cx="246" cy="128" r="4"/><circle cx="294" cy="128" r="4"/></g>
-  <circle cx="203" cy="128" r="6" fill="url(#gr)" filter="url(#glow)"/>
+  <g fill="#52525B"><circle cx="130" cy="128" r="4"/><circle cx="164" cy="128" r="4"/><circle cx="242" cy="128" r="4"/><circle cx="276" cy="128" r="4"/></g>
+  <circle cx="203" cy="128" r="13" fill="#C084FC" opacity=".22"/><circle cx="203" cy="128" r="6" fill="url(#gr)"/>
 
   <!-- kártyák -->
   <g filter="url(#sh)">
-    <g transform="translate(94 62) rotate(-5)">
+    <g transform="translate(112 64) rotate(-6) scale(.9)">
       <rect width="38" height="52" rx="7" fill="url(#c1)" stroke="#6D5FD3" stroke-opacity=".6"/>
       <rect x="6" y="7" width="20" height="7" rx="3" fill="#C4B5FD"/><rect x="6" y="20" width="26" height="3.5" rx="1.75" fill="#E4E4E7" opacity=".8"/><rect x="6" y="27" width="18" height="3.5" rx="1.75" fill="#E4E4E7" opacity=".8"/><rect x="6" y="41" width="22" height="3" rx="1.5" fill="#A1A1AA" opacity=".6"/>
     </g>
-    <g transform="translate(142 58) rotate(-2)">
+    <g transform="translate(147 60) rotate(-2) scale(.9)">
       <rect width="38" height="52" rx="7" fill="url(#c2)" stroke="#2DD4BF" stroke-opacity=".5"/>
       <rect x="6" y="7" width="20" height="7" rx="3" fill="#5EEAD4"/><rect x="6" y="20" width="24" height="3.5" rx="1.75" fill="#E4E4E7" opacity=".8"/><rect x="6" y="27" width="16" height="3.5" rx="1.75" fill="#E4E4E7" opacity=".8"/><rect x="6" y="41" width="20" height="3" rx="1.5" fill="#A1A1AA" opacity=".6"/>
     </g>
-    <g transform="translate(228 58) rotate(2)">
+    <g transform="translate(225 60) rotate(2) scale(.9)">
       <rect width="38" height="52" rx="7" fill="url(#c3)" stroke="#FB923C" stroke-opacity=".5"/>
       <rect x="6" y="7" width="20" height="7" rx="3" fill="#FDBA74"/><rect x="6" y="20" width="26" height="3.5" rx="1.75" fill="#E4E4E7" opacity=".8"/><rect x="6" y="27" width="14" height="3.5" rx="1.75" fill="#E4E4E7" opacity=".8"/><rect x="6" y="41" width="22" height="3" rx="1.5" fill="#A1A1AA" opacity=".6"/>
     </g>
-    <g transform="translate(276 62) rotate(5)">
+    <g transform="translate(260 63) rotate(6) scale(.9)">
       <rect width="38" height="52" rx="7" fill="url(#c4)" stroke="#60A5FA" stroke-opacity=".5"/>
       <rect x="6" y="7" width="20" height="7" rx="3" fill="#93C5FD"/><rect x="6" y="20" width="22" height="3.5" rx="1.75" fill="#E4E4E7" opacity=".8"/><rect x="6" y="27" width="18" height="3.5" rx="1.75" fill="#E4E4E7" opacity=".8"/><rect x="6" y="41" width="20" height="3" rx="1.5" fill="#A1A1AA" opacity=".6"/>
     </g>
@@ -64,8 +64,8 @@
 
   <!-- hangjegyek -->
   <g fill="#FACC15">
-    <path d="M128 18v15a4.2 4.2 0 1 1-2.4-3.8V15l11-2.8v13a4.2 4.2 0 1 1-2.4-3.8V15.4z"/>
-    <path d="M262 22v12a3.6 3.6 0 1 1-2-3.3V20z" opacity=".85"/>
+    <path transform="translate(14 0)" d="M128 18v15a4.2 4.2 0 1 1-2.4-3.8V15l11-2.8v13a4.2 4.2 0 1 1-2.4-3.8V15.4z"/>
+    <path transform="translate(-14 0)" d="M262 22v12a3.6 3.6 0 1 1-2-3.3V20z" opacity=".85"/>
   </g>
-  <path d="M290 32v10a3 3 0 1 1-1.7-2.7V30l7-1.8" fill="none" stroke="#F472B6" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+  <path transform="translate(-30 -12)" d="M290 32v10a3 3 0 1 1-1.7-2.7V30l7-1.8" fill="none" stroke="#F472B6" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
 </svg>

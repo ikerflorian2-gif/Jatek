@@ -8,7 +8,7 @@ import requests
 
 CACHE = os.environ.get('IDO_CACHE', os.path.expanduser('~/.cache/idoszalag-itunes'))
 os.makedirs(CACHE, exist_ok=True)
-MIN_GAP = 1.05  # másodperc két hálózati kérés között
+MIN_GAP = 1.2  # másodperc két hálózati kérés között
 _last = [0.0]
 _sess = requests.Session()
 _sess.headers['User-Agent'] = 'idoszalag-deck-builder/1.0'
@@ -20,7 +20,7 @@ def _get(url, params):
     if os.path.exists(path):
         with open(path, encoding='utf-8') as f:
             return json.load(f)
-    backoff = 20
+    backoff = 30
     for attempt in range(8):
         wait = _last[0] + MIN_GAP - time.time()
         if wait > 0:
