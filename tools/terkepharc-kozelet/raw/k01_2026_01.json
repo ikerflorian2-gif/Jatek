@@ -144,8 +144,8 @@
    "q": "Milyen tisztséget töltött be Ferencz Orsolya, akit a Fidesz 2026 januárjában budapesti egyéni jelöltként mutatott be?",
    "a": [
     "Űrkutatásért felelős miniszteri biztos",
-    "Kormányszóvivő",
-    "Budapesti főispán",
+    "A Miniszterelnöki Kabinetiroda szóvivője",
+    "Budapest főispánja (kormánymegbízott)",
     "Az MTVA hírigazgatója"
    ],
    "y": 2026,
@@ -649,14 +649,14 @@
    "a": [
     "Demokratikus Koalíció",
     "Tisza Párt",
-    "Jobbik",
-    "Mi Hazánk"
+    "Jobbik – Konzervatívok",
+    "Mi Hazánk Mozgalom"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/01/26/jakab-peter-dk-jeloltje-valasztas-aprilis-12-miskolc-borsod-abauj-zemplen-megye-1-szamu-oevk",
    "n": "Telex és Infostart (2026.01.26.).",
    "v2": "ok",
-   "v3": "ok"
+   "v3": "fixed"
   },
   {
    "q": "Melyik város központú választókerületben indult Jakab Péter a DK jelöltjeként 2026-ban?",
@@ -733,8 +733,8 @@
    "a": [
     "Szabályozott Tevékenységek Felügyeleti Hatósága",
     "Nemzeti Média- és Hírközlési Hatóság",
-    "Gazdasági Versenyhivatal",
-    "Nemzeti Adó- és Vámhivatal"
+    "Gazdasági Versenyhivatal és a Nemzeti Bank",
+    "Nemzeti Adó- és Vámhivatal Bűnügyi Főigazgatósága"
    ],
    "y": 2026,
    "s": "https://cms.law/en/hun/legal-updates/hungary-temporarily-blocks-access-to-polymarket-over-alleged-illegal-gambling",
@@ -815,10 +815,10 @@
   {
    "q": "Milyen pénzalap forrásaival való visszaélés gyanúja is szerepel a lengyel ügyészség Zbigniew Ziobro elleni eljárásában (Ziobro 2026 januárjában Magyarországon kapott menedékjogot)?",
    "a": [
-    "A bűncselekmények áldozatait segítő alap",
+    "Az áldozatsegítő Igazságügyi Alap",
     "Az uniós helyreállítási alap",
-    "A lengyel nyugdíjalap",
-    "A katasztrófavédelmi alap"
+    "A lengyel állami nyugdíjalap",
+    "A lengyel katasztrófavédelmi alap"
    ],
    "y": 2026,
    "s": "https://www.pap.pl/aktualnosci/hungary-grants-asylum-polish-ex-justice-minister-accused-fraud",
