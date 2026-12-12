@@ -11,9 +11,10 @@
 (() => {
   const TAU = Math.PI * 2;
   const R = 3000;               // a csésze sugara
-  const PEL_N = 950;            // pöttyök alapszáma (1×); a tényleges szám a beállított szorzóból jön
+  const PEL_N = 1200;           // pöttyök alapszáma (1×); a tényleges szám a beállított szorzóból jön
   const VIR_N = 22;             // tüskés gömbök száma
   const VIR_M = 100;
+  const VIR_ABSORB = 5000;      // ekkora sejtet a tüskés gömb már nem robbant szét, csak elnyeli
   const MAX_CELLS = 16;
   const START_M = 20;
   const MIN_SPLIT = 36;
@@ -42,7 +43,10 @@
   const BLOB_MAX = 600;
   const BLOB_TTL = 120000;
   const SPAWN_SAFE = 2000;
-  const NS = 'amoeba-r7m2/v1';
+  const SPAWN_IN = 500;          // ms: a frissen megjelent pötty/tüskés gömb ennyi ideig még nem ehető (nem eszi meg rögtön újra az, akinek a belsejében született)
+  const RIM = 110;               // a sejt csak a pereme közelében eszik (amit besöpör); a mélyen benne született pötty a peremhez érve fogy el
+  const REC_MAX = 400;           // ennyi friss evést küldünk el egy üzenetben (a többit az 5 mp-es ételpillanatkép javítja)
+  const NS = 'amoeba-r7m2/v2';
   const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
   const PALETTE = [
@@ -75,7 +79,10 @@
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const r1 = (v) => Math.round(v * 10) / 10;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const now = () => performance.now();
+  let tOff = 0;                  // csak a gyorsított teszthez (__amo.ff)
+  const now = () => performance.now() + tOff;
+  // nagy tömeg rövidítve: 12 345 → 12,3e · 1 234 567 → 1,23M
+  const fmtM = (m) => { m = Math.floor(m); return m < 1e4 ? String(m) : m < 1e6 ? (m / 1e3).toFixed(m < 1e5 ? 1 : 0).replace('.', ',') + 'e' : (m / 1e6).toFixed(2).replace('.', ',') + 'M'; };
   function hr(a, b, c, k) {
     let x = (a | 0) ^ Math.imul(b + 1, 0x9E3779B1) ^ Math.imul(c + 7, 0x85EBCA77) ^ Math.imul(k + 13, 0xC2B2AE3D);
     x = Math.imul(x ^ (x >>> 16), 0x45D9F3B);
@@ -92,9 +99,24 @@
   })();
 
   const radius = (m) => 4 + Math.sqrt(Math.max(1, m)) * 3.2;
-  const speed = (m) => Math.max(28, 560 / Math.pow(Math.max(1, m), 0.32));
-  const mergeDelay = (m) => 9000 + m * 12;
+  // nagyon nagyként is el kell érni az ételt: a sebességnek van alsó határa
+  const speed = (m) => Math.max(55, 560 / Math.pow(Math.max(1, m), 0.32));
+  const mergeDelay = (m) => 9000 + Math.min(m, 1800) * 12;
+  // Arányos növekedés: egy pötty értéke a mérettel nő, hogy a duplázódás ideje (~45 mp folyamatos evésnél)
+  // kicsiként és óriásként is nagyjából ugyanannyi legyen. eatRate = várható pötty/mp az alap (1×) sűrűségnél:
+  // kicsiként a célzott pöttyvadászat, nagyként a test által besöpört sáv dominál.
+  const RHO = PEL_N / (Math.PI * R * R);
+  // (a csésze nagy részét elfoglaló sejtnél a benne újraszületett pöttyöket is "besöpri" — ezt az 1/(1-A) tag veszi figyelembe)
+  const eatRate = (m) => { const r = radius(m), A = Math.min(1, (r / R) ** 2); return speed(m) * (2 * r * RHO + 1.2 * Math.sqrt(RHO)) / (1 - 0.9 * A); };
+  const GAIN_K = 0.02;           // ≈ ln2 / duplázódási idő (≈30 mp folyamatos evésnél; a tesztből hangolva)
+  const foodGain = (m) => Math.max(1, GAIN_K * m / eatRate(m));
+  // biztonsági korlát: a méretarányos többletből másodpercenként legfeljebb a tömeg ennyiszerese jöhet
+  // (a robbanáskor szétszóródó darabok vagy a csészét majdnem kitöltő sejt se nőjön robbanásszerűen)
+  const GROW_CAP = 0.05;
   const VIR_R = radius(VIR_M);
+  // a csésze ~80%-át kitöltő gépi amőba kipukkad (sok kilőtt darabkára esik szét, és később kicsiként tér vissza),
+  // különben egy gép a teljes csészét elfoglalná, és senki sem tudna újraéledni
+  const BOT_POP_M = Math.pow((0.9 * R - 4) / 3.2, 2);
 
   /* ───── Játékosok és sejtek ───── */
 
@@ -118,6 +140,8 @@
       this.cellN = 0;
       this.ejN = 0;
       this.killer = null;
+      this.fb = 0;            // a méretarányos növekedés kerete (lásd GROW_CAP)
+      this.mergeUntil = 0;    // eddig húzódnak össze a darabok (Összeolvadás gomb)
     }
     get local() { return this.kind === 'me' || this.kind === 'bot'; }
     get human() { return this.kind === 'me' || this.kind === 'remote'; }
@@ -170,7 +194,7 @@
   let seed = (Math.random() * 2 ** 31) | 0;
   const foodCount = (f) => Math.max(1, Math.round(PEL_N * f));
   let pelN = 0;
-  const pel = { x: null, y: null, g: null, c: null, r: null };
+  const pel = { x: null, y: null, g: null, c: null, r: null, t: null };   // t: mikor jelent meg (helyi idő, ms)
   // Rács a pöttyökhöz: az evés, a gépek ételkeresése és a rajzolás csak a közeli cellákat nézi.
   const GS = 120, GN = Math.ceil((2 * R) / GS) + 1;
   const gHead = new Int32Array(GN * GN);
@@ -192,12 +216,12 @@
   function allocFood(n) {
     pelN = n;
     if (!pel.x || pel.x.length !== n) {
-      pel.x = new Float32Array(n); pel.y = new Float32Array(n); pel.g = new Int32Array(n); pel.c = new Uint8Array(n); pel.r = new Float32Array(n);
+      pel.x = new Float32Array(n); pel.y = new Float32Array(n); pel.g = new Int32Array(n); pel.c = new Uint8Array(n); pel.r = new Float32Array(n); pel.t = new Float64Array(n);
       gNext = new Int32Array(n); gPrev = new Int32Array(n); gBk = new Int32Array(n);
     }
     gHead.fill(-1); gBk.fill(-1);
   }
-  const vir = { x: new Float32Array(VIR_N), y: new Float32Array(VIR_N), g: new Int32Array(VIR_N), rot: new Float32Array(VIR_N) };
+  const vir = { x: new Float32Array(VIR_N), y: new Float32Array(VIR_N), g: new Int32Array(VIR_N), rot: new Float32Array(VIR_N), t: new Float64Array(VIR_N) };
   const blobs = new Map();
 
   function pelPos(i) {
@@ -207,6 +231,7 @@
     pel.x[i] = Math.cos(a) * d; pel.y[i] = Math.sin(a) * d;
     pel.c[i] = (hr(seed, i, g, 3) * PEL_COLORS.length) | 0;
     pel.r[i] = 4.5 + hr(seed, i, g, 4) * 2;
+    pel.t[i] = now();
     gIns(i);
   }
   function virPos(i) {
@@ -214,6 +239,7 @@
     const a = hr(seed, i + 5000, g, 1) * TAU, d = (0.12 + 0.82 * Math.sqrt(hr(seed, i + 5000, g, 2))) * (R - 150);
     vir.x[i] = Math.cos(a) * d; vir.y[i] = Math.sin(a) * d;
     vir.rot[i] = hr(seed, i + 5000, g, 3) * TAU;
+    vir.t[i] = now();
   }
   function initFood(s) {
     seed = s | 0;
@@ -221,6 +247,7 @@
     pel.g.fill(0); vir.g.fill(0);
     for (let i = 0; i < pelN; i++) pelPos(i);
     for (let i = 0; i < VIR_N; i++) virPos(i);
+    pel.t.fill(0); vir.t.fill(0);
     blobs.clear();
   }
   function pelEaten(i, g) { if (!(i >= 0 && i < pelN) || pel.g[i] > g) return false; pel.g[i] = g + 1; pelPos(i); return true; }
@@ -239,8 +266,14 @@
   const recFor = (o) => (o.kind === 'me' ? myRec : botRec);
   function recent(list) {
     const t = now() - REC_KEEP;
-    while (list.length && list[0][list[0].length - 1] < t) list.shift();
-    return list.map((x) => x.slice(0, -1));
+    let k = 0;
+    while (k < list.length && list[k][list[k].length - 1] < t) k++;
+    if (list.length - k > REC_MAX * 2) k = list.length - REC_MAX * 2;   // óriásként nagyon sokat eszünk: a régieket eldobjuk
+    if (k) list.splice(0, k);
+    const from = Math.max(0, list.length - REC_MAX);
+    const out = new Array(list.length - from);
+    for (let j = from; j < list.length; j++) out[j - from] = list[j].slice(0, -1);
+    return out;
   }
   function applyItems(o) {
     if (Array.isArray(o.e)) for (const [i, g] of o.e) pelEaten(i, g);
@@ -306,6 +339,15 @@
     return o.dir;
   }
 
+  // Összeolvadás: a saját darabok a legnagyobb felé húzódnak, és a szokásos várakozás nélkül összeolvadnak
+  const MERGE_PULL_MS = 900;
+  function mergeAll(o) {
+    if (!o || !o.alive || o.cells.length < 2) return;
+    const t = now();
+    o.mergeUntil = t + MERGE_PULL_MS;
+    for (const c of o.cells) c.mergeAt = Math.min(c.mergeAt, t + 450);   // előbb látszódjon az összehúzódás, aztán olvadjanak össze
+  }
+
   function split(o) {
     if (!o.alive) return;
     const t = now();
@@ -363,6 +405,18 @@
 
   function updateLocal(o, dt, t) {
     const cs = o.cells;
+    const om = o.mass;
+    const pulling = o.mergeUntil > t && cs.length > 1;
+    if (pulling) {
+      const big = o.biggest();
+      const k = Math.min(1, dt * 5);
+      for (const c of cs) {
+        if (c === big) continue;
+        c.vx *= 0.5; c.vy *= 0.5;
+        c.x += (big.x - c.x) * k; c.y += (big.y - c.y) * k;
+      }
+    } else if (o.mergeUntil) o.mergeUntil = 0;
+    o.fb = Math.min(om * GROW_CAP * 2, (o.fb || 0) + om * GROW_CAP * dt);
     const ctr = o.center();
     const mag = clamp(o.aim.m, 0, 1);
     const d = aimDir(o);
@@ -376,7 +430,6 @@
         const pull = Math.min(1, dt * 0.9);
         c.x += (ctr.x - c.x) * pull * 0.6; c.y += (ctr.y - c.y) * pull * 0.6;
       }
-      if (c.m > 200) c.m -= c.m * 0.0015 * dt;   // a nagyon nagyok lassan fogynak
     }
     // saját darabok: taszítás, illetve összeolvadás
     for (let i = 0; i < cs.length; i++) {
@@ -403,8 +456,8 @@
       }
     }
     for (const c of cs) {
-      const dc = Math.hypot(c.x, c.y), lim = R - c.r * 0.5;
-      if (dc > lim) { c.x *= lim / dc; c.y *= lim / dc; c.vx *= 0.5; c.vy *= 0.5; }
+      const dc = Math.hypot(c.x, c.y), lim = Math.max(0, R - c.r * 0.5);   // a csészénél nagyobb sejt középen marad
+      if (dc > lim) { const k = dc > 1e-6 ? lim / dc : 0; c.x *= k; c.y *= k; c.vx *= 0.5; c.vy *= 0.5; }
       c.r += (radius(c.m) - c.r) * Math.min(1, dt * 8);
     }
   }
@@ -447,7 +500,8 @@
       const rec = recFor(o);
       for (const c of o.cells.slice()) {
         if (!o.cells.includes(c)) continue;
-        const r = c.r, rr = r * r;
+        const r = c.r, rr = r * r, born = t - SPAWN_IN, ri = Math.max(0, r - RIM), ri2 = ri * ri;
+        let ate = 0;
         // pöttyök (csak a sejt körüli rácscellák)
         const gx0 = gi(c.x - r), gx1 = gi(c.x + r), gy1 = gi(c.y + r);
         for (let gy = gi(c.y - r); gy <= gy1; gy++) {
@@ -456,9 +510,15 @@
               nx = gNext[i];
               const dx = pel.x[i] - c.x; if (dx > r || dx < -r) continue;
               const dy = pel.y[i] - c.y; if (dy > r || dy < -r) continue;
-              if (dx * dx + dy * dy < rr) { c.m += 1; rec.e.push([i, pel.g[i], t]); pelEaten(i, pel.g[i]); }
+              const d2 = dx * dx + dy * dy;
+              if (d2 < rr && d2 >= ri2 && pel.t[i] <= born) { ate++; rec.e.push([i, pel.g[i], t]); pelEaten(i, pel.g[i]); }
             }
           }
+        }
+        if (ate) {
+          const extra = Math.min(ate * (foodGain(c.m) - 1), Math.max(0, o.fb));
+          o.fb -= extra;
+          c.m += ate + extra;
         }
         // kilőtt darabok
         for (const [id, b] of blobs) {
@@ -470,11 +530,12 @@
         if (c.m >= VIR_M * 1.33) {
           for (let i = 0; i < VIR_N; i++) {
             const dx = vir.x[i] - c.x, dy = vir.y[i] - c.y;
-            if (dx * dx + dy * dy < (r - VIR_R * 0.3) ** 2) {
+            const d2 = dx * dx + dy * dy;
+            if (d2 < (r - VIR_R * 0.3) ** 2 && d2 >= ri2 && vir.t[i] <= born) {
               rec.v.push([i, vir.g[i], t]);
               virEaten(i, vir.g[i]);
               c.m += VIR_M * 0.5;
-              explode(o, c);
+              if (c.m < VIR_ABSORB) explode(o, c);
               break;
             }
           }
@@ -485,7 +546,7 @@
     for (const o of owners) {
       if (!o.alive || !o.local) continue;
       if (o.kind === 'bot' && !hosting()) continue;
-      if (o.kind === 'me' && t - o.born < SPAWN_SAFE) continue;
+      if (t - o.born < SPAWN_SAFE) continue;     // frissen született (játékos vagy gép): még nem nyelhető le
       for (const c of o.cells.slice()) {
         let eater = null;
         for (const p of owners) {
@@ -507,6 +568,19 @@
         if (!o.cells.length) ownerDied(o, p.name);
       }
     }
+  }
+
+  function popBot(o) {
+    const p = o.center(), t = now(), m = o.mass, rad = radius(m);
+    for (let k = 0; k < 48; k++) {
+      const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * rad * 0.9;
+      let x = p.x + Math.cos(a) * d, y = p.y + Math.sin(a) * d;
+      const dc = Math.hypot(x, y); if (dc > R - 10) { x *= (R - 10) / dc; y *= (R - 10) / dc; }
+      const item = [`${o.id}:p${k}`, Math.round(x), Math.round(y), EJECT_M * 2, o.ci, Math.round(p.x), Math.round(p.y)];
+      addBlob(...item);
+      botRec.nd.push([...item, t]);
+    }
+    removeOwner(o);
   }
 
   function ownerDied(o, killerName) {
@@ -609,12 +683,13 @@
     // étel: a legjobb pötty a közelben (tüskés gömböt nagyként kerüljük)
     let bx = 0, by = 0, bs = 0;
     const range = (360 + c0.r * 2) * L.food;
+    const ri = Math.max(0, c0.r - RIM), ri2 = ri * ri;     // a saját belsejében lévőt úgysem eszi meg
     const gx0 = gi(c0.x - range), gx1 = gi(c0.x + range), gy1 = gi(c0.y + range);
     for (let gy = gi(c0.y - range); gy <= gy1; gy++) {
       for (let gx = gx0; gx <= gx1; gx++) {
         for (let i = gHead[gy * GN + gx]; i >= 0; i = gNext[i]) {
           const dx = pel.x[i] - c0.x, dy = pel.y[i] - c0.y;
-          if (dx > range || dx < -range || dy > range || dy < -range) continue;
+          if (dx > range || dx < -range || dy > range || dy < -range || dx * dx + dy * dy < ri2) continue;
           const s = 1 / (Math.hypot(dx, dy) + 30);
           if (s > bs) { bs = s; bx = dx; by = dy; }
         }
@@ -627,7 +702,7 @@
       if (s > bs) { bs = s; bx = dx; by = dy; }
     }
     if (bs > 0) { o.aim.x = bx; o.aim.y = by; } else { o.aim.x = -ctr.x + rand(-300, 300); o.aim.y = -ctr.y + rand(-300, 300); }
-    if (c0.m >= VIR_M * 1.33 && o.cells.length < MAX_CELLS && o.style < L.avoidVir) {
+    if (c0.m >= VIR_M * 1.33 && c0.m < VIR_ABSORB && o.cells.length < MAX_CELLS && o.style < L.avoidVir) {
       for (let i = 0; i < VIR_N; i++) {
         const dx = vir.x[i] - c0.x, dy = vir.y[i] - c0.y, d = Math.hypot(dx, dy);
         if (d < c0.r + VIR_R + 90) { o.aim.x -= dx / d * 400; o.aim.y -= dy / d * 400; }
@@ -816,6 +891,7 @@
   const joy = { cx: 0, cy: 0, r: 62, id: null, dx: 0, dy: 0, active: false };
   const btnSplit = { cx: 0, cy: 0, r: 40, id: null, on: false };
   const btnEject = { cx: 0, cy: 0, r: 30, id: null, on: false, next: 0 };
+  const btnMerge = { cx: 0, cy: 0, r: 30, id: null, on: false };
   const keys = {};
   let mouseAim = null;
 
@@ -831,6 +907,9 @@
     btnEject.r = btnSplit.r * 0.72;
     btnEject.cx = btnSplit.cx - btnSplit.r - btnEject.r - 18;
     btnEject.cy = btnSplit.cy + btnSplit.r - btnEject.r;
+    btnMerge.r = btnEject.r;      // az összeolvadás a kilövés fölött (a térkép a feldarabolás fölött van)
+    btnMerge.cx = btnEject.cx;
+    btnMerge.cy = btnEject.cy - btnEject.r - 22 - btnMerge.r;
   }
   function resize() {
     DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -852,6 +931,7 @@
     else me.aim.m = 0;
   }
   const hit = (b, x, y) => Math.hypot(x - b.cx, y - b.cy) < b.r * 1.35;
+  const canMerge = () => !!(me && me.alive && me.cells.length >= 2);
 
   cv.addEventListener('pointerdown', (e) => {
     if (state !== 'play') return;
@@ -859,6 +939,7 @@
     const x = e.clientX, y = e.clientY;
     if (hit(btnSplit, x, y)) { btnSplit.on = true; btnSplit.id = e.pointerId; split(me); return; }
     if (hit(btnEject, x, y)) { btnEject.on = true; btnEject.id = e.pointerId; eject(me); btnEject.next = now() + 260; return; }
+    if (canMerge() && hit(btnMerge, x, y)) { btnMerge.on = true; btnMerge.id = e.pointerId; mergeAll(me); return; }
     if (e.pointerType === 'mouse') return;
     const nearJoy = Math.hypot(x - joy.cx, y - joy.cy) < joy.r * 2.2 || (x < W * 0.55 && y > H * 0.45);
     if (nearJoy && joy.id == null) { joy.id = e.pointerId; joy.active = true; setJoy(x, y); }
@@ -872,6 +953,7 @@
     if (e.pointerId === joy.id) { joy.id = null; joy.active = false; joy.dx = joy.dy = 0; }
     if (e.pointerId === btnSplit.id) { btnSplit.id = null; btnSplit.on = false; }
     if (e.pointerId === btnEject.id) { btnEject.id = null; btnEject.on = false; }
+    if (e.pointerId === btnMerge.id) { btnMerge.id = null; btnMerge.on = false; }
   };
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
@@ -882,6 +964,7 @@
     if (state !== 'play' || !me) return;
     if (e.key === ' ') { split(me); e.preventDefault(); }
     if (e.key === 'w' || e.key === 'W') eject(me);
+    if (e.key === 'q' || e.key === 'Q' || e.key === 'e' || e.key === 'E') mergeAll(me);
     if (e.key === 'Escape') openMenu();
   });
   window.addEventListener('keyup', (e) => { keys[e.key] = false; });
@@ -914,7 +997,7 @@
       const x = c.x + Math.cos(a) * r * w, y = c.y + Math.sin(a) * r * w;
       k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
     }
-    const prot = o.kind === 'me' && t * 1000 - o.born < SPAWN_SAFE;
+    const prot = o.kind === 'me' && now() - o.born < SPAWN_SAFE;
     ctx.globalAlpha = prot ? 0.5 + 0.3 * Math.sin(t * 11) : 1;
     ctx.fillStyle = main; ctx.fill();
     ctx.lineWidth = Math.max(3, r * 0.07); ctx.strokeStyle = dark; ctx.stroke();
@@ -934,7 +1017,7 @@
         const ms = fs * 0.6;
         ctx.font = `700 ${ms}px -apple-system, Segoe UI, Roboto, sans-serif`;
         ctx.fillStyle = 'rgba(255,255,255,.85)';
-        ctx.fillText(Math.floor(c.m), c.x, c.y + fs * 0.85);
+        ctx.fillText(fmtM(c.m), c.x, c.y + fs * 0.85);
       }
     }
   }
@@ -987,7 +1070,7 @@
 
     // pöttyök: csak a látható rácscellák, színenként egyetlen útvonalban
     for (const b of pelBuf) b.length = 0;
-    const px0 = vx0 - 10, px1 = vx1 + 10, py0 = vy0 - 10, py1 = vy1 + 10;
+    const px0 = vx0 - 10, px1 = vx1 + 10, py0 = vy0 - 10, py1 = vy1 + 10, tn = now();
     const gx0 = gi(px0), gx1 = gi(px1), gy1 = gi(py1);
     for (let gy = gi(py0); gy <= gy1; gy++) {
       for (let gx = gx0; gx <= gx1; gx++) {
@@ -1003,8 +1086,8 @@
       if (!b.length) continue;
       ctx.fillStyle = PEL_COLORS[k];
       ctx.beginPath();
-      if (z < 0.36) for (const i of b) { const r = pel.r[i]; ctx.rect(pel.x[i] - r, pel.y[i] - r, r * 2, r * 2); }   // kicsinyítve (≤ 2 px) elég egy négyzet
-      else for (const i of b) { const x = pel.x[i], y = pel.y[i], r = pel.r[i]; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); }
+      if (z < 0.36) for (const i of b) { const r = pel.r[i] * Math.min(1, 0.3 + (tn - pel.t[i]) / SPAWN_IN); ctx.rect(pel.x[i] - r, pel.y[i] - r, r * 2, r * 2); }   // kicsinyítve (≤ 2 px) elég egy négyzet
+      else for (const i of b) { const x = pel.x[i], y = pel.y[i], r = pel.r[i] * Math.min(1, 0.3 + (tn - pel.t[i]) / SPAWN_IN); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); }
       ctx.fill();
     }
     // kilőtt darabok
@@ -1070,6 +1153,17 @@
       ctx.beginPath(); ctx.arc(11, -7, 7, 0, TAU); ctx.fill();
       ctx.beginPath(); ctx.moveTo(1, -3); ctx.lineTo(6, -6); ctx.stroke();
     });
+    if (canMerge()) {
+      drawButton(btnMerge, btnMerge.on || me.mergeUntil > now(), true, (col) => {
+        ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(0, 0, 9, 0, TAU); ctx.fill();
+        for (const sx of [-1, 1]) {
+          ctx.beginPath(); ctx.moveTo(sx * 25, 0); ctx.lineTo(sx * 14, 0); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sx * 18, -5); ctx.lineTo(sx * 13, 0); ctx.lineTo(sx * 18, 5); ctx.stroke();
+        }
+        ctx.lineCap = 'butt';
+      });
+    }
     drawButton(btnEject, btnEject.on, canEject, (col) => {
       ctx.fillStyle = col;
       ctx.beginPath(); ctx.arc(-8, 6, 9, 0, TAU); ctx.fill();
@@ -1091,12 +1185,14 @@
       if (!o.human && o.mass < 300) continue;
       const p = o.center();
       ctx.fillStyle = o.colors[0]; ctx.globalAlpha = o.human ? 1 : 0.55;
-      ctx.beginPath(); ctx.arc(cx + p.x * k, cy + p.y * k, o.human ? 2.6 : 2, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + p.x * k, cy + p.y * k, Math.min(mr, Math.max(o.human ? 2.6 : 2, radius(o.mass) * k)), 0, TAU); ctx.fill();
     }
     ctx.globalAlpha = 1;
     if (me && me.alive) {
       const p = me.center();
+      const rr = radius(me.mass) * k;
       ctx.fillStyle = '#fff';
+      if (rr > 3.2) { ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.arc(cx + p.x * k, cy + p.y * k, Math.min(mr, rr), 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
       ctx.beginPath(); ctx.arc(cx + p.x * k, cy + p.y * k, 3.2, 0, TAU); ctx.fill();
     }
   }
@@ -1108,10 +1204,10 @@
     hudT -= dt;
     if (hudT > 0) return;
     hudT = 0.4;
-    if (me) $('score').textContent = Math.floor(me.mass);
+    if (me) $('score').textContent = fmtM(me.mass);
     const alive = owners.filter((o) => o.alive && o.cells.length).sort((a, b) => b.mass - a.mass);
     const top = alive.slice(0, 6);
-    const row = (o, i) => `<div class="lb-row ${o === me ? 'me' : ''} ${o.human ? 'hum' : ''}"><span class="n">${i + 1}</span><span class="dot" style="background:${o.colors[0]}"></span><span class="nm">${esc(o.name)}</span><span class="v">${Math.floor(o.mass)}</span></div>`;
+    const row = (o, i) => `<div class="lb-row ${o === me ? 'me' : ''} ${o.human ? 'hum' : ''}"><span class="n">${i + 1}</span><span class="dot" style="background:${o.colors[0]}"></span><span class="nm">${esc(o.name)}</span><span class="v">${fmtM(o.mass)}</span></div>`;
     let html = '<div class="lb-title">Ranglista</div>' + top.map(row).join('');
     if (me && me.alive && !top.includes(me)) html += '<div class="lb-sep"></div>' + row(me, alive.indexOf(me));
     $('lb').innerHTML = html;
@@ -1379,9 +1475,9 @@
     if (d.peak > best) { best = d.peak; localStorage.setItem('amo:best', String(best)); }
     $('dead-title').textContent = d.left ? 'Kiléptél' : 'Lenyeltek!';
     $('dead-sub').textContent = d.left ? 'Közös játékban, ha elhagyod az oldalt, az amőbád elpusztul.' : d.killer ? `${d.killer} nyelt le.` : 'Egy nagyobb amőba lenyelt.';
-    $('dead-len').textContent = d.peak;
+    $('dead-len').textContent = fmtM(d.peak);
     $('dead-rank').textContent = '#' + d.rank;
-    $('dead-best').textContent = best;
+    $('dead-best').textContent = fmtM(best);
     $('dead-leave').hidden = mode !== 'multi';
     show('hud', false);
     only('ov-dead');
@@ -1412,7 +1508,7 @@
   $('name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('name').blur(); } });
   $('name').value = $('join-name').value = localStorage.getItem('amo:name') || localStorage.getItem('ana:name') || localStorage.getItem('tipi:name') || '';
   $('name').addEventListener('input', () => { $('join-name').value = $('name').value; });
-  if (best) $('best').textContent = `Rekordod: ${best}`;
+  if (best) $('best').textContent = `Rekordod: ${fmtM(best)}`;
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) { lastT = now(); return; }
     if (mode === 'solo') { if (state === 'play') openMenu(); return; }
@@ -1449,9 +1545,10 @@
         if (bots < want) { spawnBot(); bots++; }
       }
       if (respawnQueue.length > Math.max(0, want - bots)) respawnQueue.length = Math.max(0, want - bots);
-      if (bots + respawnQueue.length < want) respawnQueue.push(t + rand(1500, 4000));
+      if (bots + respawnQueue.length < want) respawnQueue.push(t + rand(500, 1500));
       // fix számnál pontosan annyi; automatikusnál (közös játék) 1 ráhagyással
       if (bots > want + (mode === 'multi' && world.bots == null ? 1 : 0)) { const extra = owners.find((o) => o.kind === 'bot'); if (extra) removeOwner(extra); }
+      for (const o of owners.slice()) if (o.kind === 'bot' && o.alive && o.mass >= BOT_POP_M) popBot(o);
     }
     for (const [id, b] of blobs) if (t - b.born > BLOB_TTL) blobs.delete(id);
     if (!net) for (const r of [myRec, botRec]) { r.e.length = r.d.length = r.nd.length = r.v.length = 0; }
@@ -1492,6 +1589,8 @@
   menuWorld();
   const startRoom = (new URLSearchParams(location.search).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (startRoom.length === 5) { $('join-code').value = startRoom; only('ov-join'); }
-  window.__amo = { get pelN() { return pelN; }, world, prefs, LEVELS, botTarget: () => botTarget(), spawnBot: (lv) => spawnBot(lv), get state() { return state; }, get me() { return me; }, get owners() { return owners; }, get isHost() { return isHost; }, get seed() { return seed; }, pel, vir, blobs, split: () => split(me), eject: () => eject(me), get deadInfo() { return deadInfo; } };
+  // gyorsított szimuláció a tesztekhez: sec másodpercnyi játékidő rajzolás nélkül (cb minden lépés előtt)
+  function ff(sec, dt, cb) { dt = dt || 1 / 60; for (let k = 0, n = Math.round(sec / dt); k < n; k++) { tOff += dt * 1000; if (cb) cb(); step(dt); } lastT = now(); }
+  window.__amo = { ff, foodGain, speed, radius, R, get pelN() { return pelN; }, get grid() { return { gHead, gNext, GN, GS }; }, world, prefs, LEVELS, botTarget: () => botTarget(), spawnBot: (lv) => spawnBot(lv), get state() { return state; }, get me() { return me; }, get owners() { return owners; }, get isHost() { return isHost; }, get seed() { return seed; }, pel, vir, blobs, split: () => split(me), eject: () => eject(me), merge: () => mergeAll(me), get btnMerge() { return btnMerge; }, get deadInfo() { return deadInfo; } };
   requestAnimationFrame(frame);
 })();
