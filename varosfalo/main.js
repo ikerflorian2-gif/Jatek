@@ -1,7 +1,7 @@
 // Városfaló – főprogram: menük, játékmenet, irányítás, hang, közös játék.
 import { generateCity, cityInfo, clamp, TYPE_NAME } from './city.js';
 import { World, LEVELS, RESPAWN, PROTECT, BOOST, speedFor } from './sim.js?v=2';
-import { View } from './render.js?v=2';
+import { View } from './render.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -720,7 +720,9 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     const aspect = this.W / this.H;
     // nagy lyuknál a kép nem nő tovább a pálya (és a lyuk) méreténél jobban
     const S = this.city ? this.city.S : 400;
-    const span = Math.min(30 + r * 7.2, Math.max(S * 1.5, r * 2.4 + 40));
+    // a kamera lassabban távolodik, mint ahogy a lyuk nő, így a lyuk a képernyőn is láthatóan nagyobb lesz
+    const base = r <= 8 ? 30 + r * 7.2 : 87.6 * Math.pow(r / 8, 0.62);
+    const span = Math.min(Math.max(base, r * 2.4 + 40), Math.max(S * 1.5, r * 2.4 + 40));
     const tanH = Math.tan((cam.fov * Math.PI) / 360);
     const D = span / (2 * tanH * Math.min(1, aspect)) * (aspect < 1 ? 1 : 0.95);
     this.camD += (D - this.camD) * Math.min(1, dt * 2.2);
