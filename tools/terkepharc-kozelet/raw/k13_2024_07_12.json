@@ -1,154 +1,1782 @@
 {
   "choice": [
-    {"q":"Melyik jelmondattal vitte Magyarország az EU Tanácsának soros elnökségét 2024 második félévében?","a":["„Make Europe Great Again”","„Europe First”","„Strong Nations, Strong Europe”","„Together for Peace”"],"y":2024,"s":"https://444.hu/2024/06/18/donald-trump-valasztasi-szlogenjet-valasztotta-orban-a-magyar-unios-elnokseg-jelmondatanak","n":"A 444 és az RFE/RL szerint az elnökség jelmondata Trump szlogenjének átirata, a „Make Europe Great Again” lett.","v2":"ok"},
-    {"q":"Melyik magyar találmány szerepelt a 2024-es magyar uniós elnökség logóján?","a":["Rubik-kocka","Golyóstoll","Biztonsági gyufa","Szódavíz-szifon"],"y":2024,"s":"https://www.rferl.org/a/orban-adopts-trump-motto-hungary-eu-presidency/33004175.html","n":"Az RFE/RL szerint a logó egy Rubik-kockát mintáz, a magyar leleményesség jelképeként.","v2":"ok"},
-    {"q":"Ki volt az uniós ügyekért felelős miniszter a 2024-es magyar EU-elnökség idején?","a":["Bóka János","Varga Judit","Navracsics Tibor","Rétvári Bence"],"y":2024,"s":"https://telex.hu/belfold/2024/07/26/gulyas-gergely-boka-janos-kormanyinfo-eu-elnokseg","n":"A Telex kormányinfós beszámolója szerint az elnökségről Bóka János európai uniós ügyekért felelős miniszter beszélt.","v2":"ok"},
-    {"q":"Melyik uniós vezető döntött 2024 júliusában úgy, hogy az augusztus végi informális külügyminiszteri (Gymnich) találkozót Budapest helyett Brüsszelben tartják?","a":["Josep Borrell","Charles Michel","Roberta Metsola","Ursula von der Leyen"],"y":2024,"s":"https://hvg.hu/eurologus/20240722_borrell_szijjarto_ukrajna-gymnich-ebx","n":"A hvg és az Euronews szerint Borrell kül- és biztonságpolitikai főképviselő helyezte át a találkozót Orbán „békemissziója” miatt.","v2":"ok"},
-    {"q":"Milyen szinten vett részt az Európai Bizottság a magyar elnökség informális miniszteri ülésein 2024 júliusától, Orbán moszkvai útja után?","a":["Csak magas rangú tisztviselői szinten, biztosok nélkül","Csak a Bizottság elnöke ment el","Minden ülésen ott volt két biztos","Egyáltalán semmilyen szinten"],"y":2024,"s":"https://www.euronews.com/my-europe/2024/07/22/borrell-accuses-orban-of-disloyalty-and-joins-boycott-against-hungarys-eu-presidency","n":"Az Euronews szerint a Bizottság közölte: az informális üléseken csak magas rangú köztisztviselők képviselik.","v2":"ok"},
-    {"q":"Melyik két ország teljes jogú schengeni csatlakozásáról döntöttek 2024. december 12-én, a magyar elnökség alatt?","a":["Románia és Bulgária","Horvátország és Ciprus","Bulgária és Írország","Ciprus és Románia"],"y":2024,"s":"https://www.aljazeera.com/news/2024/12/12/eu-states-approve-full-schengen-membership-for-bulgaria-romania","n":"Az Al Jazeera és a francia külügy szerint a Bel- és Igazságügyi Tanács december 12-én döntött Románia és Bulgária teljes jogú tagságáról.","v2":"ok"},
-    {"q":"Mely naptól szűntek meg a szárazföldi határellenőrzések Románia és Bulgária felé a 2024. decemberi schengeni döntés nyomán?","a":["2025. január 1.","2024. december 13.","2025. március 31.","2025. július 1."],"y":2024,"s":"https://www.diplomatie.gouv.fr/en/country-files/europe/news/article/romania-and-bulgaria-join-the-schengen-area-12-dec-2024","n":"A francia külügy szerint a két ország 2025. január 1-jétől lett teljes jogú schengeni tag.","v2":"ok"},
-    {"q":"Melyik ország vállalta egy 2024. novemberi budapesti nyilatkozatban, hogy feloldja a román–bolgár schengeni csatlakozással szembeni vétóját?","a":["Ausztria","Hollandia","Németország","Svédország"],"y":2024,"s":"https://www.osw.waw.pl/en/publikacje/analyses/2024-12-13/bulgaria-and-romania-join-schengen-area-no-more-second-class","n":"Az OSW szerint Ausztria november 22-én Budapesten írt alá nyilatkozatot Bulgáriával, Magyarországgal és Romániával.","v2":"ok"},
-    {"q":"Melyik budapesti helyszínen tartották 2024. november 7-én az Európai Politikai Közösség csúcstalálkozóját?","a":["Puskás Aréna","Karmelita kolostor","Várkert Bazár","Millenáris"],"y":2024,"s":"https://www.elysee.fr/emmanuel-macron/2024/11/07/cinquieme-sommet-de-la-communaute-politique-europeenne-a-budapest","n":"Az Élysée és az EP Think Tank szerint az ötödik EPC-csúcs a Puskás Arénában volt.","v2":"ok"},
-    {"q":"Miről szólt a 2024. november 8-i informális budapesti EU-csúcson elfogadott Budapesti Nyilatkozat?","a":["Az EU versenyképességéről","A migrációs paktum felfüggesztéséről","Ukrajna uniós csatlakozásáról","A Rubik-kocka szabadalmáról"],"y":2024,"s":"https://epthinktank.eu/2024/11/13/outcome-of-the-meetings-of-eu-leaders-on-7-8-november-2024/","n":"Az EP Think Tank szerint a vezetők a versenyképességről tárgyaltak, és elfogadták az erről szóló Budapesti Nyilatkozatot.","v2":"ok"},
-    {"q":"Melyik ország kormányfője maradt távol a 2024. novemberi budapesti EPC-csúcstól, mert otthon épp szétesett a koalíciója?","a":["Németország","Franciaország","Spanyolország","Lengyelország"],"y":2024,"s":"https://www.clickondetroit.com/business/2024/11/07/50-european-leaders-assess-how-trump-will-affect-their-fortunes-german-crisis-adds-to-challenges/","n":"Az AP-hír szerint Olaf Scholz Berlinben maradt, mert koalíciója felbomlott.","v2":"ok"},
-    {"q":"Milyen esemény árnyékolta be a 2024. november 7-i budapesti EPC-csúcsot, amelyet Orbán a saját szövetségi lehetőségének nevezett?","a":["Donald Trump amerikai elnökválasztási győzelme","A brit kormány bukása","Putyin váratlan látogatása","Az euró árfolyamának összeomlása"],"y":2024,"s":"https://intellinews.com/eu-leaders-gauge-impact-of-trump-s-return-at-budapest-ecp-summit-352325","n":"Az Intellinews és a Dawn szerint a csúcsot az amerikai választás eredménye uralta.","v2":"ok"},
-    {"q":"Ki mondta Orbán Viktornak az Európai Parlamentben 2024. október 9-én: nincs olyan európai nyelv, amelyben a béke megadást, a szuverenitás megszállást jelentene?","a":["Ursula von der Leyen","Roberta Metsola","Manfred Weber","Valérie Hayer"],"y":2024,"s":"https://telex.hu/english/2024/10/09/there-is-no-european-language-in-which-peace-equals-surrender-and-sovereignty-equals-occupation-von-der-leyen-to-orban","n":"A Telex és az Euronews szerint ezt a Bizottság elnöke mondta közvetlenül Orbán felszólalása után.","v2":"ok"},
-    {"q":"Hogyan nevezte Orbán Viktor a vele szembeni bírálatokat a 2024. október 9-i strasbourgi EP-vitában?","a":["Politikai intifádának","Boszorkányüldözésnek","Kirakatpernek","Brüsszeli dzsihádnak"],"y":2024,"s":"https://444.hu/2024/10/09/orban-beszall-a-strasbourgi-ringbe","n":"A 444 és az Economx szerint Orbán „politikai intifádáról” beszélt.","v2":"ok"},
-    {"q":"Ki mondta Orbán Viktornak az EP-ben 2024. október 9-én, kézfogásuk után: „Miniszterelnök úr, ön is tudja, hogy vége”?","a":["Magyar Péter","Dobrev Klára","Manfred Weber","Tarr Zoltán"],"y":2024,"s":"https://privatbankar.hu/cikkek/nemzetkozi/miniszterelnok-ur-on-is-tudja-hogy-vege--ilyen-volt-a-magyar-orban-parbaj.html","n":"A Privátbankár és a 444 szerint a mondat Magyar Péter felszólalásában hangzott el.","v2":"ok"},
-    {"q":"Melyik európai néppárti frakcióvezető mondta a 2024. októberi strasbourgi vitában, hogy Magyar Péter a jövő, Orbán Viktor a múlt?","a":["Manfred Weber","Ursula von der Leyen","Donald Tusk","Jordan Bardella"],"y":2024,"s":"https://telex.hu/kulfold/2024/10/09/eu-europai-parlament-soros-magyar-elnokseg-orban-weber-magyar-dobrev-salis","n":"A Telex tudósítása szerint Weber szerint Magyar legyőzi Orbánt.","v2":"ok"},
-    {"q":"Kinek mondta Magyar Péter saját elmondása szerint a strasbourgi vita után: „szégyelld magad”?","a":["Orbán Balázsnak","Gulyás Gergelynek","Szijjártó Péternek","Deutsch Tamásnak"],"y":2024,"s":"https://hvg.hu/360/20241009_Magyar-Peter-strasbourgi-vita-Europai-Parlament-Orban-Balazs-Gulyas-Gergely","n":"A hvg címe szerint Magyar: „Orbán Balázsnak csak annyit mondtam, szégyelld magad”.","v2":"ok"},
-    {"q":"Milyen kérdéssel zavarta meg egy férfi Orbán Viktor strasbourgi sajtótájékoztatóját 2024. október 8-án?","a":["„Mennyiért árulta el a hazát, miniszterelnök úr?”","„Hol van a pénz, miniszterelnök úr?”","„Mikor mond le, miniszterelnök úr?”","„Ki fizeti a vacsorát, miniszterelnök úr?”"],"y":2024,"s":"https://telex.hu/kulfold/2024/10/08/eu-europai-unio-tanacsa-soros-elnokseg-orban-sajtotajekoztato","n":"A Telex és az AP szerint ezt kiáltotta, miközben papírokat dobált Orbán felé.","v2":"ok"},
-    {"q":"Melyik párt önkormányzati képviselője volt Gyekiczki Márton, aki 2024 októberében megzavarta Orbán strasbourgi sajtótájékoztatóját?","a":["Demokratikus Koalíció","Momentum","Tisza Párt","Magyar Kétfarkú Kutya Párt"],"y":2024,"s":"https://444.hu/2024/10/08/ki-az-a-gyekiczki-marton-aki-botranyt-okozott-orban-strasbourgi-sajtotajekoztatojan","n":"A 444 szerint Gyekiczki a DK érdi önkormányzati képviselője.","v2":"ok"},
-    {"q":"Hol szórt a DK szerint ugyanez a férfi, Gyekiczki Márton, játékpénzt Orbán Viktorra 2024 szeptemberében?","a":["A kötcsei pikniken","Tusványoson","A Karmelitában","Az MCC Feszten"],"y":2024,"s":"https://telex.hu/kulfold/2024/10/08/eu-europai-unio-tanacsa-soros-elnokseg-orban-sajtotajekoztato","n":"A DK közlése szerint a fiatal képviselő szeptember elején a kötcsei pikniken játékpénzt szórt Orbánra.","v2":"ok"},
-    {"q":"Miért halasztották el Orbán Viktor 2024 szeptemberére tervezett EP-felszólalását az elnökségi programról?","a":["A Közép-Európát sújtó árvíz miatt","Mert Orbán megbetegedett","Mert az EP bojkottálta","A Trump-találkozó miatt"],"y":2024,"s":"https://ansa.it/english/news/2024/10/11/strasbourg-showdown-exposed-eu-hungary-strains-once-more_fcf06f01-c022-4f6c-970e-60f1765efbeb.html","n":"Az ANSA szerint a vitát kétszer is elhalasztották; a szeptemberi ülésről Orbán az árvízvédelem miatt maradt távol.","v2":"ok"},
-    {"q":"Melyik várossal kezdte Orbán Viktor 2024 júliusi „békemisszióját”?","a":["Kijevvel","Moszkvával","Pekinggel","Washingtonnal"],"y":2024,"s":"https://hvg.hu/360/20240705_Orban-es-a-beke-az-EU-felhaborodott-Kijev-remel-es-Trumpra-nez","n":"A hvg és az Al Jazeera szerint az út Kijevben kezdődött, Zelenszkijjel tárgyalt.","v2":"ok"},
-    {"q":"Mit javasolt Orbán Viktor Zelenszkijnek 2024. július 2-i kijevi látogatásán?","a":["Gyors tűzszünetet a béketárgyalások előtt","Ukrajna azonnali NATO-tagságát","Közös magyar–ukrán hadsereget","Kárpátalja autonómiáját"],"y":2024,"s":"https://hvg.hu/360/20240705_Orban-es-a-beke-az-EU-felhaborodott-Kijev-remel-es-Trumpra-nez","n":"A hvg és több hírügynökség szerint Orbán tűzszünetet vetett fel Zelenszkijnek, aki ezt nem fogadta el.","v2":"ok"},
-    {"q":"Melyik országba utazott Orbán Viktor bejelentés nélkül 2024 júliusában, Kijev és Moszkva után, „békemisszió 3.0” címmel?","a":["Kínába","Indiába","Törökországba","Azerbajdzsánba"],"y":2024,"s":"https://www.novilist.hr/?p=1260304","n":"A Novi list és a 444 szerint Orbán Pekingben Hszi Csin-ping elnökkel tárgyalt.","v2":"ok"},
-    {"q":"Hol találkozott Orbán Viktor Donald Trumppal 2024. július 11-én?","a":["Mar-a-Lagóban, Floridában","A Trump Towerben, New Yorkban","A Fehér Házban","Bedminsterben, New Jerseyben"],"y":2024,"s":"https://www.aljazeera.com/news/2024/7/12/hungarys-viktor-orban-meets-trump-at-mar-a-lago-for-peace-mission-5-0","n":"Az Al Jazeera szerint Orbán Trump floridai birtokán, Mar-a-Lagóban járt.","v2":"ok"},
-    {"q":"Mi volt Orbán Viktor X-üzenetének lényege Trumpról a 2024. júliusi Mar-a-Lago-i találkozó után?","a":["Trump „meg fogja oldani” a háborút","Trump nem akar foglalkozni Ukrajnával","Trump a NATO-ból kilépne","Trump Budapestre költözne"],"y":2024,"s":"https://www.aljazeera.com/news/2024/7/12/hungarys-viktor-orban-meets-trump-at-mar-a-lago-for-peace-mission-5-0","n":"Az Al Jazeera szerint Orbán azt írta: Trump „meg fogja oldani”.","v2":"ok"},
-    {"q":"Mit javasolt Orbán Viktor 2024 decemberében Putyinnak és Zelenszkijnek?","a":["Karácsonyi tűzszünetet és nagyszabású fogolycserét","Közös szilveszteri sajtótájékoztatót","Népszavazást a Krímről","Budapesti békekonferenciát januárban"],"y":2024,"s":"https://telex.hu/kulfold/2024/12/11/orban-viktor-karacsonyi-tuzszunet-zelenszkij-putyin-telefon","n":"A Telex és az Infostart szerint Orbán december 11-én írta meg, hogy karácsonyi tűzszünetet és fogolycserét javasolt.","v2":"ok"},
-    {"q":"Hogyan minősítette Zelenszkij az EU-csúcson Orbán 2024-es karácsonyi tűzszüneti javaslatát?","a":["Komolytalan politikai PR-nak","Történelmi lehetőségnek","Elfogadható kompromisszumnak","Az orosz titkosszolgálat tervének"],"y":2024,"s":"https://hvg.hu/vilag/20241219_zelenszkij-orban-eu-csucs-brusszel-karacsonyi-tuzszunet-ebx","n":"A hvg szerint Zelenszkij komolytalan politikai PR-nak nevezte a tervet; a Telex szerint „nem igazán komoly”-nak.","v2":"ok"},
-    {"q":"Melyik orosz tisztségviselő mondta 2024 decemberében, hogy a Kreml támogatja Orbán karácsonyi tűzszüneti erőfeszítéseit?","a":["Dmitrij Peszkov","Szergej Lavrov","Marija Zaharova","Szergej Sojgu"],"y":2024,"s":"https://444.hu/2024/12/12/peszkov-a-kreml-tamogatja-orban-tuzszuneti-javaslatat","n":"A 444 szerint Peszkov Kreml-szóvivő nyilatkozott így.","v2":"ok"},
-    {"q":"Melyik magyar miniszter állította 2024 decemberében, hogy Zelenszkij elutasította Orbán karácsonyi tűzszüneti javaslatát – noha a hivatkozott Zelenszkij-poszt nem is említette azt a 444 szerint?","a":["Szijjártó Péter","Gulyás Gergely","Bóka János","Szalay-Bobrovniczky Kristóf"],"y":2024,"s":"https://444.hu/2024/12/11/szijjarto-szerint-zelenszkij-elutasitotta-orban-karacsonyi-tuzsszuneti-javaslatat-bar-a-hivatkozott-x-posztban-az-ukran-elnok-meg-sem-emliti-azt","n":"A 444 címe szerint Szijjártó hivatkozott Zelenszkij X-posztjára.","v2":"ok"},
-    {"q":"Ki lett a 2024. július 8-án megalakult Patrióták Európáért EP-frakció elnöke?","a":["Jordan Bardella","Marine Le Pen","Matteo Salvini","Geert Wilders"],"y":2024,"s":"https://www.euronews.com/my-europe/2024/07/08/far-right-patriots-group-springs-to-third-force-in-european-parliament","n":"Az Euronews és az ABC szerint a francia Nemzeti Tömörülés jelöltje, Bardella lett az elnök.","v2":"ok"},
-    {"q":"Melyik fideszes EP-képviselő lett a Patrióták Európáért frakció első alelnöke 2024 júliusában?","a":["Gál Kinga","Deutsch Tamás","Dömötör Csaba","Hidvéghi Balázs"],"y":2024,"s":"https://euobserver.com/56999/orbans-patriots-become-third-largest-group-in-european-parliament/","n":"Az EUobserver és az ABC szerint Gál Kinga lett az első alelnök.","v2":"ok"},
-    {"q":"Hányadik legnagyobb frakció lett a Patrióták Európáért az Európai Parlamentben 2024 júliusában?","a":["A harmadik","A második","Az ötödik","A legkisebb"],"y":2024,"s":"https://www.euronews.com/my-europe/2024/07/08/far-right-patriots-group-springs-to-third-force-in-european-parliament","n":"Az Euronews szerint 84 képviselővel a harmadik legnagyobb csoport lett.","v2":"ok"},
-    {"q":"Melyik cseh párt alapította a Fidesz és az osztrák FPÖ mellett a Patrióták Európáért szövetséget 2024-ben?","a":["ANO","ODS","SPD","Kalózpárt"],"y":2024,"s":"https://abcnews.go.com/International/wireStory/groups-france-hungary-lead-new-political-force-european-111753887","n":"Az ABC News szerint a szövetséget a Fidesz, Andrej Babiš ANO-ja és az FPÖ hozta létre.","v2":"ok"},
-    {"q":"Mikor tartotta alakuló ülését a 2024-ben megválasztott Fővárosi Közgyűlés?","a":["2024. október 4.","2024. június 28.","2024. augusztus 20.","2024. december 18."],"y":2024,"s":"https://telex.hu/belfold/2024/10/04/budapest-fovarosi-kozgyules-alakulo-ules-karacsony-gergely","n":"A Telex és az Infostart szerint az alakuló ülés október 4-én volt.","v2":"ok"},
-    {"q":"Melyik párt szerzett 3 helyet a 2024-ben megválasztott Fővárosi Közgyűlésben?","a":["Magyar Kétfarkú Kutya Párt","Mi Hazánk","Momentum","Jobbik"],"y":2024,"s":"https://www.vg.hu/kozelet/2024/06/valasztasok-2024-fovarosi-kozgyules-osszetetel","n":"A VG szerint a Kutyapárt és a Vitézy–LMP lista 3-3 helyet kapott.","v2":"ok"},
-    {"q":"Hány főpolgármester-helyettest választott a Fővárosi Közgyűlés 2024 végéig?","a":["Egyet sem","Egyet","Kettőt","Négyet"],"y":2024,"s":"https://infostart.hu/belfold/2024/11/27/hiaba-karacsony-gergely-probalkozasa-nem-lesz-helyettese","n":"A Telex (október 4.) és az Infostart (november 27.) szerint helyettesek nélkül indult a ciklus, novemberben sem szavaztak róla.","v2":"ok"},
-    {"q":"Kit szeretett volna Karácsony Gergely 2024 őszén főpolgármester-helyettesnek Vitézy Dávid mellett, de a Tisza nem támogatta?","a":["Kiss Ambrust","Baranyi Krisztinát","Horváth Csabát","Szentkirályi Alexandrát"],"y":2024,"s":"https://444.hu/2024/10/01/tobb-jogkorerol-onkent-lemond-karacsony-gergely-helyettesek-nelkul-indul-az-uj-ciklus","n":"A 444 és a Telex szerint Karácsony Kiss Ambrust és Vitézy Dávidot javasolta volna.","v2":"ok"},
-    {"q":"Melyik Vitézy Dávid által benyújtott javaslatot fogadta el a Fővárosi Közgyűlés a 2024. októberi alakuló ülésén, Karácsony módosításaival?","a":["BKK-rendészet létrehozása","Ingyenes BKV mindenkinek","Dugódíj bevezetése","A Lánchíd végleges lezárása"],"y":2024,"s":"https://444.hu/2024/10/04/patthelyzetbol-indul-a-fovarosi-kozgyules-alakulo-ulese","n":"A 444 címe szerint a közgyűlés elfogadta Vitézy BKK-rendészetről szóló javaslatát.","v2":"ok"},
-    {"q":"Mit jelentett be Karácsony Gergely 2024. október 1-jén a saját főpolgármesteri jogköreiről?","a":["Több jogköréről önként lemond","Rendkívüli jogrendet hirdet","Minden jogkörét Vitézyre ruházza","Népszavazást kér róluk"],"y":2024,"s":"https://444.hu/2024/10/01/tobb-jogkorerol-onkent-lemond-karacsony-gergely-helyettesek-nelkul-indul-az-uj-ciklus","n":"A 444 címe szerint Karácsony több jogköréről önként lemondott.","v2":"ok"},
-    {"q":"Melyik volt főpolgármester hívta fel 2024 októberében Karácsony Gergelyt a 444 szerint azzal, hogy „Gergely, tartsál ki, igazad van”?","a":["Tarlós István","Demszky Gábor","Bagdy Gábor","Rogán Antal"],"y":2024,"s":"https://444.hu/2024/10/03/karacsony-epp-a-buszon-zotyogott-mikor-felhivta-tarlos-es-azt-mondta-gergely-tartsal-ki-igazad-van","n":"A 444 címe szerint Tarlós telefonált, amikor Karácsony épp buszon utazott.","v2":"ok"},
-    {"q":"Melyik kutatóintézet mérése mutatta először a Tisza Pártot a Fidesz előtt, 2024. október 23-án?","a":["21 Kutatóközpont","Medián","Nézőpont Intézet","Századvég"],"y":2024,"s":"https://444.hu/2024/10/23/eloszor-fordult-elo-hogy-egy-kozvelemeny-kutatas-szerint-a-tisza-megelozte-a-fidesz","n":"A 444 és a Telex szerint a 21 Kutatóközpont mérése volt az első ilyen.","v2":"ok"},
-    {"q":"Melyik médium megrendelésére készült a 21 Kutatóközpont 2024. októberi mérése, amely először mutatta a Tiszát a Fidesz előtt?","a":["Partizán","Telex","Népszava","Index"],"y":2024,"s":"https://444.hu/2024/10/23/eloszor-fordult-elo-hogy-egy-kozvelemeny-kutatas-szerint-a-tisza-megelozte-a-fidesz","n":"A 444 szerint a kutatás a Partizán megbízásából készült.","v2":"ok"},
-    {"q":"Melyik napilap rendelte meg a Publicus 2024. október 24-én közölt felmérését, amely szerint szintén a Tisza vezetett?","a":["Népszava","Magyar Nemzet","Magyar Hang","Blikk"],"y":2024,"s":"https://telex.hu/belfold/2024/10/24/publicus-tisza-part-fidesz-felmeres","n":"A Telex szerint a Publicus felmérése a Népszava megrendelésére készült.","v2":"ok"},
-    {"q":"Melyik hetilap megrendelésére készült a Medián 2024. novemberi mérése, amely szerint a Tisza a teljes lakosságban is vezetett a Fidesz előtt?","a":["HVG","Magyar Narancs","Mandiner","Figyelő"],"y":2024,"s":"https://hvg.hu/360/20241105_Median-kozvelemeny-kutatas-partpreferenciak-Fidesz-Tisza","n":"A hvg és a Telex szerint a Medián a HVG-nek mért.","v2":"ok"},
-    {"q":"Hol tartotta Orbán Viktor az állami ünnepi beszédét 2024. október 23-án?","a":["A Millenárison","A Kossuth téren","A Corvin közben","A Hősök terén"],"y":2024,"s":"https://telex.hu/belfold/2024/10/23/orban-viktor-1956-beszed-megemlekezes-magyar-peter-tuntetes","n":"A Telex és a 444 szerint az állami megemlékezés a Millenárison volt.","v2":"ok"},
-    {"q":"Hol mondta el Magyar Péter a Tisza 2024. október 23-i megemlékezésének beszédét a Bem térről induló vonulás végén?","a":["A Széna téren","A Kossuth téren","A Deák téren","A Szabadság téren"],"y":2024,"s":"https://telex.hu/belfold/2024/10/23/oktober-23-megemlekezes-orban-viktor-magyar-peter","n":"A Telex és az Infostart szerint a menet a Széna térre vonult, ott beszélt Magyar.","v2":"ok"},
-    {"q":"Ki tette fel 2024. október 23-i beszédében a kérdést: „Hova tűnt a ruszkik haza, miniszterelnök úr?”","a":["Magyar Péter","Gyurcsány Ferenc","Toroczkai László","Karácsony Gergely"],"y":2024,"s":"https://444.hu/2024/10/23/hosszu-ido-utan-eloszor-allitja-kihivas-ele-oktober-23-a-orban-viktort","n":"A 444 címe szerint Magyar Péter mondta.","v2":"ok"},
-    {"q":"Melyik fideszes miniszter mondta 2024. október 23-án: „Nekünk szentségtörés az is, ha valaki párhuzamot von az '56-os magyarok és a mai ukránok között”?","a":["Lázár János","Gulyás Gergely","Szijjártó Péter","Rétvári Bence"],"y":2024,"s":"https://telex.hu/belfold/2024/10/23/oktober-23-megemlekezes-orban-viktor-magyar-peter","n":"A Telex címe szerint Lázár János mondta.","v2":"ok"},
-    {"q":"Melyik szervezetről állapította meg a Szuverenitásvédelmi Hivatal 2024. október 14-i jelentése, hogy „káros lobbitevékenységet” végez?","a":["Transparency International Magyarország","Magyar Helsinki Bizottság","Amnesty International Magyarország","TASZ"],"y":2024,"s":"https://telex.hu/belfold/2024/10/14/lanczi-tamas-szuverenitasvedelmi-hivatal-transparency-international-karos-tevekenyseg","n":"A Telex és a hvg szerint a 33 oldalas jelentés a Transparencyről szólt.","v2":"ok"},
-    {"q":"Melyik oknyomozó portál jelentette be 2024 novemberében, hogy pert indít a Szuverenitásvédelmi Hivatal ellen a róla szóló jelentés miatt?","a":["Átlátszó","Direkt36","444","Szabad Európa"],"y":2024,"s":"https://444.hu/2024/11/04/pert-indit-az-atlatszo-a-szuverenitasvedelmi-hivatal-ellen","n":"A 444 szerint az Átlátszó személyiségi jogi pert indított.","v2":"ok"},
-    {"q":"Hová vitte a Transparency International Magyarország a szuverenitásvédelmi törvény ügyét, miután az Alkotmánybíróság 2024 novemberében elutasította a panaszát?","a":["Az Emberi Jogok Európai Bíróságához","Az ENSZ Emberi Jogi Tanácsához","A Kúriához","A Velencei Bizottsághoz"],"y":2024,"s":"https://444.hu/2024/11/22/az-alkotmanybirosag-nem-talalt-kifogast-a-szuverenitasvedelmi-torvenyen-a-transparency-strasbourgba-viszi-az-ugyet","n":"A 444 és a Telex szerint a Transparency Strasbourgba, az EJEB-hez fordult.","v2":"ok"},
-    {"q":"Melyik fesztiválon mondta Lánczi Tamás, a Szuverenitásvédelmi Hivatal elnöke 2024 augusztusában élő vitában a Transparency jogi igazgatójának: „A játéknak vége!”?","a":["Tranzit","Bánkitó","Művészetek Völgye","MCC Feszt"],"y":2024,"s":"https://telex.hu/belfold/2024/08/24/tranzit-fesztival-lanczi-tamas-szuverenitasvedelmi-hivatal-ligeti-miklos-transparency-international","n":"A Telex szerint a vita a Tranzit fesztiválon zajlott Ligeti Miklóssal.","v2":"ok"},
-    {"q":"Kit jelölt Orbán Viktor 2024. november 29-én Matolcsy György utódjának a Magyar Nemzeti Bank élére?","a":["Varga Mihályt","Nagy Mártont","Virág Barnabást","Kandrács Csabát"],"y":2024,"s":"https://telex.hu/gazdasag/2024/11/29/orban-viktor-kossuth-radio-interju-jegybankelnok-bejelentes","n":"A Telex és a 444 szerint Orbán Varga Mihály pénzügyminisztert jelölte.","v2":"ok"},
-    {"q":"Hol jelentette be Orbán Viktor 2024. november 29-én, hogy Varga Mihályt jelöli jegybankelnöknek?","a":["A Kossuth Rádió reggeli interjújában","A parlament napirend előtti felszólalásában","Egy Facebook-videóban","A Kormányinfón"],"y":2024,"s":"https://telex.hu/gazdasag/2024/11/29/orban-viktor-kossuth-radio-interju-jegybankelnok-bejelentes","n":"A Telex cikkének címe és URL-je szerint a bejelentés a Kossuth Rádióban hangzott el.","v2":"ok"},
-    {"q":"Hány évre szóló bérmegállapodást írt alá a kormány a munkaadókkal és munkavállalókkal 2024. november 25-én?","a":["Háromévest","Egyévest","Kétévest","Ötévest"],"y":2024,"s":"https://444.hu/2024/11/25/orban-arra-utalt-hattyudal-lehet-varga-mihaly-szamara-a-jegybankelnoki-kinevezes","n":"A 444 és a VG szerint 2025–2027-re szóló hároméves megállapodás született.","v2":"ok"},
-    {"q":"Hányadik technikai recessziójába került a magyar gazdaság 2024 harmadik negyedévében az ING szerint, három éven belül?","a":["A másodikba","Az elsőbe","A harmadikba","A negyedikbe"],"y":2024,"s":"https://think.ing.com/snaps/hungary-slips-into-technical-recession-again/","n":"Az ING szerint három év alatt másodszor került technikai recesszióba az ország.","v2":"ok"},
-    {"q":"Melyik szint körül, illetve felett járt az euró árfolyama forintban 2024 novemberében, a forint gyengülésekor?","a":["410 forint","360 forint","380 forint","450 forint"],"y":2024,"s":"https://www.vg.hu/penz-es-tokepiac/2024/11/az-ag-is-huzza-a-forintot-keteves-csucson-az-euro","n":"A VG és az Economx szerint az euró kétéves csúcsra, 410 forint fölé ment novemberben.","v2":"ok"},
-    {"q":"Mit jelentett be a kormány 2024 nyarán a családi adókedvezményről?","a":["Két lépésben megduplázza","Megszünteti a gyermektelenek számára","Csak a harmadik gyerektől adja","Befagyasztja 2030-ig"],"y":2024,"s":"https://telex.hu/gazdasag/2024/07/28/csaladi-adokedvezmeny-megduplazasa-2025-2026-harom-gyerek","n":"A Telex és a hvg szerint a családi adókedvezmény két lépésben duplázódik.","v2":"ok"},
-    {"q":"Kit váltott le Lázár János 2024 augusztusában a MÁV vezérigazgatói posztjáról?","a":["Pafféri Zoltánt","Homolya Róbertet","Hegyi Zsoltot","Dávid Ilonát"],"y":2024,"s":"https://hvg.hu/itthon/20240816_lazar-janos-kozlekedes-akcioterv-mav-vezerigazgato","n":"A hvg és a Telex szerint Pafféri Zoltánt menesztette Lázár.","v2":"ok"},
-    {"q":"Ki lett a MÁV vezérigazgatója 2024. szeptember 1-jétől?","a":["Hegyi Zsolt","Pafféri Zoltán","Vitézy Dávid","Homolya Róbert"],"y":2024,"s":"https://hvg.hu/kkv/20241003_Az-uj-MAV-vezer-a-kesesekrol-Felelosseget-kell-vallalnunk-es-palyara-kuldeni-mindent-ami-gurul","n":"A hvg szerint Hegyi Zsolt, korábbi vezérigazgató-helyettes vette át a céget.","v2":"ok"},
-    {"q":"Mivel magyarázta részben a vonatkésések okát a MÁV új vezérigazgatója 2024 októberében?","a":["Túl sokan utaznak vonattal","A kánikula ellopja a síneket","A biciklisek akadályozzák a forgalmat","Brüsszel nem küld pénzt"],"y":2024,"s":"https://444.hu/2024/10/14/vitezy-a-mav-vezer-ket-ponton-is-cafolta-lazar-janos-allitasait-a-hev-jaratritkitasairol","n":"A 444 és a hvg szerint Hegyi Zsolt részben azzal magyarázta a késéseket, hogy túl sokan utaznak vonattal.","v2":"ok"},
-    {"q":"Ki állította 2024 októberében, hogy a MÁV-vezér szavai két ponton is cáfolják Lázár János HÉV-ről tett állításait?","a":["Vitézy Dávid","Magyar Péter","Karácsony Gergely","Hadházy Ákos"],"y":2024,"s":"https://444.hu/2024/10/14/vitezy-a-mav-vezer-ket-ponton-is-cafolta-lazar-janos-allitasait-a-hev-jaratritkitasairol","n":"A 444 és a hvg szerint Vitézy Dávid hívta fel erre a figyelmet.","v2":"ok"},
-    {"q":"Melyik uniós szerv nyomozóit figyelte meg a magyar titkosszolgálat a Direkt36 2024. decemberi cikke szerint?","a":["OLAF","Európai Ügyészség","Europol","Európai Számvevőszék"],"y":2024,"s":"https://telex.hu/direkt36/2024/12/06/titkosszolgalati-belharc-lett-abbol-hogy-megfigyeltek-az-orban-veje-utan-vizsgalodo-eu-s-nyomozokat","n":"A Direkt36 (Telexen megjelent) cikke szerint az OLAF munkatársait figyelték meg.","v2":"ok"},
-    {"q":"Melyik ügyben vizsgálódó OLAF-nyomozókat figyeltek meg a Direkt36 2024. decemberi cikke szerint?","a":["Az Elios-ügyben","A Quaestor-ügyben","A Völner–Schadl-ügyben","A bicskei ügyben"],"y":2024,"s":"https://444.hu/2024/12/06/direkt36-lazar-alatt-megfigyeltek-a-tiborcz-projekt-utan-nyomozo-olaf-osokat","n":"A 444 szerint a Tiborcz Istvánhoz köthető Elios-projekt után nyomozó OLAF-osokat figyelték meg.","v2":"ok"},
-    {"q":"A Direkt36 2024. decemberi cikke szerint melyik politikus irányítása alatt figyelte meg az Információs Hivatal az OLAF nyomozóit?","a":["Lázár János","Rogán Antal","Pintér Sándor","Semjén Zsolt"],"y":2024,"s":"https://hvg.hu/itthon/20241206_direkt36-lazar-janos-szijjarto-peter-ih-tiborcz-istvan-orban-viktor","n":"A hvg és a 444 címe szerint „Lázár alatt” történt a megfigyelés.","v2":"ok"},
-    {"q":"Melyik lap újságírója pofozta fel Puzsér Róbertet 2024 júliusában?","a":["Pesti Srácok","Magyar Nemzet","Origo","Mandiner"],"y":2024,"s":"https://telex.hu/belfold/2024/07/20/puzser-robert-abraham-robert-pesti-sracok-pofon-rendorseg-feljelentes","n":"A Telex és a 444 szerint a Pesti Srácok munkatársa ütötte meg.","v2":"ok"},
-    {"q":"Hol érte a pofon Puzsér Róbertet 2024 júliusában?","a":["A Spirit FM stúdiójánál","A Partizán stúdiójában","Az ATV székházában","A Sziget fesztiválon"],"y":2024,"s":"https://telex.hu/belfold/2024/07/22/szombat-hajnalban-vettek-orizetbe-majd-rabositottak-a-puzsert-pofon-vago-ujsagirot","n":"A Telex szerint a támadó a Spirit FM stúdiójához ment, ahol Puzsér műsora készül.","v2":"ok"},
-    {"q":"Milyen bűncselekmény gyanújával indított nyomozást a rendőrség a Puzsér Róbertet ért 2024. júliusi pofon után?","a":["Súlyos testi sértés","Garázdaság","Zaklatás","Rágalmazás"],"y":2024,"s":"https://telex.hu/belfold/2024/07/20/puzser-robert-abraham-robert-pesti-sracok-pofon-rendorseg-feljelentes","n":"A Telex címe szerint súlyos testi sértés miatt nyomozott a rendőrség.","v2":"ok"},
-    {"q":"Melyik két zenész ment egymásnak nyilvánosan a Puzsér Róbertet ért 2024-es pofon megítélése miatt?","a":["Azahriah és Majka","Ákos és Curtis","Majka és Ákos","Azahriah és Dzsúdló"],"y":2024,"s":"https://hvg.hu/elet/20240725_Egymasnak-ment-Azahriah-es-Majka-Puzser-Robert-pofonja-miatt","n":"A hvg címe szerint Azahriah és Majka vitatkozott össze.","v2":"ok"},
-    {"q":"Ki mondta 2024 szeptemberében a Partizánban Puzsér Róbertről, hogy „kijárt már neki a lángos”?","a":["Majka","Azahriah","Curtis","Pottyondy Edina"],"y":2024,"s":"https://telex.hu/belfold/2024/09/27/partizan-majka-tv2-interju-rtl","n":"A Telex szerint Majka a Partizán-interjúban jogosnak nevezte a pofont.","v2":"ok"},
-    {"q":"Melyik csatornához igazolt át Majka 2024-ben az RTL-től, amiről a Partizánnak is beszélt?","a":["TV2","ATV","Viasat 3","Hír TV"],"y":2024,"s":"https://telex.hu/belfold/2024/09/27/partizan-majka-tv2-interju-rtl","n":"A Telex szerint Majka a Partizán élő adásában beszélt TV2-re váltásáról.","v2":"ok"},
-    {"q":"Kinek Magyar Péterről készített hangfelvételei jutottak el névtelen levélben a sajtóhoz 2024 novemberében?","a":["Vogel Evelinének","Varga Juditénak","Tarr Zoltánénak","Kulja Andrásénak"],"y":2024,"s":"https://444.hu/2024/11/11/nevtelen-levelben-kapta-meg-a-sajto-az-elso-vogel-hangfelvetelt-magyar-peterrol","n":"A 444 és a Telex szerint november 11-én érkezett meg az első Vogel-felvétel.","v2":"ok"},
-    {"q":"Mit állított Magyar Péter a volt élettársa által 2024 novemberében kiszivárogtatott hangfelvételekről?","a":["Hogy manipuláltak, összevágottak","Hogy mesterséges intelligencia mondta fel mindet","Hogy azok Orbán Viktor hangján szólnak","Hogy minden szavát vállalja"],"y":2024,"s":"https://hvg.hu/itthon/20241111_Kijott-az-elso-hangfelvetel-Magyar-Peterrol-a-Tisza-Part-elnoke-szerint-ez-is-manipulalt-ebx","n":"A hvg címe szerint a Tisza elnöke szerint a felvétel manipulált.","v2":"ok"},
-    {"q":"Milyen bűncselekmény kísérlete miatt tett feljelentést Magyar Péter Vogel Evelin ellen 2024 novemberében?","a":["Zsarolás","Hűtlen kezelés","Csalás","Vesztegetés"],"y":2024,"s":"https://www.economx.hu/belfold/2024/11/29/vogel-evelin-magyar-peter-zsarolas-800378/","n":"Az Economx és a Telex szerint Magyar zsarolás kísérlete miatt tett feljelentést (ez a feljelentő állítása).","v2":"ok"},
-    {"q":"Ki mondta 2024 szeptemberében a hvg-nek: „Elég sok oligarcha megkeresett az utóbbi hetekben”?","a":["Magyar Péter","Karácsony Gergely","Vitézy Dávid","Toroczkai László"],"y":2024,"s":"https://telex.hu/belfold/2024/09/11/magyar-peter-hvg-tisza-part-fidesz-europai-parlament","n":"A Telex hvg-interjúra hivatkozó cikke szerint Magyar Péter mondta.","v2":"ok"},
-    {"q":"Melyik térségben kezdte Magyar Péter a Tisza 2024. novemberi országjárását?","a":["Borsodban","Zalában","Baranyában","Győr-Moson-Sopronban"],"y":2024,"s":"https://444.hu/2024/11/16/borsodban-kezdi-az-orszagjarasat-magyar-peter","n":"A 444 szerint Borsodban kezdődött a turné; a Telex szerint Miskolc és Nyíregyháza is az elsők közt volt.","v2":"ok"},
-    {"q":"Milyen intézményeket kezdett látogatni Magyar Péter a 2024. őszi országjárás részeként a Tisza bejelentése szerint?","a":["Gyermekvédelmi intézményeket","Börtönöket","Laktanyákat","Atomerőműveket"],"y":2024,"s":"https://telex.hu/belfold/2024/11/18/magyar-peter-orszagjaras-helyszinek-videk","n":"A Telex szerint Magyar gyermekvédelmi intézményeket is felkeresett és bemutatta az ottani állapotokat.","v2":"ok"},
-    {"q":"Melyik volt Jobbik-elnök lépett ki a pártból és vonult vissza a közélettől 2024. október 15-én?","a":["Gyöngyösi Márton","Jakab Péter","Vona Gábor","Sneider Tamás"],"y":2024,"s":"https://telex.hu/belfold/2024/10/15/jobbik-gyongyosi-marton-tavozas","n":"A Telex és a 444 szerint Gyöngyösi Márton kilépett a Jobbikból.","v2":"ok"},
-    {"q":"Melyik két ország állampolgáraira terjesztette ki a kormány 2024 júliusában a Nemzeti Kártya programot, ami uniós aggodalmakat keltett?","a":["Oroszország és Belarusz","Kína és Vietnám","Szerbia és Ukrajna","Törökország és Azerbajdzsán"],"y":2024,"s":"https://telex.hu/kulfold/2024/07/30/eu-europai-bizottsag-oroszorszag-belarusz-vizum-schengen","n":"A Telex és a 444 szerint a bővítés Oroszországot és Belaruszt is érintette.","v2":"ok"},
-    {"q":"Melyik uniós biztos kért magyarázatot Pintér Sándortól 2024 augusztusában a Nemzeti Kártya orosz kiterjesztése miatt?","a":["Ylva Johansson","Věra Jourová","Didier Reynders","Thierry Breton"],"y":2024,"s":"https://444.hu/2024/08/02/pinter-sandortol-var-magyarazatot-az-unio-belugyi-biztosa-arra-hogy-miert-konnyitettuk-az-oroszok-beutazasat","n":"A 444 szerint az unió belügyi biztosa, Johansson írt levelet.","v2":"ok"},
-    {"q":"Melyik portfóliót kapta Várhelyi Olivér a második von der Leyen-bizottságban?","a":["Egészségügy és állatjólét","Bővítés és szomszédságpolitika","Mezőgazdaság","Kereskedelem"],"y":2024,"s":"https://telex.hu/kulfold/2024/10/24/eu-europai-parlament-varhelyi-europai-bizottsag-egeszsegugy-allatjolet","n":"A Telex és az EP sajtóközleménye szerint egészségügyért és állatjólétért felelős biztosjelölt volt.","v2":"ok"},
-    {"q":"Mi történt Várhelyi Olivér 2024. november 6-i európai parlamenti biztosi meghallgatása után?","a":["Elsőre nem hagyták jóvá, írásbeli pótkérdéseket kapott","Azonnal, egyhangúlag jóváhagyták","Visszalépett, helyette Navracsics lett a biztos","A Fidesz visszahívta"],"y":2024,"s":"https://444.hu/2024/11/07/miert-gondolja-hogy-nem-vagyok-a-nok-szovetsegese-negy-novel-elem-az-eletemet-varhelyi-oliver-allta-a-sarat-de-igy-sem-ment-at-biztosi-meghallgatasan","n":"A 444 és a VG szerint elsőre nem ment át, pótkérdéseket kapott.","v2":"ok"},
-    {"q":"Mit válaszolt Várhelyi Olivér a 2024. novemberi EP-meghallgatásán arra, miért gondolják, hogy nem a nők szövetségese?","a":["„Négy nővel élem az életemet”","„A nők a családban erősek”","„Nem vagyok feminista”","„Ezt Brüsszelben döntik el”"],"y":2024,"s":"https://444.hu/2024/11/07/miert-gondolja-hogy-nem-vagyok-a-nok-szovetsegese-negy-novel-elem-az-eletemet-varhelyi-oliver-allta-a-sarat-de-igy-sem-ment-at-biztosi-meghallgatasan","n":"A 444 címe idézi: „Miért gondolja, hogy nem vagyok a nők szövetségese? Négy nővel élem az életemet”.","v2":"ok"},
-    {"q":"Melyik ország volt igazságügyi miniszterhelyettese kapott politikai menedékjogot Magyarországon 2024 decemberében?","a":["Lengyelország","Szlovákia","Románia","Csehország"],"y":2024,"s":"https://notesfrompoland.com/2024/12/19/hungary-grants-political-asylum-to-polish-opposition-politician/","n":"A Notes from Poland és az Euronews szerint Marcin Romanowski kapott menedékjogot.","v2":"ok"},
-    {"q":"Hogy hívják azt a volt lengyel igazságügyi miniszterhelyettest, aki 2024 decemberében menedékjogot kapott Magyarországon?","a":["Marcin Romanowski","Mateusz Morawiecki","Jarosław Kaczyński","Andrzej Duda"],"y":2024,"s":"https://www.euronews.com/2024/12/20/hungary-grants-rare-political-asylum-to-fugitive-polish-pis-lawmaker","n":"Az Euronews és a PAP szerint Marcin Romanowski.","v2":"ok"},
-    {"q":"Kit hívott meg Orbán Viktor hivatalos látogatásra Magyarországra 2024 novemberében, közvetlenül azután, hogy a Nemzetközi Büntetőbíróság elfogatóparancsot adott ki ellene?","a":["Benjamin Netanjahut","Recep Tayyip Erdoğant","Ilham Alijevet","Alekszandr Lukasenkát"],"y":2024,"s":"https://www.npr.org/2025/04/03/g-s1-57990/hungary-icc-netanyahu-orban","n":"Az NPR és a PBS szerint Orbán 2024 novemberében hívta meg Netanjahut.","v2":"ok"},
-    {"q":"Melyik országba utazott Orbán Viktor 2024. október 28-án, két nappal az ottani vitatott parlamenti választás után?","a":["Grúziába","Moldovába","Örményországba","Azerbajdzsánba"],"y":2024,"s":"https://444.hu/2024/10/27/hetfon-gruziaba-megy-targyalni-orban-viktor","n":"A 444 szerint Orbán Irakli Kobahidze grúz kormányfő meghívására utazott Tbiliszibe.","v2":"ok"},
-    {"q":"Melyik grúz kormánypárt győzelméhez gratulált Orbán Viktor gyorsan a 2024. októberi választás után?","a":["Grúz Álom","Egyesült Nemzeti Mozgalom","Grúz Hajnal","Erős Grúzia"],"y":2024,"s":"https://444.hu/2024/10/27/hetfon-gruziaba-megy-targyalni-orban-viktor","n":"A 444 szerint Orbán a Grúz Álom győzelméhez gratulált, mielőtt minden szavazatot megszámoltak.","v2":"ok"},
-    {"q":"Hogyan nevezte Orbán Viktor Donald Trump 2024. novemberi választási győzelmét?","a":["Az amerikai politikatörténet legnagyobb visszatérésének","A demokrácia végének","Meglepő balesetnek","Brüsszel vereségének és Kína győzelmének"],"y":2024,"s":"https://kyivindependent.com/nobot/hungarys-viktor-orban-congratulates-trump-on-victory-calls-it-biggest-comeback-in-us-political-history","n":"A Kyiv Independent és az Insight Hungary szerint Orbán „biggest comeback in US political history”-nak nevezte.","v2":"ok"},
-    {"q":"Mit ígért Orbán Viktor 2024 októberében arra az esetre, ha Donald Trump visszatér?","a":["Néhány üveg pezsgőt bont","Lefut egy maratont","Kopaszra borotválkozik","Elmegy a beiktatásra gyalog"],"y":2024,"s":"https://kyivindependent.com/nobot/hungarys-viktor-orban-congratulates-trump-on-victory-calls-it-biggest-comeback-in-us-political-history","n":"A Kyiv Independent szerint Orbán október elején azt mondta: „néhány üveg pezsgőt bontunk, ha Trump visszatér”.","v2":"ok"},
-    {"q":"Milyen nyelven szólalt fel Szijjártó Péter a minszki eurázsiai biztonsági konferencián 2024. október 31-én?","a":["Oroszul","Angolul","Magyarul","Németül"],"y":2024,"s":"https://www.pravda.com.ua/eng/news/2024/10/31/7482280","n":"Az Ukrajinszka Pravda és az Eurointegration szerint Szijjártó oroszul beszélt.","v2":"ok"},
-    {"q":"Melyik orosz miniszter volt szintén kiemelt vendég a 2024. októberi minszki biztonsági konferencián Szijjártó Péter mellett?","a":["Szergej Lavrov","Szergej Sojgu","Dmitrij Medvegyev","Mihail Misusztyin"],"y":2024,"s":"https://444.hu/2024/10/29/szijjarto-lavrov-es-a-szir-kulugyminiszter-lesz-a-minszki-eurazsiai-biztonsagpolitikai-konferencia-kiemelt-vendege","n":"A 444 szerint Szijjártó, Lavrov és a szír külügyminiszter voltak a kiemelt vendégek.","v2":"ok"},
-    {"q":"Melyik budapesti szigetet zárták le a 2024. szeptemberi dunai árvíz idején?","a":["Margitszigetet","Óbudai-szigetet","Csepel-szigetet","Népszigetet"],"y":2024,"s":"https://444.hu/2024/09/17/budapesten-lezartak-a-margitszigetet-percrol-percre-az-arvizrol","n":"A 444 címe szerint lezárták a Margitszigetet.","v2":"ok"},
-    {"q":"Kinek az üdvözletét adta át Orbán Viktor a 2024-es tusványosi beszédében, miután előző nap telefonon beszéltek?","a":["Donald Trumpét","Vlagyimir Putyinét","Hszi Csin-pingét","Recep Tayyip Erdoğanét"],"y":2024,"s":"https://telex.hu/belfold/2024/07/27/tusvanyos-2024-orban-viktor-beszed","n":"A Telex szerint Orbán elmondta, hogy Trump üdvözletét küldte a résztvevőknek.","v2":"ok"},
-    {"q":"Meddig szóló tervet vázolt fel Orbán Viktor 2024-es tusványosi beszédében a Telex szerint?","a":["2050-ig","2030-ig","2040-ig","2100-ig"],"y":2024,"s":"https://telex.hu/belfold/2024/07/27/tusvanyos-2024-orban-viktor-beszed","n":"A Telex címe szerint 2050-ig szóló tervet.","v2":"ok"},
-    {"q":"Milyen fogalommal írta le Orbán Viktor 2024-es tusványosi beszédében a világban zajló, szerinte 500 éve nem látott átalakulást?","a":["Világrendszerváltás","Nagy újraindítás","Civilizációs reset","Hidegháború 2.0"],"y":2024,"s":"https://telex.hu/belfold/2024/07/27/orban-viktor-tusvanyosi-beszed-nagy-strategia-oroszorszag-ukrajna-kina-usa","n":"A Telex szerint Orbán világrendszerváltásról és az ehhez illő nagy stratégiáról beszélt.","v2":"ok"},
-    {"q":"Melyik vármegye kapott két új egyéni választókerületet (12 helyett 14) a 2024 decemberi választókerületi átrajzolással?","a":["Pest","Fejér","Győr-Moson-Sopron","Hajdú-Bihar"],"y":2024,"s":"https://infostart.hu/belfold/2024/12/17/uj-terkep-modosult-a-valasztasi-torveny","n":"Az Infostart és a Telex szerint Pest vármegye 14 körzetet kapott 12 helyett.","v2":"ok"},
-    {"q":"Hogyan nevezte egy DK-s képviselő a 444 szerint a budapesti választókerületek 2024. novemberi átrajzolására tett javaslatot?","a":["„Választási atombombának”","„Választási rablásnak”","„Gerrymandering 2.0-nak”","„Térképcsalásnak”"],"y":2024,"s":"https://444.hu/2024/11/19/valasztasi-atombombat-dobtak-budapestre-a-valasztokorzetek-atrajzolasara-valo-javaslattal-egy-dk-s-kepviselo-szerint","n":"A 444 címe szerint egy DK-s képviselő „választási atombombáról” beszélt.","v2":"ok"},
-    {"q":"Mit vetett Orbán Viktor szemére Ursula von der Leyen a migráció kapcsán a 2024. október 9-i EP-vitában?","a":["Hogy több mint ezer elítélt embercsempészt engedtek szabadon","Hogy kerítést építettek a szerb határon","Hogy migránsokat költöztettek Brüsszelbe","Hogy nem vettek részt a Frontexben"],"y":2024,"s":"https://www.eunews.it/en/2024/10/09/von-der-leyen-attacks-orban-in-eu-parliament-tensions-erupt-as-pro-european-forces-face-off-against-sovereignists/","n":"Az Eunews és az Al Jazeera szerint von der Leyen azt kérdezte, miért engedtek szabadon több mint ezer elítélt embercsempészt.","v2":"ok"},
-    {"q":"Mit jelentett be Roberta Metsola EP-elnök 2024. október 10-én, a strasbourgi vita másnapján Magyar Péterrel kapcsolatban?","a":["Hogy a magyar hatóságok kérték mentelmi joga felfüggesztését","Hogy Magyar lett az EP alelnöke","Hogy Magyart kizárták az EPP-ből","Hogy Magyart megbírságolták a kézfogás miatt"],"y":2024,"s":"https://www.economx.hu/belfold/2024/10/10/europai-parlament-magyarpeter-mentelmijog-kiadas-tiszapart-797749/","n":"Az Economx szerint Metsola bejelentette a magyar hatóságok mentelmijog-felfüggesztési kérelmét.","v2":"ok"},
-    {"q":"Melyik országok nagykövetét hívatta be Szijjártó Péter az államtitkárához 2024. július végén?","a":["Észtország, Lettország és Litvánia","Lengyelország, Csehország és Szlovákia","Németország, Ausztria és Svájc","Finnország, Svédország és Dánia"],"y":2024,"s":"https://444.hu/2024/07/31/szijjarto-behivta-az-allamtitkarahoz-az-eszt-litvan-es-lett-nagykovetet-majd-ujra-lehazugozta-a-balti-orszagokat","n":"A 444 címe szerint Szijjártó az észt, litván és lett nagykövetet hívatta be.","v2":"ok"},
-    {"q":"Melyik orosz olajcég Barátság-vezetéken érkező szállításait akasztotta meg 2024 nyarán egy ukrán szankció, amiért Magyarország és Szlovákia uniós konzultációt kezdeményezett?","a":["Lukoil","Gazprom Nyeft","Rosznyefty","Tatnyefty"],"y":2024,"s":"https://www.portfolio.hu/en/economy/20240719/ukraine-suddenly-blocks-a-large-part-of-hungarys-oil-imports-from-russia-699453","n":"A Portfolio és az OSW szerint a Lukoil szállításai álltak le az ukrán szankció miatt.","v2":"ok"},
-    {"q":"Melyik magyar finomítóba nem érkezett a Lukoil-olaj 2024 júliusának közepétől az ukrán szankció miatt?","a":["Százhalombattára","Tiszaújvárosba","Komáromba","Paksra"],"y":2024,"s":"https://osw.waw.pl/en/node/32579","n":"Az OSW szerint július közepén leálltak a szállítások a pozsonyi és a százhalombattai üzembe.","v2":"ok"},
-    {"q":"Hol vette át a MOL a Lukoil-olajat a 2024 szeptemberében életbe lépett megoldás szerint?","a":["A belarusz–ukrán határon","Az ukrán–magyar határon","Az orosz–ukrán határon","A szlovák–ukrán határon"],"y":2024,"s":"https://www.pravda.com.ua/eng/news/2024/09/09/7474225/","n":"Az Ukrajinszka Pravda (Bloomberg) és a Moscow Times szerint a MOL a belarusz–ukrán határon veszi át az olajat.","v2":"ok"},
-    {"q":"Ki követte Gyöngyösi Mártont a Jobbik elnöki posztján 2024-ben?","a":["Adorján Béla","Jakab Péter","Brenner Koloman","Stummer János"],"y":2024,"s":"https://en.wikipedia.org/wiki/M%C3%A1rton_Gy%C3%B6ngy%C3%B6si","n":"A Wikipedia Gyöngyösi-szócikke szerint utódja Adorján Béla lett.","v2":"ok"},
-    {"q":"Hogyan reagált Lengyelország, miután 2024 decemberében Magyarország menedékjogot adott Marcin Romanowskinak?","a":["Bekérette a magyar nagykövetet","Kilépett a V4-ből","Lezárta a határt","Kitüntette Orbánt"],"y":2024,"s":"https://notesfrompoland.com/2024/12/19/hungary-grants-political-asylum-to-polish-opposition-politician/","n":"A Notes from Poland szerint a lengyel külügy bekérette a magyar nagykövetet.","v2":"ok"},
-    {"q":"Melyik magyar kormánytag erősítette meg 2024 decemberében, hogy Marcin Romanowski Magyarországra jött és menedékjogot kért?","a":["Gulyás Gergely","Pintér Sándor","Rétvári Bence","Bóka János"],"y":2024,"s":"https://www.euronews.com/2024/12/20/hungary-grants-rare-political-asylum-to-fugitive-polish-pis-lawmaker","n":"Az Euronews szerint Gulyás Gergely, a Miniszterelnökséget vezető miniszter erősítette meg.","v2":"ok"},
-    {"q":"Melyik napon mutatta be Orbán Viktor az Európai Parlamentben a magyar EU-elnökség programját, többszöri halasztás után?","a":["2024. október 9.","2024. július 16.","2024. szeptember 17.","2024. december 17."],"y":2024,"s":"https://www.euronews.com/2024/10/09/viktor-orban-and-ursula-von-der-leyen-clash-in-fiery-debate-at-european-parliament","n":"Az Euronews és az Eunews szerint október 9-én, háromhónapos késéssel.","v2":"ok"},
-    {"q":"Melyik napon tárgyalt Orbán Viktor Moszkvában Vlagyimir Putyinnal a 2024-es „békemisszió” keretében?","a":["2024. július 5.","2024. július 2.","2024. július 11.","2024. augusztus 20."],"y":2024,"s":"https://hvg.hu/360/20240705_Orban-es-a-beke-az-EU-felhaborodott-Kijev-remel-es-Trumpra-nez","n":"A hvg július 5-i cikke a moszkvai tárgyalás napján jelent meg; a kijevi út július 2-án volt.","v2":"ok"},
-    {"q":"Honnan indult a Tisza Párt 2024. október 23-i megemlékező vonulása?","a":["A Bem-szobortól","A Műegyetemtől","A Corvin közből","A Magyar Rádió székházától"],"y":2024,"s":"https://telex.hu/belfold/2024/10/23/oktober-23-megemlekezes-orban-viktor-magyar-peter","n":"A Telex és az Infostart szerint a Bem-szobornál gyűltek össze, onnan vonultak a Széna térre.","v2":"ok"},
-    {"q":"Melyik lengyel párt politikusa Marcin Romanowski, aki 2024 decemberében menedékjogot kapott Magyarországon?","a":["Jog és Igazságosság (PiS)","Polgári Platform","Konföderáció","Baloldal (Lewica)"],"y":2024,"s":"https://www.euronews.com/2024/12/20/hungary-grants-rare-political-asylum-to-fugitive-polish-pis-lawmaker","n":"Az Euronews címe szerint PiS-es képviselő.","v2":"ok"},
-    {"q":"Melyik magyar miniszter nyilatkozott az EU Tanácsa közleményében a román–bolgár schengeni csatlakozásról szóló 2024. decemberi döntés után?","a":["Pintér Sándor","Szijjártó Péter","Rogán Antal","Gulyás Gergely"],"y":2024,"s":"https://www.aljazeera.com/news/2024/12/12/eu-states-approve-full-schengen-membership-for-bulgaria-romania","n":"A Tanács közleménye szerint Pintér Sándor belügyminiszter, az ülés elnöke nyilatkozott.","v2":"ok"},
-    {"q":"Melyik belga lappal közösen készült a Direkt36 2024. decemberi cikke az OLAF-nyomozók megfigyeléséről?","a":["De Tijd","Le Soir","Politico Europe","De Standaard"],"y":2024,"s":"https://telex.hu/direkt36/2024/12/06/titkosszolgalati-belharc-lett-abbol-hogy-megfigyeltek-az-orban-veje-utan-vizsgalodo-eu-s-nyomozokat","n":"A Direkt36 közlése szerint a cikk a belga De Tijddel együttműködésben készült.","v2":"ok"},
-    {"q":"Melyik EP-frakció jelezte 2024 novemberében, hogy Várhelyi Olivér válaszai nem feleltek meg az elvárásainak, így egyelőre nem támogatja?","a":["Renew Europe","Patrióták Európáért","Európai Konzervatívok és Reformisták","Európai Néppárt"],"y":2024,"s":"https://www.economx.hu/belfold/varhelyi-oliver-brusszel-meghallgatas-renew-unios-biztos.799162.html","n":"Az Economx szerint a Renew Europe nem támogatta Várhelyit az első kör után.","v2":"ok"},
-    {"q":"Mit vetett fel egy EP-képviselő 2024 szeptemberében a magyar Nemzeti Kártya orosz kiterjesztése miatt?","a":["Magyarország schengeni tagságának felfüggesztését","Magyarország kizárását a NATO-ból","Az euró kötelező bevezetését","A magyar elnökség megszüntetését"],"y":2024,"s":"https://telex.hu/kulfold/2024/09/18/eu-europai-parlament-nemzeti-kartya-vita","n":"A Telex címe: „Fontolják meg a magyar schengeni tagság felfüggesztését, mondta egy EP-képviselő”.","v2":"ok"},
-    {"q":"Melyik napon tetőzött a Duna Budapestnél a 2024. szeptemberi árvízkor?","a":["Szeptember 21-én","Szeptember 15-én","Szeptember 26-án","Október 1-jén"],"y":2024,"s":"https://444.hu/2024/09/21/szombaton-budapesten-tetozik-a-duna","n":"A 444 és a Telex szerint szombaton, szeptember 21-én tetőzött.","v2":"ok"},
-    {"q":"Melyik uniós kormányfő gratulált elsőként Donald Trumpnak 2024 novemberében, még a hivatalos eredmény előtt?","a":["Orbán Viktor","Giorgia Meloni","Robert Fico","Andrej Plenković"],"y":2024,"s":"https://eurointegration.com.ua/eng/news/2024/11/6/7197800","n":"Az Európai Pravda és az Ukrajinszka Pravda szerint Orbán gratulált elsőként az EU-ból.","v2":"ok"}
+    {
+      "q": "Melyik jelmondattal vitte Magyarország az EU Tanácsának soros elnökségét 2024 második félévében?",
+      "a": [
+        "„Make Europe Great Again”",
+        "„Europe First”",
+        "„Strong Nations, Strong Europe”",
+        "„Together for Peace”"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/06/18/donald-trump-valasztasi-szlogenjet-valasztotta-orban-a-magyar-unios-elnokseg-jelmondatanak",
+      "n": "A 444 és az RFE/RL szerint az elnökség jelmondata Trump szlogenjének átirata, a „Make Europe Great Again” lett.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik magyar találmány szerepelt a 2024-es magyar uniós elnökség logóján?",
+      "a": [
+        "Rubik-kocka",
+        "Golyóstoll",
+        "Biztonsági gyufa",
+        "Szódavíz-szifon"
+      ],
+      "y": 2024,
+      "s": "https://www.rferl.org/a/orban-adopts-trump-motto-hungary-eu-presidency/33004175.html",
+      "n": "Az RFE/RL szerint a logó egy Rubik-kockát mintáz, a magyar leleményesség jelképeként.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik uniós vezető döntött 2024 júliusában úgy, hogy az augusztus végi informális külügyminiszteri (Gymnich) találkozót Budapest helyett Brüsszelben tartják?",
+      "a": [
+        "Josep Borrell",
+        "Charles Michel",
+        "Roberta Metsola",
+        "Ursula von der Leyen"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/eurologus/20240722_borrell_szijjarto_ukrajna-gymnich-ebx",
+      "n": "A hvg és az Euronews szerint Borrell kül- és biztonságpolitikai főképviselő helyezte át a találkozót Orbán „békemissziója” miatt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Milyen szinten vett részt az Európai Bizottság a magyar elnökség informális miniszteri ülésein 2024 júliusától, Orbán moszkvai útja után?",
+      "a": [
+        "Tisztviselők, biztosok nélkül",
+        "Csak a Bizottság elnöke",
+        "Minden ülésen két biztos",
+        "Semmilyen szinten"
+      ],
+      "y": 2024,
+      "s": "https://www.euronews.com/my-europe/2024/07/22/borrell-accuses-orban-of-disloyalty-and-joins-boycott-against-hungarys-eu-presidency",
+      "n": "Az Euronews szerint a Bizottság közölte: az informális üléseken csak magas rangú köztisztviselők képviselik.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Melyik két ország teljes jogú schengeni csatlakozásáról döntöttek 2024. december 12-én, a magyar elnökség alatt?",
+      "a": [
+        "Románia és Bulgária",
+        "Horvátország és Ciprus",
+        "Bulgária és Írország",
+        "Ciprus és Románia"
+      ],
+      "y": 2024,
+      "s": "https://www.aljazeera.com/news/2024/12/12/eu-states-approve-full-schengen-membership-for-bulgaria-romania",
+      "n": "Az Al Jazeera és a francia külügy szerint a Bel- és Igazságügyi Tanács december 12-én döntött Románia és Bulgária teljes jogú tagságáról.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik naptól szűntek meg a szárazföldi határellenőrzések Románia és Bulgária felé a 2024. decemberi schengeni döntés nyomán?",
+      "a": [
+        "2025. január 1.",
+        "2024. december 13.",
+        "2025. március 31.",
+        "2025. július 1."
+      ],
+      "y": 2024,
+      "s": "https://www.diplomatie.gouv.fr/en/country-files/europe/news/article/romania-and-bulgaria-join-the-schengen-area-12-dec-2024",
+      "n": "A francia külügy szerint a két ország 2025. január 1-jétől lett teljes jogú schengeni tag.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Melyik ország vállalta egy 2024. novemberi budapesti nyilatkozatban, hogy feloldja a román–bolgár schengeni csatlakozással szembeni vétóját?",
+      "a": [
+        "Ausztria",
+        "Hollandia",
+        "Németország",
+        "Svédország"
+      ],
+      "y": 2024,
+      "s": "https://www.osw.waw.pl/en/publikacje/analyses/2024-12-13/bulgaria-and-romania-join-schengen-area-no-more-second-class",
+      "n": "Az OSW szerint Ausztria november 22-én Budapesten írt alá nyilatkozatot Bulgáriával, Magyarországgal és Romániával.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik budapesti helyszínen tartották 2024. november 7-én az Európai Politikai Közösség csúcstalálkozóját?",
+      "a": [
+        "Puskás Aréna",
+        "Karmelita kolostor",
+        "Várkert Bazár",
+        "Millenáris"
+      ],
+      "y": 2024,
+      "s": "https://www.elysee.fr/emmanuel-macron/2024/11/07/cinquieme-sommet-de-la-communaute-politique-europeenne-a-budapest",
+      "n": "Az Élysée és az EP Think Tank szerint az ötödik EPC-csúcs a Puskás Arénában volt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Miről szólt a 2024. november 8-i informális budapesti EU-csúcson elfogadott Budapesti Nyilatkozat?",
+      "a": [
+        "Az EU versenyképességéről",
+        "A migrációs paktum felfüggesztéséről",
+        "Ukrajna uniós csatlakozásáról",
+        "A Rubik-kocka szabadalmáról"
+      ],
+      "y": 2024,
+      "s": "https://epthinktank.eu/2024/11/13/outcome-of-the-meetings-of-eu-leaders-on-7-8-november-2024/",
+      "n": "Az EP Think Tank szerint a vezetők a versenyképességről tárgyaltak, és elfogadták az erről szóló Budapesti Nyilatkozatot.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik ország kormányfője maradt távol a 2024. novemberi budapesti EPC-csúcstól, mert otthon épp szétesett a koalíciója?",
+      "a": [
+        "Németország",
+        "Franciaország",
+        "Spanyolország",
+        "Lengyelország"
+      ],
+      "y": 2024,
+      "s": "https://www.clickondetroit.com/business/2024/11/07/50-european-leaders-assess-how-trump-will-affect-their-fortunes-german-crisis-adds-to-challenges/",
+      "n": "Az AP-hír szerint Olaf Scholz Berlinben maradt, mert koalíciója felbomlott.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik, egy nappal korábban eldőlt esemény uralta a 2024. november 7-i budapesti EPC-csúcsot?",
+      "a": [
+        "Donald Trump választási győzelme",
+        "A brit kormány váratlan bukása",
+        "Putyin bejelentés nélküli látogatása",
+        "Az euró árfolyamának összeomlása"
+      ],
+      "y": 2024,
+      "s": "https://intellinews.com/eu-leaders-gauge-impact-of-trump-s-return-at-budapest-ecp-summit-352325",
+      "n": "Az Intellinews és a Dawn szerint a csúcsot az amerikai választás eredménye uralta.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Ki mondta Orbán Viktornak az Európai Parlamentben 2024. október 9-én: nincs olyan európai nyelv, amelyben a béke megadást, a szuverenitás megszállást jelentene?",
+      "a": [
+        "Ursula von der Leyen",
+        "Roberta Metsola",
+        "Manfred Weber",
+        "Valérie Hayer"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/english/2024/10/09/there-is-no-european-language-in-which-peace-equals-surrender-and-sovereignty-equals-occupation-von-der-leyen-to-orban",
+      "n": "A Telex és az Euronews szerint ezt a Bizottság elnöke mondta közvetlenül Orbán felszólalása után.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hogyan nevezte Orbán Viktor a vele szembeni bírálatokat a 2024. október 9-i strasbourgi EP-vitában?",
+      "a": [
+        "Politikai intifádának",
+        "Boszorkányüldözésnek",
+        "Kirakatpernek",
+        "Brüsszeli dzsihádnak"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/09/orban-beszall-a-strasbourgi-ringbe",
+      "n": "A 444 és az Economx szerint Orbán „politikai intifádáról” beszélt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Ki mondta Orbán Viktornak az EP-ben 2024. október 9-én, kézfogásuk után: „Miniszterelnök úr, ön is tudja, hogy vége”?",
+      "a": [
+        "Magyar Péter",
+        "Dobrev Klára",
+        "Manfred Weber",
+        "Tarr Zoltán"
+      ],
+      "y": 2024,
+      "s": "https://privatbankar.hu/cikkek/nemzetkozi/miniszterelnok-ur-on-is-tudja-hogy-vege--ilyen-volt-a-magyar-orban-parbaj.html",
+      "n": "A Privátbankár és a 444 szerint a mondat Magyar Péter felszólalásában hangzott el.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Ki mondta a 2024. októberi strasbourgi vitában, hogy Magyar Péter a jövő, Orbán Viktor a múlt?",
+      "a": [
+        "Manfred Weber",
+        "Iratxe García Pérez",
+        "Valérie Hayer",
+        "Jordan Bardella"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/kulfold/2024/10/09/eu-europai-parlament-soros-magyar-elnokseg-orban-weber-magyar-dobrev-salis",
+      "n": "A Telex tudósítása szerint Weber szerint Magyar legyőzi Orbánt.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Kinek mondta Magyar Péter saját elmondása szerint a strasbourgi vita után: „szégyelld magad”?",
+      "a": [
+        "Orbán Balázsnak",
+        "Gulyás Gergelynek",
+        "Szijjártó Péternek",
+        "Deutsch Tamásnak"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/360/20241009_Magyar-Peter-strasbourgi-vita-Europai-Parlament-Orban-Balazs-Gulyas-Gergely",
+      "n": "A hvg címe szerint Magyar: „Orbán Balázsnak csak annyit mondtam, szégyelld magad”.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Milyen kérdéssel zavarta meg egy férfi Orbán Viktor strasbourgi sajtótájékoztatóját 2024. október 8-án?",
+      "a": [
+        "„Mennyiért árulta el a hazát, miniszterelnök úr?”",
+        "„Hol van a pénz, miniszterelnök úr?”",
+        "„Mikor mond le, miniszterelnök úr?”",
+        "„Ki fizeti a vacsorát, miniszterelnök úr?”"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/kulfold/2024/10/08/eu-europai-unio-tanacsa-soros-elnokseg-orban-sajtotajekoztato",
+      "n": "A Telex és az AP szerint ezt kiáltotta, miközben papírokat dobált Orbán felé.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik párt önkormányzati képviselője volt Gyekiczki Márton, aki 2024 októberében megzavarta Orbán strasbourgi sajtótájékoztatóját?",
+      "a": [
+        "Demokratikus Koalíció",
+        "Momentum",
+        "Tisza Párt",
+        "Magyar Kétfarkú Kutya Párt"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/08/ki-az-a-gyekiczki-marton-aki-botranyt-okozott-orban-strasbourgi-sajtotajekoztatojan",
+      "n": "A 444 szerint Gyekiczki a DK érdi önkormányzati képviselője.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hol szórt a DK szerint ugyanez a férfi, Gyekiczki Márton, játékpénzt Orbán Viktorra 2024 szeptemberében?",
+      "a": [
+        "A kötcsei pikniken",
+        "Tusványoson",
+        "A Karmelitában",
+        "Az MCC Feszten"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/kulfold/2024/10/08/eu-europai-unio-tanacsa-soros-elnokseg-orban-sajtotajekoztato",
+      "n": "A DK közlése szerint a fiatal képviselő szeptember elején a kötcsei pikniken játékpénzt szórt Orbánra.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Miért halasztották el Orbán Viktor 2024 szeptemberére tervezett EP-felszólalását az elnökségi programról?",
+      "a": [
+        "A Közép-Európát sújtó árvíz miatt",
+        "Mert Orbán váratlanul megbetegedett",
+        "Mert az EP-frakciók bojkottálták",
+        "Egy amerikai Trump-találkozó miatt"
+      ],
+      "y": 2024,
+      "s": "https://ansa.it/english/news/2024/10/11/strasbourg-showdown-exposed-eu-hungary-strains-once-more_fcf06f01-c022-4f6c-970e-60f1765efbeb.html",
+      "n": "Az ANSA szerint a vitát kétszer is elhalasztották; a szeptemberi ülésről Orbán az árvízvédelem miatt maradt távol.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Melyik várossal kezdte Orbán Viktor 2024 júliusi „békemisszióját”?",
+      "a": [
+        "Kijevvel",
+        "Moszkvával",
+        "Pekinggel",
+        "Washingtonnal"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/360/20240705_Orban-es-a-beke-az-EU-felhaborodott-Kijev-remel-es-Trumpra-nez",
+      "n": "A hvg és az Al Jazeera szerint az út Kijevben kezdődött, Zelenszkijjel tárgyalt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Mit javasolt Orbán Viktor Zelenszkijnek 2024. július 2-i kijevi látogatásán?",
+      "a": [
+        "Határidőhöz kötött tűzszünetet",
+        "Ukrajna azonnali NATO-tagságát",
+        "Közös magyar–ukrán hadsereget",
+        "Kárpátalja területi autonómiáját"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/360/20240705_Orban-es-a-beke-az-EU-felhaborodott-Kijev-remel-es-Trumpra-nez",
+      "n": "A hvg és több hírügynökség szerint Orbán tűzszünetet vetett fel Zelenszkijnek, aki ezt nem fogadta el.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Melyik országba utazott Orbán Viktor bejelentés nélkül 2024 júliusában, Kijev és Moszkva után, „békemisszió 3.0” címmel?",
+      "a": [
+        "Kínába",
+        "Indiába",
+        "Törökországba",
+        "Azerbajdzsánba"
+      ],
+      "y": 2024,
+      "s": "https://www.novilist.hr/?p=1260304",
+      "n": "A Novi list és a 444 szerint Orbán Pekingben Hszi Csin-ping elnökkel tárgyalt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hol találkozott Orbán Viktor Donald Trumppal 2024. július 11-én?",
+      "a": [
+        "Mar-a-Lagóban, Floridában",
+        "A Trump Towerben, New Yorkban",
+        "A Fehér Házban",
+        "Bedminsterben, New Jerseyben"
+      ],
+      "y": 2024,
+      "s": "https://www.aljazeera.com/news/2024/7/12/hungarys-viktor-orban-meets-trump-at-mar-a-lago-for-peace-mission-5-0",
+      "n": "Az Al Jazeera szerint Orbán Trump floridai birtokán, Mar-a-Lagóban járt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Mi volt Orbán Viktor X-üzenetének lényege Trumpról a 2024. júliusi Mar-a-Lago-i találkozó után?",
+      "a": [
+        "Trump „meg fogja oldani” a háborút",
+        "Trump nem akar foglalkozni Ukrajnával",
+        "Trump a NATO-ból kilépne",
+        "Trump Budapestre költözne"
+      ],
+      "y": 2024,
+      "s": "https://www.aljazeera.com/news/2024/7/12/hungarys-viktor-orban-meets-trump-at-mar-a-lago-for-peace-mission-5-0",
+      "n": "Az Al Jazeera szerint Orbán azt írta: Trump „meg fogja oldani”.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Mit javasolt Orbán Viktor 2024 decemberében Putyinnak és Zelenszkijnek?",
+      "a": [
+        "Karácsonyi tűzszünetet és fogolycserét",
+        "Közös szilveszteri sajtótájékoztatót",
+        "Népszavazást a Krím hovatartozásáról",
+        "Budapesti békekonferenciát januárban"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/kulfold/2024/12/11/orban-viktor-karacsonyi-tuzszunet-zelenszkij-putyin-telefon",
+      "n": "A Telex és az Infostart szerint Orbán december 11-én írta meg, hogy karácsonyi tűzszünetet és fogolycserét javasolt.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Hogyan minősítette Zelenszkij az EU-csúcson Orbán 2024-es karácsonyi tűzszüneti javaslatát?",
+      "a": [
+        "Komolytalan politikai PR-nak",
+        "Történelmi lehetőségnek",
+        "Elfogadható kompromisszumnak",
+        "Az orosz titkosszolgálat tervének"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/vilag/20241219_zelenszkij-orban-eu-csucs-brusszel-karacsonyi-tuzszunet-ebx",
+      "n": "A hvg szerint Zelenszkij komolytalan politikai PR-nak nevezte a tervet; a Telex szerint „nem igazán komoly”-nak.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik orosz tisztségviselő mondta 2024 decemberében, hogy a Kreml támogatja Orbán karácsonyi tűzszüneti erőfeszítéseit?",
+      "a": [
+        "Dmitrij Peszkov",
+        "Szergej Lavrov",
+        "Marija Zaharova",
+        "Szergej Sojgu"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/12/12/peszkov-a-kreml-tamogatja-orban-tuzszuneti-javaslatat",
+      "n": "A 444 szerint Peszkov Kreml-szóvivő nyilatkozott így.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Ki lett a 2024. július 8-án megalakult Patrióták Európáért EP-frakció elnöke?",
+      "a": [
+        "Jordan Bardella",
+        "Marine Le Pen",
+        "Matteo Salvini",
+        "Geert Wilders"
+      ],
+      "y": 2024,
+      "s": "https://www.euronews.com/my-europe/2024/07/08/far-right-patriots-group-springs-to-third-force-in-european-parliament",
+      "n": "Az Euronews és az ABC szerint a francia Nemzeti Tömörülés jelöltje, Bardella lett az elnök.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik fideszes EP-képviselő lett a Patrióták Európáért frakció első alelnöke 2024 júliusában?",
+      "a": [
+        "Gál Kinga",
+        "Deutsch Tamás",
+        "Dömötör Csaba",
+        "Hidvéghi Balázs"
+      ],
+      "y": 2024,
+      "s": "https://euobserver.com/56999/orbans-patriots-become-third-largest-group-in-european-parliament/",
+      "n": "Az EUobserver és az ABC szerint Gál Kinga lett az első alelnök.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hányadik legnagyobb frakció lett a Patrióták Európáért az Európai Parlamentben 2024 júliusában?",
+      "a": [
+        "A harmadik",
+        "A második",
+        "Az ötödik",
+        "A legkisebb"
+      ],
+      "y": 2024,
+      "s": "https://www.euronews.com/my-europe/2024/07/08/far-right-patriots-group-springs-to-third-force-in-european-parliament",
+      "n": "Az Euronews szerint 84 képviselővel a harmadik legnagyobb csoport lett.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik cseh párt alapította a Fidesz és az osztrák FPÖ mellett a Patrióták Európáért szövetséget 2024-ben?",
+      "a": [
+        "ANO",
+        "ODS",
+        "SPD",
+        "Kalózpárt"
+      ],
+      "y": 2024,
+      "s": "https://abcnews.go.com/International/wireStory/groups-france-hungary-lead-new-political-force-european-111753887",
+      "n": "Az ABC News szerint a szövetséget a Fidesz, Andrej Babiš ANO-ja és az FPÖ hozta létre.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Mikor tartotta alakuló ülését a 2024-ben megválasztott Fővárosi Közgyűlés?",
+      "a": [
+        "2024. október 4.",
+        "2024. június 28.",
+        "2024. augusztus 20.",
+        "2024. december 18."
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/04/budapest-fovarosi-kozgyules-alakulo-ules-karacsony-gergely",
+      "n": "A Telex és az Infostart szerint az alakuló ülés október 4-én volt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik párt szerzett 3 helyet a 2024-ben megválasztott Fővárosi Közgyűlésben?",
+      "a": [
+        "Magyar Kétfarkú Kutya Párt",
+        "Mi Hazánk Mozgalom",
+        "Momentum Mozgalom",
+        "Jobbik – Konzervatívok"
+      ],
+      "y": 2024,
+      "s": "https://www.vg.hu/kozelet/2024/06/valasztasok-2024-fovarosi-kozgyules-osszetetel",
+      "n": "A VG szerint a Kutyapárt és a Vitézy–LMP lista 3-3 helyet kapott.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Hány főpolgármester-helyettest választott a Fővárosi Közgyűlés a 2024. október 4-i alakuló ülésén?",
+      "a": [
+        "Egyet sem",
+        "Egyet",
+        "Kettőt",
+        "Négyet"
+      ],
+      "y": 2024,
+      "s": "https://infostart.hu/belfold/2024/11/27/hiaba-karacsony-gergely-probalkozasa-nem-lesz-helyettese",
+      "n": "A 444 (október 1.) és a Telex (október 4.) szerint helyettesek nélkül indult a ciklus; november 27-én sem szavaztak róla (444).",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Kit szeretett volna Karácsony Gergely 2024 őszén főpolgármester-helyettesnek Vitézy Dávid mellett, de a Tisza nem támogatta?",
+      "a": [
+        "Kiss Ambrust",
+        "Baranyi Krisztinát",
+        "Horváth Csabát",
+        "Szentkirályi Alexandrát"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/01/tobb-jogkorerol-onkent-lemond-karacsony-gergely-helyettesek-nelkul-indul-az-uj-ciklus",
+      "n": "A 444 és a Telex szerint Karácsony Kiss Ambrust és Vitézy Dávidot javasolta volna.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik Vitézy Dávid által benyújtott javaslatot fogadta el a Fővárosi Közgyűlés a 2024. októberi alakuló ülésén, Karácsony módosításaival?",
+      "a": [
+        "BKK-rendészet létrehozása",
+        "Ingyenes BKV mindenkinek",
+        "Dugódíj bevezetése",
+        "A Lánchíd végleges lezárása"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/04/patthelyzetbol-indul-a-fovarosi-kozgyules-alakulo-ulese",
+      "n": "A 444 címe szerint a közgyűlés elfogadta Vitézy BKK-rendészetről szóló javaslatát.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Mit jelentett be Karácsony Gergely 2024. október 1-jén a saját főpolgármesteri jogköreiről?",
+      "a": [
+        "Több jogköréről önként lemond",
+        "Rendkívüli jogrendet hirdet",
+        "Minden jogkörét Vitézyre ruházza",
+        "Népszavazást kér róluk"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/01/tobb-jogkorerol-onkent-lemond-karacsony-gergely-helyettesek-nelkul-indul-az-uj-ciklus",
+      "n": "A 444 címe szerint Karácsony több jogköréről önként lemondott.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Ki hívta fel 2024 októberében Karácsony Gergelyt Karácsony elmondása szerint azzal, hogy „Gergely, tartsál ki, igazad van”?",
+      "a": [
+        "Tarlós István",
+        "Demszky Gábor",
+        "Lázár János",
+        "Vitézy Dávid"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/03/karacsony-epp-a-buszon-zotyogott-mikor-felhivta-tarlos-es-azt-mondta-gergely-tartsal-ki-igazad-van",
+      "n": "A 444 és a Telex (2024. október 3.) szerint Karácsony elmondta, hogy elődje, Tarlós István hívta fel, amikor épp buszon utazott.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Melyik kutatóintézet mérése mutatta először a Tisza Pártot a Fidesz előtt, 2024. október 23-án?",
+      "a": [
+        "21 Kutatóközpont",
+        "Medián",
+        "Nézőpont Intézet",
+        "Századvég"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/23/eloszor-fordult-elo-hogy-egy-kozvelemeny-kutatas-szerint-a-tisza-megelozte-a-fidesz",
+      "n": "A 444 és a Telex szerint a 21 Kutatóközpont mérése volt az első ilyen.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik médium megrendelésére készült a 21 Kutatóközpont 2024. októberi mérése, amely először mutatta a Tiszát a Fidesz előtt?",
+      "a": [
+        "Partizán",
+        "Telex",
+        "Népszava",
+        "Index"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/23/eloszor-fordult-elo-hogy-egy-kozvelemeny-kutatas-szerint-a-tisza-megelozte-a-fidesz",
+      "n": "A 444 szerint a kutatás a Partizán megbízásából készült.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik napilap rendelte meg a Publicus 2024. október 24-én közölt felmérését, amely szerint szintén a Tisza vezetett?",
+      "a": [
+        "Népszava",
+        "Magyar Nemzet",
+        "Magyar Hang",
+        "Blikk"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/24/publicus-tisza-part-fidesz-felmeres",
+      "n": "A Telex szerint a Publicus felmérése a Népszava megrendelésére készült.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik hetilap megrendelésére készült a Medián 2024. novemberi mérése, amely szerint a Tisza a teljes lakosságban is vezetett a Fidesz előtt?",
+      "a": [
+        "HVG",
+        "Magyar Narancs",
+        "Mandiner",
+        "Figyelő"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/360/20241105_Median-kozvelemeny-kutatas-partpreferenciak-Fidesz-Tisza",
+      "n": "A hvg és a Telex szerint a Medián a HVG-nek mért.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hol tartotta Orbán Viktor az állami ünnepi beszédét 2024. október 23-án?",
+      "a": [
+        "A Millenárison",
+        "A Kossuth téren",
+        "A Corvin közben",
+        "A Hősök terén"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/23/orban-viktor-1956-beszed-megemlekezes-magyar-peter-tuntetes",
+      "n": "A Telex és a 444 szerint az állami megemlékezés a Millenárison volt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hol mondta el Magyar Péter a Tisza 2024. október 23-i megemlékezésének beszédét a Bem térről induló vonulás végén?",
+      "a": [
+        "A Széna téren",
+        "A Kossuth téren",
+        "A Deák téren",
+        "A Szabadság téren"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/23/oktober-23-megemlekezes-orban-viktor-magyar-peter",
+      "n": "A Telex és az Infostart szerint a menet a Széna térre vonult, ott beszélt Magyar.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Ki tette fel 2024. október 23-i beszédében a kérdést: „Hova tűnt a ruszkik haza, miniszterelnök úr?”",
+      "a": [
+        "Magyar Péter",
+        "Gyurcsány Ferenc",
+        "Toroczkai László",
+        "Karácsony Gergely"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/23/hosszu-ido-utan-eloszor-allitja-kihivas-ele-oktober-23-a-orban-viktort",
+      "n": "A 444 címe szerint Magyar Péter mondta.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik fideszes miniszter mondta 2024. október 23-án: „Nekünk szentségtörés az is, ha valaki párhuzamot von az '56-os magyarok és a mai ukránok között”?",
+      "a": [
+        "Lázár János",
+        "Gulyás Gergely",
+        "Szijjártó Péter",
+        "Rétvári Bence"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/23/oktober-23-megemlekezes-orban-viktor-magyar-peter",
+      "n": "A Telex címe szerint Lázár János mondta.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik szervezetről állapította meg a Szuverenitásvédelmi Hivatal 2024. október 14-i jelentése, hogy „káros lobbitevékenységet” végez?",
+      "a": [
+        "Transparency International Magyarország",
+        "Magyar Helsinki Bizottság",
+        "Amnesty International Magyarország",
+        "TASZ"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/14/lanczi-tamas-szuverenitasvedelmi-hivatal-transparency-international-karos-tevekenyseg",
+      "n": "A Telex és a hvg szerint a 33 oldalas jelentés a Transparencyről szólt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik oknyomozó portál jelentette be 2024 novemberében, hogy pert indít a Szuverenitásvédelmi Hivatal ellen a róla szóló jelentés miatt?",
+      "a": [
+        "Átlátszó",
+        "Direkt36",
+        "444",
+        "Szabad Európa"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/11/04/pert-indit-az-atlatszo-a-szuverenitasvedelmi-hivatal-ellen",
+      "n": "A 444 szerint az Átlátszó személyiségi jogi pert indított.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Hová vitte a Transparency International Magyarország a szuverenitásvédelmi törvény ügyét, miután az Alkotmánybíróság 2024 novemberében elutasította a panaszát?",
+      "a": [
+        "Az Emberi Jogok Európai Bíróságához",
+        "Az ENSZ Emberi Jogi Tanácsához",
+        "A Kúriához",
+        "A Velencei Bizottsághoz"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/11/22/az-alkotmanybirosag-nem-talalt-kifogast-a-szuverenitasvedelmi-torvenyen-a-transparency-strasbourgba-viszi-az-ugyet",
+      "n": "A 444 és a Telex szerint a Transparency Strasbourgba, az EJEB-hez fordult.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik fesztiválon mondta Lánczi Tamás, a Szuverenitásvédelmi Hivatal elnöke 2024 augusztusában élő vitában a Transparency jogi igazgatójának: „A játéknak vége!”?",
+      "a": [
+        "Tranzit",
+        "Bánkitó",
+        "Művészetek Völgye",
+        "MCC Feszt"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/08/24/tranzit-fesztival-lanczi-tamas-szuverenitasvedelmi-hivatal-ligeti-miklos-transparency-international",
+      "n": "A Telex szerint a vita a Tranzit fesztiválon zajlott Ligeti Miklóssal.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hol jelentette be Orbán Viktor 2024. november 29-én, hogy Varga Mihályt jelöli jegybankelnöknek?",
+      "a": [
+        "A Kossuth Rádió reggeli interjújában",
+        "A parlament napirend előtti felszólalásában",
+        "Egy Facebook-videóban",
+        "A Kormányinfón"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/gazdasag/2024/11/29/orban-viktor-kossuth-radio-interju-jegybankelnok-bejelentes",
+      "n": "A Telex cikkének címe és URL-je szerint a bejelentés a Kossuth Rádióban hangzott el.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány évre szóló bérmegállapodást írt alá a kormány a munkaadókkal és munkavállalókkal 2024. november 25-én?",
+      "a": [
+        "Háromévest",
+        "Egyévest",
+        "Kétévest",
+        "Ötévest"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/11/25/orban-arra-utalt-hattyudal-lehet-varga-mihaly-szamara-a-jegybankelnoki-kinevezes",
+      "n": "A 444 és a VG szerint 2025–2027-re szóló hároméves megállapodás született.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hányadik technikai recessziójába került a magyar gazdaság 2024 harmadik negyedévében az ING szerint, három éven belül?",
+      "a": [
+        "A másodikba",
+        "Az elsőbe",
+        "A harmadikba",
+        "A negyedikbe"
+      ],
+      "y": 2024,
+      "s": "https://think.ing.com/snaps/hungary-slips-into-technical-recession-again/",
+      "n": "Az ING szerint három év alatt másodszor került technikai recesszióba az ország.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik szint körül, illetve felett járt az euró árfolyama forintban 2024 novemberében, a forint gyengülésekor?",
+      "a": [
+        "410 forint",
+        "360 forint",
+        "380 forint",
+        "450 forint"
+      ],
+      "y": 2024,
+      "s": "https://www.vg.hu/penz-es-tokepiac/2024/11/az-ag-is-huzza-a-forintot-keteves-csucson-az-euro",
+      "n": "A VG és az Economx szerint az euró kétéves csúcsra, 410 forint fölé ment novemberben.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Mit jelentett be a kormány 2024 nyarán a családi adókedvezményről?",
+      "a": [
+        "Két lépésben megduplázza",
+        "Megszünteti a gyermektelenek számára",
+        "Csak a harmadik gyerektől adja",
+        "Befagyasztja 2030-ig"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/gazdasag/2024/07/28/csaladi-adokedvezmeny-megduplazasa-2025-2026-harom-gyerek",
+      "n": "A Telex és a hvg szerint a családi adókedvezmény két lépésben duplázódik.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Kit váltott le Lázár János 2024 augusztusában a MÁV vezérigazgatói posztjáról?",
+      "a": [
+        "Pafféri Zoltánt",
+        "Homolya Róbertet",
+        "Hegyi Zsoltot",
+        "Dávid Ilonát"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/itthon/20240816_lazar-janos-kozlekedes-akcioterv-mav-vezerigazgato",
+      "n": "A hvg és a Telex szerint Pafféri Zoltánt menesztette Lázár.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Ki lett a MÁV vezérigazgatója 2024. szeptember 1-jétől?",
+      "a": [
+        "Hegyi Zsolt",
+        "Pafféri Zoltán",
+        "Vitézy Dávid",
+        "Homolya Róbert"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/kkv/20241003_Az-uj-MAV-vezer-a-kesesekrol-Felelosseget-kell-vallalnunk-es-palyara-kuldeni-mindent-ami-gurul",
+      "n": "A hvg szerint Hegyi Zsolt, korábbi vezérigazgató-helyettes vette át a céget.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Mivel magyarázta részben a vonatkésések okát a MÁV új vezérigazgatója 2024 októberében?",
+      "a": [
+        "Túl sokan utaznak vonattal",
+        "A kánikula ellopja a síneket",
+        "A biciklisek akadályozzák a forgalmat",
+        "Brüsszel nem küld pénzt"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/14/vitezy-a-mav-vezer-ket-ponton-is-cafolta-lazar-janos-allitasait-a-hev-jaratritkitasairol",
+      "n": "A 444 és a hvg szerint Hegyi Zsolt részben azzal magyarázta a késéseket, hogy túl sokan utaznak vonattal.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Ki állította 2024 októberében, hogy a MÁV-vezér szavai két ponton is cáfolják Lázár János HÉV-ről tett állításait?",
+      "a": [
+        "Vitézy Dávid",
+        "Magyar Péter",
+        "Karácsony Gergely",
+        "Hadházy Ákos"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/14/vitezy-a-mav-vezer-ket-ponton-is-cafolta-lazar-janos-allitasait-a-hev-jaratritkitasairol",
+      "n": "A 444 és a hvg szerint Vitézy Dávid hívta fel erre a figyelmet.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik uniós szerv nyomozóit figyelte meg a magyar titkosszolgálat a Direkt36 2024. decemberi cikke szerint?",
+      "a": [
+        "OLAF",
+        "Európai Ügyészség",
+        "Europol",
+        "Európai Számvevőszék"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/direkt36/2024/12/06/titkosszolgalati-belharc-lett-abbol-hogy-megfigyeltek-az-orban-veje-utan-vizsgalodo-eu-s-nyomozokat",
+      "n": "A Direkt36 (Telexen megjelent) cikke szerint az OLAF munkatársait figyelték meg.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik ügyben vizsgálódó OLAF-nyomozókat figyeltek meg a Direkt36 2024. decemberi cikke szerint?",
+      "a": [
+        "Az Elios-ügyben",
+        "A Quaestor-ügyben",
+        "A Völner–Schadl-ügyben",
+        "A bicskei ügyben"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/12/06/direkt36-lazar-alatt-megfigyeltek-a-tiborcz-projekt-utan-nyomozo-olaf-osokat",
+      "n": "A 444 szerint a Tiborcz Istvánhoz köthető Elios-projekt után nyomozó OLAF-osokat figyelték meg.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "A Direkt36 2024. decemberi cikke szerint melyik politikus irányítása alatt figyelte meg az Információs Hivatal az OLAF nyomozóit?",
+      "a": [
+        "Lázár János",
+        "Rogán Antal",
+        "Pintér Sándor",
+        "Semjén Zsolt"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/itthon/20241206_direkt36-lazar-janos-szijjarto-peter-ih-tiborcz-istvan-orban-viktor",
+      "n": "A hvg és a 444 címe szerint „Lázár alatt” történt a megfigyelés.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik lap újságírója ütötte meg (pofon vágta) Puzsér Róbertet 2024 júliusában?",
+      "a": [
+        "Pesti Srácok",
+        "Magyar Nemzet",
+        "Origo",
+        "Mandiner"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/07/20/puzser-robert-abraham-robert-pesti-sracok-pofon-rendorseg-feljelentes",
+      "n": "A Telex és a 444 szerint a Pesti Srácok újságírója, Ábrahám Róbert ütötte meg; Puzsér hangfelvételt is közzétett. (A büntetőeljárás kimenetele nem ismert, ezért arról nem kérdezünk.)",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Melyik két zenész ment egymásnak nyilvánosan a Puzsér Róbertet ért 2024-es pofon megítélése miatt?",
+      "a": [
+        "Azahriah és Majka",
+        "Ákos és Curtis",
+        "Majka és Ákos",
+        "Azahriah és Dzsúdló"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/elet/20240725_Egymasnak-ment-Azahriah-es-Majka-Puzser-Robert-pofonja-miatt",
+      "n": "A hvg címe szerint Azahriah és Majka vitatkozott össze.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Ki mondta 2024 szeptemberében a Partizánban Puzsér Róbertről, hogy „kijárt már neki a lángos”?",
+      "a": [
+        "Majka",
+        "Azahriah",
+        "Curtis",
+        "Pottyondy Edina"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/09/27/partizan-majka-tv2-interju-rtl",
+      "n": "A Telex szerint Majka a Partizán-interjúban jogosnak nevezte a pofont.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik csatornához szerződött át Majka a TV2-ről (a 2023. decemberi bejelentés szerint 16 év után visszatérve), amiről 2024 szeptemberében a Partizánnak is beszélt?",
+      "a": [
+        "RTL",
+        "ATV",
+        "Viasat 3",
+        "Hír TV"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/after/2023/12/22/majka-rtl-tv2-atigazolas",
+      "n": "A Telex és a 444 (2023. december 22.) szerint Majka a TV2-t otthagyva 16 év után visszatér az RTL-hez; a 2024-es Partizán-interjúban beszélt a váltás okairól.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Mit állított Magyar Péter a róla 2024 novemberében nyilvánosságra került hangfelvételekről?",
+      "a": [
+        "Hogy manipuláltak, összevágottak",
+        "Hogy mesterséges intelligencia készítette",
+        "Hogy azokon nem az ő hangja szól",
+        "Hogy minden szavát vállalja"
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/itthon/20241111_Kijott-az-elso-hangfelvetel-Magyar-Peterrol-a-Tisza-Part-elnoke-szerint-ez-is-manipulalt-ebx",
+      "n": "A hvg és a Telex szerint Magyar Péter a felvételeket összevágottnak, manipuláltnak nevezte.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Ki mondta 2024 szeptemberében a hvg-nek: „Elég sok oligarcha megkeresett az utóbbi hetekben”?",
+      "a": [
+        "Magyar Péter",
+        "Karácsony Gergely",
+        "Vitézy Dávid",
+        "Toroczkai László"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/09/11/magyar-peter-hvg-tisza-part-fidesz-europai-parlament",
+      "n": "A Telex hvg-interjúra hivatkozó cikke szerint Magyar Péter mondta.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Milyen intézményeket kezdett látogatni Magyar Péter a 2024. őszi országjárás részeként a Tisza bejelentése szerint?",
+      "a": [
+        "Gyermekvédelmi intézményeket",
+        "Börtönöket és fogdákat",
+        "Katonai laktanyákat",
+        "Atomerőműveket"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/11/18/magyar-peter-orszagjaras-helyszinek-videk",
+      "n": "A Telex szerint Magyar gyermekvédelmi intézményeket is felkeresett és bemutatta az ottani állapotokat.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik volt Jobbik-elnök lépett ki a pártból és vonult vissza a közélettől 2024. október 15-én?",
+      "a": [
+        "Gyöngyösi Márton",
+        "Jakab Péter",
+        "Vona Gábor",
+        "Sneider Tamás"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/15/jobbik-gyongyosi-marton-tavozas",
+      "n": "A Telex és a 444 szerint Gyöngyösi Márton kilépett a Jobbikból.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik két ország állampolgáraira terjesztette ki a kormány 2024 júliusában a Nemzeti Kártya programot, ami uniós aggodalmakat keltett?",
+      "a": [
+        "Oroszország és Belarusz",
+        "Kína és Vietnám",
+        "Szerbia és Ukrajna",
+        "Törökország és Azerbajdzsán"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/kulfold/2024/07/30/eu-europai-bizottsag-oroszorszag-belarusz-vizum-schengen",
+      "n": "A Telex és a 444 szerint a bővítés Oroszországot és Belaruszt is érintette.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik uniós biztos kért magyarázatot Pintér Sándortól 2024 augusztusában a Nemzeti Kártya orosz kiterjesztése miatt?",
+      "a": [
+        "Ylva Johansson",
+        "Věra Jourová",
+        "Didier Reynders",
+        "Thierry Breton"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/08/02/pinter-sandortol-var-magyarazatot-az-unio-belugyi-biztosa-arra-hogy-miert-konnyitettuk-az-oroszok-beutazasat",
+      "n": "A 444 szerint az unió belügyi biztosa, Johansson írt levelet.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik portfóliót kapta Várhelyi Olivér a második von der Leyen-bizottságban?",
+      "a": [
+        "Egészségügy és állatjólét",
+        "Bővítés és szomszédságpolitika",
+        "Mezőgazdaság",
+        "Kereskedelem"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/kulfold/2024/10/24/eu-europai-parlament-varhelyi-europai-bizottsag-egeszsegugy-allatjolet",
+      "n": "A Telex és az EP sajtóközleménye szerint egészségügyért és állatjólétért felelős biztosjelölt volt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Mi történt Várhelyi Olivér 2024. november 6-i európai parlamenti biztosi meghallgatása után?",
+      "a": [
+        "Elsőre nem hagyták jóvá, írásbeli pótkérdéseket kapott",
+        "Azonnal, egyhangúlag jóváhagyták",
+        "Visszalépett, helyette Navracsics lett a biztos",
+        "A Fidesz visszahívta"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/11/07/miert-gondolja-hogy-nem-vagyok-a-nok-szovetsegese-negy-novel-elem-az-eletemet-varhelyi-oliver-allta-a-sarat-de-igy-sem-ment-at-biztosi-meghallgatasan",
+      "n": "A 444 és a VG szerint elsőre nem ment át, pótkérdéseket kapott.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Mit válaszolt Várhelyi Olivér a 2024. novemberi EP-meghallgatásán arra, miért gondolják, hogy nem a nők szövetségese?",
+      "a": [
+        "„Négy nővel élem az életemet”",
+        "„A nők a családban erősek”",
+        "„Nem vagyok feminista”",
+        "„Ezt Brüsszelben döntik el”"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/11/07/miert-gondolja-hogy-nem-vagyok-a-nok-szovetsegese-negy-novel-elem-az-eletemet-varhelyi-oliver-allta-a-sarat-de-igy-sem-ment-at-biztosi-meghallgatasan",
+      "n": "A 444 címe idézi: „Miért gondolja, hogy nem vagyok a nők szövetségese? Négy nővel élem az életemet”.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik ország volt igazságügyi miniszterhelyettese kapott politikai menedékjogot Magyarországon 2024 decemberében?",
+      "a": [
+        "Lengyelország",
+        "Szlovákia",
+        "Románia",
+        "Csehország"
+      ],
+      "y": 2024,
+      "s": "https://notesfrompoland.com/2024/12/19/hungary-grants-political-asylum-to-polish-opposition-politician/",
+      "n": "A Notes from Poland és az Euronews szerint Marcin Romanowski kapott menedékjogot.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Kit hívott meg Orbán Viktor hivatalos látogatásra Magyarországra 2024 novemberében, közvetlenül azután, hogy a Nemzetközi Büntetőbíróság elfogatóparancsot adott ki ellene?",
+      "a": [
+        "Benjamin Netanjahut",
+        "Recep Tayyip Erdoğant",
+        "Ilham Alijevet",
+        "Alekszandr Lukasenkát"
+      ],
+      "y": 2024,
+      "s": "https://www.npr.org/2025/04/03/g-s1-57990/hungary-icc-netanyahu-orban",
+      "n": "Az NPR és a PBS szerint Orbán 2024 novemberében hívta meg Netanjahut.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik országba utazott Orbán Viktor 2024. október 28-án, két nappal az ottani vitatott parlamenti választás után?",
+      "a": [
+        "Grúziába",
+        "Moldovába",
+        "Örményországba",
+        "Azerbajdzsánba"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/27/hetfon-gruziaba-megy-targyalni-orban-viktor",
+      "n": "A 444 szerint Orbán Irakli Kobahidze grúz kormányfő meghívására utazott Tbiliszibe.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik grúz kormánypárt győzelméhez gratulált Orbán Viktor gyorsan a 2024. októberi választás után?",
+      "a": [
+        "Grúz Álom",
+        "Egyesült Nemzeti Mozgalom",
+        "Grúz Hajnal",
+        "Erős Grúzia"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/27/hetfon-gruziaba-megy-targyalni-orban-viktor",
+      "n": "A 444 szerint Orbán a Grúz Álom győzelméhez gratulált, mielőtt minden szavazatot megszámoltak.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hogyan nevezte Orbán Viktor Donald Trump 2024. novemberi választási győzelmét?",
+      "a": [
+        "Az amerikai politikatörténet legnagyobb visszatérésének",
+        "A nyugati liberális demokrácia végleges végének",
+        "Egy meglepő, de múló történelmi balesetnek",
+        "Brüsszel vereségének és Kína győzelmének"
+      ],
+      "y": 2024,
+      "s": "https://kyivindependent.com/nobot/hungarys-viktor-orban-congratulates-trump-on-victory-calls-it-biggest-comeback-in-us-political-history",
+      "n": "A Kyiv Independent és az Insight Hungary szerint Orbán „biggest comeback in US political history”-nak nevezte.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Mit ígért Orbán Viktor 2024 októberében arra az esetre, ha Donald Trump visszatér?",
+      "a": [
+        "Néhány üveg pezsgőt bont",
+        "Lefut egy maratont",
+        "Kopaszra borotválkozik",
+        "Elmegy a beiktatásra gyalog"
+      ],
+      "y": 2024,
+      "s": "https://kyivindependent.com/nobot/hungarys-viktor-orban-congratulates-trump-on-victory-calls-it-biggest-comeback-in-us-political-history",
+      "n": "A Kyiv Independent szerint Orbán október elején azt mondta: „néhány üveg pezsgőt bontunk, ha Trump visszatér”.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Milyen nyelven szólalt fel Szijjártó Péter a minszki eurázsiai biztonsági konferencián 2024. október 31-én?",
+      "a": [
+        "Oroszul",
+        "Angolul",
+        "Magyarul",
+        "Németül"
+      ],
+      "y": 2024,
+      "s": "https://www.pravda.com.ua/eng/news/2024/10/31/7482280",
+      "n": "Az Ukrajinszka Pravda és az Eurointegration szerint Szijjártó oroszul beszélt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik orosz miniszter volt szintén kiemelt vendég a 2024. októberi minszki biztonsági konferencián Szijjártó Péter mellett?",
+      "a": [
+        "Szergej Lavrov",
+        "Szergej Sojgu",
+        "Dmitrij Medvegyev",
+        "Mihail Misusztyin"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/10/29/szijjarto-lavrov-es-a-szir-kulugyminiszter-lesz-a-minszki-eurazsiai-biztonsagpolitikai-konferencia-kiemelt-vendege",
+      "n": "A 444 szerint Szijjártó, Lavrov és a szír külügyminiszter voltak a kiemelt vendégek.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik budapesti szigetet zárták le a 2024. szeptemberi dunai árvíz idején?",
+      "a": [
+        "Margitszigetet",
+        "Óbudai-szigetet",
+        "Csepel-szigetet",
+        "Népszigetet"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/09/17/budapesten-lezartak-a-margitszigetet-percrol-percre-az-arvizrol",
+      "n": "A 444 címe szerint lezárták a Margitszigetet.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Kinek az üdvözletét adta át Orbán Viktor a 2024-es tusványosi beszédében, miután előző nap telefonon beszéltek?",
+      "a": [
+        "Donald Trumpét",
+        "Vlagyimir Putyinét",
+        "Hszi Csin-pingét",
+        "Recep Tayyip Erdoğanét"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/07/27/tusvanyos-2024-orban-viktor-beszed",
+      "n": "A Telex szerint Orbán elmondta, hogy Trump üdvözletét küldte a résztvevőknek.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Meddig szóló tervet vázolt fel Orbán Viktor 2024-es tusványosi beszédében a Telex szerint?",
+      "a": [
+        "2050-ig",
+        "2030-ig",
+        "2040-ig",
+        "2100-ig"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/07/27/tusvanyos-2024-orban-viktor-beszed",
+      "n": "A Telex címe szerint 2050-ig szóló tervet.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Milyen fogalommal írta le Orbán Viktor 2024-es tusványosi beszédében a világban zajló, szerinte 500 éve nem látott átalakulást?",
+      "a": [
+        "Világrendszerváltás",
+        "Nagy újraindítás",
+        "Civilizációs reset",
+        "Hidegháború 2.0"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/07/27/orban-viktor-tusvanyosi-beszed-nagy-strategia-oroszorszag-ukrajna-kina-usa",
+      "n": "A Telex szerint Orbán világrendszerváltásról és az ehhez illő nagy stratégiáról beszélt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik vármegye kapott két új egyéni választókerületet (12 helyett 14) a 2024 decemberi választókerületi átrajzolással?",
+      "a": [
+        "Pest",
+        "Fejér",
+        "Győr-Moson-Sopron",
+        "Hajdú-Bihar"
+      ],
+      "y": 2024,
+      "s": "https://infostart.hu/belfold/2024/12/17/uj-terkep-modosult-a-valasztasi-torveny",
+      "n": "Az Infostart és a Telex szerint Pest vármegye 14 körzetet kapott 12 helyett.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hogyan nevezte egy DK-s képviselő a 444 szerint a budapesti választókerületek 2024. novemberi átrajzolására tett javaslatot?",
+      "a": [
+        "„Választási atombombának”",
+        "„Választási rablásnak”",
+        "„Gerrymandering 2.0-nak”",
+        "„Térképcsalásnak”"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/11/19/valasztasi-atombombat-dobtak-budapestre-a-valasztokorzetek-atrajzolasara-valo-javaslattal-egy-dk-s-kepviselo-szerint",
+      "n": "A 444 címe szerint egy DK-s képviselő „választási atombombáról” beszélt.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Mit vetett Orbán Viktor szemére Ursula von der Leyen a migráció kapcsán a 2024. október 9-i EP-vitában?",
+      "a": [
+        "Hogy ezernél több elítélt embercsempészt elengedtek",
+        "Hogy kerítést építettek a szerb határon",
+        "Hogy migránsokat buszoztattak Brüsszelbe",
+        "Hogy kimaradtak a Frontex műveleteiből"
+      ],
+      "y": 2024,
+      "s": "https://www.eunews.it/en/2024/10/09/von-der-leyen-attacks-orban-in-eu-parliament-tensions-erupt-as-pro-european-forces-face-off-against-sovereignists/",
+      "n": "Az Eunews és az Al Jazeera szerint von der Leyen azt kérdezte, miért engedtek szabadon több mint ezer elítélt embercsempészt.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Mit jelentett be Roberta Metsola EP-elnök 2024. október 10-én, a strasbourgi vita másnapján Magyar Péterrel kapcsolatban?",
+      "a": [
+        "Hogy a magyar hatóságok kikérték a mentelmi jogát",
+        "Hogy Magyart az EP alelnökévé választották",
+        "Hogy Magyart kizárták az Európai Néppártból",
+        "Hogy Magyart megbírságolták a kézfogás miatt"
+      ],
+      "y": 2024,
+      "s": "https://www.economx.hu/belfold/2024/10/10/europai-parlament-magyarpeter-mentelmijog-kiadas-tiszapart-797749/",
+      "n": "Az Economx szerint Metsola bejelentette a magyar hatóságok mentelmijog-felfüggesztési kérelmét.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Melyik országok nagykövetét hívatta be Szijjártó Péter az államtitkárához 2024. július végén?",
+      "a": [
+        "Észtország, Lettország és Litvánia",
+        "Lengyelország, Csehország és Szlovákia",
+        "Németország, Ausztria és Svájc",
+        "Finnország, Svédország és Dánia"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/07/31/szijjarto-behivta-az-allamtitkarahoz-az-eszt-litvan-es-lett-nagykovetet-majd-ujra-lehazugozta-a-balti-orszagokat",
+      "n": "A 444 címe szerint Szijjártó az észt, litván és lett nagykövetet hívatta be.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik orosz olajcég Barátság-vezetéken érkező szállításait akasztotta meg 2024 nyarán egy ukrán szankció, amiért Magyarország és Szlovákia uniós konzultációt kezdeményezett?",
+      "a": [
+        "Lukoil",
+        "Gazprom Nyeft",
+        "Rosznyefty",
+        "Tatnyefty"
+      ],
+      "y": 2024,
+      "s": "https://www.portfolio.hu/en/economy/20240719/ukraine-suddenly-blocks-a-large-part-of-hungarys-oil-imports-from-russia-699453",
+      "n": "A Portfolio és az OSW szerint a Lukoil szállításai álltak le az ukrán szankció miatt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik magyar finomítóba nem érkezett a Lukoil-olaj 2024 júliusának közepétől az ukrán szankció miatt?",
+      "a": [
+        "Százhalombattára",
+        "Tiszaújvárosba",
+        "Komáromba",
+        "Paksra"
+      ],
+      "y": 2024,
+      "s": "https://osw.waw.pl/en/node/32579",
+      "n": "Az OSW szerint július közepén leálltak a szállítások a pozsonyi és a százhalombattai üzembe.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hol vette át a MOL a Lukoil-olajat a 2024 szeptemberében életbe lépett megoldás szerint?",
+      "a": [
+        "A belarusz–ukrán határon",
+        "Az ukrán–magyar határon",
+        "Az orosz–ukrán határon",
+        "A szlovák–ukrán határon"
+      ],
+      "y": 2024,
+      "s": "https://www.pravda.com.ua/eng/news/2024/09/09/7474225/",
+      "n": "Az Ukrajinszka Pravda (Bloomberg) és a Moscow Times szerint a MOL a belarusz–ukrán határon veszi át az olajat.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Ki követte Gyöngyösi Mártont a Jobbik elnöki posztján 2024 júniusában?",
+      "a": [
+        "Adorján Béla",
+        "Jakab Péter",
+        "Brenner Koloman",
+        "Stummer János"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/06/29/jobbik-gyongyosi-marton-adorjan-bela",
+      "n": "A Telex (2024. június 29.) szerint a Jobbik tisztújító kongresszusa Adorján Bélát választotta elnökké, miután Gyöngyösi nem indult újra.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Hogyan reagált Lengyelország, miután 2024 decemberében Magyarország menedékjogot adott Marcin Romanowskinak?",
+      "a": [
+        "Bekérette a magyar nagykövetet",
+        "Kilépett a visegrádi négyekből",
+        "Lezárta a magyar határt",
+        "Kitüntetést adott Orbánnak"
+      ],
+      "y": 2024,
+      "s": "https://notesfrompoland.com/2024/12/19/hungary-grants-political-asylum-to-polish-opposition-politician/",
+      "n": "A Notes from Poland szerint a lengyel külügy bekérette a magyar nagykövetet.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Melyik magyar kormánytag erősítette meg 2024 decemberében, hogy Marcin Romanowski Magyarországra jött és menedékjogot kért?",
+      "a": [
+        "Gulyás Gergely",
+        "Pintér Sándor",
+        "Rétvári Bence",
+        "Bóka János"
+      ],
+      "y": 2024,
+      "s": "https://www.euronews.com/2024/12/20/hungary-grants-rare-political-asylum-to-fugitive-polish-pis-lawmaker",
+      "n": "Az Euronews szerint Gulyás Gergely, a Miniszterelnökséget vezető miniszter erősítette meg.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik napon mutatta be Orbán Viktor az Európai Parlamentben a magyar EU-elnökség programját, többszöri halasztás után?",
+      "a": [
+        "2024. október 9.",
+        "2024. július 16.",
+        "2024. szeptember 17.",
+        "2024. december 17."
+      ],
+      "y": 2024,
+      "s": "https://www.euronews.com/2024/10/09/viktor-orban-and-ursula-von-der-leyen-clash-in-fiery-debate-at-european-parliament",
+      "n": "Az Euronews és az Eunews szerint október 9-én, háromhónapos késéssel.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik napon tárgyalt Orbán Viktor Moszkvában Vlagyimir Putyinnal a 2024-es „békemisszió” keretében?",
+      "a": [
+        "2024. július 5.",
+        "2024. július 2.",
+        "2024. július 11.",
+        "2024. augusztus 20."
+      ],
+      "y": 2024,
+      "s": "https://hvg.hu/360/20240705_Orban-es-a-beke-az-EU-felhaborodott-Kijev-remel-es-Trumpra-nez",
+      "n": "A hvg július 5-i cikke a moszkvai tárgyalás napján jelent meg; a kijevi út július 2-án volt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Honnan indult a Tisza Párt 2024. október 23-i megemlékező vonulása?",
+      "a": [
+        "A Bem-szobortól",
+        "A Műegyetemtől",
+        "A Corvin közből",
+        "A Magyar Rádió székházától"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/23/oktober-23-megemlekezes-orban-viktor-magyar-peter",
+      "n": "A Telex és az Infostart szerint a Bem-szobornál gyűltek össze, onnan vonultak a Széna térre.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik lengyel párt politikusa Marcin Romanowski, aki 2024 decemberében menedékjogot kapott Magyarországon?",
+      "a": [
+        "Jog és Igazságosság (PiS)",
+        "Polgári Platform",
+        "Konföderáció",
+        "Baloldal (Lewica)"
+      ],
+      "y": 2024,
+      "s": "https://www.euronews.com/2024/12/20/hungary-grants-rare-political-asylum-to-fugitive-polish-pis-lawmaker",
+      "n": "Az Euronews címe szerint PiS-es képviselő.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik magyar miniszter nyilatkozott az EU Tanácsa közleményében a román–bolgár schengeni csatlakozásról szóló 2024. decemberi döntés után?",
+      "a": [
+        "Pintér Sándor",
+        "Szijjártó Péter",
+        "Rogán Antal",
+        "Gulyás Gergely"
+      ],
+      "y": 2024,
+      "s": "https://www.aljazeera.com/news/2024/12/12/eu-states-approve-full-schengen-membership-for-bulgaria-romania",
+      "n": "A Tanács közleménye szerint Pintér Sándor belügyminiszter, az ülés elnöke nyilatkozott.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik belga lappal közösen készült a Direkt36 2024. decemberi cikke az OLAF-nyomozók megfigyeléséről?",
+      "a": [
+        "De Tijd",
+        "Le Soir",
+        "Politico Europe",
+        "De Standaard"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/direkt36/2024/12/06/titkosszolgalati-belharc-lett-abbol-hogy-megfigyeltek-az-orban-veje-utan-vizsgalodo-eu-s-nyomozokat",
+      "n": "A Direkt36 közlése szerint a cikk a belga De Tijddel együttműködésben készült.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik EP-frakció jelezte 2024 novemberében, hogy Várhelyi Olivér válaszai nem feleltek meg az elvárásainak, így egyelőre nem támogatja?",
+      "a": [
+        "Renew Europe",
+        "Patrióták Európáért",
+        "Európai Konzervatívok és Reformisták",
+        "Európai Néppárt"
+      ],
+      "y": 2024,
+      "s": "https://www.economx.hu/belfold/varhelyi-oliver-brusszel-meghallgatas-renew-unios-biztos.799162.html",
+      "n": "Az Economx szerint a Renew Europe nem támogatta Várhelyit az első kör után.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Mit vetett fel egy EP-képviselő 2024 szeptemberében a magyar Nemzeti Kártya orosz kiterjesztése miatt?",
+      "a": [
+        "Magyarország schengeni tagságának felfüggesztését",
+        "Magyarország kizárását a NATO-ból",
+        "Az euró kötelező bevezetését Magyarországon",
+        "A magyar uniós elnökség azonnali megszüntetését"
+      ],
+      "y": 2024,
+      "s": "https://telex.hu/kulfold/2024/09/18/eu-europai-parlament-nemzeti-kartya-vita",
+      "n": "A Telex címe: „Fontolják meg a magyar schengeni tagság felfüggesztését, mondta egy EP-képviselő”.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Melyik napon tetőzött a Duna Budapestnél a 2024. szeptemberi árvízkor?",
+      "a": [
+        "Szeptember 21-én",
+        "Szeptember 15-én",
+        "Szeptember 26-án",
+        "Október 1-jén"
+      ],
+      "y": 2024,
+      "s": "https://444.hu/2024/09/21/szombaton-budapesten-tetozik-a-duna",
+      "n": "A 444 és a Telex szerint szombaton, szeptember 21-én tetőzött.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik uniós kormányfő gratulált elsőként Donald Trumpnak 2024 novemberében, még a hivatalos eredmény előtt?",
+      "a": [
+        "Orbán Viktor",
+        "Giorgia Meloni",
+        "Robert Fico",
+        "Andrej Plenković"
+      ],
+      "y": 2024,
+      "s": "https://eurointegration.com.ua/eng/news/2024/11/6/7197800",
+      "n": "Az Európai Pravda és az Ukrajinszka Pravda szerint Orbán gratulált elsőként az EU-ból.",
+      "v2": "ok",
+      "v3": "ok"
+    }
   ],
   "tip": [
-    {"q":"Hány kis kockából áll a Rubik-kocka – ugyanannyiból, ahány tagállama az EU-nak van, amire a 2024-es magyar elnökségi logó magyarázata is utalt?","v":27,"u":"db","y":2024,"s":"https://www.rferl.org/a/orban-adopts-trump-motto-hungary-eu-presidency/33004175.html","n":"Az RFE/RL szerint a teljes kocka 27 szegmense a 27 tagállamot jelképezi.","v2":"ok"},
-    {"q":"Hányadik csúcstalálkozója volt az Európai Politikai Közösségnek a 2024. novemberi budapesti?","v":5,"u":"","y":2024,"s":"https://epthinktank.eu/2024/11/13/outcome-of-the-meetings-of-eu-leaders-on-7-8-november-2024/","n":"Az EP Think Tank szerint a budapesti volt az ötödik EPC-találkozó.","v2":"ok"},
-    {"q":"Hányas sorszámmal jelölte Orbán Viktor az X-en a 2024. júliusi Trump-találkozót („Peace Mission …”)?","v":5,"u":"","y":2024,"s":"https://www.aljazeera.com/news/2024/7/12/hungarys-viktor-orban-meets-trump-at-mar-a-lago-for-peace-mission-5-0","n":"Az Al Jazeera szerint Orbán „Peace Mission 5.0” néven hirdette a találkozót.","v2":"ok"},
-    {"q":"Hány képviselővel alakult meg 2024 júliusában a Patrióták Európáért frakció?","v":84,"u":"fő","y":2024,"s":"https://www.euronews.com/my-europe/2024/07/08/far-right-patriots-group-springs-to-third-force-in-european-parliament","n":"Az Euronews és az EUobserver szerint 84 taggal.","v2":"ok"},
-    {"q":"Hány tagú a 2024-ben megválasztott Fővárosi Közgyűlés?","v":33,"u":"fő","y":2024,"s":"https://telex.hu/belfold/2024/10/04/budapest-fovarosi-kozgyules-karacsony-gergely-frakciok","n":"A Telex szerint a 33 tagú testületben a Fidesz és a Tisza is 10-10 helyet szerzett.","v2":"ok"},
-    {"q":"Hány helyet szerzett a Tisza Párt a 2024-es Fővárosi Közgyűlésben (ugyanannyit, mint a Fidesz–KDNP)?","v":10,"u":"mandátum","y":2024,"s":"https://www.vg.hu/kozelet/2024/06/valasztasok-2024-fovarosi-kozgyules-osszetetel","n":"A VG és a Telex szerint mindkét nagy párt 10-10 mandátumot kapott.","v2":"ok"},
-    {"q":"Hány helyet szerzett a DK–MSZP–Párbeszéd a 2024-es Fővárosi Közgyűlésben?","v":7,"u":"mandátum","y":2024,"s":"https://www.vg.hu/kozelet/2024/06/valasztasok-2024-fovarosi-kozgyules-osszetetel","n":"A VG szerint a baloldali lista 7 mandátumot szerzett.","v2":"ok"},
-    {"q":"Hány milliárd forint szolidaritási hozzájárulással számolt a főváros 2024. december 18-án elfogadott 2025-ös költségvetése (az állam által kért kb. 50 milliárd helyett)?","v":39,"u":"milliárd Ft","y":2024,"s":"https://telex.hu/belfold/2024/12/18/fovarosi-kozgyules-budapest-sebesseghatarok-mini-dubaj-vasutallomasok-szavazas","n":"A Telex szerint a költségvetés 39 milliárdos hozzájárulással számolt.","v2":"ok"},
-    {"q":"Hány százalékot mért a Tiszának a biztos szavazó pártválasztók körében a 21 Kutatóközpont 2024. októberi felmérése (Fidesz: 40%)?","v":42,"u":"%","y":2024,"s":"https://444.hu/2024/10/23/eloszor-fordult-elo-hogy-egy-kozvelemeny-kutatas-szerint-a-tisza-megelozte-a-fidesz","n":"A 444 szerint 42–40 volt az arány, hibahatáron belül.","v2":"ok"},
-    {"q":"Hány forint lett a minimálbér 2025. január 1-jétől a 2024. novemberi bérmegállapodás szerint?","v":290800,"u":"Ft","y":2024,"s":"https://444.hu/2024/11/25/orban-arra-utalt-hattyudal-lehet-varga-mihaly-szamara-a-jegybankelnoki-kinevezes","n":"A VG és a 444 beszámolója szerint a minimálbér 290 800 forintra nőtt 2025-től.","v2":"ok"},
-    {"q":"Hány százalékkal emelkedett a minimálbér 2025 januárjától a 2024. novemberi megállapodás szerint?","v":9,"u":"%","y":2024,"s":"https://www.vg.hu/vilaggazdasag-magyar-gazdasag/2024/11/o-lesz-uj-mnb-elnok-orban-viktor-orokos-penzugyminisztere-akinek-ketszer-kellett-rendet-tennie-az-allamkasszaban","n":"Több forrás (VG, 444) szerint 9 százalékos emelésről állapodtak meg.","v2":"ok"},
-    {"q":"Hány százalékkal esett negyedéves alapon a magyar GDP 2024 harmadik negyedévében, amivel az ország technikai recesszióba került?","v":0.7,"u":"%","y":2024,"s":"https://www.portfolio.hu/en/economy/20241030/staggeringly-weak-q3-gdp-figure-shows-hungary-is-in-technical-recession-again-719797","n":"A Portfolio és az ING szerint a KSH gyorsbecslése 0,7%-os negyedéves csökkenést mutatott.","v2":"ok"},
-    {"q":"Hány százalékkal nőtt a magyar GDP 2024 egészében (a 2025 elején közölt adat szerint)?","v":0.5,"u":"%","y":2024,"s":"https://444.hu/2025/01/30/gdp-2024-gazdasagi-novekedes-recesszio-vege-statisztika-ksh","n":"A 444 és az Intellinews szerint 2024-ben mindössze 0,5%-os volt a növekedés.","v2":"ok"},
-    {"q":"Hány százalék volt az éves infláció Magyarországon 2024 novemberében a KSH szerint?","v":3.7,"u":"%","y":2024,"s":"https://www.portfolio.hu/en/economy/20241210/hungarys-inflation-shows-slight-acceleration-in-the-penultimate-month-of-2024-728761","n":"A Portfolio és az MNB gyorselemzése szerint a novemberi infláció 3,7% volt.","v2":"ok"},
-    {"q":"Hány százalékos volt a jegybanki alapkamat 2024 végén?","v":6.5,"u":"%","y":2024,"s":"https://mnb.hu/letoltes/honlapra-hatterbeszelgetes-a-monetaris-tanacs-2024-december-17-i-dontese-utan.pdf","n":"Az MNB decemberi háttérbeszélgetése szerint az alapkamat 6,5%-on maradt.","v2":"ok"},
-    {"q":"Hány százalékos GDP-arányos hiánycélt tartalmazott a 2025-ös költségvetés?","v":3.7,"u":"%","y":2024,"s":"https://www.mnb.hu/letoltes/koltsegvetesi-jelentes-2024-ii-hun.pdf","n":"Az MNB költségvetési jelentése és Varga Mihály szerint a 2025-ös cél 3,7% volt.","v2":"ok"},
-    {"q":"Hány ország minisztere fordult 2024 augusztusában az Európai Bizottsághoz a Nemzeti Kártya orosz kiterjesztése miatt?","v":8,"u":"","y":2024,"s":"https://telex.hu/kulfold/2024/08/17/schengeni-orszagok-europai-bizottsag-magyar-kormany-vizumkonnyites-oroszorszag","n":"A Telex címe szerint nyolc ország minisztere.","v2":"ok"},
-    {"q":"Hány centiméteren tetőzött a Duna Budapestnél 2024. szeptember 21-én?","v":830,"u":"cm","y":2024,"s":"https://telex.hu/belfold/2024/09/21/aradas-duna-hirfolyam-szombat-dunakanyar-tetozes-arvizvedelem","n":"A Telex, a 444 és az Infostart szerint 830 centiméteren.","v2":"ok"},
-    {"q":"Hányadik Bálványosi Nyári Szabadegyetemen (Tusványoson) beszélt Orbán Viktor 2024. július 27-én?","v":33,"u":"","y":2024,"s":"https://www.vg.hu/kozelet/2024/07/az-ev-beszede-orban-viktor-felfedi-a-lapjait-tusvanyoson-elmondja-mit-fog-tenni","n":"A 2024-es Tusványos a 33. Bálványosi Nyári Szabadegyetem volt.","v2":"ok"},
-    {"q":"Hány egyéni választókerülete lett Budapestnek a 2024 decemberében elfogadott választókerületi módosítás után (korábban 18)?","v":16,"u":"","y":2024,"s":"https://telex.hu/belfold/2024/12/17/parlament-valasztasi-torveny-modositasa-valasztokeruleti-beosztas","n":"A Telex és az Infostart szerint 18-ról 16-ra csökkent a fővárosi körzetek száma.","v2":"ok"},
-    {"q":"Orbán Viktor a 2024. októberi EP-vitában azt mondta, Magyarország az előző évben hány tartózkodási engedélyt adott ki orosz állampolgároknak (jóval kevesebbet, mint Németország vagy Lengyelország)?","v":3000,"u":"db","y":2024,"s":"https://www.eunews.it/en/2024/10/09/von-der-leyen-attacks-orban-in-eu-parliament-tensions-erupt-as-pro-european-forces-face-off-against-sovereignists/","n":"Az Eunews szerint Orbán háromezer orosz tartózkodási engedélyről beszélt.","v2":"ok"},
-    {"q":"Melyik évtől volt Gyöngyösi Márton a Jobbik elnöke, mielőtt 2024 októberében kilépett a pártból?","v":2022,"u":"év","y":2024,"s":"https://telex.hu/belfold/2024/10/15/jobbik-gyongyosi-marton-tavozas","n":"A Telex és a 444 szerint 2022 nyarától vezette a pártot.","v2":"ok"},
-    {"q":"Hány oldalas volt a Szuverenitásvédelmi Hivatal 2024. október 14-én közzétett, a Transparency Internationalről szóló jelentése?","v":33,"u":"oldal","y":2024,"s":"https://hvg.hu/itthon/20241014_szuverenitasvedelmi-hivatal-jelentes-transparency-international-magyarorszag","n":"A hvg szerint 33 oldalas vizsgálati jelentés jelent meg.","v2":"ok"},
-    {"q":"Hány százalékon állt a Fidesz a 30 év alattiak körében a Medián 2024. novemberi felmérése szerint a 444 beszámolója alapján?","v":11,"u":"%","y":2024,"s":"https://444.hu/2024/11/06/a-fiataloknal-tarol-a-tisza-a-fidesz-a-30-ev-alattiaknal-csak-11-szazalekon-all","n":"A 444 címe szerint a Fidesz a 30 év alattiaknál csak 11 százalékon állt.","v2":"ok"},
-    {"q":"Nagyjából hány állam- és kormányfő vett részt az Európai Politikai Közösség 2024. novemberi budapesti csúcsán?","v":50,"u":"fő","y":2024,"s":"https://www.clickondetroit.com/business/2024/11/07/50-european-leaders-assess-how-trump-will-affect-their-fortunes-german-crisis-adds-to-challenges/","n":"Az AP és az EP Think Tank szerint mintegy 50 vezető vett részt.","v2":"ok"},
-    {"q":"Bóka János szerint hány orosz állampolgár kapott 2024 nyaráig letelepedési és munkavállalási engedélyt a Nemzeti Kártyával?","v":10,"u":"fő","y":2024,"s":"https://www.economx.hu/magyar-gazdasag/2024/08/03/nemzeti-kartya-program-vendegmunkasok-brusszel-793906/","n":"Bóka János közlése szerint tíz orosz és négy belarusz állampolgár kapott ilyen engedélyt.","v2":"ok"},
-    {"q":"Legalább hány szavazat kell a többséghez a 33 fős Fővárosi Közgyűlésben, ahol 2024-től sem a Tisza, sem a Fidesz nem tudott egyedül dönteni?","v":17,"u":"szavazat","y":2024,"s":"https://www.vg.hu/kozelet/2024/06/valasztasok-2024-fovarosi-kozgyules-osszetetel","n":"A VG szerint a többséghez legalább 17 szavazat kell.","v2":"ok"},
-    {"q":"Hány évre szól a Magyar Nemzeti Bank elnökének megbízatása, amelyre Varga Mihályt 2024 novemberében jelölték?","v":6,"u":"év","y":2024,"s":"https://telex.hu/gazdasag/2024/11/29/orban-viktor-kossuth-radio-interju-jegybankelnok-bejelentes","n":"Az MNB-törvény szerint hat évre szól a megbízatás; a beszámolók szerint Varga hat évre kapott kinevezést.","v2":"ok"},
-    {"q":"Hány év után ért véget Matolcsy György jegybankelnöksége, akinek utódját 2024 novemberében jelölték meg (2013–2025)?","v":12,"u":"év","y":2024,"s":"https://444.hu/2024/11/29/mnb-elnok-orban-viktor-bejelentes-matolcsy-gyorgy-varga-mihaly-nagy-marton","n":"Matolcsy 2013 márciusától két hatéves cikluson át, 2025 márciusáig vezette az MNB-t.","v2":"ok"},
-    {"q":"Hányadik alkalommal töltötte be Magyarország az EU Tanácsának soros elnökségét 2024 második félévében?","v":2,"u":"","y":2024,"s":"https://szkopje.mfa.gov.hu/hu/articles/megkezdodoett-a-magyar-eu-elnokseg","n":"A 2024-es volt Magyarország második elnöksége (az első 2011 első félévében).","v2":"ok"}
+    {
+      "q": "Hány kis kockából áll a Rubik-kocka – ugyanannyiból, ahány tagállama az EU-nak van, amire a 2024-es magyar elnökségi logó magyarázata is utalt?",
+      "v": 27,
+      "u": "db",
+      "y": 2024,
+      "s": "https://www.rferl.org/a/orban-adopts-trump-motto-hungary-eu-presidency/33004175.html",
+      "n": "Az RFE/RL szerint a teljes kocka 27 szegmense a 27 tagállamot jelképezi.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hányadik csúcstalálkozója volt az Európai Politikai Közösségnek a 2024. novemberi budapesti?",
+      "v": 5,
+      "u": "",
+      "y": 2024,
+      "s": "https://epthinktank.eu/2024/11/13/outcome-of-the-meetings-of-eu-leaders-on-7-8-november-2024/",
+      "n": "Az EP Think Tank szerint a budapesti volt az ötödik EPC-találkozó.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hányas sorszámmal jelölte Orbán Viktor az X-en a 2024. júliusi Trump-találkozót („Peace Mission …”)?",
+      "v": 5,
+      "u": "",
+      "y": 2024,
+      "s": "https://www.aljazeera.com/news/2024/7/12/hungarys-viktor-orban-meets-trump-at-mar-a-lago-for-peace-mission-5-0",
+      "n": "Az Al Jazeera szerint Orbán „Peace Mission 5.0” néven hirdette a találkozót.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány képviselővel alakult meg 2024 júliusában a Patrióták Európáért frakció?",
+      "v": 84,
+      "u": "fő",
+      "y": 2024,
+      "s": "https://www.euronews.com/my-europe/2024/07/08/far-right-patriots-group-springs-to-third-force-in-european-parliament",
+      "n": "Az Euronews és az EUobserver szerint 84 taggal.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány tagú a 2024-ben megválasztott Fővárosi Közgyűlés?",
+      "v": 33,
+      "u": "fő",
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/04/budapest-fovarosi-kozgyules-karacsony-gergely-frakciok",
+      "n": "A Telex szerint a 33 tagú testületben a Fidesz és a Tisza is 10-10 helyet szerzett.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány helyet szerzett a Tisza Párt a 2024-es Fővárosi Közgyűlésben (ugyanannyit, mint a Fidesz–KDNP)?",
+      "v": 10,
+      "u": "mandátum",
+      "y": 2024,
+      "s": "https://www.vg.hu/kozelet/2024/06/valasztasok-2024-fovarosi-kozgyules-osszetetel",
+      "n": "A VG és a Telex szerint mindkét nagy párt 10-10 mandátumot kapott.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány listás mandátumot szerzett a DK–MSZP–Párbeszéd a 2024-es Fővárosi Közgyűlésben (a főpolgármesteren kívül)?",
+      "v": 6,
+      "u": "mandátum",
+      "y": 2024,
+      "s": "https://www.vg.hu/kozelet/2024/06/valasztasok-2024-fovarosi-kozgyules-osszetetel",
+      "n": "A Telex és a 444 szerint a 32 listás helyből a DK–MSZP–Párbeszéd 6-ot kapott (Fidesz 10, Tisza 10, Vitézy–LMP 3, MKKP 3); a 33. tag a főpolgármester. (Egyes források Karácsonnyal együtt 7-et írnak.)",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Hány százalékot mért a Tiszának a biztos szavazó pártválasztók körében a 21 Kutatóközpont 2024. októberi felmérése (Fidesz: 40%)?",
+      "v": 42,
+      "u": "%",
+      "y": 2024,
+      "s": "https://444.hu/2024/10/23/eloszor-fordult-elo-hogy-egy-kozvelemeny-kutatas-szerint-a-tisza-megelozte-a-fidesz",
+      "n": "A 444 szerint 42–40 volt az arány, hibahatáron belül.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány forint lett a minimálbér 2025. január 1-jétől a 2024. novemberi bérmegállapodás szerint?",
+      "v": 290800,
+      "u": "Ft",
+      "y": 2024,
+      "s": "https://444.hu/2024/11/25/orban-arra-utalt-hattyudal-lehet-varga-mihaly-szamara-a-jegybankelnoki-kinevezes",
+      "n": "A VG és a 444 beszámolója szerint a minimálbér 290 800 forintra nőtt 2025-től.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány százalékkal emelkedett a minimálbér 2025 januárjától a 2024. novemberi megállapodás szerint?",
+      "v": 9,
+      "u": "%",
+      "y": 2024,
+      "s": "https://www.vg.hu/vilaggazdasag-magyar-gazdasag/2024/11/o-lesz-uj-mnb-elnok-orban-viktor-orokos-penzugyminisztere-akinek-ketszer-kellett-rendet-tennie-az-allamkasszaban",
+      "n": "Több forrás (VG, 444) szerint 9 százalékos emelésről állapodtak meg.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány százalékkal esett negyedéves alapon a magyar GDP 2024 harmadik negyedévében, amivel az ország technikai recesszióba került?",
+      "v": 0.7,
+      "u": "%",
+      "y": 2024,
+      "s": "https://www.portfolio.hu/en/economy/20241030/staggeringly-weak-q3-gdp-figure-shows-hungary-is-in-technical-recession-again-719797",
+      "n": "A Portfolio és az ING szerint a KSH gyorsbecslése 0,7%-os negyedéves csökkenést mutatott.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány százalékkal nőtt a magyar GDP 2024 egészében (a 2025 elején közölt adat szerint)?",
+      "v": 0.5,
+      "u": "%",
+      "y": 2024,
+      "s": "https://444.hu/2025/01/30/gdp-2024-gazdasagi-novekedes-recesszio-vege-statisztika-ksh",
+      "n": "A 444 és az Intellinews szerint 2024-ben mindössze 0,5%-os volt a növekedés.",
+      "v2": "ok",
+      "v3": "unverified-kept"
+    },
+    {
+      "q": "Hány százalék volt az éves infláció Magyarországon 2024 novemberében a KSH szerint?",
+      "v": 3.7,
+      "u": "%",
+      "y": 2024,
+      "s": "https://www.portfolio.hu/en/economy/20241210/hungarys-inflation-shows-slight-acceleration-in-the-penultimate-month-of-2024-728761",
+      "n": "A Portfolio és az MNB gyorselemzése szerint a novemberi infláció 3,7% volt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány százalékos volt a jegybanki alapkamat 2024 végén?",
+      "v": 6.5,
+      "u": "%",
+      "y": 2024,
+      "s": "https://mnb.hu/letoltes/honlapra-hatterbeszelgetes-a-monetaris-tanacs-2024-december-17-i-dontese-utan.pdf",
+      "n": "Az MNB decemberi háttérbeszélgetése szerint az alapkamat 6,5%-on maradt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány százalékos GDP-arányos hiánycélt tartalmazott a 2025-ös költségvetés?",
+      "v": 3.7,
+      "u": "%",
+      "y": 2024,
+      "s": "https://www.mnb.hu/letoltes/koltsegvetesi-jelentes-2024-ii-hun.pdf",
+      "n": "Az MNB költségvetési jelentése és Varga Mihály szerint a 2025-ös cél 3,7% volt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány centiméteren tetőzött a Duna Budapestnél 2024. szeptember 21-én?",
+      "v": 830,
+      "u": "cm",
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/09/21/aradas-duna-hirfolyam-szombat-dunakanyar-tetozes-arvizvedelem",
+      "n": "A Telex, a 444 és az Infostart szerint 830 centiméteren.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hányadik Bálványosi Nyári Szabadegyetemen (Tusványoson) beszélt Orbán Viktor 2024. július 27-én?",
+      "v": 33,
+      "u": "",
+      "y": 2024,
+      "s": "https://www.vg.hu/kozelet/2024/07/az-ev-beszede-orban-viktor-felfedi-a-lapjait-tusvanyoson-elmondja-mit-fog-tenni",
+      "n": "A 2024-es Tusványos a 33. Bálványosi Nyári Szabadegyetem volt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány egyéni választókerülete lett Budapestnek a 2024 decemberében elfogadott választókerületi módosítás után (korábban 18)?",
+      "v": 16,
+      "u": "",
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/12/17/parlament-valasztasi-torveny-modositasa-valasztokeruleti-beosztas",
+      "n": "A Telex és az Infostart szerint 18-ról 16-ra csökkent a fővárosi körzetek száma.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Melyik évtől volt Gyöngyösi Márton a Jobbik elnöke (2024 júniusáig), mielőtt 2024 októberében kilépett a pártból?",
+      "v": 2022,
+      "u": "év",
+      "y": 2024,
+      "s": "https://telex.hu/belfold/2024/10/15/jobbik-gyongyosi-marton-tavozas",
+      "n": "A Telex és a 444 szerint 2022 nyarától vezette a pártot.",
+      "v2": "ok",
+      "v3": "fixed"
+    },
+    {
+      "q": "Hány százalékon állt a Fidesz a 30 év alattiak körében a Medián 2024. novemberi felmérése szerint a 444 beszámolója alapján?",
+      "v": 11,
+      "u": "%",
+      "y": 2024,
+      "s": "https://444.hu/2024/11/06/a-fiataloknal-tarol-a-tisza-a-fidesz-a-30-ev-alattiaknal-csak-11-szazalekon-all",
+      "n": "A 444 címe szerint a Fidesz a 30 év alattiaknál csak 11 százalékon állt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Nagyjából hány állam- és kormányfő vett részt az Európai Politikai Közösség 2024. novemberi budapesti csúcsán?",
+      "v": 50,
+      "u": "fő",
+      "y": 2024,
+      "s": "https://www.clickondetroit.com/business/2024/11/07/50-european-leaders-assess-how-trump-will-affect-their-fortunes-german-crisis-adds-to-challenges/",
+      "n": "Az AP és az EP Think Tank szerint mintegy 50 vezető vett részt.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Legalább hány szavazat kell a többséghez a 33 fős Fővárosi Közgyűlésben, ahol 2024-től sem a Tisza, sem a Fidesz nem tudott egyedül dönteni?",
+      "v": 17,
+      "u": "szavazat",
+      "y": 2024,
+      "s": "https://www.vg.hu/kozelet/2024/06/valasztasok-2024-fovarosi-kozgyules-osszetetel",
+      "n": "A VG szerint a többséghez legalább 17 szavazat kell.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány évre szól a Magyar Nemzeti Bank elnökének megbízatása, amelyre Varga Mihályt 2024 novemberében jelölték?",
+      "v": 6,
+      "u": "év",
+      "y": 2024,
+      "s": "https://telex.hu/gazdasag/2024/11/29/orban-viktor-kossuth-radio-interju-jegybankelnok-bejelentes",
+      "n": "Az MNB-törvény szerint hat évre szól a megbízatás; a beszámolók szerint Varga hat évre kapott kinevezést.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hány év után ért véget Matolcsy György jegybankelnöksége, akinek utódját 2024 novemberében jelölték meg (2013–2025)?",
+      "v": 12,
+      "u": "év",
+      "y": 2024,
+      "s": "https://444.hu/2024/11/29/mnb-elnok-orban-viktor-bejelentes-matolcsy-gyorgy-varga-mihaly-nagy-marton",
+      "n": "Matolcsy 2013 márciusától két hatéves cikluson át, 2025 márciusáig vezette az MNB-t.",
+      "v2": "ok",
+      "v3": "ok"
+    },
+    {
+      "q": "Hányadik alkalommal töltötte be Magyarország az EU Tanácsának soros elnökségét 2024 második félévében?",
+      "v": 2,
+      "u": "",
+      "y": 2024,
+      "s": "https://szkopje.mfa.gov.hu/hu/articles/megkezdodoett-a-magyar-eu-elnokseg",
+      "n": "A 2024-es volt Magyarország második elnöksége (az első 2011 első félévében).",
+      "v2": "ok",
+      "v3": "ok"
+    }
   ]
 }

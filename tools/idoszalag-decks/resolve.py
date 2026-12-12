@@ -67,11 +67,13 @@ BAD = [  # (regex a cím+album normalizált szövegére, büntetés)
     (r'\bremake\b|\b(19|20)\d\d (eb )?(video )?(edit|version|verzio|mix)\b|\bvideo edit\b', 50),
     (r'\blive\b|\bunplugged\b|\bkoncert\b|\bconcert\b|\belo\b|\bmtv\b|\bon stage\b', 60),
     (r'\bre recorded\b|\brerecorded\b|\btaylor s version\b|\bnew version\b|\b20\d\d version\b|\buj verzio\b', 50),
-    (r'\bremix\b|\batomix\b|\bdj tracks\b|\brmx\b|\bclub mix\b|\bextended mix\b|\bdub\b|\bsped up\b|\bslowed\b|\bnightcore\b', 40),
+    (r'\bremix\w*|\bmixes\b|\bre eq\b|\bre touch\b|\bedit 9\d\b|\batomix\b|\bdj tracks\b|\brmx\b|\bclub mix\b|\bextended mix\b|\bdub\b|\bsped up\b|\bslowed\b|\bnightcore\b', 40),
     (r'\bmedley\b|\bmegamix\b|\bmashup\b', 40),
     (r'\binstrumental\b|\bkaraoke version\b|\boff vocal\b|\bplayback\b', 30),
     (r'\bacoustic\b|\bakusztik\b|\bdemo\b|\bpiano version\b|\borchestral version\b|\bsymphonic\b|\bszimfonikus\b', 30),
     (r'\bmix\b', 15),
+    (r'\b(swedish|svensk|german|deutsche|french|spanish|italian|japanese|english|hungarian|magyar) (version|versio|verzio)\b', 40),
+    (r'\bdisco version\b|\bsingle edit\b', 8),
     (r'\bextended\b|\b12 inch\b', 5),
     (r'\bmono\b', 2),
     (r'\bbest of\b|\bgreatest hits\b|\bgold\b|\bcollection\b|\bvalogatas\b|\blegnagyobb\b|\bslagerei\b|\bhits\b|\bessential\b|\bplatinum\b|\banthology\b|\barany\b', 3),
@@ -148,10 +150,15 @@ def resolve(row, alts):
 
 
 def year_of(d):
+    """Az iTunes a csak évvel ismert dátumokat időzónától függően dec. 31-re teszi; az 1900-as
+    és hasonló dátumok hibás metaadatok."""
     try:
-        return int(d[:4])
+        y = int(d[:4])
     except Exception:
         return None
+    if d[5:10] == '12-31':
+        y += 1
+    return y if y >= 1920 else None
 
 
 def load(name):
