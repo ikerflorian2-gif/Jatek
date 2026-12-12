@@ -4,8 +4,15 @@ import { T, rasterize } from './city.js';
 import { Geo, ShadowGeo, buildStatic, buildMover, buildShadow, lin } from './geom.js';
 
 const CHUNK = 80;
+// LOD: a darabokon belül a tárgyak méret szerint csökkenő sorrendben vannak, így messziről a
+// rajzolási tartomány levágja az apróságokat. [kameratávolság, ennél kisebb sugarú tárgy elmarad]
+const LOD = [[0, 0], [650, 0.5], [1500, 2.5]];
+const LOD_PEOPLE = 650, LOD_CARS = 1500;
 const MAXH = 40;          // legfeljebb ennyi lyuk a talaj-shaderben
 const ALIVE_W = 1024;
+// élő-textúra értékei: 255 = áll, 0 = elnyelve, 128 = billeg (külön mesh-ben), 1..100 = visszanő (méret = v / GROW_V)
+const GROW_V = 85, GROW_DUR = 0.5;
+const easeBack = (t) => { const c = 1.9; t -= 1; return 1 + (c + 1) * t * t * t + c * t * t; };
 const MOVER_KINDS = [T.PERSON, T.CAR, T.TAXI, T.VAN, T.BUS];
 const CAR_COL = [0xE63946, 0xF1FAEE, 0x457B9D, 0x1D3557, 0x2A9D8F, 0xE9C46A, 0xF4A261, 0x264653, 0x8D99AE, 0xD62828, 0xFFFFFF, 0x3A86FF, 0x6A994E, 0xB5838D, 0x9B5DE5, 0x222831, 0xC0C5CC, 0xF7F7F2];
 const SHIRT = [0xE63946, 0x3A86FF, 0xFFBE0B, 0x2A9D8F, 0xFB5607, 0x8338EC, 0xFF006E, 0x06D6A0, 0xF1FAEE, 0x118AB2, 0xEF476F, 0x73D2DE, 0x264653, 0xF4A261];
@@ -60,16 +67,19 @@ export class View {
     const self = this;
     const objPatch = (anim, focus) => (sh) => {
       sh.uniforms.uAlive = { get value() { return self.aliveTex; } };
+      sh.uniforms.uCenter = { get value() { return self.centerTex; } };
       sh.uniforms.uFocus = self.uFocus;
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', `#include <common>
 attribute float aOid; attribute vec2 aUv;
-uniform sampler2D uAlive;
+uniform sampler2D uAlive; uniform sampler2D uCenter;
 varying vec2 vWuv; varying float vAw; varying vec3 vWp;`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>
 float oidC = floor(aOid / 8.0 + 0.01); vAw = aOid - oidC * 8.0; vWuv = aUv / 16.0;
-${anim ? '' : `float alive = texelFetch(uAlive, ivec2(int(mod(oidC, ${ALIVE_W}.0)), int(oidC / ${ALIVE_W}.0)), 0).r;
-if (alive < 0.75) transformed = vec3(0.0, -9000.0, 0.0);`}`)
+${anim ? '' : `ivec2 aTc = ivec2(int(mod(oidC, ${ALIVE_W}.0)), int(oidC / ${ALIVE_W}.0));
+float alive = texelFetch(uAlive, aTc, 0).r * 255.0;
+if (alive < 0.5 || (alive > 100.5 && alive < 200.0)) transformed = vec3(0.0, -9000.0, 0.0);
+else if (alive < 100.5) { vec2 oc = texelFetch(uCenter, aTc, 0).rg; float gs = alive / ${GROW_V}.0; transformed.xz = oc + (transformed.xz - oc) * gs; transformed.y *= gs; }`}`)
         .replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
 vWp = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
       sh.fragmentShader = sh.fragmentShader
@@ -180,13 +190,16 @@ void main() {
     });
     this.shadowMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { uAlive: { get value() { return self.aliveTex; } }, uHoles: this.uHoles, uNH: this.uNH },
+      uniforms: { uAlive: { get value() { return self.aliveTex; } }, uCenter: { get value() { return self.centerTex; } }, uHoles: this.uHoles, uNH: this.uNH },
       vertexShader: `
-attribute float aOid; uniform sampler2D uAlive; varying vec3 vW;
+attribute float aOid; uniform sampler2D uAlive; uniform sampler2D uCenter; varying vec3 vW;
 void main() {
   float o = floor(aOid / 8.0 + 0.01);
-  float alive = texelFetch(uAlive, ivec2(int(mod(o, ${ALIVE_W}.0)), int(o / ${ALIVE_W}.0)), 0).r;
-  vec3 p = position; if (alive < 0.25) p = vec3(0.0, -9000.0, 0.0);
+  ivec2 aTc = ivec2(int(mod(o, ${ALIVE_W}.0)), int(o / ${ALIVE_W}.0));
+  float alive = texelFetch(uAlive, aTc, 0).r * 255.0;
+  vec3 p = position;
+  if (alive < 0.5) p = vec3(0.0, -9000.0, 0.0);
+  else if (alive < 100.5) { vec2 oc = texelFetch(uCenter, aTc, 0).rg; p.xz = oc + (p.xz - oc) * (alive / ${GROW_V}.0); }
   vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz;
   gl_Position = projectionMatrix * viewMatrix * w;
 }`,
@@ -264,7 +277,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     this.groundTex = tex;
     this.groundMat.uniforms.uMap.value = tex;
     this.groundMat.uniforms.uS.value = S;
-    const E = 700;
+    const E = Math.max(700, S * 4);   // óriás lyuknál messzire látunk
     const gg = new THREE.PlaneGeometry(S + 2 * E, S + 2 * E, 1, 1).rotateX(-Math.PI / 2).translate(S / 2, 0, S / 2);
     const ground = new THREE.Mesh(gg, this.groundMat);
     ground.frustumCulled = false; ground.renderOrder = -2;
@@ -306,6 +319,10 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     for (const [, l] of lists) {
       const g = new Geo(4096, 6144, true), sg = new ShadowGeo();
       const ci = this.chunks.length;
+      l.sort((a, b) => st.rad[b] - st.rad[a]);
+      // lodI[k] / lodS[k]: az index-szám, ameddig a k. LOD-szint rajzol (a nagyobb tárgyak elöl)
+      const lodI = LOD.map(() => 0), lodS = LOD.map(() => 0);
+      const markLod = (rad) => { for (let k = 0; k < LOD.length; k++) if (rad >= LOD[k][1]) { lodI[k] = g.ni; lodS[k] = sg.idx.length; } };
       for (const i of l) {
         g.code = i * 8;
         g.xf(st.x[i], st.z[i], st.a[i]);
@@ -313,6 +330,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
         buildStatic(g, st.t[i], st.w[i], st.d[i], st.h[i], st.v[i]);
         this.objChunk[i] = ci; this.objVs[i] = vs; this.objVc[i] = g.nv - vs; this.objIs[i] = is; this.objIc[i] = g.ni - is;
         buildShadow(sg, i * 8, st.t[i], st.x[i], st.z[i], st.a[i], st.w[i], st.d[i], st.h[i]);
+        markLod(st.rad[i]);
       }
       totalV += g.nv;
       // pontos méretű tömbök (a növekvő puffer fölöslegét eldobjuk)
@@ -338,7 +356,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
         smesh.renderOrder = 2;
         root.add(smesh);
       }
-      this.chunks.push({ g: ga, mesh, smesh });
+      this.chunks.push({ g: ga, mesh, smesh, lodI, lodS });
     }
     this.totalVerts = totalV;
     // élő/elrejtett állapot textúra
@@ -347,9 +365,17 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     this.aliveTex = new THREE.DataTexture(this.aliveData, ALIVE_W, ah, THREE.RedFormat, THREE.UnsignedByteType);
     this.aliveTex.magFilter = this.aliveTex.minFilter = THREE.NearestFilter; this.aliveTex.generateMipmaps = false; this.aliveTex.needsUpdate = true;
     this.aliveDirty = false;
+    // a tárgyak középpontja (a visszanövés a közepükből indul)
+    const cd = new Float32Array(ALIVE_W * ah * 2);
+    for (let i = 0; i < st.n; i++) { cd[i * 2] = st.x[i]; cd[i * 2 + 1] = st.z[i]; }
+    this.centerTex = new THREE.DataTexture(cd, ALIVE_W, ah, THREE.RGFormat, THREE.FloatType);
+    this.centerTex.magFilter = this.centerTex.minFilter = THREE.NearestFilter; this.centerTex.generateMipmaps = false; this.centerTex.needsUpdate = true;
+    this.growing = new Map();       // statikus gid -> kezdés (óra)
+    this.clock = 0;
     // mozgók: típusonként egy InstancedMesh
     const mv = city.mv;
     this.moverGeo = {}; this.moverMesh = {}; this.moverSlot = new Int32Array(mv.n); this.fallMesh = {};
+    this.moverBorn = new Float32Array(mv.n).fill(-1e9);
     const counts = {};
     for (let i = 0; i < mv.n; i++) counts[mv.t[i]] = (counts[mv.t[i]] || 0) + 1;
     const col = new THREE.Color();
@@ -394,6 +420,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     this.moverCol = col;
     // lyukak
     this.holeObjs = [];
+    this.lod = -1;
     this.fallers = [];
     this.wobblers = new Map();
     this.warmup();
@@ -414,6 +441,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
       this.scene.remove(this.root);
       if (this.groundTex) this.groundTex.dispose();
       if (this.aliveTex) this.aliveTex.dispose();
+      if (this.centerTex) this.centerTex.dispose();
       for (const ho of this.holeObjs || []) { ho.inMat.dispose(); ho.rimMat.dispose(); ho.glowMat.dispose(); }
     }
     for (const [, el] of this.labels) el.remove();
@@ -482,10 +510,12 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
   eat(g, hole) {
     const w = this.world, nS = this.city.st.n;
     const x = w.objX(g), z = w.objZ(g);
-    if (g < nS) this.setAlive(g, 0); else this.hideMover(g - nS);
+    if (g < nS) { this.setAlive(g, 0); this.growing.delete(g); } else this.hideMover(g - nS);
     const wb = this.wobblers.get(g);
     if (wb) { this.wobblers.delete(g); wb.mesh.geometry.dispose(); this.root.remove(wb.mesh); }
     if (!hole || !this.inView(x, z, 30) || this.fallers.length > 70) return false;
+    // LOD: messziről a pár pixeles tárgyak zuhanása nem látszik – nem is animáljuk
+    if (w.rad[g] < this.camD * 0.0012) return false;
     const st = this.city.st, mv = this.city.mv;
     const f = { g, x, z, ox: x, oz: z, y: 0, vy: 0, tilt: 0, hole, t: 0, rad: w.rad[g] };
     if (g < nS) {
@@ -507,9 +537,24 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     this.fallers.push(f);
     return true;
   }
-  restore(g) {
-    // (kliens: elutasított igény után a tárgy már elnyelődött máshol – nincs teendő)
-    void g;
+  // tárgy visszanőtt: gyors „kinövés” animáció
+  regrow(g) {
+    const nS = this.city.st.n;
+    if (g < nS) {
+      const wb = this.wobblers.get(g);
+      if (wb) { this.wobblers.delete(g); wb.mesh.geometry.dispose(); this.root.remove(wb.mesh); }
+      if (this.inView(this.city.st.x[g], this.city.st.z[g], 20)) { this.setAlive(g, 1); this.growing.set(g, this.clock); }
+      else { this.growing.delete(g); this.setAlive(g, 255); }
+    } else this.moverBorn[g - nS] = this.clock;
+  }
+  updateGrowing() {
+    if (!this.growing.size) return;
+    const c = this.clock;
+    for (const [g, t0] of this.growing) {
+      const t = (c - t0) / GROW_DUR;
+      if (t >= 1 || this.wobblers.has(g)) { this.growing.delete(g); if (!this.wobblers.has(g)) this.setAlive(g, 255); continue; }
+      this.setAlive(g, Math.max(1, Math.min(100, Math.round(easeBack(t) * GROW_V))));
+    }
   }
   updateFallers(dt) {
     const M = this.tmpM, M2 = this.tmpM2, Q = this.tmpQ, A = this.tmpA;
@@ -559,6 +604,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     let budget = 26;
     for (const h of holes) {
       if (!h.alive || !this.inView(h.x, h.z, h.r)) continue;
+      if (h.r * 0.98 >= w.maxRad) continue;     // már minden belefér: nincs mi billegjen
       w.query(h.x, h.z, h.r + 14, (g, x, z, d2) => {
         if (g >= w.nS || budget <= 0) return;
         const rad = w.rad[g];
@@ -599,20 +645,42 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
       wb.mesh.matrixWorld.copy(wb.mesh.matrix);
     }
   }
+  applyLod() {
+    const cd = this.camD;
+    let lv = 0; for (let k = 1; k < LOD.length; k++) if (cd > LOD[k][0]) lv = k;
+    if (lv !== this.lod) {
+      this.lod = lv;
+      for (const ch of this.chunks) {
+        ch.mesh.geometry.setDrawRange(0, ch.lodI[lv]);
+        ch.mesh.visible = ch.lodI[lv] > 0;
+        // a legtávolabbi szinten árnyék sincs (sok rajzolási hívást spórol)
+        if (ch.smesh) { ch.smesh.geometry.setDrawRange(0, ch.lodS[lv]); ch.smesh.visible = ch.lodS[lv] > 0 && lv < LOD.length - 1; }
+      }
+    }
+    // mozgók: messziről az emberek, még messzebbről az autók sem látszanak
+    for (const t of MOVER_KINDS) {
+      const im = this.moverMesh[t]; if (!im) continue;
+      const vis = cd < (t === T.PERSON ? LOD_PEOPLE : LOD_CARS);
+      im.visible = vis;
+    }
+  }
   updateMovers() {
     const w = this.world, mv = this.city.mv, nS = this.city.st.n;
     const R = this.viewR + 30, R2 = R * R;
     const dirty = new Set();
     for (let i = 0; i < mv.n; i++) {
       if (w.eaten[nS + i]) continue;
+      if (!this.moverMesh[mv.t[i]].visible) continue;
       const x = w.mx[i], z = w.mz[i];
       const dx = x - this.camX, dz = z - this.camZ;
       if (dx * dx + dz * dz > R2) continue;
       const im = this.moverMesh[mv.t[i]];
       const a = im.instanceMatrix.array, o = this.moverSlot[i] * 16;
-      const c = Math.cos(w.ma[i]), s = Math.sin(w.ma[i]);
+      const gt = (this.clock - this.moverBorn[i]) / GROW_DUR;
+      const k = gt >= 1 ? 1 : Math.max(0.01, easeBack(Math.max(0, gt)));
+      const c = Math.cos(w.ma[i]) * k, s = Math.sin(w.ma[i]) * k;
       a[o] = c; a[o + 1] = 0; a[o + 2] = -s; a[o + 3] = 0;
-      a[o + 4] = 0; a[o + 5] = 1; a[o + 6] = 0; a[o + 7] = 0;
+      a[o + 4] = 0; a[o + 5] = k; a[o + 6] = 0; a[o + 7] = 0;
       a[o + 8] = s; a[o + 9] = 0; a[o + 10] = c; a[o + 11] = 0;
       a[o + 12] = x; a[o + 13] = 0; a[o + 14] = z; a[o + 15] = 1;
       dirty.add(im);
@@ -644,12 +712,15 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
   frame(dt, world, me, T0) {
     const cam = this.camera;
     this.uTime.value = T0;
+    this.clock += dt;
     const holes = world.holes;
     this.syncHoles(holes);
     // kamera
     const r = me ? me.r : 6;
     const aspect = this.W / this.H;
-    const span = 30 + r * 7.2;
+    // nagy lyuknál a kép nem nő tovább a pálya (és a lyuk) méreténél jobban
+    const S = this.city ? this.city.S : 400;
+    const span = Math.min(30 + r * 7.2, Math.max(S * 1.5, r * 2.4 + 40));
     const tanH = Math.tan((cam.fov * Math.PI) / 360);
     const D = span / (2 * tanH * Math.min(1, aspect)) * (aspect < 1 ? 1 : 0.95);
     this.camD += (D - this.camD) * Math.min(1, dt * 2.2);
@@ -685,9 +756,11 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
       o.rim.visible = !prot || Math.floor(world.T * 6) % 2 === 0;
       o.glowMat.opacity = h.boosting ? 0.95 : 0.5;
     }
+    this.applyLod();
     this.updateMovers();
     this.updateFallers(dt);
     this.updateWobble(holes, T0);
+    this.updateGrowing();
     if (this.aliveDirty) { this.aliveTex.needsUpdate = true; this.aliveDirty = false; }
     // saját lyuk átlátszósága a takaró épületeken
     if (me && me.alive) {
