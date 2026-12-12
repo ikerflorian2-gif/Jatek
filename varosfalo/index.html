@@ -26,7 +26,7 @@
         <div class="chips">
           <div class="chip" id="chip-time"><small id="time-lbl">Idő</small><b id="time">2:00</b></div>
           <div class="chip chip-me"><small>Pont</small><b id="score">0</b></div>
-          <div class="chip" id="chip-pct" hidden><small>Város</small><b id="pct">0%</b></div>
+          <div class="chip" id="chip-pct" hidden title="A város most elnyelt része (az elnyelt tárgyak pár másodperc múlva visszanőnek)"><small>Elnyelve</small><b id="pct">0%</b></div>
         </div>
       </div>
       <div class="lb" id="lb"></div>
@@ -82,13 +82,13 @@
       <div class="help-cols">
         <div>
           <h3>A cél</h3>
-          <p>Egy lyuk vagy a város alatt. Ami kisebb nálad és a lyuk fölé kerül, az beleesik: emberek, kukák, autók, fák, házak, végül a felhőkarcolók és a stadion is. Minél többet nyelsz el, annál nagyobb leszel – eleinte gyorsan nősz, később lassabban.</p>
+          <p>Egy lyuk vagy a város alatt. Ami kisebb nálad és a lyuk fölé kerül, az beleesik: emberek, kukák, autók, fák, házak, végül a felhőkarcolók és a stadion is. Minél többet nyelsz el, annál nagyobb leszel – és nincs határ: akár az egész várost is betöltheted. Az elnyelt tárgyak pár másodperc múlva visszanőnek a helyükre (ha épp nincs ott lyuk), úgyhogy mindig van mit enni.</p>
           <h3>Más lyukak</h3>
           <p>Ha egy lyuk jóval nagyobb a másiknál és szinte teljesen fölé kerül, elnyeli – és megkapja a zsákmánya egy részét. Ami túl nagy, az csak billeg a lyuk szélén. Frissen született lyukat (villogó perem) pár másodpercig nem lehet elnyelni.</p>
         </div>
         <div>
           <h3>Játékmódok</h3>
-          <p><b>Időre</b>: a kör végén a legtöbb pont nyer; ha elnyelnek, 3 másodperc múlva kicsiként újrakezded. <b>Az utolsó lyuk</b>: nincs újraéledés, az utolsó megmaradt lyuk nyer. <b>Végtelen</b>: nyugis játék óra nélkül – gépi ellenfelek nélkül azt is látod, a város hány százalékát nyelted el.</p>
+          <p><b>Időre</b>: a kör végén a legtöbb pont nyer; ha elnyelnek, 3 másodperc múlva kicsiként újrakezded. <b>Az utolsó lyuk</b>: nincs újraéledés, az utolsó megmaradt lyuk nyer. <b>Végtelen</b>: nyugis játék óra nélkül – gépi ellenfelek nélkül azt is látod, a város hány százaléka van éppen a gyomrodban.</p>
           <h3>Irányítás</h3>
           <p><b>Telefonon</b>: húzd az ujjad bárhol a képernyőn – ahol leteszed, ott lesz a joystick. Jobb lent a ⚡ gomb rövid gyorsítás (utána töltődik). <b>Számítógépen</b>: a lyuk az egér felé megy (vagy <b>W A S D</b> / nyilak), <b>szóköz</b> gyorsítás, <b>Esc</b> szünet.</p>
         </div>
@@ -146,7 +146,7 @@
   <script src="../vendor/qrcode.js"></script>
   <script src="../anaconda/net.js?v=3"></script>
   <script src="../shared/online.js?v=1"></script>
-  <script type="module" src="main.js?v=1"></script>
+  <script type="module" src="main.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

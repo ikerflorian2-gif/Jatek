@@ -89,8 +89,40 @@
 
   /* ───── Kígyó ───── */
 
-  const radiusFor = (m) => Math.min(34, 9 + Math.sqrt(Math.max(1, m)) * 0.62);
-  const segCountFor = (m) => Math.min(420, Math.floor(12 + m * 0.6));
+  // Méret a tömegből — nincs felső korlát: a kígyó addig nőhet, amíg ki nem tölti a pályát.
+  // GROW_M1 tömegig a régi képlet (vékony, hosszú kígyó); utána a vastagság m^0.6, a hossz m^0.4
+  // szerint nő, így a test területe (≈ hossz × vastagság) a tömeggel arányos marad.
+  const GROW_M1 = 500;
+  const R1 = 9 + 0.62 * Math.sqrt(GROW_M1);
+  const LEN1 = (12 + 0.6 * GROW_M1) * R1 * 0.5;
+  const R_SANE = R * 0.25;      // csak józansági határ: a pálya kitöltésekor r ≈ 0.16 R, ez annak másfélszerese
+  const SEG_MAX = 400;          // legfeljebb ennyi szelvény — hosszabb testnél a szelvények ritkulnak
+  const radiusFor = (m) => {
+    m = Math.max(1, m);
+    return m <= GROW_M1 ? 9 + Math.sqrt(m) * 0.62 : Math.min(R_SANE, R1 * Math.pow(m / GROW_M1, 0.6));
+  };
+  const lengthFor = (m) => {
+    m = Math.max(1, m);
+    return m <= GROW_M1 ? (12 + 0.6 * m) * radiusFor(m) * 0.5 : LEN1 * Math.pow(m / GROW_M1, 0.4);
+  };
+  // nagy kígyó gyorsabban halad (különben nem érné el az ételt), de legfeljebb 4×
+  const spMulFor = (r) => Math.min(4, 1 + Math.max(0, r - 30) / 150);
+  // az étel-mágnes sugara (legfeljebb a pálya 40%-a — különben az egész pályát "beszippantaná" minden képkockában)
+  const magFor = (r) => Math.min(r * 2.6 + 26, R * 0.4);
+  // Az étel értéke a mérettel nő: annyival, amennyivel a fej által "lesöpört" sáv (mágnes × sebesség)
+  // a tömegnél lassabban nő. Így folyamatos evésnél a duplázódási idő minden méretben nagyjából állandó.
+  const GROW_M0 = 140;
+  const SWEEP0 = magFor(radiusFor(GROW_M0)) * spMulFor(radiusFor(GROW_M0));
+  // ennyi tömegnél a test területe (hossz × vastagság) eléri a pálya területét — innen az étel értéke már nem nő tovább
+  const M_FULL = GROW_M1 * Math.PI * R * R / (2 * R1 * LEN1);
+  const growMul = (m) => {
+    if (m <= GROW_M0) return 1;
+    m = Math.min(m, M_FULL);
+    const r = radiusFor(m);
+    return Math.max(1, (m / GROW_M0) * SWEEP0 / (magFor(r) * spMulFor(r)));
+  };
+  // vékony test nem állít meg egy sokkal vastagabb fejet (különben a pályát kitöltő óriást bármelyik kis kígyó megölné)
+  const CRUSH = 5;
 
   // kind: 'me' (a sajátod), 'bot' (nálunk futó gépi), 'remote' (más játékos), 'rbot' (a házigazdánál futó gépi)
   class Snake {
@@ -123,13 +155,27 @@
     }
     get local() { return this.kind === 'me' || this.kind === 'bot'; }
     get human() { return this.kind === 'me' || this.kind === 'remote'; }
-    spacing() { return this.r * 0.5; }
+    spacing() { return Math.max(this.r * 0.5, lengthFor(this.mass) / SEG_MAX); }
+    segN() { return clamp(Math.floor(lengthFor(this.mass) / this.spacing()), 8, SEG_MAX); }
     get head() { return this.segs[0]; }
 
     straight(x, y, ang) {
       this.path = [];
-      const len = segCountFor(this.mass) * this.spacing() + 40;
-      for (let d = len; d >= 0; d -= 3) this.path.push({ x: x - Math.cos(ang) * d, y: y - Math.sin(ang) * d });
+      // a fejtől hátrafelé fektetjük le a testet; a fal előtt elkanyarodik, hogy a pályán belül maradjon
+      // (különben a hosszú kígyó farka kilógna, és ha elpusztul, az étele a pályán kívülre kerülne)
+      const len = lengthFor(this.mass) + 40, st = Math.max(3, this.spacing() / 3), lim2 = (R - 60) ** 2;
+      const ca = Math.cos(0.26), sa = Math.sin(0.26);
+      let cx = x, cy = y, dx = -Math.cos(ang), dy = -Math.sin(ang);
+      const pts = [{ x, y }];
+      for (let d = 0; d < len; d += st) {
+        let nx = cx + dx * st, ny = cy + dy * st;
+        for (let t = 0; t < 24 && nx * nx + ny * ny > lim2; t++) {
+          const ex = dx * ca - dy * sa; dy = dx * sa + dy * ca; dx = ex;
+          nx = cx + dx * st; ny = cy + dy * st;
+        }
+        cx = nx; cy = ny; pts.push({ x: cx, y: cy });
+      }
+      this.path = pts.reverse();
       this.err.x = this.err.y = 0;
       this.layout();
     }
@@ -149,7 +195,7 @@
     }
 
     layout() {
-      const p = this.path, d = this.spacing(), n = segCountFor(this.mass), segs = this.segs;
+      const p = this.path, d = this.spacing(), n = this.segN(), segs = this.segs;
       let i = p.length - 1;
       let cx = p[i].x, cy = p[i].y;
       let k = 0;
@@ -183,12 +229,14 @@
     }
 
     update(dt) {
-      const turnRate = 5.4 / (1 + (this.r - 9) / 28) * (this.human ? 1 : this.L.turn);
+      const spm = spMulFor(this.r);
+      // a fordulókör legfeljebb ~300 egység — így a pályát kitöltő óriás is irányítható marad
+      const turnRate = Math.max(0.55, 5.4 / (1 + (this.r - 9) / 28)) * spm * (this.human ? 1 : this.L.turn);
       const diff = wrap(this.target - this.ang);
       const mx = turnRate * dt;
       this.ang = wrap(this.ang + clamp(diff, -mx, mx));
       this.boosting = this.boost && this.mass > MIN_BOOST_MASS;
-      const sp = this.boosting ? BOOST : SPEED;
+      const sp = (this.boosting ? BOOST : SPEED) * spm;
       const h = this.path[this.path.length - 1];
       const np = { x: h.x + Math.cos(this.ang) * sp * dt, y: h.y + Math.sin(this.ang) * sp * dt };
       if (!this.local) {
@@ -199,10 +247,12 @@
       }
       this.path.push(np);
       if (this.local && this.boosting) {
-        const loss = 5.5 * dt;
+        // a gyorsítás ára a mérettel arányos (nagy kígyónak se legyen ingyen), a cseppek száma kb. állandó
+        const rate = Math.max(5.5, this.mass * 0.006);
+        const loss = rate * dt;
         this.mass -= loss;
         this.dropAcc += loss;
-        if (this.dropAcc >= 1.4) {
+        if (this.dropAcc >= Math.max(1.4, rate * 0.12)) {
           const t = this.segs[this.segs.length - 1];
           const id = `${this.id}:b${this.dropN++}`;
           const v = r1(this.dropAcc * 0.75);
@@ -222,11 +272,12 @@
       this.boost = !!b;
       this.boosting = !!b;
       this.mass = m;
-      const sp = b ? BOOST : SPEED;
+      const sp = (b ? BOOST : SPEED) * spMulFor(radiusFor(m));
       const px = x + Math.cos(a) * sp * LAT, py = y + Math.sin(a) * sp * LAT;
       const h = this.head;
       const ex = px - h.x, ey = py - h.y;
-      if (ex * ex + ey * ey > 260 * 260) {
+      const snap = Math.max(260, sp * 0.8);
+      if (ex * ex + ey * ey > snap * snap) {
         this.ang = a; this.target = ta;
         if (pts && pts.length > 1) this.fromPts(pts); else this.straight(px, py, a);
         return;
@@ -359,8 +410,10 @@
   }
 
   function safeSpot(minFromMe) {
+    // ha a pályát már nagy kígyók töltik ki, többször próbálkozunk (a szabad rést keressük)
     let bestP = null, bestScore = -Infinity;
-    for (let t = 0; t < 40; t++) {
+    for (let t = 0; t < 160; t++) {
+      if (t >= 40 && bestScore > 40) break;
       const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * R * 0.82;
       const x = Math.cos(a) * d, y = Math.sin(a) * d;
       let near = Infinity;
@@ -369,15 +422,15 @@
         const b = s.box;
         const bx = x < b.x0 ? b.x0 - x : x > b.x1 ? x - b.x1 : 0, by = y < b.y0 ? b.y0 - y : y > b.y1 ? y - b.y1 : 0;
         if (Math.hypot(bx, by) >= near) continue;   // ez a kígyó biztosan messzebb van a legközelebbinél
-        for (let k = 0; k < s.segs.length; k += 3) {
+        for (let k = 0; k < s.segs.length; k += 2) {
           const q = s.segs[k];
           const dd = Math.hypot(q.x - x, q.y - y) - s.r;
           if (dd < near) near = dd;
         }
       }
       if (me && me.alive && minFromMe) near = Math.min(near, Math.hypot(me.head.x - x, me.head.y - y) - minFromMe + 300);
-      if (near > 320) return { x, y };
-      if (near > bestScore) { bestScore = near; bestP = { x, y }; }
+      if (near > 320) return { x, y, near };
+      if (near > bestScore) { bestScore = near; bestP = { x, y, near }; }
     }
     return bestP;
   }
@@ -385,6 +438,7 @@
   function spawnBot(lvl) {
     const L = LEVELS[lvl == null ? botLvl : lvl];
     const p = safeSpot(700);
+    if (!p || p.near < 120) return null;     // nincs szabad hely (óriás tölti ki a pályát) — később újra próbáljuk
     const roll = Math.random();
     const mass = (roll < 0.55 ? rand(10, 40) : roll < 0.88 ? rand(40, 120) : rand(120, 320)) * L.mass;
     const used = new Set(snakes.filter((s) => s.alive).map((s) => s.name));
@@ -420,7 +474,10 @@
     const out = [];
     for (let i = 0; i < pieces; i++) {
       const q = s.segs[Math.floor(i * step)];
-      out.push([Math.round(q.x + rand(-s.r, s.r) * 0.7), Math.round(q.y + rand(-s.r, s.r) * 0.7), r1(v * rand(0.7, 1.3)), Math.random() < 0.7 ? 0 : 2]);
+      let x = q.x + rand(-s.r, s.r) * 0.7, y = q.y + rand(-s.r, s.r) * 0.7;
+      const d = Math.hypot(x, y);
+      if (d > R - 25) { x *= (R - 25) / d; y *= (R - 25) / d; }   // a pályán kívülre nem kerülhet étel
+      out.push([Math.round(x), Math.round(y), r1(v * rand(0.7, 1.3)), Math.random() < 0.7 ? 0 : 2]);
     }
     placePieces(did, out, s.colors);
     return out;
@@ -452,12 +509,13 @@
   /* ───── Gépi kígyók ───── */
 
   function dangerAt(x, y, self, margin, wallOnly) {
-    const dc = Math.hypot(x, y);
-    if (dc > R - 70) return 2 + (dc - (R - 70)) / 50;
+    const dc = Math.hypot(x, y), wl = R - 56 - margin * 0.6;   // vastag kígyónak a fal "közelebb" van
+    if (dc > wl) return 2 + (dc - wl) / 50;
     if (wallOnly) return 0;
     let worst = 0;
     for (const o of snakes) {
       if (!o.alive || o === self) continue;
+      if (self && o.r * CRUSH < self.r) continue;   // ez a vékony test nem veszélyes ránk
       const b = o.box, m = margin + o.r;
       if (x < b.x0 - m || x > b.x1 + m || y < b.y0 - m || y > b.y1 + m) continue;
       const lim = (o.r + margin) * (o.r + margin);
@@ -477,7 +535,7 @@
     const L = b.L;
     b.think = rand(L.think[0], L.think[1]);
     const h = b.head;
-    const look = (70 + b.r * 4) * L.look;
+    const look = Math.min(70 + b.r * 4, 250 + b.r * 1.8) * L.look;   // óriásnál ne lásson a fél pályán át (különben a fal mindig "előtte" van)
     const margin = b.r + L.margin;
 
     // 1) Veszély előttünk? Akkor a legbiztonságosabb irány felé fordulunk.
@@ -495,7 +553,8 @@
         if (d < bestD) { bestD = d; bestA = a; }
       }
       b.target = bestA;
-      b.boost = ahead > 1 && b.mass > 40 && Math.random() < 0.3;
+      // csak kígyó elől menekülve gyorsít (a fal veszélye ≥ 2) — gyorsítva szélesebb ívben fordul, a falnak menne
+      b.boost = ahead > 1 && ahead < 2 && b.mass > 40 && Math.random() < 0.3;
       return;
     }
 
@@ -565,7 +624,7 @@
   function checkHit(a) {
     const h = a.head;
     if (Math.hypot(h.x, h.y) > R - a.r * 0.6) return { reason: 'wall' };
-    if (a.kind === 'me' && now() - a.born < SPAWN_SAFE) return null;   // születés utáni védelem
+    if ((a.kind === 'me' || a.kind === 'bot') && now() - a.born < SPAWN_SAFE) return null;   // születés utáni védelem
     for (const b of snakes) {
       if (b === a || !b.alive) continue;
       const bx = b.box, m = a.r;
@@ -576,6 +635,7 @@
         if (a.mass <= b.mass) return { reason: 'snake', killer: b };
         continue;
       }
+      if (b.r * CRUSH < a.r) continue;      // ilyen vékony test nem állítja meg ezt a fejet
       const lim = (a.r * 0.65 + b.r * 0.85) ** 2;
       for (let k = 2; k < b.segs.length; k++) {
         const q = b.segs[k];
@@ -603,8 +663,11 @@
       if (!s.alive || !s.local) continue;
       const rec = recFor(s);
       const h = s.head;
-      const mag = s.r * 2.6 + 26;
+      const mag = magFor(s.r);
       const mag2 = mag * mag;
+      const gm = growMul(s.mass);   // a természetes étel értéke a mérettel nő (lásd growMul)
+      // a mágnes legalább a fejnél gyorsabban húzza az ételt — különben a mozgó fej mögött "lóg" és sosem éri utol
+      const chase = ((s.boosting ? BOOST : SPEED) * spMulFor(s.r) * 1.4 + 30) * dt;
       const cx0 = gc(h.x - mag), cx1 = gc(h.x + mag), cy0 = gc(h.y - mag), cy1 = gc(h.y + mag);
       for (let cy = cy0; cy <= cy1; cy++) {
         for (let cx = cx0; cx <= cx1; cx++) {
@@ -617,10 +680,10 @@
             const d2 = dx * dx + dy * dy;
             if (d2 > mag2) continue;
             if (Math.sqrt(d2) < s.r + nat.r[i] * 0.5) {
-              s.mass += nat.v[i];
+              s.mass += nat.v[i] * gm;
               rec.e.push([i, nat.g[i], t]);
               natEaten(i, nat.g[i]);
-            } else { nat.ox[i] += dx * pull; nat.oy[i] += dy * pull; }   // mágnes
+            } else { const k = Math.min(1, Math.max(pull, chase / Math.sqrt(d2))); nat.ox[i] += dx * k; nat.oy[i] += dy * k; }   // mágnes
           }
           const l = dGrid[c];
           for (let k = 0; k < l.length; k++) {
@@ -634,7 +697,7 @@
               s.mass += f.v;
               rec.d.push([f.id, t]);
               delDrop(f.id);
-            } else { f.x += dx * pull; f.y += dy * pull; }
+            } else { const k = Math.min(1, Math.max(pull, chase / Math.sqrt(d2))); f.x += dx * k; f.y += dy * k; }
           }
         }
       }
@@ -945,7 +1008,7 @@
     if (b.x1 < vx0 || b.x0 > vx1 || b.y1 < vy0 || b.y0 > vy1) return;
     const segs = s.segs, n = segs.length, r = s.r;
     const [main, dark, light] = s.colors;
-    const prot = s.kind === 'me' && now() - s.born < SPAWN_SAFE;
+    const prot = s.kind !== 'remote' && now() - s.born < SPAWN_SAFE;
     if (prot) ctx.globalAlpha = 0.45 + 0.35 * Math.sin(now() / 90);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     const trace = () => {
@@ -964,7 +1027,7 @@
     ctx.fillStyle = dark;
     ctx.globalAlpha = 0.75 * baseA;
     const every = 4;
-    for (let k = n - 1 - ((n - 1) % every); k >= every; k -= every) {
+    for (let k = n - 1 - ((n - 1) % every); k >= every && r * cam.z > 1.5; k -= every) {   // túl kicsi foltot nem rajzolunk
       const q = segs[k], p = segs[k - 1];
       if (q.x < vx0 - r || q.x > vx1 + r || q.y < vy0 - r || q.y > vy1 + r) continue;
       const a = Math.atan2(p.y - q.y, p.x - q.x) + Math.PI / 2;
@@ -999,7 +1062,13 @@
     ctx.globalAlpha = 1;
   }
 
+  let foodLod = 0;               // 1/zoom, ha nagyon messziről nézünk (egyszerűsített étel), különben 0
   function drawFood(x, y, r, c, ph, t) {
+    if (foodLod) {
+      const q = Math.max(r, foodLod * 0.9);
+      ctx.fillStyle = c; ctx.fillRect(x - q, y - q, q * 2, q * 2);
+      return;
+    }
     const pr = r * (1 + Math.sin(t * 3 + ph) * 0.12);
     ctx.fillStyle = c;
     ctx.globalAlpha = 0.18;
@@ -1021,11 +1090,12 @@
     const vx0 = cam.x - W / 2 / z, vx1 = cam.x + W / 2 / z, vy0 = cam.y - H / 2 / z, vy1 = cam.y + H / 2 / z;
 
     ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU);
-    ctx.fillStyle = bgPattern; ctx.fill();
-    ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(239,68,68,.55)'; ctx.stroke();
-    ctx.lineWidth = 3; ctx.strokeStyle = '#F87171'; ctx.stroke();
+    ctx.fillStyle = z < 0.28 ? '#0C1E16' : bgPattern; ctx.fill();   // messziről a minta csak zaj lenne
+    ctx.lineWidth = Math.max(14, 4 / z); ctx.strokeStyle = 'rgba(239,68,68,.55)'; ctx.stroke();
+    ctx.lineWidth = Math.max(3, 1.5 / z); ctx.strokeStyle = '#F87171'; ctx.stroke();
 
     const t = tm / 1000;
+    foodLod = z < 0.32 ? 1 / z : 0;
     // csak a képernyőre eső rácscellák ételét nézzük
     forFood(vx0 - 30, vy0 - 30, vx1 + 30, vy1 + 30, (i) => {
       const x = nat.x[i] + nat.ox[i], y = nat.y[i] + nat.oy[i];
@@ -1084,6 +1154,19 @@
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(cx, cy, mr, 0, TAU); ctx.fill(); ctx.stroke();
     const k = mr / R;
+    // a nagy (látható vastagságú) kígyók testét is felrajzoljuk — így látszik, mennyit töltenek ki a pályából
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, mr, 0, TAU); ctx.clip();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const s of snakes) {
+      if (!s.alive || s.r * k * 2 < 1.2) continue;
+      const g = s.segs, st = Math.max(1, Math.floor(g.length / 80));
+      ctx.beginPath(); ctx.moveTo(cx + g[0].x * k, cy + g[0].y * k);
+      for (let q = st; q < g.length; q += st) ctx.lineTo(cx + g[q].x * k, cy + g[q].y * k);
+      ctx.strokeStyle = s === me ? 'rgba(255,255,255,.55)' : s.colors[0]; ctx.globalAlpha = s === me ? 1 : 0.5;
+      ctx.lineWidth = s.r * k * 2; ctx.stroke();
+    }
+    ctx.restore();
     for (const s of snakes) {
       if (!s.alive || s === me) continue;
       if (!s.human && s.mass < 60) continue;
@@ -1100,6 +1183,13 @@
   /* ───── HUD ───── */
 
   let hudT = 0;
+  // a ranglistán a nagy számok röviden (különben a nevek nem férnek ki): 23,2k · 1,4M
+  const fmtBig = (v) => {
+    v = Math.floor(v);
+    if (v < 10000) return String(v);
+    const [d, u] = v < 1e6 ? [1e3, 'k'] : [1e6, 'M'];
+    return String(v / d < 100 ? Math.floor(v / d * 10) / 10 : Math.floor(v / d)).replace('.', ',') + u;
+  };
   function updateHud(dt) {
     hudT -= dt;
     if (hudT > 0) return;
@@ -1107,7 +1197,7 @@
     if (me) $('score').textContent = Math.floor(me.mass);
     const alive = snakes.filter((s) => s.alive).sort((a, b) => b.mass - a.mass);
     const top = alive.slice(0, 6);
-    const row = (s, i) => `<div class="lb-row ${s === me ? 'me' : ''} ${s.human ? 'hum' : ''}"><span class="n">${i + 1}</span><span class="dot" style="background:${s.colors[0]}"></span><span class="nm">${esc(s.name)}</span><span class="v">${Math.floor(s.mass)}</span></div>`;
+    const row = (s, i) => `<div class="lb-row ${s === me ? 'me' : ''} ${s.human ? 'hum' : ''}"><span class="n">${i + 1}</span><span class="dot" style="background:${s.colors[0]}"></span><span class="nm">${esc(s.name)}</span><span class="v">${fmtBig(s.mass)}</span></div>`;
     let html = '<div class="lb-title">Ranglista</div>' + top.map(row).join('');
     if (mode === 'multi') $('code-n').textContent = `${new Set([PID, ...[...peers].filter(([, at]) => now() - at < 3000).map(([p]) => p)]).size} fő`;
     if (me && me.alive && !top.includes(me)) html += '<div class="lb-sep"></div>' + row(me, alive.indexOf(me));
@@ -1504,7 +1594,7 @@
     eat(dt);
     if (hosting()) {
       for (let i = respawnQueue.length - 1; i >= 0; i--) {
-        if (t >= respawnQueue[i]) { respawnQueue.splice(i, 1); spawnBot(); }
+        if (t >= respawnQueue[i]) { respawnQueue.splice(i, 1); if (!spawnBot()) respawnQueue.push(t + rand(2500, 5000)); }
       }
       const bots = snakes.filter((s) => s.alive && s.kind === 'bot').length;
       if (bots + respawnQueue.length < botTarget()) respawnQueue.push(t + rand(1500, 4000));
@@ -1533,7 +1623,9 @@
       const h = target.head;
       const k = Math.min(1, dt * 6);
       cam.x += (h.x - cam.x) * k; cam.y += (h.y - cam.y) * k;
-      const zWant = baseZ * clamp(1.12 - (target.r - 9) / 42, 0.5, 1.12);
+      // nagy kígyónál tovább távolodunk, egészen addig, hogy az egész pálya látszódjon
+      const zr = target.r > 35 ? 0.5 * Math.pow(35 / target.r, 0.85) : clamp(1.12 - (target.r - 9) / 42, 0.5, 1.12);
+      const zWant = Math.max(Math.min(W, H) / (2.3 * R), baseZ * zr);
       cam.z += (zWant - cam.z) * Math.min(1, dt * 1.5);
     } else if (cam.z === 1) cam.z = baseZ;
 
@@ -1549,6 +1641,6 @@
   const startRoom = (new URLSearchParams(location.search).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (startRoom.length === 5) { $('join-code').value = startRoom; only('ov-join'); }
   // hibakereséshez / tesztekhez
-  window.__ana = { get state() { return state; }, get mode() { return mode; }, get me() { return me; }, get snakes() { return snakes; }, get isHost() { return isHost; }, get seed() { return seed; }, get nat() { return nat; }, get foodN() { return foodN; }, get foodMul() { return foodMul; }, get botSet() { return botSet; }, get botLvl() { return botLvl; }, botTarget, spawnBot, LEVELS, drops, get room() { return room; }, get deadInfo() { return deadInfo; } };
+  window.__ana = { get state() { return state; }, get mode() { return mode; }, get me() { return me; }, get snakes() { return snakes; }, get isHost() { return isHost; }, get seed() { return seed; }, get nat() { return nat; }, get foodN() { return foodN; }, get foodMul() { return foodMul; }, get botSet() { return botSet; }, get botLvl() { return botLvl; }, botTarget, spawnBot, LEVELS, drops, growMul, radiusFor, lengthFor, botThink, safeSpot, tick: (dt) => { buildGrids(); step(dt); }, get room() { return room; }, get deadInfo() { return deadInfo; } };
   requestAnimationFrame(frame);
 })();

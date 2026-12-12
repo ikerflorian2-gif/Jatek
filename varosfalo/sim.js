@@ -7,8 +7,24 @@ export const R0 = 1.3;
 export const RESPAWN = 3;
 export const PROTECT = 2.5;
 export const BOOST = { dur: 1.2, mul: 1.75, cd: 5 };
-export function radiusFor(mass) { return Math.min(52, R0 + 0.17 * Math.sqrt(Math.max(0, mass))); }
-export function speedFor(r) { return 8.2 + 0.32 * Math.min(r, 32); }
+// Növekedés: nincs felső korlát. Nagy méretnél a sebesség a sugárral arányosan nő (a képernyőn
+// ugyanolyan gyorsnak tűnik), és egy falat a mérettel arányosan többet ér – így a tömeg nagyjából
+// ugyanannyi idő alatt duplázódik kicsiként és óriásként is, egészen a pálya kitöltéséig.
+// (A söpört terület ∝ r·v, a tömeg ∝ r², ezért a szorzó ∝ r / v – így a relatív növekedés állandó.)
+export const GROW = { spdR: 32, spdK: 0.3, mul: 1, covK: 0.85, covMax: 0.8 };
+export function radiusFor(mass) { return R0 + 0.17 * Math.sqrt(Math.max(0, mass)); }
+export function speedFor(r) { return 8.2 + 0.32 * Math.min(r, GROW.spdR) + GROW.spdK * Math.max(0, r - GROW.spdR); }
+// S: pálya oldala – ha a lyuk már a pálya nagy részét takarja, a maradék falatok többet érnek,
+// hogy a végső kitöltés se lassuljon be (a szabad terület ∝ 1 − lefedettség).
+export function gainMul(mass, S) {
+  const r = radiusFor(mass);
+  const cov = S ? Math.min(GROW.covMax, GROW.covK * Math.PI * r * r / (S * S)) : 0;
+  return Math.max(1, GROW.mul * r / speedFor(r)) / (1 - cov);
+}
+// Elnyelt tárgyak visszanövése (mp): kicsik gyorsan, nagy épületek kicsit lassabban; ha épp lyuk van
+// a helyén, megvárja, amíg elmegy.
+export const REGROW = { base: 3.5, k: 1.6, jit: 0.35, blockedRetry: 0.7 };
+export function regrowDelay(rad, u) { return (REGROW.base + REGROW.k * Math.sqrt(rad)) * (1 - REGROW.jit + 2 * REGROW.jit * u); }
 
 export const LEVELS = [
   { name: 'Könnyű', react: 0.95, spd: 0.8, scan: 22, preyScan: 14, noise: 0.55, hunt: 0.15, huntRatio: 1.6, flee: 0.35, fleeDist: 5, boost: 0, topK: 5, lead: 0, cluster: 0 },
@@ -31,7 +47,14 @@ export class World {
     this.rad = new Float32Array(this.N); this.pts = new Float32Array(this.N);
     this.rad.set(st.rad, 0); this.rad.set(mv.rad, st.n);
     this.pts.set(st.pts, 0); this.pts.set(mv.pts, st.n);
-    this.eatenPts = 0;
+    this.eatenPts = 0;            // a város jelenleg elnyelt része (pont)
+    this.peakPts = 0;             // ennek csúcsa
+    this.totalEatenPts = 0;       // összesen elnyelt (a visszanőtteket újra számolva)
+    this.regrowAt = new Float32Array(this.N);    // mikor nőhet vissza (0 = nincs ütemezve)
+    this.regrowScan = 0;
+    this.rrng = rngFrom(((opts.seed || city.seed) ^ 0x2c1b3c6d) >>> 0);
+    let mr = 0; for (let g = 0; g < this.N; g++) if (this.rad[g] > mr) mr = this.rad[g];
+    this.maxRad = mr;
     this.T = 0;
     // rács a statikus tárgyakhoz
     this.cell = 16;
@@ -58,6 +81,7 @@ export class World {
     this.onEat = null;             // (gid, holeIdx, fromNet)
     this.onKill = null;            // (victim, eater)
     this.onRespawn = null;
+    this.onRegrow = null;          // (gid) – tárgy visszanőtt
     this.updateMovers();
   }
   cellOf(x, z) {
@@ -131,8 +155,10 @@ export class World {
     let p = 0; for (const v of this.pending.values()) p += v;
     return h.mass + p;
   }
+  // [x, z, safe] – safe: egyetlen élő lyuk sem takarja (óriás lyuk mellett is keres szabad sarkot)
   spawnPoint() {
-    let best = null, bd = -1;
+    let best = null, bd = -1e9, bestSafe = false;
+    const clearOf = (x, z) => { let c = 1e9; for (const h of this.holes) { if (!h.alive) continue; const d = Math.hypot(h.x - x, h.z - z) - h.r - 8 - speedFor(h.r); if (d < c) c = d; } return c; };
     for (let t = 0; t < 24; t++) {
       const x = 15 + this.rng() * (this.S - 30), z = 15 + this.rng() * (this.S - 30);
       let md = 1e9;
@@ -141,18 +167,29 @@ export class World {
         const d = Math.hypot(h.x - x, h.z - z) - h.r * 2.5;
         if (d < md) md = d;
       }
+      const safe = clearOf(x, z) > 0;
       // legyen a közelben apró falnivaló (ember, tűzcsap, pad…), hogy rögtön legyen mit enni
       let food = 0;
       const st = this.city.st, mv = this.city.mv, nS = this.nS;
       this.query(x, z, 13, (g) => { const rad = g < nS ? st.rad[g] : mv.rad[g - nS]; if (rad <= 1.25) food++; });
-      const sc = Math.min(md, 55) + Math.min(food, 10) * 3;
-      if (sc > bd) { bd = sc; best = [x, z]; }
+      const sc = Math.min(md, 55) + Math.min(food, 10) * 3 + (safe ? 1e6 : 0);
+      if (sc > bd) { bd = sc; best = [x, z]; bestSafe = safe; }
       if (md > 55 && food >= 10) break;
     }
+    if (!bestSafe) {
+      // a pálya nagy részét lyuk takarja: a szélek és sarkok közül a legszabadabb
+      const S = this.S, m = 12;
+      let bc = -1e9;
+      for (const [x, z] of [[m, m], [S - m, m], [m, S - m], [S - m, S - m], [S / 2, m], [S / 2, S - m], [m, S / 2], [S - m, S / 2]]) {
+        const c = clearOf(x, z);
+        if (c > bc) { bc = c; if (c > 0) { best = [x, z]; bestSafe = true; } }
+      }
+    }
+    best.push(bestSafe);
     return best;
   }
-  respawn(h) {
-    const [x, z] = this.spawnPoint();
+  respawn(h, at) {
+    const [x, z] = at || this.spawnPoint();
     h.x = x; h.z = z; h.vx = h.vz = 0; h.mass = 0; h.r = R0; h.alive = true; h.life++;
     h.prot = this.T + PROTECT; h.boostReady = this.T; h.ai = null;
     if (this.onRespawn) this.onRespawn(h);
@@ -169,7 +206,11 @@ export class World {
     this.updateMovers();
     for (const h of this.holes) {
       if (!h.alive) {
-        if (this.auth && h.kind === 'bot' && this.T >= h.respawnAt) this.respawn(h);
+        if (this.auth && h.kind === 'bot' && this.T >= h.respawnAt) {
+          // ha mindenhol óriás lyuk van, a gép kivár (nem éled újra azonnali halálba)
+          const p = this.spawnPoint();
+          if (p[2]) this.respawn(h, p); else h.respawnAt = this.T + 1.5;
+        }
         continue;
       }
       if (h.kind === 'bot' && this.auth) this.botAI(h, dt);
@@ -181,7 +222,10 @@ export class World {
       if (!h.alive) continue;
       if (h.local || (h.kind === 'bot' && this.auth)) this.eatCheck(h);
     }
-    if (this.auth) this.holeCheck();
+    if (this.auth) {
+      this.holeCheck();
+      if (this.T >= this.regrowScan) { this.regrowScan = this.T + 0.2; this.regrowCheck(); }
+    }
   }
   move(h, dt) {
     h.boosting = this.T < h.boostUntil;
@@ -204,20 +248,58 @@ export class World {
       this.tryEat(g, h);
     });
   }
+  // egy falat értéke a lyuk méretével nő (gainMul)
+  gain(g, h) { return this.pts[g] * gainMul(h.mass, this.S); }
   tryEat(g, h) {
     if (this.eaten[g]) return;
     if (this.auth) { this.grant(g, h.idx); return; }
     this.eaten[g] = 2;
-    this.pending.set(g, this.pts[g]);
+    this.pending.set(g, this.pts[g] * gainMul(this.dispMass(h), this.S));
     if (this.onEat) this.onEat(g, h.idx, false);
   }
   grant(g, idx) {
     if (this.eaten[g] === 1) return false;
     this.eaten[g] = 1; this.owner[g] = idx;
     const h = this.holes[idx], p = this.pts[g];
-    this.eatenPts += p;
-    if (h && this.auth) { h.mass += p; h.score += p; h.eats++; }
+    this.noteEaten(g);
+    if (h && this.auth) { const v = this.gain(g, h); h.mass += v; h.score += v; h.eats++; }
     if (this.onEat) this.onEat(g, idx, false);
+    return true;
+  }
+  noteEaten(g) {
+    const p = this.pts[g];
+    this.eatenPts += p; this.totalEatenPts += p;
+    if (this.eatenPts > this.peakPts) this.peakPts = this.eatenPts;
+    this.regrowAt[g] = this.T + regrowDelay(this.rad[g], this.rrng());
+  }
+  // a házigazda (vagy egyjátékos) dönt: lejárt idejű, szabad helyű tárgyak visszanőnek
+  regrowCheck() {
+    const T = this.T, N = this.N, nS = this.nS, eaten = this.eaten, ra = this.regrowAt, rad = this.rad;
+    const hs = []; for (const h of this.holes) if (h.alive) hs.push(h);
+    const st = this.city.st, mv = this.city.mv, paths = this.city.paths, p = this._pp;
+    for (let g = 0; g < N; g++) {
+      if (eaten[g] !== 1 || ra[g] > T) continue;
+      let x, z;
+      if (g < nS) { x = st.x[g]; z = st.z[g]; } else { const i = g - nS; pathPos(paths[mv.p[i]], mv.s0[i] + mv.v[i] * T, p); x = p[0]; z = p[1]; }
+      let blocked = false;
+      for (const h of hs) {
+        const dx = h.x - x, dz = h.z - z, l = h.r + rad[g] + 1.5;
+        if (dx * dx + dz * dz < l * l) { blocked = true; break; }
+      }
+      if (blocked) { ra[g] = T + REGROW.blockedRetry * (0.6 + 0.8 * this.rrng()); continue; }
+      this.regrow(g);
+    }
+  }
+  regrow(g) {
+    if (this.eaten[g] !== 1) return false;
+    this.eaten[g] = 0; this.owner[g] = -1; this.regrowAt[g] = 0;
+    this.eatenPts = Math.max(0, this.eatenPts - this.pts[g]);
+    if (g >= this.nS) {
+      const i = g - this.nS, mv = this.city.mv, p = this._pp;
+      pathPos(this.city.paths[mv.p[i]], mv.s0[i] + mv.v[i] * this.T, p);
+      this.mx[i] = p[0]; this.mz[i] = p[1]; this.ma[i] = p[2];
+    }
+    if (this.onRegrow) this.onRegrow(g);
     return true;
   }
   // kliens: a házigazda döntése egy tárgyról
@@ -227,7 +309,7 @@ export class World {
     const wasPending = this.pending.has(g);
     this.pending.delete(g);
     this.eaten[g] = 1; this.owner[g] = idx;
-    this.eatenPts += this.pts[g];
+    this.noteEaten(g);
     if (idx === me && this.holes[me]) this.holes[me].eats++;
     if (!wasPending && this.onEat) this.onEat(g, idx, true);
   }
@@ -325,7 +407,8 @@ export class World {
       }
     }
     // 3) étel
-    const scan = L.scan + h.r * 1.5;
+    // a lyuk alatti rész úgyis elfogy: a pereme körül keresünk (óriás méretnél sem az egész pályát)
+    const scan = h.r + L.scan + Math.min(h.r * 0.5, 90);
     const lim = h.r * FIT;
     const top = [];
     const K = L.topK;

@@ -1,7 +1,7 @@
 // Városfaló – főprogram: menük, játékmenet, irányítás, hang, közös játék.
 import { generateCity, cityInfo, clamp, TYPE_NAME } from './city.js';
-import { World, LEVELS, RESPAWN, PROTECT, BOOST, speedFor } from './sim.js';
-import { View } from './render.js';
+import { World, LEVELS, RESPAWN, PROTECT, BOOST, speedFor } from './sim.js?v=2';
+import { View } from './render.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -237,6 +237,7 @@ function buildGameNow(c, myPid) {
   spectate = -1;
   world.onEat = onEat;
   world.onKill = onKill;
+  world.onRegrow = onRegrow;
   view.setCity(city, world);
   view.camX = me ? me.x : city.S / 2; view.camZ = me ? me.z : city.S / 2;
   view.camD = 60;
@@ -258,7 +259,7 @@ let lastEatToast = -9;
 function onEat(g, idx, fromNet) {
   const h = world.holes[idx];
   const shown = view.eat(g, h);
-  if (net && net.isHost && world.auth) net.grants.push([g, idx, nowMs()]);
+  if (net && net.isHost && world.auth) { net.grants.set(g, [idx, 0]); net.regrows.delete(g); }
   if (idx === myIdx && me) {
     Snd.pop(world.rad[g]);
     view.gulp(idx, Math.min(0.1, 0.015 + world.rad[g] / Math.max(1, me.r) * 0.05));
@@ -268,6 +269,11 @@ function onEat(g, idx, fromNet) {
     view.gulp(idx, 0.04);
   }
   void fromNet;
+}
+// visszanőtt tárgy (a házigazda / egyjátékos döntése)
+function onRegrow(g) {
+  view.regrow(g);
+  if (net && net.isHost && world.auth) { net.regrows.set(g, 0); net.grants.delete(g); }
 }
 function onKill(victim, eater) {
   if (net && net.isHost) net.kills.push([victim.idx, eater.idx, victim.life, nowMs()]);
@@ -384,6 +390,7 @@ function hud(t) {
   else if (cfg.mode === 'last') { $('time-lbl').textContent = 'Életben'; $('time').textContent = world.aliveCount() + '/' + world.holes.length; ch.classList.remove('low'); }
   else { $('time-lbl').textContent = 'Eltelt'; $('time').textContent = mmss(T0); ch.classList.remove('low'); }
   $('score').textContent = me ? fmtInt(scoreOf(me)) : '–';
+  // a város most elnyelt része (a tárgyak visszanőnek, így ez a pillanatnyi állapot)
   if (!$('chip-pct').hidden) $('pct').textContent = fmtPct(100 * world.eatenPts / city.totalPts);
   // ranglista
   const st = standings();
@@ -496,14 +503,15 @@ function showEnd(res) {
   const pos = res.findIndex((r) => r.i === myIdx);
   const mine = res[pos];
   const solo0 = cfg.bots === 0 && cfg.humans.length === 1;
-  const pct = 100 * world.eatenPts / city.totalPts;
+  // csúcs: a város legnagyobb egyszerre elnyelt része; összesen: hány városnyit nyeltél le (visszanövéssel)
+  const pct = 100 * world.peakPts / city.totalPts, cities = world.totalEatenPts / city.totalPts;
   let title, sub;
   if (!mine) { title = 'Vége!'; sub = res[0] ? `Nyertes: ${res[0].n}` : ''; }
-  else if (solo0) { title = cfg.mode === 'endless' ? 'Szép falatozás!' : 'Lejárt az idő!'; sub = `A város ${fmtPct(pct)}-át nyelted el.`; }
+  else if (solo0) { title = cfg.mode === 'endless' ? 'Szép falatozás!' : 'Lejárt az idő!'; sub = `Egyszerre a város ${fmtPct(pct)}-át nyelted el` + (cities >= 0.05 ? ` – összesen ${fmtNum(Math.round(cities * 10) / 10)} városnyit.` : '.'); }
   else if (pos === 0) { title = 'Győzelem!'; sub = cfg.mode === 'last' ? 'Te maradtál az utolsó lyuk!' : 'Te nyelted el a legtöbbet.'; }
   else { title = `${pos + 1}. hely`; sub = `Nyertes: ${res[0].n}`; }
   $('end-title').textContent = title; $('end-sub').textContent = sub;
-  const stats = [['Pont', mine ? fmtInt(mine.s) : '–'], ['Méret', mine ? fmtNum(Math.round((me ? me.r : mine.r) * 10) / 10) + ' m' : '–'], solo0 ? ['Város', fmtPct(pct)] : ['Elnyelt lyuk', mine ? mine.k : '–']];
+  const stats = [['Pont', mine ? fmtInt(mine.s) : '–'], ['Méret', mine ? fmtNum(Math.round((me ? me.r : mine.r) * 10) / 10) + ' m' : '–'], solo0 ? ['Város (csúcs)', fmtPct(pct)] : ['Elnyelt lyuk', mine ? mine.k : '–']];
   $('end-stats').innerHTML = stats.map(([a, b]) => `<div class="stat"><small>${a}</small><b>${b}</b></div>`).join('');
   $('end-body').innerHTML = res.slice(0, 12).map((r, i) => `<tr class="${r.i === myIdx ? 'me' : ''}"><td>${i + 1}</td><td class="l"><span class="dot" style="background:#${r.c.toString(16).padStart(6, '0')}"></span>${esc(r.n)}</td><td>${fmtInt(r.s)}</td><td>${r.k}</td></tr>`).join('') + (res.length > 12 && pos >= 12 ? `<tr class="me"><td>${pos + 1}</td><td class="l">${esc(mine.n)}</td><td>${fmtInt(mine.s)}</td><td>${mine.k}</td></tr>` : '');
   document.querySelector('#ov-end .end-table').hidden = solo0;
@@ -635,7 +643,7 @@ function onStartCfg(c) {
 function newNet(c) {
   return {
     isHost: room.isHost, epoch: room.isHost ? Date.now() : 0, hostPid: room.isHost ? room.me : null, round: c.round, cfg: c,
-    lastHostMsg: nowMs(), joinT: nowMs(), seq: 0, lastQ: 0, peers: new Map(), grants: [], kills: [], resent: new Map(),
+    lastHostMsg: nowMs(), joinT: nowMs(), seq: 0, lastQ: 0, peers: new Map(), grants: new Map(), regrows: new Map(), kills: [], resent: new Map(), chT: null,
     sendT: 0, hSendT: 0, snapT: 0, remote: new Map(), seenKill: new Set(), gotSnap: false, results: null, ended: false,
   };
 }
@@ -681,7 +689,13 @@ function snapshot() {
 function applySnapshot(st) {
   if (!world || !st.eat) return;
   const bits = unbits(st.eat, world.N);
-  for (let g = 0; g < world.N; g++) if (bits[g] && world.eaten[g] !== 1) world.applyGrant(g, -1, myIdx);
+  // a gyors üzenetekben már frissebb döntés jött a tárgyról → a (régebbi) pillanatkép nem írja felül
+  const chT = net.chT, sT = st.T || 0;
+  for (let g = 0; g < world.N; g++) {
+    if (chT && chT[g] >= sT) continue;
+    if (bits[g]) { if (world.eaten[g] !== 1) world.applyGrant(g, -1, myIdx); }
+    else if (world.eaten[g] === 1) world.regrow(g);
+  }
   const H = cfg.humans.length;
   world.holes.forEach((h, i) => {
     if (st.M) h.mass = st.M[i] / 10;
@@ -704,7 +718,7 @@ function netTick(t) {
   if (me && t - net.sendT > 80) {
     net.sendT = t;
     const c = [];
-    for (const g of world.pending.keys()) { c.push(g); if (c.length >= 60) break; }
+    for (const g of world.pending.keys()) { c.push(g); if (c.length >= 150) break; }   // óriás lyuknál is győzze
     room.fast({ t: 'p', r: net.round, i: myIdx, l: me.life, a: me.alive ? 1 : 0, x: q1(me.x), z: q1(me.z), vx: q1(me.vx), vz: q1(me.vz), b: me.boosting ? 1 : 0, c });
   }
   if (net.isHost) {
@@ -715,17 +729,20 @@ function netTick(t) {
 function sendHost(t, force) {
   net.hSendT = t;
   const H = cfg.humans.length, hs = world.holes;
-  while (net.grants.length && t - net.grants[0][2] > 1600) net.grants.shift();
   while (net.kills.length && t - net.kills[0][3] > 4000) net.kills.shift();
   const B = [];
   for (let k = H; k < hs.length; k++) { const h = hs[k]; B.push(Math.round(h.x * 10), Math.round(h.z * 10), Math.round(h.vx * 10), Math.round(h.vz * 10), (h.alive ? 1 : 0) | (h.boosting ? 2 : 0)); }
-  const g = []; for (const x of net.grants) g.push(x[0], x[1]);
+  // evések és visszanövések: mindegyik 3 egymás utáni üzenetben megy ki (a pillanatkép 2 mp-enként úgyis rendbe tesz mindent)
+  const g = [];
+  for (const [gid, x] of net.grants) { g.push(gid, x[0]); if (++x[1] >= 3) net.grants.delete(gid); }
+  const rs = [];
+  for (const [gid, n] of net.regrows) { rs.push(gid); if (n >= 2) net.regrows.delete(gid); else net.regrows.set(gid, n + 1); }
   const k = []; for (const x of net.kills) k.push(x[0], x[1], x[2]);
   net.seq++;
   room.fast({
     t: 'h', E: net.epoch, q: net.seq, r: net.round, T: Math.round(world.T * 100) / 100, ph: net.ended ? 'end' : 'play',
     B, M: hs.map((h) => Math.round(h.mass * 10)), S: hs.map((h) => Math.round(h.score * 10)), K: hs.map((h) => h.kills),
-    L: hs.slice(0, H).map((h) => h.life), A: hs.map((h) => (h.alive ? 1 : 0)), PR: hs.map((h) => (world.T < h.prot ? 1 : 0)), g, k,
+    L: hs.slice(0, H).map((h) => h.life), A: hs.map((h) => (h.alive ? 1 : 0)), PR: hs.map((h) => (world.T < h.prot ? 1 : 0)), g, rs, k,
     cfg: (net.seq % 8 === 1 || force) ? cfg : undefined, res: net.ended ? net.results : undefined,
   });
 }
@@ -757,7 +774,7 @@ function onFast(pid, d) {
         else {
           const o = world.owner[g];
           const rt = net.resent.get(g) || 0;
-          if (o >= 0 && t - rt > 600) { net.resent.set(g, t); net.grants.push([g, o, t]); }
+          if (o >= 0 && t - rt > 600) { net.resent.set(g, t); net.grants.set(g, [o, 0]); }
         }
       }
     } else if (d.l > h.life) {
@@ -801,8 +818,10 @@ function onHostMsg(pid, d, t) {
   const diff = target - world.T;
   if (Math.abs(diff) > 1) world.T = target; else world.T += diff * 0.15;
   const H = cfg.humans.length, hs = world.holes;
-  // evések
-  if (d.g) for (let k = 0; k < d.g.length; k += 2) world.applyGrant(d.g[k], d.g[k + 1], myIdx);
+  // evések és visszanövések (a házigazda dönt)
+  if (!net.chT) net.chT = new Float32Array(world.N);
+  if (d.g) for (let k = 0; k < d.g.length; k += 2) { const gid = d.g[k]; if (gid >= 0 && gid < world.N) { world.applyGrant(gid, d.g[k + 1], myIdx); net.chT[gid] = d.T; } }
+  if (d.rs) for (const gid of d.rs) { if (gid >= 0 && gid < world.N && world.eaten[gid] === 1) { world.regrow(gid); net.chT[gid] = d.T; } }
   // gépek
   if (d.B) for (let k = H, o = 0; k < hs.length && o < d.B.length; k++, o += 5) {
     const h = hs[k];
@@ -842,7 +861,7 @@ function becomeHost() {
   net.isHost = true; net.epoch = Date.now(); net.hostPid = room.me;
   world.auth = true;
   for (const [g, p] of world.pending) {
-    if (world.eaten[g] === 2) { world.eaten[g] = 1; world.owner[g] = myIdx; world.eatenPts += p; me.mass += p; me.score += p; net.grants.push([g, myIdx, nowMs()]); }
+    if (world.eaten[g] === 2) { world.eaten[g] = 1; world.owner[g] = myIdx; world.noteEaten(g); me.mass += p; me.score += p; net.grants.set(g, [myIdx, 0]); }
   }
   world.pending.clear();
   const H = cfg.humans.length;
