@@ -11,7 +11,7 @@
   const PCOL = ['#E0584F', '#4C82DB', '#3EA96B'];
   const PCOLL = ['#FCA5A0', '#9CC0FA', '#8FE0AE'];
   const PNAME = ['piros', 'kék', 'zöld'];
-  const CAT = { tort: 'Történelem', fold: 'Földrajz', tud: 'Tudomány', sport: 'Sport', kult: 'Kultúra', nyelv: 'Nyelv', alt: 'Általános', usa: 'USA' };
+  const CAT = { tort: 'Történelem', fold: 'Földrajz', tud: 'Tudomány', sport: 'Sport', kult: 'Kultúra', nyelv: 'Nyelv', alt: 'Általános', usa: 'USA', pol: 'Közélet' };
   const BOTN = ['Botond', 'Kinga', 'Vazul'];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmtN = (v) => {
@@ -37,6 +37,26 @@
       document.head.appendChild(s);
     });
   }
+
+  // Közélet-csomag: csak akkor töltjük be, ha kell (a magyar térképen fut)
+  let polReady = null;
+  function loadPol() {
+    if (window.TH_QPOL) return Promise.resolve();
+    if (!polReady) polReady = new Promise((res) => {
+      const s = document.createElement('script');
+      s.src = 'questions-kozelet.js?v=1';
+      s.onload = () => res(); s.onerror = () => { polReady = null; res(); };
+      document.head.appendChild(s);
+    });
+    return polReady;
+  }
+  const mapOf = (m) => (m === 'us' ? 'us' : 'hu');
+  async function bankFor(qs) {
+    await bankReady;
+    if (qs === 'pol') { await loadPol(); if (window.TH_QPOL) return window.TH_QPOL; }
+    return window.TH_Q;
+  }
+  const mapName = (v) => (v.qs === 'pol' ? 'Közélet 2006–2026' : MAPS[v.map].name);
 
   // ---------- hang ----------
   let AC = null, muted = store.get('mute', false);
@@ -569,8 +589,8 @@
     });
   }
   function renderHead(v) {
-    let t = 'Térképharc', s = MAPS[v.map].name;
-    if (v.phase === 'expand' || v.st === 'intro') { t = 'Terjeszkedés'; s = v.st === 'intro' ? MAPS[v.map].name + ' · várak kijelölve' : (v.final ? 'Utolsó tippkör' : `${v.round}/${v.rounds}. kör`) + ' · ' + MAPS[v.map].name; }
+    let t = 'Térképharc', s = mapName(v);
+    if (v.phase === 'expand' || v.st === 'intro') { t = 'Terjeszkedés'; s = v.st === 'intro' ? mapName(v) + ' · várak kijelölve' : (v.final ? 'Utolsó tippkör' : `${v.round}/${v.rounds}. kör`) + ' · ' + mapName(v); }
     if (v.st === 'phase') { t = 'Csata'; s = 'Indul a csata!'; }
     else if (v.phase === 'battle') { t = 'Csata'; s = `${v.bRound}/${v.bRounds}. kör · ${Math.min(v.bi + 1, v.order.length)}/${v.order.length}. támadás`; }
     if (v.st === 'end') { t = 'Vége'; s = 'Végeredmény'; }
@@ -841,7 +861,7 @@
     const w = fin[0];
     const iWon = w.p === me;
     $('end-title').textContent = iWon ? 'Győztél! 🏆' : `${v.ps[w.p].n} nyert`;
-    $('end-sub').innerHTML = me >= 0 ? `Helyezésed: <b>${fin.findIndex((x) => x.p === me) + 1}.</b> · ${MAPS[v.map].name}` : MAPS[v.map].name;
+    $('end-sub').innerHTML = me >= 0 ? `Helyezésed: <b>${fin.findIndex((x) => x.p === me) + 1}.</b> · ${mapName(v)}` : mapName(v);
     $('end-table').innerHTML = fin.map((x, i) => `<div class="erow${i === 0 ? ' win' : ''}"><div class="h"><span class="pos">${i + 1}.</span>${dot(x.p)}<span class="nm">${esc(v.ps[x.p].n)}${x.p === me && v.ps[x.p].n !== 'Te' ? ' (te)' : ''}${x.out ? ' <small style="color:#71717A">· kiesett</small>' : ''}</span><span class="sc">${x.sc}</span></div>
       <div class="st"><div><b>${x.reg}</b><small>terület</small></div><div><b>${x.pct == null ? '–' : x.pct + '%'}</b><small>helyes (${x.chOk}/${x.chT})</small></div><div><b>${x.best}</b><small>legjobb sorozat</small></div><div><b>${x.tipW}</b><small>tipp-győzelem</small></div></div></div>`).join('');
     const host = mode === 'solo' || (R && R.isHost);
@@ -891,13 +911,15 @@
     let G = saved;
     if (!G) {
       const names = E.shuffle(BOTN.slice(), Math.random);
-      G = E.newGame({ map: opts.map, players: [{ name: 'Te', kind: 'human' }, { name: names[0], kind: 'bot', lvl: opts.lvl }, { name: names[1], kind: 'bot', lvl: opts.lvl }] });
+      G = E.newGame({ map: mapOf(opts.map), players: [{ name: 'Te', kind: 'human' }, { name: names[0], kind: 'bot', lvl: opts.lvl }, { name: names[1], kind: 'bot', lvl: opts.lvl }] });
       G.gid = newGid();
+      G.qs = opts.map === 'pol' ? 'pol' : '';
       G.t0 = Date.now();
     } else G.t0 = Date.now() - Math.min(G.el || 0, Math.max(0, G.dur - 4000));
     hideOverlays();
     V = null;
-    H = new Host(G, { Q: E.makeQ(window.TH_Q), pub: (v) => { v.gid = G.gid; show(v); }, save: (g) => store.set('solo', g) });
+    const bank = await bankFor(G.qs);
+    H = new Host(G, { Q: E.makeQ(bank), pub: (v) => { v.gid = G.gid; v.qs = G.qs || ''; show(v); }, save: (g) => store.set('solo', g) });
     H.start();
   }
   $('start-btn').addEventListener('click', () => { ac(); startSolo(); });
@@ -935,7 +957,7 @@
   function hostLoad() { const G = R ? store.get('onl:' + R.code, null) : null; return G && G.v === 1 ? G : null; }
   function hostPub(G) {
     return (v) => {
-      v.gid = G.gid;
+      v.gid = G.gid; v.qs = G.qs || '';
       R.setState(v);
     };
   }
@@ -953,21 +975,23 @@
       if (cfg.fill) while (seats.length < 3) seats.push({ name: bn[seats.length - hum.length], kind: 'bot', lvl: cfg.lvl == null ? 1 : cfg.lvl });
     }
     H0seats = seats;
-    const G = E.newGame({ map: cfg.map, players: seats });
-    G.gid = newGid(); G.t0 = Date.now(); G.cfg = cfg; G.seats = seats;
+    const bank = await bankFor(cfg.map === 'pol' ? 'pol' : '');
+    const G = E.newGame({ map: mapOf(cfg.map), players: seats });
+    G.gid = newGid(); G.t0 = Date.now(); G.cfg = cfg; G.seats = seats; G.qs = cfg.map === 'pol' ? 'pol' : '';
     offSince = {};
-    H = new Host(G, { Q: E.makeQ(window.TH_Q), pub: hostPub(G), save: hostSave });
+    H = new Host(G, { Q: E.makeQ(bank), pub: hostPub(G), save: hostSave });
     hostSendPriv(G);
     H.start();
     hostPlayers(R.players);
   }
   let H0seats = null;
-  function hostResume(G) {
+  async function hostResume(G) {
+    const bank = await bankFor(G.qs);
     stopAll();
     G.t0 = Date.now() - Math.min(G.el || 0, Math.max(0, G.dur - 4000));
     lastCfg = G.cfg; H0seats = G.seats;
     offSince = {};
-    H = new Host(G, { Q: E.makeQ(window.TH_Q), pub: hostPub(G), save: hostSave });
+    H = new Host(G, { Q: E.makeQ(bank), pub: hostPub(G), save: hostSave });
     hostSendPriv(G);
     H.start();
     hostPlayers(R.players);

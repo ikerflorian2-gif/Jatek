@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div id="app">
@@ -75,7 +75,7 @@
       <p class="sub">Foglald el a térképet a tudásoddal! Tippelj, terjeszkedj, aztán csapj le a szomszédaidra.</p>
       <div class="opt">
         <label>Térkép</label>
-        <div class="seg" data-opt="map"><button data-v="hu">Magyarország</button><button data-v="us">USA</button></div>
+        <div class="seg" data-opt="map"><button data-v="hu">Magyarország</button><button data-v="us">USA</button><button data-v="pol">Közélet</button></div>
       </div>
       <div class="opt">
         <label>Gépi ellenfelek</label>
@@ -105,6 +105,7 @@
           <li>egyik sem jó → nem történik semmi.</li>
         </ul>
         <p><b>Vár ostroma:</b> minden sikeres támadás ledönt egy tornyot. Az utolsó torony után a vár elesik: a hódító megkapja a vesztes összes területét, a vesztes kiesik.</p>
+        <p><b>Közélet mód:</b> a magyar térképen, de csak magyar közéleti kérdésekkel 2006-tól 2026 decemberéig: választások, botrányok, nevek, elhíresült mondások.</p>
         <p><b>Térkép:</b> két ujjal nagyíthatod és mozgathatod. Amikor te választasz, a választható területek világítanak — koppints rá, majd erősítsd meg.</p>
       </div>
       <button class="btn btn-primary" id="rules-close">Értem</button>
@@ -145,7 +146,7 @@
       <div id="onl-box"></div>
       <div id="onl-opts" class="onl-opts" hidden>
         <p class="opts-title">Beállítások (házigazda)</p>
-        <div class="opt"><label>Térkép</label><div class="seg" data-oopt="map"><button data-v="hu">Magyarország</button><button data-v="us">USA</button></div></div>
+        <div class="opt"><label>Térkép</label><div class="seg" data-oopt="map"><button data-v="hu">Magyarország</button><button data-v="us">USA</button><button data-v="pol">Közélet</button></div></div>
         <div class="opt"><label>Gépi játékos a szabad helyre</label><button class="tgl" data-oopt="fill" aria-label="Gépi játékos"><i></i></button></div>
         <div class="opt"><label>Gép erőssége</label><div class="seg" data-oopt="lvl"><button data-v="0">Könnyű</button><button data-v="1">Közepes</button><button data-v="2">Nehéz</button></div></div>
       </div>
@@ -160,7 +161,7 @@
   <script src="maps.js?v=1"></script>
   <script src="questions.js?v=1" onerror="window.TH_QMISS=1"></script>
   <script src="engine.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <script src="game.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>

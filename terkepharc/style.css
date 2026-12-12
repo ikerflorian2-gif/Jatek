@@ -239,7 +239,7 @@ button { font: inherit; color: inherit; }
 @keyframes floatup { 0% { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px); } }
 .floatup { animation: floatup 1.5s ease-out forwards; transform-box: fill-box; }
 
-@media (max-height: 600px) { .pc-sub { display: none; } }
+@media (max-height: 600px) { .pc-sub { display: none; } .mapwrap { min-height: 76px; } .key { height: 37px !important; } .tipdisp { height: 36px !important; } .qtext { font-size: 15px !important; } }
 @media (max-height: 700px) {
   .top { padding-top: 3px; padding-bottom: 2px; }
   .icon-btn { width: 36px; height: 36px; border-radius: 12px; }

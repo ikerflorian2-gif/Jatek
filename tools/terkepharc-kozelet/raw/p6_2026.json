@@ -1,0 +1,1194 @@
+{
+ "choice": [
+  {
+   "q": "Melyik napon tartották a 2026-os országgyűlési választást?",
+   "a": [
+    "április 12.",
+    "április 5.",
+    "április 19.",
+    "május 3."
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260418_valasztas-vegeredmeny-tisza-141-fidesz-kdnp-52-mi-hazank-6-mandatum",
+   "n": "Az április 12-i választás végleges eredményét április 18-án tették közzé.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Tisza és a Fidesz–KDNP mellett melyik párt jutott be a parlamentbe a 2026. áprilisi választáson?",
+   "a": [
+    "Mi Hazánk",
+    "DK",
+    "Magyar Kétfarkú Kutya Párt",
+    "Jobbik"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/18/valasztas-vegeredmeny-mandatumok-tisza-fidesz-mi-hazank",
+   "n": "A Mi Hazánk 5,63%-kal 6 listás mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik egyéni választókerület eredményét nem fogadta el a Tisza 2026 áprilisában, mert szerinte a fideszes jelölt csak egy szintén Magyar Péter nevű független „kamujelölt” miatt nyert?",
+   "a": [
+    "Sárvár (Vas 2.)",
+    "Paks",
+    "Dombóvár",
+    "Nyírbátor"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/18/magyar-peter-megismetelt-valasztast-kovetel-sarvaron-ahol-csak-egy-kamu-mp-rainditasa-miatt-nyerhetett-a-fideszes-agh",
+   "n": "A 444 és a Telex szerint Ágh Péter (Fidesz) kb. 258 szavazattal nyert Strompová Viktória (Tisza) előtt; Magyar Péter megismételt választást követelt.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki mondta a 2026. április 12-i választás estéjén: „Mától ez az ország újra él”?",
+   "a": [
+    "Magyar Péter",
+    "Orbán Viktor",
+    "Toroczkai László",
+    "Karácsony Gergely"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/12/valasztas-parlamenti-orszaggyulesi-orban-viktor-magyar-peter-fidesz-tisza-mi-hazank-dk-kutyapart-szavazas-reszvetel-kozvetites-percrol-percre?oldal=3",
+   "n": "A Telex választási estéjének egyik címe idézi Magyar Pétert.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon tartotta alakuló ülését a 2026-ban megválasztott Országgyűlés?",
+   "a": [
+    "május 9.",
+    "április 30.",
+    "május 2.",
+    "május 16."
+   ],
+   "y": 2026,
+   "s": "https://mti.hu/hirek/2026/05/09/ogy-alakulo-ules-hazelnokke-valasztottak-forsthoffer-agnest",
+   "n": "Az MTI május 9-én számolt be az alakuló ülésről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit választott házelnökké az új Országgyűlés 2026 májusában?",
+   "a": [
+    "Forsthoffer Ágnes",
+    "Bujdosó Andrea",
+    "Kövér László",
+    "Tarr Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://mti.hu/hirek/2026/05/09/ogy-alakulo-ules-hazelnokke-valasztottak-forsthoffer-agnest",
+   "n": "Az MTI szerint Forsthoffer Ágnest választották házelnökké.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki vezette korelnökként a 2026. május 9-i alakuló ülést?",
+   "a": [
+    "Vitányi István",
+    "Kövér László",
+    "Semjén Zsolt",
+    "Németh Zsolt"
+   ],
+   "y": 2026,
+   "s": "https://mti.hu/hirek/2026/05/09/ogy-alakulo-ules-hazelnokke-valasztottak-forsthoffer-agnest",
+   "n": "A legidősebb képviselő, Vitányi István vezette az ülést.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Mit jelentett be első döntéseként Forsthoffer Ágnes házelnök 2026 májusában?",
+   "a": [
+    "Visszakerül az uniós zászló az Országházba",
+    "Megszűnik a parlamenti őrség",
+    "Ingyenes lesz a parlamenti étterem",
+    "Leveszik a Szent Koronát a kupolacsarnokból"
+   ],
+   "y": 2026,
+   "s": "https://mti.hu/hirek/2026/05/09/ogy-alakulo-ules-hazelnokke-valasztottak-forsthoffer-agnest",
+   "n": "Tizenkét év után visszakerült az EU-zászló a Parlamentbe.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik Mi Hazánk-politikust választották házelnök-helyettessé 2026 májusában?",
+   "a": [
+    "Dúró Dóra",
+    "Toroczkai László",
+    "Novák Előd",
+    "Apáti István"
+   ],
+   "y": 2026,
+   "s": "https://kontroll.hu/cikk/belfold/2026/05/09/megalakult-az-uj-orszaggyules-forsthoffer-agnes-lett-a-hazelnoek",
+   "n": "Az alelnökök között volt Dúró Dóra (Mi Hazánk).",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik fideszes politikus lett az Országgyűlés alelnöke 2026 májusában?",
+   "a": [
+    "Vitályos Eszter",
+    "Kocsis Máté",
+    "Szijjártó Péter",
+    "Takács Szabolcs"
+   ],
+   "y": 2026,
+   "s": "https://kontroll.hu/cikk/belfold/2026/05/09/megalakult-az-uj-orszaggyules-forsthoffer-agnes-lett-a-hazelnoek",
+   "n": "A házelnök-helyettesek között volt Vitályos Eszter (Fidesz).",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Mi volt 1990 óta példátlan Magyar Péter 2026. május 9-i miniszterelnökké választásában?",
+   "a": [
+    "Már az alakuló ülésen megválasztották és esküt tett",
+    "Közvetlenül a nép választotta meg",
+    "Nyílt szavazással, kézfeltartással választották",
+    "Egyhangúlag választották meg"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/05/09/magyar-peter-magyarorszag-uj-miniszterelnoke",
+   "n": "Az Infostart szerint 1990 óta nem volt példa arra, hogy az alakuló ülésen válasszák meg a kormányfőt.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik napon tettek esküt a Tisza-kormány miniszterei?",
+   "a": [
+    "2026. május 12.",
+    "2026. május 9.",
+    "2026. május 20.",
+    "2026. június 1."
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260512_megalakul-a-tisza-kormany-eskut-tesznek-a-miniszterek",
+   "n": "A hvg május 12-én számolt be a miniszterek eskütételéről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a Tisza-kormány pénzügyminisztere 2026 májusában?",
+   "a": [
+    "Kármán András",
+    "Kapitány István",
+    "Varga Mihály",
+    "Petschnig Mária Zita"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/12/ok-lesznek-a-tisza-kormany-miniszterei-akik-holnap-hivatalba-is-lepnek",
+   "n": "Az Euronews kormánylistája szerint Kármán András vezeti a Pénzügyminisztériumot.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki lett a Tisza-kormány belügyminisztere 2026 májusában?",
+   "a": [
+    "Pósfai Gábor",
+    "Ruszin-Szendi Romulusz",
+    "Pintér Sándor",
+    "Tarr Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint a Belügyminisztérium élére Pósfai Gábor került.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a Tisza-kormány külügyminisztere 2026 májusában?",
+   "a": [
+    "Orbán Anita",
+    "Szijjártó Péter",
+    "Tarr Zoltán",
+    "Lannert Judit"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Orbán Anita vezeti a Külügyminisztériumot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a Tisza-kormány honvédelmi minisztere 2026 májusában?",
+   "a": [
+    "Ruszin-Szendi Romulusz",
+    "Szalay-Bobrovniczky Kristóf",
+    "Pósfai Gábor",
+    "Hegedűs Zsolt"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Ruszin-Szendi Romulusz a honvédelmi miniszter.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztérium élére került Vitézy Dávid a Tisza-kormányban?",
+   "a": [
+    "Közlekedési és Beruházási Minisztérium",
+    "Építési és Közlekedési Minisztérium",
+    "Technológiai és Ipari Minisztérium",
+    "Vidék- és Településfejlesztési Minisztérium"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Vitézy Dávid a Közlekedési és Beruházási Minisztérium vezetője.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a Tisza-kormány egészségügyi minisztere 2026 májusában?",
+   "a": [
+    "Hegedűs Zsolt",
+    "Takács Péter",
+    "Kásler Miklós",
+    "Lannert Judit"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Hegedűs Zsolt vezeti az Egészségügyi Minisztériumot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki vezeti a Tisza-kormány Oktatási és Gyermekügyi Minisztériumát (2026 májusától)?",
+   "a": [
+    "Lannert Judit",
+    "Görög Márta",
+    "Lőrincz Viktória",
+    "Bódis Kriszta"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Lannert Judit az oktatási és gyermekügyi miniszter.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi a neve a Gajdos László vezette, 2026-ban létrehozott minisztériumnak?",
+   "a": [
+    "Élő Környezetért Felelős Minisztérium",
+    "Klímavédelmi és Energiaügyi Minisztérium",
+    "Természetvédelmi Minisztérium",
+    "Fenntarthatósági Minisztérium"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Gajdos László az Élő Környezetért Felelős Minisztérium vezetője.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki vezeti a Miniszterelnökséget a Tisza-kormányban (2026 májusától)?",
+   "a": [
+    "Ruff Bálint",
+    "Gulyás Gergely",
+    "Navracsics Tibor",
+    "Tarr Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Ruff Bálint a Miniszterelnökséget vezető miniszter.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztérium élére került Tarr Zoltán a Tisza-kormányban?",
+   "a": [
+    "Társadalmi Kapcsolatokért és Kultúráért Felelős Minisztérium",
+    "Kulturális és Innovációs Minisztérium",
+    "Külügyminisztérium",
+    "Emberi Erőforrások Minisztériuma"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Tarr Zoltán a Társadalmi Kapcsolatokért és Kultúráért Felelős Minisztérium vezetője.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztériumot vezeti Kapitány István a Tisza-kormányban (2026 májusától)?",
+   "a": [
+    "Gazdasági és Energetikai Minisztérium",
+    "Nemzetgazdasági Minisztérium",
+    "Pénzügyminisztérium",
+    "Közlekedési és Beruházási Minisztérium"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Kapitány István a Gazdasági és Energetikai Minisztérium élén áll.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a Tisza-kormány szociális és családügyi minisztere?",
+   "a": [
+    "Kátai-Németh Vilmos",
+    "Bóna Szabolcs",
+    "Tanács Zoltán",
+    "Novák Katalin"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Kátai-Németh Vilmos vezeti a Szociális és Családügyi Minisztériumot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett az agrár- és élelmiszergazdaságért felelős miniszter a Tisza-kormányban?",
+   "a": [
+    "Bóna Szabolcs",
+    "Nagy István",
+    "Gajdos László",
+    "Lőrincz Viktória"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Bóna Szabolcs az agrártárca vezetője.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztériumot vezeti Tanács Zoltán a Tisza-kormányban (2026 májusától)?",
+   "a": [
+    "Tudományos és Technológiai Minisztérium",
+    "Kulturális és Innovációs Minisztérium",
+    "Digitális Átállás Minisztériuma",
+    "Oktatási és Gyermekügyi Minisztérium"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Tanács Zoltán a Tudományos és Technológiai Minisztérium vezetője.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztériumot vezeti Lőrincz Viktória a Tisza-kormányban (2026 májusától)?",
+   "a": [
+    "Vidék- és Településfejlesztési Minisztérium",
+    "Területfejlesztési Minisztérium",
+    "Agrár- és Élelmiszergazdaságért Felelős Minisztérium",
+    "Szociális és Családügyi Minisztérium"
+   ],
+   "y": 2026,
+   "s": "https://hu.euronews.com/2026/05/12/megalakult-az-uj-magyar-kormany",
+   "n": "Az Euronews listája szerint Lőrincz Viktória a Vidék- és Településfejlesztési Minisztérium vezetője.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lépett vissza 2026. május 7-én az igazságügyi miniszteri jelöléstől a nepotizmusvádak miatt, mivel Magyar Péter sógora?",
+   "a": [
+    "Melléthei-Barna Márton",
+    "Ruff Bálint",
+    "Pósfai Gábor",
+    "Tarr Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/07/lemond-az-igazsagugyi-miniszter-jeloltsegrol-mellethei-barna-marton",
+   "n": "A Telex szerint Melléthei-Barna Márton a nepotizmusvádak miatt lépett vissza; másnap Görög Mártát jelölték helyette.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Milyen tisztséget töltött be Görög Márta, mielőtt 2026-ban igazságügyi miniszter lett?",
+   "a": [
+    "A Szegedi Tudományegyetem jogi karának dékánja",
+    "A Kúria elnöke",
+    "Az Alkotmánybíróság elnöke",
+    "Az ELTE rektora"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/08/magyar-peter-tisza-bejelentes",
+   "n": "A Telex szerint a szegedi egyetem jogi karának dékánja lett az igazságügyi miniszter.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztérium energetikai államtitkára, Tótth András mondott le 2026 októberében?",
+   "a": [
+    "Gazdasági és Energetikai Minisztérium",
+    "Élő Környezetért Felelős Minisztérium",
+    "Pénzügyminisztérium",
+    "Közlekedési és Beruházási Minisztérium"
+   ],
+   "y": 2026,
+   "s": "https://www.portfolio.hu/gazdasag/20261013/tisza-kormany-lemondott-totth-andras-energetikaert-felelos-allamtitkar-uj-taggal-bovult-a-mediatanacs-869270",
+   "n": "Tótth András államtitkári megbízatása október 13-ával szűnt meg.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki a Tisza országgyűlési frakciójának vezetője 2026 szeptemberében?",
+   "a": [
+    "Bujdosó Andrea",
+    "Forsthoffer Ágnes",
+    "Tarr Zoltán",
+    "Ruff Bálint"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/22/magyar-es-bujdoso-a-tisza-egyhangulag-ugy-dontott-nem-tamogatjak-baka-andras-legfobb-ugyeszi-jeloltjet",
+   "n": "A 444 Bujdosó Andrea frakcióvezetőt idézi a legfőbbügyész-jelölt ügyében.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit tett Orbán Viktor a 2026-os választáson elnyert parlamenti mandátumával?",
+   "a": [
+    "Visszaadta, nem ült be a parlamentbe",
+    "Frakcióvezetőként ült be",
+    "Házelnök-helyettes lett",
+    "Független képviselőként ült be"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/25/orban-viktor-visszaadta-mandatumat-nem-ul-be-a-parlamentbe",
+   "n": "Orbán 2026. április 25-én jelentette be, hogy visszaadja a mandátumát (444).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki lett a Fidesz–KDNP frakcióvezetője 2026 áprilisában, közvetlenül a választási vereség után?",
+   "a": [
+    "Gulyás Gergely",
+    "Kocsis Máté",
+    "Szijjártó Péter",
+    "Rogán Antal"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/25/orban-viktor-visszaadta-mandatumat-nem-ul-be-a-parlamentbe",
+   "n": "Gulyás Gergely lett a frakcióvezető; 2026 júliusában bejelentette lemondását a posztról.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Mi történt Orbán Viktorral a Fidesz 2026. június 13-i tisztújító kongresszusán?",
+   "a": [
+    "Újraválasztották pártelnöknek",
+    "Lemondott, Gulyás Gergely lett az elnök",
+    "Tiszteletbeli elnökké választották",
+    "Kizárták a pártból"
+   ],
+   "y": 2026,
+   "s": "https://mfor.hu/cikkek/kozelet/szinte-egyhangulag-valasztottak-ujra-orban-viktort-a-fidesz-elen-.html",
+   "n": "Orbánt szinte egyhangúlag újraválasztották a Fidesz élén.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik volt miniszter lett a Fidesz egyik alelnöke a 2026. júniusi kongresszuson?",
+   "a": [
+    "Bóka János",
+    "Rogán Antal",
+    "Szijjártó Péter",
+    "Lázár János"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/06/13/fidesz-orszagos-elnokseg-tisztujito-kongresszus",
+   "n": "Az alelnökök: Gál Kinga, Bóka János, Gyopáros Alpár, Kreicsi Bálint.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Mit mond ki az Alaptörvény 2026 júniusában elfogadott 16. módosítása?",
+   "a": [
+    "Nem választható miniszterelnöknek, aki már legalább 8 évig az volt",
+    "A köztársasági elnököt közvetlenül választják",
+    "Bevezetik az eurót",
+    "Kötelező az EU-zászló kitűzése a középületekre"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/06/15/alaptorveny-modositas-tisza-part-orban-viktor-miniszterelnoki-ciklusok-kekvak-szuverenitasvedelmi-hivatal",
+   "n": "Aki összesen legalább 8 évig miniszterelnök volt, nem választható újra; június 15-én szavazták meg.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik köztársasági elnök írta alá 2026 júniusában a 16. Alaptörvény-módosítást azzal, hogy bár nincs az ínyére, jogilag nem tud belekötni?",
+   "a": [
+    "Sulyok Tamás",
+    "Baka András",
+    "Forsthoffer Ágnes",
+    "Novák Katalin"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260619_sulyok-tamas-alaptorveny-alair-miniszterelnoki-ciklus",
+   "n": "A hvg szerint Sulyok Tamás nem talált jogi kifogást, ezért aláírta.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Hányadik Alaptörvény-módosítás szüntette meg Sulyok Tamás köztársasági elnöki megbízatását 2026 júliusában?",
+   "a": [
+    "17.",
+    "16.",
+    "15.",
+    "18."
+   ],
+   "y": 2026,
+   "s": "https://www.telex.hu/belfold/2026/07/18/igy-lesz-uj-koztarsasagi-elnoke-az-orszagnak",
+   "n": "A Telex szerint Sulyok aláírta a 17. módosítást, amellyel megbízatása megszűnt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik korábbi legfőbb ügyész alkotmánybírói megbízatása szűnt meg a 17. Alaptörvény-módosítással (a 70 év feletti alkotmánybírókéval együtt)?",
+   "a": [
+    "Polt Péter",
+    "Nagy Gábor Bálint",
+    "Varga Zs. András",
+    "Handó Tünde"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/01/lezarult-a-ner-ujabb-fejezete-polt-peter-tavozott-az-alkotmanybirosagrol",
+   "n": "A 17. módosítás visszaállította a 70 éves korhatárt az alkotmánybírákra; Polt Péter (és Haszonicsné Ádám Mária, Juhász Miklós, Lomnici Zoltán) megbízatása 2026. szeptember 1-jén szűnt meg.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki gyakorolta ideiglenesen a köztársasági elnöki jogköröket Sulyok Tamás távozása után, 2026 nyarán?",
+   "a": [
+    "Forsthoffer Ágnes házelnök",
+    "Magyar Péter miniszterelnök",
+    "Polt Péter",
+    "Görög Márta igazságügyi miniszter"
+   ],
+   "y": 2026,
+   "s": "https://www.telex.hu/belfold/2026/07/18/igy-lesz-uj-koztarsasagi-elnoke-az-orszagnak",
+   "n": "Az Alaptörvény szerint az új elnök megválasztásáig a házelnök helyettesít.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett Magyarország köztársasági elnöke 2026 augusztusában?",
+   "a": [
+    "Baka András",
+    "Szathmáry Zoltán",
+    "Fejes Péter",
+    "Görög Márta"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/08/11/orszaggyules-valasztas-baka-andras-koztarsasagi-elnok-szavazas",
+   "n": "A Telex szerint augusztus 11-én Baka Andrást választották meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen tisztséget töltött be korábban Baka András, a 2026-ban megválasztott köztársasági elnök?",
+   "a": [
+    "A Legfelsőbb Bíróság elnöke",
+    "Az Alkotmánybíróság elnöke",
+    "Legfőbb ügyész",
+    "Alapvető jogok biztosa"
+   ],
+   "y": 2026,
+   "s": "https://kontroll.hu/cikk/belfold/2026/08/19/matol-baka-andras-az-uj-koeztarsasagi-elnoek",
+   "n": "Baka András a Legfelsőbb Bíróság korábbi elnöke.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon lépett hivatalba Baka András köztársasági elnök?",
+   "a": [
+    "2026. augusztus 19.",
+    "2026. augusztus 20.",
+    "2026. július 20.",
+    "2026. szeptember 1."
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260819_baka-andras-hivatalosan-koztarsasagi-elnok",
+   "n": "A hvg szerint augusztus 19-től Baka András a köztársasági elnök.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan viszonyult a Fidesz–KDNP Baka András 2026. augusztusi köztársasági elnökké választásához?",
+   "a": [
+    "Nem vett részt a szavazáson",
+    "Igennel szavazott",
+    "Saját jelöltet indított",
+    "Tartózkodott"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/08/11/orszaggyules-valasztas-baka-andras-koztarsasagi-elnok-szavazas",
+   "n": "A Fidesz és a KDNP illegitimnek tartotta Sulyok elmozdítását, ezért nem szavazott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt bojkottálta Baka András köztársasági elnök 2026. szeptember 21-i parlamenti felszólalását?",
+   "a": [
+    "Fidesz",
+    "Tisza",
+    "Mi Hazánk",
+    "Mindhárom frakció"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/21/a-fidesz-bojkottalja-baka-andras-felszolalasat",
+   "n": "A 444 szerint a Fidesz bojkottálta a felszólalást.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Mi a teljes neve a 2026-ban létrehozott, Unger Anna által vezetett hivatalnak?",
+   "a": [
+    "Nemzeti Vagyonvisszaszerzési és Vagyonvédelmi Hivatal",
+    "Nemzeti Korrupcióellenes Iroda",
+    "Közpénz-visszaszerzési Ügynökség",
+    "Állami Számvevő és Vagyonfelügyeleti Hivatal"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/08/28/unger-anna-nemzeti-vagyonvisszaszerzesi-es-vagyonvedelmi-hivatal-szavazas-orszaggyules",
+   "n": "A Telex szerint augusztus 28-án választották meg Unger Annát a hivatal élére.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit választott az Országgyűlés 2026 augusztusában a Nemzeti Vagyonvisszaszerzési és Vagyonvédelmi Hivatal (NVVH) elnökévé?",
+   "a": [
+    "Unger Anna",
+    "Ligeti Miklós",
+    "Görög Márta",
+    "Szathmáry Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/08/28/unger-anna-nemzeti-vagyonvisszaszerzesi-es-vagyonvedelmi-hivatal-szavazas-orszaggyules",
+   "n": "A Telex szerint augusztus 28-án Unger Annát választották az NVVH elnökévé.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik intézményhez csatlakozását hagyta jóvá az Európai Bizottság 2026. július 10-én?",
+   "a": [
+    "Európai Ügyészség",
+    "Euróövezet",
+    "Európai Stabilitási Mechanizmus",
+    "Bankunió"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/kulfold/2026/07/10/eu-europai-ugyeszseg-europai-bizottsag-magyar-csatlakozas-jovahagyas",
+   "n": "A Telex szerint jóváhagyták Magyarország csatlakozását az Európai Ügyészséghez.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mely ügyekhez kötődött a mintegy 2,6 milliárd eurós befagyasztott kohéziós forrás, amelynek felszabadításán 2026 decemberében dolgozott a kormány?",
+   "a": [
+    "A gyermekvédelmi törvényhez és a közérdekű vagyonkezelő alapítványokhoz",
+    "A Paks II. beruházáshoz",
+    "Az MNB-alapítványokhoz",
+    "A migrációs paktum elutasításához"
+   ],
+   "y": 2026,
+   "s": "https://www.penzcentrum.hu/gazdasag/20261205/kozel-a-megallapodas-csaknem-ezermilliard-forintos-unios-forras-erkezhet-magyarorszag-szamara-1210249",
+   "n": "A Pénzcentrum szerint ez a gyermekvédelmi törvény és a kekvák miatt visszatartott összeg.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik uniós alapból származó forrásokat érintő módosított magyar tervet hagyta előzetesen jóvá a Bizottság 2026. november 20-án?",
+   "a": [
+    "Helyreállítási és Rezilienciaépítési Eszköz (RRF)",
+    "Közös Agrárpolitika",
+    "Európai Szociális Alap+",
+    "Schengeni Alap"
+   ],
+   "y": 2026,
+   "s": "https://www.penzcentrum.hu/gazdasag/20261205/kozel-a-megallapodas-csaknem-ezermilliard-forintos-unios-forras-erkezhet-magyarorszag-szamara-1210249",
+   "n": "A Pénzcentrum szerint november 20-án megkapta az előzetes jóváhagyást a módosított helyreállítási terv.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik intézmény pénzeivel kapcsolatos ügyben vették őrizetbe és hallgatták ki gyanúsítottként Hankó Balázs volt minisztert 2026 szeptemberében?",
+   "a": [
+    "Nemzeti Kulturális Alap (NKA)",
+    "MNB-alapítványok",
+    "MTVA",
+    "Bethlen Gábor Alap"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/29/kihallgattak-hanko-balazst",
+   "n": "Az ügyészség szerint hűtlen kezelés gyanújával vették őrizetbe és hallgatták ki gyanúsítottként; Hankó tagadja a gyanút.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Milyen bűncselekmény gyanújával hallgatták ki gyanúsítottként Hankó Balázst 2026 szeptemberében?",
+   "a": [
+    "Hűtlen kezelés",
+    "Vesztegetés",
+    "Hamis tanúzás",
+    "Adócsalás"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/09/29/hanko-balazs-gyanusitott-ugyeszseg-nka-nka-botrany/",
+   "n": "Az ügyészség szerint bűnszövetségben elkövetett, különösen jelentős vagyoni hátrányt okozó hűtlen kezelés gyanúja; Hankó tagadja.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik városba szállította a NAV Hankó Balázst a 2026. szeptember 28-i őrizetbe vétele után, mert ott irányítják az NKA-ügy nyomozását?",
+   "a": [
+    "Kecskemétre",
+    "Szegedre",
+    "Debrecenbe",
+    "Győrbe"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/28/sesztak-miklos-utan-hanko-balazst-is-orizetbe-vettek",
+   "n": "A NAV Kecskemétre szállította, mert a nyomozást a Bács-Kiskun Vármegyei Főügyészség irányítja.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Minek nevezte Hankó Balázs az ellene indult NKA-ügyet 2026 szeptemberében?",
+   "a": [
+    "Koncepciós eljárásnak",
+    "Jogos számonkérésnek",
+    "Adminisztratív tévedésnek",
+    "Sajtókacsának"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/28/a-fidesz-nem-vesz-reszt-a-mentelmi-jogok-felfuggeszteserol-szolo-ulesen",
+   "n": "A 444 szerint Hankó koncepciós eljárásnak nevezte az ügyet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ügyben kérte a Legfőbb Ügyészség Seszták Miklós volt fejlesztési miniszter mentelmi jogának felfüggesztését, amelyet a parlament 2026. szeptember 28-án meg is szavazott?",
+   "a": [
+    "Volánbusz-ügy",
+    "NKA-ügy",
+    "MNB-alapítványok ügye",
+    "Szőlő utcai ügy"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260928_sesztak-miklos-orizet-felfuggesztett-mentelmi-jog",
+   "n": "A hvg/Index szerint a Volánbusz-ügyben (hivatali vesztegetés elfogadásának gyanúja) kérték; Sesztákot még aznap őrizetbe vették, ő tagadja a vádakat.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Milyen kényszerintézkedést rendelt el a bíróság 2026. október 1-jén Hankó Balázs és volt államtitkára, Varga-Bajusz Veronika ellen az NKA-ügyben?",
+   "a": [
+    "Letartóztatást",
+    "Bűnügyi felügyeletet",
+    "Távoltartást",
+    "Semmilyet, szabadlábon védekezhettek"
+   ],
+   "y": 2026,
+   "s": "https://www.vaol.hu/orszag-vilag/2026/11/hanko-balazs-letartoztatas-karacsony-torvenyszek-vegleges",
+   "n": "Varga-Bajuszt az ügyészség szerint előállították és gyanúsítottként kihallgatták; október 1-jén mindkettejük letartóztatását elrendelték, másodfokon jóváhagyva 2027. február 1-ig. Mindketten tagadják a gyanút.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik hivatalban lévő politikus mentelmi jogát függesztette fel a parlament 2026. szeptember 28-án egy 2024-es telefonos incidens miatt?",
+   "a": [
+    "Magyar Péter miniszterelnök",
+    "Forsthoffer Ágnes házelnök",
+    "Toroczkai László",
+    "Gulyás Gergely"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/28/hanko-sesztak-es-magyar-mentelmi-jogat-is-kiadta-a-parlament",
+   "n": "Magyar Péter maga kérte mentelmi joga felfüggesztését.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti szórakozóhelyen történt telefonos incidens miatt hallgatták ki gyanúsítottként Magyar Pétert 2026 októberében?",
+   "a": [
+    "Ötkert",
+    "Instant",
+    "Akvárium Klub",
+    "Gödör"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/12/09/magyar-peter-otkert-telefon-eljaras-ugyeszseg-megrovas/",
+   "n": "Az Index az „ötkertes telefonlopás ügyében” történt kihallgatásról írt.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Hogyan zárult 2026 decemberében a Magyar Péter elleni telefonos ügy?",
+   "a": [
+    "Az ügyészség megrovás mellett, vádemelés nélkül megszüntette az eljárást",
+    "Vádat emeltek ellene",
+    "Jogerősen felmentették",
+    "Pénzbüntetésre ítélték"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/12/09/magyar-peter-otkert-telefon-eljaras-ugyeszseg-megrovas/",
+   "n": "Dec. 9-én az ügyészség megszüntette az eljárást, és rongálás vétségének kísérlete miatt megrovásban részesítette (a megrovás nem felmentés).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki írta 2026. december 9-én a saját ügye lezárásáról: „Ezzel véget ért az évszázad bűnügye”?",
+   "a": [
+    "Magyar Péter",
+    "Bóka János",
+    "Toroczkai László",
+    "Fejes Péter"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/12/09/magyar-peter-otkert-telefon-eljaras-ugyeszseg-megrovas/",
+   "n": "Az Index címe Magyar Péter Facebook-bejegyzését idézi.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik legfőbb ügyész nyújtotta be lemondását 2026 júliusában?",
+   "a": [
+    "Nagy Gábor Bálint",
+    "Polt Péter",
+    "Lajtár István",
+    "Fejes Péter"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/11/03/megszavaztak-fejes-petert-legfobb-ugyesznek",
+   "n": "Nagy Gábor Bálint július 22-én nyújtotta be lemondását, megbízatása augusztus 25-én szűnt meg (444, Portfolio).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Kit javasolt elsőként Baka András legfőbb ügyésznek 2026 szeptemberében, akit a parlament nem választott meg?",
+   "a": [
+    "Szathmáry Zoltán",
+    "Fejes Péter",
+    "Lajtár István",
+    "Unger Anna"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/28/leszavaztak-baka-andras-legfobb-ugyeszi-jeloltjet",
+   "n": "A 444 szerint leszavazták Baka András jelöltjét.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit választott az Országgyűlés legfőbb ügyésznek 2026. november 3-án?",
+   "a": [
+    "Fejes Pétert",
+    "Szathmáry Zoltánt",
+    "Lajtár Istvánt",
+    "Polt Pétert"
+   ],
+   "y": 2026,
+   "s": "https://www.portfolio.hu/gazdasag/20261103/megvalasztottak-az-uj-legfobb-ugyeszt-873900",
+   "n": "Fejes Pétert 139 igen szavazattal választották meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta megválasztása után 2026 novemberében: „Az ügyészi szervezet nevében megkövetem a társadalmat”?",
+   "a": [
+    "Fejes Péter",
+    "Polt Péter",
+    "Nagy Gábor Bálint",
+    "Baka András"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/11/03/fejes-peter-legfobb-ugyesz-az-ugyeszi-szervezet-neveben-megkovetem-a-tarsadalmat",
+   "n": "A 444 az új legfőbb ügyészt idézi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen felkiáltással kommentálta Magyar Péter az új legfőbb ügyész megválasztását 2026. november 3-án?",
+   "a": [
+    "„Reszkessetek betörők!”",
+    "„Itt a vége, fuss el véle!”",
+    "„Nincs több kegyelem!”",
+    "„Az igazság győzött!”"
+   ],
+   "y": 2026,
+   "s": "https://privatbankar.hu/cikkek/kozerdeku/fejes-peter-valasztottak-uj-legfobb-ugyesznek-mire-magyar-peter-kozolte-reszkessetek-betorok.html",
+   "n": "Magyar Péter Facebook-üzenete: „Reszkessetek betörők! És a többi bűnöző is” (Privátbankár, ATV, Forbes).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Kiről mondta Magyar Péter 2026 szeptemberében: „Szokatlannak tűnhet, hogy egy köztársasági elnök önálló szereplő, és nem a kormányzati hatalom bábja”?",
+   "a": [
+    "Baka Andrásról",
+    "Sulyok Tamásról",
+    "Novák Katalinról",
+    "Áder Jánosról"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/09/22/magyar-szokatlannak-tunhet-hogy-egy-koztarsasagi-elnok-onallo-szereplo-es-nem-a-kormanyzati-hatalom-babja",
+   "n": "A megjegyzés Baka András legfőbbügyész-jelöltje körüli vitában hangzott el.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen film vetítésével indult újra az M1 adása a 2026. július 7-i leállás után?",
+   "a": [
+    "A tanú",
+    "Egri csillagok",
+    "Üvegtigris",
+    "A Pál utcai fiúk"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/07/07/a-tanuval-indult-ujra-az-adas-az-m1-en",
+   "n": "A 444 szerint 19:56-kor A tanú című filmmel indult újra az adás.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi szólt a Kossuth Rádióban a közmédia hírszolgáltatásának 2026. július 7-i leállításakor?",
+   "a": [
+    "A Bartók Rádió műsora",
+    "Petőfi Rádió",
+    "Himnusz végtelenítve",
+    "Csend"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/07/07/leallt-az-m1-adasa",
+   "n": "A Telex szerint a Kossuthon a Bartók Rádió műsora szólt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki irányította ideiglenes vezérigazgatóként a közmédiát a 2026. július 7-i M1-leállításkor?",
+   "a": [
+    "Horváth András",
+    "Papp Dániel",
+    "Kert Attila",
+    "Koltay András"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/07/07/leallt-az-m1-adasa",
+   "n": "A Telex szerint az új vezetést Horváth András ideiglenes vezérigazgató irányította.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ismert közmédiás riportert kísérte ki két biztonsági őr az MTVA épületéből 2026. július 7-én a 444 és a Telex beszámolója szerint?",
+   "a": [
+    "Császár Attila",
+    "Rónai Egon",
+    "Pálffy István",
+    "Kálmán Olga"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/07/07/bemondta-az-m1-hogy-felfuggesztik-a-propagandat-a-biztonsagi-orok-tessekeltek-ki-csaszar-attilat",
+   "n": "A 444 és a Telex beszámolója szerint Császár Attilát kísérték ki, és azonnali hatállyal felmentették a munkavégzés alól.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik párt szervezett tüntetést a közmédia székháza elé 2026. július 7-én, az M1 leállítása után?",
+   "a": [
+    "Fidesz",
+    "Tisza",
+    "Mi Hazánk",
+    "Momentum"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/07/07/tuntetest-szervez-a-fidesz-a-kozmedia-ele",
+   "n": "A 444 szerint a Fidesz szervezett tüntetést.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Milyen új testület létrehozását irányozta elő a Tisza 2026 júniusában benyújtott médiatörvény-módosítása?",
+   "a": [
+    "Független Közmédia Testület",
+    "Nemzeti Hírügynökségi Kuratórium",
+    "Közszolgálati Etikai Tanács",
+    "Médiaszabadság Hivatal"
+   ],
+   "y": 2026,
+   "s": "https://media1.hu/2026/06/12/benyujtotta-a-tisza-a-kozmediat-atalakito-mediatorveny-modositast/",
+   "n": "A Media1 szerint a javaslat Független Közmédia Testületet hozna létre.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a Médiatanács elnöki megbízatása szűnt meg a Tisza médiatörvény-módosításának kihirdetésével 2026-ban?",
+   "a": [
+    "Koltay András",
+    "Karas Monika",
+    "Papp Dániel",
+    "Polt Péter"
+   ],
+   "y": 2026,
+   "s": "https://media1.hu/2026/06/12/benyujtotta-a-tisza-a-kozmediat-atalakito-mediatorveny-modositast/",
+   "n": "A törvény kihirdetésével megszűnt Koltay András és a testület tagjainak megbízatása.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik rádióban erősítette meg Magyar Péter 2026. április 15-én, hogy felfüggesztik az MTVA hírszolgáltatását?",
+   "a": [
+    "Kossuth Rádió",
+    "Klubrádió",
+    "Szabad Európa Rádió",
+    "InfoRádió"
+   ],
+   "y": 2026,
+   "s": "https://media1.hu/2026/04/15/magyar-peter-a-kossuth-radioban-megerositette-felfuggesztik-az-mtva-hirszolgaltatasat-amig-helyreallitjak-a-szakmai-felteteleket/",
+   "n": "A Media1 szerint a Kossuth Rádióban mondta.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik új adót fogadta el az Országgyűlés 2026. november 24-én?",
+   "a": [
+    "Vagyonadó",
+    "Digitális szolgáltatási adó",
+    "Örökösödési adó",
+    "Chipsadó-emelés"
+   ],
+   "y": 2026,
+   "s": "https://www.portfolio.hu/gazdasag/20261124/tisza-kormany-beindult-a-torvenygyar-megszavaztak-a-vagyonadot-az-szja-csokkentest-es-mas-adovaltozasokat-878590",
+   "n": "Nov. 24-én elfogadták az 1 milliárd Ft feletti nettó vagyonra kivetett vagyonadót (1%, a 99/100 milliárd feletti részre 1,5%); Baka András aláírta.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Hány minisztériummal alakult meg a Tisza-kormány 2026 májusában?",
+   "a": [
+    "16",
+    "12",
+    "14",
+    "20"
+   ],
+   "y": 2026,
+   "s": "https://www.origo.hu/belpol/2026/05/orszaggyules-miniszteriumok-felsorolas-torveny",
+   "n": "A minisztériumok felsorolásáról szóló törvény 16 tárcát sorolt fel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kitől kért nyilvánosan bocsánatot Magyar Péter 2026 novemberében, miután az online ügynökakta-adatbázisban informatikai hiba miatt tévesen hálózati személyként jelent meg a neve?",
+   "a": [
+    "Lezsák Sándor",
+    "Gulyás Gergely",
+    "Kocsis Máté",
+    "Toroczkai László"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/ugynokaktak/2026/11/05/magyar-peter-bocsanatkeres-lezsak-sandor-megfigyelt-magnesszalag",
+   "n": "Az ÁBTL szerint Lezsák megfigyelt volt, nem ügynök; a hiba összesen mintegy 160 embert érintett. Magyar Péter bocsánatot kért.",
+   "v2": "added"
+  },
+  {
+   "q": "Kitől kért bocsánatot a parlamentben Kulcsár Krisztián tiszás képviselő 2026 júliusában, egy felszólalása alatt tett megjegyzése miatt?",
+   "a": [
+    "Lezsák Anna",
+    "Vitályos Eszter",
+    "Gál Kinga",
+    "Dúró Dóra"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/07/07/kulcsar-krisztian-lezsak-sandor-parlament-beszolas-rendszervaltas",
+   "n": "Kulcsár: „Bocsánatot szeretnék kérni, indulatos voltam.” Lezsák Anna elfogadta a bocsánatkérést.",
+   "v2": "added"
+  },
+  {
+   "q": "Melyik parlamenti bizottságból kellett távoznia 2026 októberében Kaprinyák Tibor tiszás képviselőnek afrikai vadászfotói miatt?",
+   "a": [
+    "Élő Környezetért Felelős Bizottság",
+    "Mezőgazdasági bizottság",
+    "Költségvetési bizottság",
+    "Nemzetbiztonsági bizottság"
+   ],
+   "y": 2026,
+   "s": "https://www.origo.hu/belpol/2026/10/kaprinyak-tibor-bizottsag-kizaras-tisza-frakcio",
+   "n": "Bujdosó Andrea frakcióvezető jelentette be, hogy a Tisza-frakció döntése alapján Kaprinyák távozik a bizottságból.",
+   "v2": "added"
+  },
+  {
+   "q": "Melyik hivatal vette őrizetbe Seszták Miklóst 2026. szeptember 28-án – ügyvédje szerint még a mentelmi jog felfüggesztéséről szóló határozat közlönybeli megjelenése előtt?",
+   "a": [
+    "Nemzeti Vagyonvisszaszerzési és Vagyonvédelmi Hivatal (NVVH)",
+    "Terrorelhárítási Központ (TEK)",
+    "Alkotmányvédelmi Hivatal",
+    "Szuverenitásvédelmi Hivatal"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/10/12/tul-koran-vehette-orizetbe-sesztak-miklost-az-nvvh-mentelmi-jog-felfuggesztes-letartoztatas",
+   "n": "Az NVVH szerint a házelnöki kihirdetéssel azonnal hatályos volt a felfüggesztés; a bíróság jogszerűnek tartotta az őrizetbe vételt. Seszták tagadja a vádakat.",
+   "v2": "added"
+  },
+  {
+   "q": "Mi történt 2026. június végén a márciusban bevezetett hatósági (védett) üzemanyagárral?",
+   "a": [
+    "Törvénnyel kivezették, megszűnt",
+    "Literenként 550 forintra csökkentették",
+    "Kiterjesztették a külföldi rendszámú autókra",
+    "Csak a gázolajra maradt meg"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/06/26/benzinarstop-kivezetes-hatosagi-ar-vedett-uzemanyagar-benzinkut-tankolas",
+   "n": "A Telex szerint június 27-től (szombattól) megszűnt a benzin és a dízel hatósági ára; szeptemberben a Fidesz javasolta a visszaállítását.",
+   "v2": "added"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Hány mandátumot szerzett a Tisza a 2026. áprilisi választáson a 199-ből?",
+   "v": 141,
+   "u": "mandátum",
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260418_valasztas-vegeredmeny-tisza-141-fidesz-kdnp-52-mi-hazank-6-mandatum",
+   "n": "A végeredmény: Tisza 141, Fidesz–KDNP 52, Mi Hazánk 6.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Fidesz–KDNP a 2026. áprilisi választáson?",
+   "v": 52,
+   "u": "mandátum",
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260418_valasztas-vegeredmeny-tisza-141-fidesz-kdnp-52-mi-hazank-6-mandatum",
+   "n": "A végeredmény szerint a Fidesz–KDNP 52 mandátumot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Mi Hazánk a 2026. áprilisi választáson?",
+   "v": 6,
+   "u": "mandátum",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/18/valasztas-vegeredmeny-mandatumok-tisza-fidesz-mi-hazank",
+   "n": "A Mi Hazánk 6 listás mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Tisza a pártlistás szavazatokból 2026 áprilisában (egészre kerekítve)?",
+   "v": 53,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/18/valasztas-vegeredmeny-mandatumok-tisza-fidesz-mi-hazank",
+   "n": "A Telex szerint 53,18%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Fidesz–KDNP a pártlistás szavazatokból 2026 áprilisában (egészre kerekítve)?",
+   "v": 39,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/18/valasztas-vegeredmeny-mandatumok-tisza-fidesz-mi-hazank",
+   "n": "A Telex szerint 38,61%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátum kell a 199 fős Országgyűlésben a kétharmados többséghez?",
+   "v": 133,
+   "u": "mandátum",
+   "y": 2026,
+   "s": "https://mail.egriugyek.hu/valasztas-2026/itt-a-valasztas-vegeredmenye-a-tisza-tortenelmi-gyozelmet-aratott-a-fidesz-veresege-tovabb-nott",
+   "n": "A Tisza 141 mandátuma meghaladja a kétharmadhoz szükséges 133-at.",
+   "v2": "ok"
+  },
+  {
+   "q": "Legfeljebb hány forint lehetett a 95-ös benzin literje a 2026. március 9-én (még az Orbán-kormány által) bevezetett védett üzemanyagár szerint?",
+   "v": 595,
+   "u": "Ft",
+   "y": 2026,
+   "s": "https://444.hu/2026/03/09/uzemanyag-arstop-kormanydontes-benzin-gazolaj-dizel",
+   "n": "A márciusi rendelet szerint a benzin 595, a gázolaj 615 Ft/liter lehetett; a május 9-i törvény csak törvényi szintre emelte a veszélyhelyzeti rendeleteket, a hatósági árat június végén kivezették.",
+   "v2": "fixed"
+  },
+  {
+   "q": "A 16. Alaptörvény-módosítás szerint hány év miniszterelnökség után nem választható valaki újra kormányfőnek?",
+   "v": 8,
+   "u": "év",
+   "y": 2026,
+   "s": "https://444.hu/2026/06/19/sulyok-tamas-alairta-az-orbant-kigolyozo-alaptorveny-modositast",
+   "n": "Aki összesen legalább nyolc évig miniszterelnök volt, nem választható újra.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forint vagyoni hátrányt okozott az ügyészség szerint az NKA-ügy, amelyben Hankó Balázst 2026 szeptemberében őrizetbe vették és gyanúsítottként kihallgatták?",
+   "v": 17.3,
+   "u": "milliárd Ft",
+   "y": 2026,
+   "s": "https://www.portfolio.hu/gazdasag/20261028/marad-letartoztatasban-hanko-balazs-es-egy-korabbi-allamtitkar-872622",
+   "n": "Az ügyészség szerint 17,3 milliárd forint a vagyoni hátrány (gyanú, nem ítélet; Hankó tagadja).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Hány igen szavazatot kapott Szathmáry Zoltán legfőbbügyész-jelölt 2026. szeptember 28-án?",
+   "v": 0,
+   "u": "szavazat",
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/09/28/138-0-1-nem-lett-uj-legfobb-ugyesz",
+   "n": "138 nem, 0 igen, 1 tartózkodás – egyetlen képviselő sem támogatta (444, Portfolio).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Hány évre választják a legfőbb ügyészt, ahogy Fejes Pétert is 2026 novemberében?",
+   "v": 9,
+   "u": "év",
+   "y": 2026,
+   "s": "https://www.portfolio.hu/gazdasag/20261103/megvalasztottak-az-uj-legfobb-ugyeszt-873900",
+   "n": "Az Alaptörvény szerint kilenc évre.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forint nettó vagyon felett kell vagyonadót fizetni a 2026 novemberében elfogadott törvény szerint?",
+   "v": 1,
+   "u": "milliárd Ft",
+   "y": 2026,
+   "s": "https://www.forbes.hu/penz/egymilliard-forint-feletti-vagyonok-tisza-ado-vagyonado/",
+   "n": "Az egymilliárd forint feletti vagyonokat adóztatják meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalék a vagyonadó alapkulcsa a 2026-os törvény szerint?",
+   "v": 1,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/11/24/vagyonado-elfogadtak-modositasok",
+   "n": "Az alsó sávban évi 1%, a legmagasabb vagyonrészre 1,5%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forint vagyonadó-bevétellel számol a kormány 2027-es költségvetése?",
+   "v": 200,
+   "u": "milliárd Ft",
+   "y": 2026,
+   "s": "https://www.portfolio.hu/gazdasag/20261130/megjelent-a-vagyonado-torveny-eldolt-mikortol-es-mennyit-kell-fizetni-879986",
+   "n": "A költségvetés 200 milliárd forint bevétellel számol.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mintegy hány milliárd eurónyi befagyasztott kohéziós forrás felszabadításán dolgozott a kormány 2026 decemberében?",
+   "v": 2.6,
+   "u": "milliárd euró",
+   "y": 2026,
+   "s": "https://www.penzcentrum.hu/gazdasag/20261205/kozel-a-megallapodas-csaknem-ezermilliard-forintos-unios-forras-erkezhet-magyarorszag-szamara-1210249",
+   "n": "Kb. 2,6 milliárd euró, azaz 960 milliárd forint.",
+   "v2": "unverified-kept"
+  }
+ ]
+}

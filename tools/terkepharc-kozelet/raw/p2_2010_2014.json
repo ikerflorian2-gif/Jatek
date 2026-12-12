@@ -1,0 +1,1460 @@
+{
+ "choice": [
+  {
+   "q": "Mikor lépett hatályba a 2011. április 18-án elfogadott Alaptörvény?",
+   "a": [
+    "2012. január 1.",
+    "2011. július 1.",
+    "2011. október 23.",
+    "2013. január 1."
+   ],
+   "y": 2011,
+   "s": "https://www.osw.waw.pl/en/publikacje/osw-commentary/2011-08-07/constitution-a-new-hungary-domestic-and-regional-implications?page=0",
+   "n": "Az Országgyűlés 2011. április 18-án fogadta el, 2012. január 1-jén lépett hatályba.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mely pártok képviselői szavazták meg 2011 áprilisában az Alaptörvényt?",
+   "a": [
+    "Fidesz és KDNP",
+    "MSZP és LMP",
+    "Fidesz és Jobbik",
+    "Fidesz, KDNP és MSZP"
+   ],
+   "y": 2011,
+   "s": "https://en.Wikipedia.com/wiki/Hungarian_Constitution",
+   "n": "Az Alaptörvényt a Fidesz–KDNP kétharmada szavazta meg, a Jobbik nem támogatta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik egyetem szenátusa vonta vissza 2012 márciusában Schmitt Pál doktori címét?",
+   "a": [
+    "Semmelweis Egyetem",
+    "Eötvös Loránd Tudományegyetem",
+    "Debreceni Egyetem",
+    "Pécsi Tudományegyetem"
+   ],
+   "y": 2012,
+   "s": "https://hvg.hu/itthon/20120329_schmitt_szenatus_dontes",
+   "n": "A Semmelweis Egyetem szenátusa 2012. március 29-én 33:4 arányban visszavonta a címet.",
+   "v2": "ok"
+  },
+  {
+   "q": "A hvg.hu 2012. januári cikke szerint Schmitt Pál disszertációjának nagy része milyen nemzetiségű sportkutató tanulmányával egyezett meg szinte szóról szóra?",
+   "a": [
+    "bolgár",
+    "román",
+    "orosz",
+    "szerb"
+   ],
+   "y": 2012,
+   "s": "https://eduline.hu/felsooktatas/Reakciok_a_plagiumugyre_Schmittnek_le_kell__EY5I8C",
+   "n": "A hvg.hu szerint a dolgozat nagy része egy bolgár sportkutató nyolcvanas évekbeli tanulmányával egyezett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben írta Schmitt Pál azt a doktori disszertációt, amely miatt 2012-ben plágiumbotrány tört ki?",
+   "a": [
+    "1992",
+    "1986",
+    "1998",
+    "2002"
+   ],
+   "y": 2012,
+   "s": "https://eduline.hu/felsooktatas/Reakciok_a_plagiumugyre_Schmittnek_le_kell__EY5I8C",
+   "n": "A beszámolók Schmitt Pál 1992-ben írt doktori disszertációjáról szólnak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hetilap internetes kiadása robbantotta ki 2012 januárjában Schmitt Pál plágiumügyét?",
+   "a": [
+    "HVG",
+    "Magyar Narancs",
+    "Heti Válasz",
+    "Figyelő"
+   ],
+   "y": 2012,
+   "s": "https://Www.wikipedia.org/wiki/P%C3%A1l_Schmitt_academic_misconduct_controversy",
+   "n": "A plágiumgyanút 2012 januárjában a hvg.hu hozta nyilvánosságra.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon jelentette be Schmitt Pál a parlamentben, hogy lemond a köztársasági elnöki tisztségről?",
+   "a": [
+    "2012. április 2.",
+    "2012. március 15.",
+    "2012. március 29.",
+    "2012. május 2."
+   ],
+   "y": 2012,
+   "s": "https://www.portfolio.hu/en/economy/20120402/hungary-president-schmitt-steps-down-374034",
+   "n": "Schmitt 2012. április 2-án, hétfőn, napirend előtt jelentette be lemondását.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit követett Schmitt Pál 2010-ben a köztársasági elnöki poszton?",
+   "a": [
+    "Sólyom Lászlót",
+    "Mádl Ferencet",
+    "Göncz Árpádot",
+    "Szili Katalint"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Hungarian_presidential_election",
+   "n": "Schmitt 2010. augusztus 6-án Sólyom László utódjaként lépett hivatalba.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit indított az MSZP Schmitt Pál ellenében a 2010-es köztársasági elnöki választáson?",
+   "a": [
+    "Balogh Andrást",
+    "Bihari Mihályt",
+    "Lamperth Mónikát",
+    "Lendvai Ildikót"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Hungarian_presidential_election",
+   "n": "2010. június 29-én Schmitt 263, Balogh András 59 szavazatot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen tisztséget töltött be Schmitt Pál, amikor 2010 júniusában a Fidesz–KDNP államfőnek jelölte?",
+   "a": [
+    "az Országgyűlés elnöke volt",
+    "Budapest főpolgármestere volt",
+    "külügyminiszter volt",
+    "a Fidesz elnöke volt"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Hungarian_presidential_election",
+   "n": "A Fidesz–KDNP 2010. június 23-án a házelnök Schmitt Pált jelölte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit választott az Országgyűlés 2012. május 2-án köztársasági elnökké?",
+   "a": [
+    "Áder Jánost",
+    "Martonyi Jánost",
+    "Navracsics Tibort",
+    "Pokorni Zoltánt"
+   ],
+   "y": 2012,
+   "s": "https://en.wikipedia.org/wiki/2012_Hungarian_presidential_election",
+   "n": "Áder János 262 szavazatot kapott, 2012. május 10-én lépett hivatalba.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett 2010 őszén a Nemzeti Média- és Hírközlési Hatóság (NMHH) és a Médiatanács első elnöke?",
+   "a": [
+    "Szalai Annamária",
+    "Révész Máriusz",
+    "Rogán Antal",
+    "Gulyás Gergely"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/Annam%C3%A1ria_Szalai",
+   "n": "Szalai Annamária 2010 októberétől vezette az NMHH-t és a Médiatanácsot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki követte 2013-ban az elhunyt Szalai Annamáriát az NMHH élén?",
+   "a": [
+    "Karas Monika",
+    "Koltay András",
+    "Polyák Gábor",
+    "Vass Ágnes"
+   ],
+   "y": 2013,
+   "s": "https://en.wikipedia.org/wiki/Annam%C3%A1ria_Szalai",
+   "n": "Szalai Annamária 2013 áprilisában elhunyt, utódja Karas Monika lett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napilap közölte 2011 januárjában címlapján az EU hivatalos nyelvein, hogy „Megszűnt Magyarországon a sajtószabadság”?",
+   "a": [
+    "Népszabadság",
+    "Magyar Nemzet",
+    "Magyar Hírlap",
+    "Blikk"
+   ],
+   "y": 2011,
+   "s": "https://hvg.hu/cimke/nepszabadsag/11",
+   "n": "A Népszabadság 2011 első munkanapján az EU nyelvein közölte a mondatot az új médiatörvény elleni tiltakozásul.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mikor lépett hatályba a 2010-ben elfogadott, sokat vitatott médiatörvény?",
+   "a": [
+    "2011. január 1.",
+    "2011. március 15.",
+    "2011. július 1.",
+    "2012. január 1."
+   ],
+   "y": 2011,
+   "s": "https://indexoncensorship.org/2011/02/hungarys-leading-daily-newspaper-challenges-media-law",
+   "n": "A törvény 2011. január 1-jén lépett hatályba.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 2010-es médiatörvény eredeti szövege szerint ki nevezte ki az NMHH elnökét?",
+   "a": [
+    "a miniszterelnök",
+    "a köztársasági elnök",
+    "az Alkotmánybíróság elnöke",
+    "a Kúria elnöke"
+   ],
+   "y": 2010,
+   "s": "https://eta.bibl.u-szeged.hu/5000/1/EFOP362_olvasolecke1_Szakacs_Ildiko_Reka_Politika_es_media_a_rendszervaltas_utan_20201221.pdf",
+   "n": "A 2010-es szabályozás szerint az NMHH elnökét a miniszterelnök nevezte ki 9 évre.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter nevezte „hisztériának” a médiatörvény elleni tiltakozásokat 2011 januárjában?",
+   "a": [
+    "Navracsics Tibor",
+    "Martonyi János",
+    "Pintér Sándor",
+    "Réthelyi Miklós"
+   ],
+   "y": 2011,
+   "s": "https://www.vg.hu/cegvilag/2011/01/mar-az-eu-is-folytatodik-a-nemzetkozi-ossztuz-a-magyar-mediatorvenyre",
+   "n": "A VG szerint Navracsics Tibor a Magyar Hírlapnak adott interjúban „pusztán hisztériának” nevezte a médiatörvény elleni fellépéseket.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit jelent a „Milla” mozgalom neve?",
+   "a": [
+    "Egymillióan a magyar sajtószabadságért",
+    "Milliók a demokráciáért",
+    "Egymillió aláírás a köztársaságért",
+    "Millennium Liberális Akció"
+   ],
+   "y": 2011,
+   "s": "https://globalvoices.org/2011/10/22/hungary-oct-23-opposition-rally/",
+   "n": "A Facebook-közösség neve Egymillióan a magyar sajtószabadságért volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki alapította a médiatörvény elleni tiltakozásból 2010 decemberében született Milla Facebook-csoportot?",
+   "a": [
+    "Juhász Péter",
+    "Kónya Péter",
+    "Jávor Benedek",
+    "Fodor Gábor"
+   ],
+   "y": 2010,
+   "s": "https://infostart.hu/belfold/2012/10/29/kicsoda-valojaban-bajnai-gordon-fo-szovetsegese-526748",
+   "n": "Juhász Péter a 2010. december 20-i tüntetés után hozta létre a csoportot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon jelentette be Bajnai Gordon a Milla tüntetésén, hogy visszatér a politikába?",
+   "a": [
+    "2012. október 23.",
+    "2012. március 15.",
+    "2011. október 23.",
+    "2013. március 15."
+   ],
+   "y": 2012,
+   "s": "https://infostart.hu/belfold/2012/10/23/bajnai-rezsimvaltas-kell-525704/amp",
+   "n": "Bajnai 2012. október 23-án a Milla tüntetésén jelentette be visszatérését.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik egyesületet vezette Bajnai Gordon, amikor 2012 októberében létrejött az Együtt 2014?",
+   "a": [
+    "Haza és Haladás",
+    "Magyar Szolidaritás Mozgalom",
+    "Demokratikus Charta",
+    "Párbeszéd Magyarországért"
+   ],
+   "y": 2012,
+   "s": "https://infostart.hu/belfold/2012/10/26/bajnaiek-alairtak-526249",
+   "n": "Az együttműködést Juhász Péter (Milla), Bajnai Gordon (Haza és Haladás) és Kónya Péter (Szolidaritás) írta alá.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Magyar Szolidaritás Mozgalom elnöke, aki 2012 októberében aláírta az Együtt 2014 együttműködési megállapodását?",
+   "a": [
+    "Kónya Péter",
+    "Juhász Péter",
+    "Szigetvári Viktor",
+    "Fodor Gábor"
+   ],
+   "y": 2012,
+   "s": "https://infostart.hu/belfold/2012/10/26/bajnaiek-alairtak-526249",
+   "n": "Az október 26-i megállapodást Kónya Péter a Szolidaritás elnökeként írta alá.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a baloldali összefogás miniszterelnök-jelöltje a 2014-es országgyűlési választáson?",
+   "a": [
+    "Mesterházy Attila",
+    "Bajnai Gordon",
+    "Gyurcsány Ferenc",
+    "Botka László"
+   ],
+   "y": 2014,
+   "s": "https://www.vg.hu/kozelet/2014/01/mesterhazy-bajnai-gyurcsany-fodor-szabo-timea-az-elen",
+   "n": "A 2014. januári megállapodás szerint a közös listát miniszterelnök-jelöltként Mesterházy Attila vezette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki állt a második helyen a baloldal 2014-es közös országos listáján?",
+   "a": [
+    "Bajnai Gordon",
+    "Gyurcsány Ferenc",
+    "Fodor Gábor",
+    "Szabó Tímea"
+   ],
+   "y": 2014,
+   "s": "https://444.hu/2014/01/14/osszeallt-a-gyozelmi-szovetseg",
+   "n": "A lista sorrendje: Mesterházy, Bajnai, Gyurcsány, Fodor, Szabó Tímea.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen néven, illetve jelszóval kampányolt a baloldali pártszövetség (MSZP–Együtt–DK–PM–MLP) a 2014-es országgyűlési választáson?",
+   "a": [
+    "Kormányváltás",
+    "Rendszerváltás",
+    "Demokratikus Ellenzék",
+    "Új Köztársaság"
+   ],
+   "y": 2014,
+   "s": "https://en.wikipedia.com/wiki/Unity_(Hungary)",
+   "n": "A 2014-es baloldali szövetség „Kormányváltás” néven/jelszóval kampányolt (korábban Összefogásként emlegették).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik párt elnökeként szerepelt Fodor Gábor a baloldal 2014-es közös listáján?",
+   "a": [
+    "Magyar Liberális Párt",
+    "SZDSZ",
+    "Demokratikus Koalíció",
+    "Együtt 2014"
+   ],
+   "y": 2014,
+   "s": "https://www.vg.hu/kozelet/2014/01/mesterhazy-bajnai-gyurcsany-fodor-szabo-timea-az-elen",
+   "n": "Fodor Gábor a Magyar Liberális Párt elnökeként került a lista 4. helyére.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik MSZP-alelnök függesztette fel párttagságát és adta vissza mandátumát 2014 februárjában, miután kiderült, hogy vagyonnyilatkozatában fel nem tüntetett osztrák bankszámlája volt?",
+   "a": [
+    "Simon Gábor",
+    "Tóbiás József",
+    "Szanyi Tibor",
+    "Botka László"
+   ],
+   "y": 2014,
+   "s": "https://444.hu/2014/02/12/az-mszp-szerint-most-hogy-lemondott-mar-nem-is-erdekes-honnan-lett-240-millioja-simonnak",
+   "n": "Simon Gábor 2014 februárjában felfüggesztette párttagságát és lemondott mandátumáról (444). Büntetőügyében 2026. március 18-án a Budai Központi Kerületi Bíróság első fokon a költségvetési csalás vádja alól felmentette, hamis magánokirat felhasználása miatt 30 millió Ft pénzbüntetést kapott; nem jogerős, a másodfok (Fővárosi Ítélőtábla) 2027-re van kitűzve. A kérdés csak a 2014-es lemondásra kérdez.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon tartották a 2014-es országgyűlési választást?",
+   "a": [
+    "2014. április 6.",
+    "2014. április 13.",
+    "2014. május 25.",
+    "2014. március 30."
+   ],
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_parliamentary_election",
+   "n": "A választást 2014. április 6-án tartották, először az új választójogi törvény szerint.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt végzett a harmadik helyen a 2014-es országgyűlési választás listás szavazatai alapján?",
+   "a": [
+    "Jobbik",
+    "LMP",
+    "Együtt–PM",
+    "DK"
+   ],
+   "y": 2014,
+   "s": "https://static.valasztas.hu/dyn/pv14/szavossz/en/orszjkv_e.html",
+   "n": "Fidesz–KDNP 44,87%, Kormányváltás 25,57%, Jobbik 20,22%, LMP 5,34%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki jelentette be nemzetgazdasági miniszterként 2010 novemberében, hogy megszűnik a kötelező magánnyugdíjpénztári rendszer?",
+   "a": [
+    "Matolcsy György",
+    "Varga Mihály",
+    "Orbán Viktor",
+    "Fellegi Tamás"
+   ],
+   "y": 2010,
+   "s": "https://infostart.hu/belfold/2010/11/23/matolcsy-megszunik-a-kotelezo-magan-nyugdijpenztari-rendszer-395097",
+   "n": "Matolcsy György 2010. november 23-án jelentette be a kötelező magánnyugdíj-pénztári rendszer megszüntetését.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen állami alapba került az állami nyugdíjrendszerbe visszalépő magánnyugdíjpénztári tagok vagyona?",
+   "a": [
+    "Nyugdíjreform és Adósságcsökkentő Alap",
+    "Nemzeti Vagyonkezelő Alap",
+    "Magyar Fejlesztési Alap",
+    "Társadalombiztosítási Tartalékalap"
+   ],
+   "y": 2011,
+   "s": "https://www.uni-corvinus.hu/contents/uploads/2020/06/Dési György - A második Orbán-kormány és a kötelező magánnyugdíjpénztár megszüntetése_PoltudOnline_1-2_2011.38c.pdf",
+   "n": "A visszalépők portfóliója a Nyugdíjreform és Adósságcsökkentő Alapba került.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben vezették be Magyarországon a 2010–2011-ben lényegében megszüntetett kötelező magánnyugdíjpénztári rendszert?",
+   "a": [
+    "1998",
+    "1994",
+    "2002",
+    "2004"
+   ],
+   "y": 2010,
+   "s": "https://kgk-archiv.sze.hu/images/dokumentumok/kautzkiadvany2010/bolla_gyorgy.pdf",
+   "n": "A tőkefedezeti magánnyugdíjpénztári rendszert 1998-ban vezették be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Meddig kellett nyilatkozniuk a magánnyugdíjpénztári tagoknak, ha a pénztárukban akartak maradni?",
+   "a": [
+    "2011. január 31.",
+    "2010. december 31.",
+    "2011. március 31.",
+    "2011. június 30."
+   ],
+   "y": 2011,
+   "s": "https://infostart.hu/belfold/2010/12/13/dontott-az-orszaggyules-a-nyugdijrendszer-atalakitasarol-399708",
+   "n": "Az Országgyűlés döntése szerint a tagoknak 2011. január 31-ig kellett nyilatkozniuk.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik fideszes frakcióvezető vetette fel 2011 szeptemberében, hogy a devizahiteleket rögzített árfolyamon lehessen végtörleszteni?",
+   "a": [
+    "Lázár János",
+    "Rogán Antal",
+    "Kósa Lajos",
+    "Szijjártó Péter"
+   ],
+   "y": 2011,
+   "s": "https://www.penzcentrum.hu/hitel/20110909/lazar-a-rogzitett-arfolyamokon-lehessen-elotorleszteni-1029716",
+   "n": "A Pénzcentrum 2011. szeptember 9-i cikke szerint Lázár János javasolta a rögzített árfolyamú előtörlesztést.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány forintos rögzített árfolyamon lehetett 2011-ben végtörleszteni a jenalapú devizahiteleket?",
+   "a": [
+    "2 forint",
+    "1 forint",
+    "3 forint",
+    "4 forint"
+   ],
+   "y": 2011,
+   "s": "https://www.penzcentrum.hu/hitel/20110919/eldolt-igy-lehet-vegtorleszteni-1029836",
+   "n": "A végtörlesztési árfolyamok: 180 Ft/CHF, 250 Ft/EUR, 2 Ft/JPY.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogy hívták azt a számlát, amelyen az árfolyamgát (2012) idején a rögzített és a piaci árfolyam közötti különbség gyűlt?",
+   "a": [
+    "gyűjtőszámla",
+    "letéti számla",
+    "különbözeti számla",
+    "pufferszámla"
+   ],
+   "y": 2012,
+   "s": "https://www.unicreditbank.hu/content/dam/cee2020-pws-hu/Rolunk/pszAf_tajekoztato_devizahitel_adosoknak(1).pdf",
+   "n": "A rögzített és a piaci árfolyam különbözete gyűjtőszámlán halmozódott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mekkora volt a jen rögzített árfolyama a 2012-es árfolyamgát rendszerében?",
+   "a": [
+    "2,5 forint",
+    "2 forint",
+    "3 forint",
+    "1,5 forint"
+   ],
+   "y": 2012,
+   "s": "https://www.penzcentrum.hu/hitel/20120710/eddig-11-ezer-devizahiteles-rogzitette-az-arfolyamot-1033224",
+   "n": "Az árfolyamgát rögzített árfolyamai: 180 Ft/CHF, 250 Ft/EUR, 2,5 Ft/JPY.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik új adót fogadta el a kormány 2012 májusában a Matolcsy György által bejelentett adócsomagban?",
+   "a": [
+    "tranzakciós illeték",
+    "chipsadó",
+    "reklámadó",
+    "internetadó"
+   ],
+   "y": 2012,
+   "s": "https://www.penzcentrum.hu/karrier/20120509/matolcsy-bejelentese-itt-vannak-a-konkret-adoemelesi-javaslatok-1032538",
+   "n": "A kormány a tranzakciós, a biztosítási és a távközlési szolgáltatási adó bevezetését fogadta el.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben lépett életbe a 16%-os egykulcsos személyi jövedelemadó?",
+   "a": [
+    "2011",
+    "2010",
+    "2012",
+    "2013"
+   ],
+   "y": 2011,
+   "s": "https://privatbankar.hu/cikkek/ado/eletbe_lepett_az_egykulcsos_adorendszer-232949.html",
+   "n": "A 16%-os egykulcsos szja 2011. január 1-jén lépett életbe.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki jelentette be 2010 júniusában az Országgyűlésben a 16%-os egykulcsos személyi jövedelemadó tervét?",
+   "a": [
+    "Orbán Viktor",
+    "Matolcsy György",
+    "Varga Mihály",
+    "Szijjártó Péter"
+   ],
+   "y": 2010,
+   "s": "https://www.penzcentrum.hu/karrier/20100607/egykulcsos-16-os-szja-t-tervez-a-kormany-1023844",
+   "n": "Orbán Viktor 2010 júniusában az Országgyűlésben jelentette be a 16%-os egykulcsos szja-t.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hírportál hozta nyilvánosságra 2013 májusában azt a hangfelvételt, amelyen szekszárdi fideszesek egyenként vették végig a dohányboltra pályázókat?",
+   "a": [
+    "hvg.hu",
+    "index.hu",
+    "origo.hu",
+    "444.hu"
+   ],
+   "y": 2013,
+   "s": "https://444.hu/2013/05/09/hangfelvetelen-trafikmutyiznak-a-szekszardi-fideszesek",
+   "n": "A szekszárdi hangfelvételt a hvg.hu közölte; az ügyészség 2016-ban bűncselekmény hiányában megszüntette a nyomozást.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Mikortól lehetett dohányterméket kizárólag koncessziós dohányboltokban árusítani?",
+   "a": [
+    "2013. július 1.",
+    "2013. január 1.",
+    "2012. szeptember 1.",
+    "2014. január 1."
+   ],
+   "y": 2013,
+   "s": "https://www.vg.hu/cegvilag/2013/04/gozerovel-keszulhetnek-a-nyitasra-a-jovo-trafikosai",
+   "n": "2013. július 1-jétől a dohánytermék-kiskereskedelem csak vámhatósági engedéllyel, koncessziós boltban volt folytatható.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen hivatalos elnevezést kaptak a 2013-tól működő koncessziós trafikok?",
+   "a": [
+    "Nemzeti Dohánybolt",
+    "Nemzeti Trafik",
+    "Állami Dohányház",
+    "Magyar Dohányszaküzlet"
+   ],
+   "y": 2013,
+   "s": "https://2010-2014.kormany.hu/download/3/01/c0000/P%C3%A1ly%C3%A1zati-ki%C3%ADr%C3%A1s-NET.pdf",
+   "n": "A koncessziós pályázat a Nemzeti Dohányboltok üzemeltetésére szólt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Nemzeti Dohánykereskedelmi Nonprofit Zrt. vezérigazgatója, aki 2013 áprilisában kihirdette a trafikpályázat eredményét?",
+   "a": [
+    "Gyulay Zsolt",
+    "Kökény Beatrix",
+    "Kovács Antal",
+    "Schmitt Pál"
+   ],
+   "y": 2013,
+   "s": "https://www.vg.hu/cegvilag/2013/04/gozerovel-keszulhetnek-a-nyitasra-a-jovo-trafikosai",
+   "n": "Gyulay Zsolt vezérigazgató jelentette be, hogy 5415 dohánybolt nyílhat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik vidékfejlesztési államtitkár kérte felmentését 2012 januárjában, majd lett a földbérleti pályázatok egyik legismertebb bírálója?",
+   "a": [
+    "Ángyán József",
+    "Fazekas Sándor",
+    "Budai Gyula",
+    "V. Németh Zsolt"
+   ],
+   "y": 2012,
+   "s": "https://hvg.hu/itthon/20120123_angyan_orban",
+   "n": "Ángyán József 2012 januárjában kérte felmentését, Orbán Viktor elfogadta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a vidékfejlesztési miniszter 2012 januárjában, amikor Ángyán József távozott a tárcától?",
+   "a": [
+    "Fazekas Sándor",
+    "Gráf József",
+    "Nagy István",
+    "Budai Gyula"
+   ],
+   "y": 2012,
+   "s": "https://hangyaszov.hu/print/pdf/node/1659",
+   "n": "Fazekas Sándor vidékfejlesztési miniszter szerint a tárca politikája nem változott Ángyán távozásával.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik megye állami földbérleti pályázatait és árveréseit elemezte leghíresebben Ángyán József?",
+   "a": [
+    "Fejér",
+    "Hajdú-Bihar",
+    "Bács-Kiskun",
+    "Somogy"
+   ],
+   "y": 2012,
+   "s": "https://www.greenpeace.org/static/planet4-hungary-stateless/2018/10/62f29d48-62f29d48-angyan-jelentes_foldarveresek_fejer.pdf",
+   "n": "Ángyán jelentései a Fejér megyei földbérleti pályázatokról és árverésekről szóltak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Az Átlátszó 2012. májusi cikke szerint melyik politikus családja jutott földhöz, miközben a helyi gazdák nem kaptak bérletet?",
+   "a": [
+    "Orbán Viktoré",
+    "Lázár Jánosé",
+    "Kósa Lajosé",
+    "Fazekas Sándoré"
+   ],
+   "y": 2012,
+   "s": "https://english.atlatszo.hu/2012/05/15/orban-family-is-becoming-landlord-while-local-farmers-get-no-land-lease/",
+   "n": "Az Átlátszó cikkének címe: „Orban family is becoming landlord while local farmers get no land lease”.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Milyen törvény elfogadása után lépett ki Ángyán József a Fidesz-frakcióból 2013 júniusában?",
+   "a": [
+    "földtörvény",
+    "médiatörvény",
+    "trafiktörvény",
+    "választójogi törvény"
+   ],
+   "y": 2013,
+   "s": "https://444.hu/2013/06/21/angyan-kilepett-a-fideszbol",
+   "n": "Ángyán korábban jelezte, hogy kilép, ha elfogadják a földtörvényt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik parlamenti párt szavazott nemmel a 2013. novemberi, 11,1%-os rezsicsökkentésre?",
+   "a": [
+    "LMP",
+    "MSZP",
+    "Jobbik",
+    "KDNP"
+   ],
+   "y": 2013,
+   "s": "https://economx.hu/magyar_gazdasag/atment_az_ujabb_rezsicsokkentes.567097.html",
+   "n": "A 2013. októberi szavazáson a Fidesz, a KDNP, az MSZP és a Jobbik igennel, az LMP nemmel szavazott a 11,1%-os csökkentésre (311 igen, 16 nem).",
+   "v2": "ok"
+  },
+  {
+   "q": "Mikor csökkent először 10%-kal a háztartási gáz, áram és távhő ára a rezsicsökkentés keretében?",
+   "a": [
+    "2013. január 1.",
+    "2012. július 1.",
+    "2013. november 1.",
+    "2014. április 1."
+   ],
+   "y": 2013,
+   "s": "https://index.hu/gazdasag/2012/12/22/rezsi/",
+   "n": "A rendelet szerint 2013 januárjától 10%-kal csökkent a gáz, az áram és a távhő ára.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik Fidesz-alelnök kijelentése okozott forintesést 2010 júniusában, amikor azt mondta, szűk esély van egy másik ország helyzetének elkerülésére?",
+   "a": [
+    "Kósa Lajos",
+    "Navracsics Tibor",
+    "Varga Mihály",
+    "Pokorni Zoltán"
+   ],
+   "y": 2010,
+   "s": "https://www.economx.hu/magyar-gazdasag/2010/06/03/kosa_panikot_okozott_forintpiacon-447845/",
+   "n": "Kósa Lajos 2010. június 2-án Debrecenben a görög helyzethez hasonlította az ország állapotát.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik ország helyzetéhez hasonlította Kósa Lajos 2010 júniusában Magyarországét, ami után zuhant a forint?",
+   "a": [
+    "Görögország",
+    "Izland",
+    "Argentína",
+    "Ukrajna"
+   ],
+   "y": 2010,
+   "s": "https://www.economx.hu/magyar-gazdasag/2010/06/03/kosa_panikot_okozott_forintpiacon-447845/",
+   "n": "„Szűk esélyünk van arra, hogy elkerüljük Görögország helyzetét” – mondta Kósa.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik cég ajkai vörösiszap-tározójának gátja szakadt át 2010. október 4-én?",
+   "a": [
+    "MAL Zrt.",
+    "MOL Nyrt.",
+    "Mecsek-Öko Zrt.",
+    "Borsodchem Zrt."
+   ],
+   "y": 2010,
+   "s": "https://444.hu/2015/10/04/vorosiszap-kolontar",
+   "n": "A MAL Zrt. ajkai tározójának X. kazettája szakadt át.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik települést sújtotta leginkább a 2010-es vörösiszap-katasztrófa?",
+   "a": [
+    "Kolontár",
+    "Várpalota",
+    "Pápa",
+    "Tapolca"
+   ],
+   "y": 2010,
+   "s": "https://444.hu/2015/10/04/vorosiszap-kolontar",
+   "n": "Az iszapár Kolontárt, Devecsert és Somlóvásárhelyt öntötte el.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon vált ki a Gyurcsány Ferenc vezette Demokratikus Koalíció az MSZP-ből?",
+   "a": [
+    "2011. október 22.",
+    "2010. október 23.",
+    "2012. október 23.",
+    "2011. március 15."
+   ],
+   "y": 2011,
+   "s": "https://en.wikipedia.org/wiki/Democratic_Coalition_(Hungary)",
+   "n": "A DK 2011. október 22-én, a platform egyéves összejövetelén vált önálló párttá.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki jelentette be 2013. január 27-én, hogy a Párbeszéd Magyarországért platform tagjai kilépnek az LMP-ből?",
+   "a": [
+    "Jávor Benedek",
+    "Schiffer András",
+    "Karácsony Gergely",
+    "Ertsey Katalin"
+   ],
+   "y": 2013,
+   "s": "https://index.hu/belfold/2013/01/27/szakad_az_lmp",
+   "n": "Jávor Benedek jelentette be a platform kilépését.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az LMP frakcióvezetője a 2013. januári pártszakadáskor?",
+   "a": [
+    "Schiffer András",
+    "Jávor Benedek",
+    "Szabó Tímea",
+    "Karácsony Gergely"
+   ],
+   "y": 2013,
+   "s": "https://infostart.hu/belfold/2013/01/26/nem-fogadott-el-uj-partstrategiat-az-lmp-542770/amp",
+   "n": "Schiffer 2010-től 2012 januárjáig, majd 2012 novemberétől ismét frakcióvezető volt; 2013 januárjában ő vezette a frakciót (infostart, 2012. nov. 26.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen néven alakult párttá 2013 februárjában az LMP-ből kivált csoport?",
+   "a": [
+    "Párbeszéd Magyarországért",
+    "Együtt 2014",
+    "Magyar Szolidaritás",
+    "Zöld Baloldal"
+   ],
+   "y": 2013,
+   "s": "https://www.economx.hu/archivum/nincs-rovat/2013/02/03/part_lesz_a_parbeszed_magyarorszagert_platformbol-544094/",
+   "n": "2013. február 3-án jelentették be, hogy a platform Párbeszéd Magyarországért néven párttá alakul.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az MSZP főpolgármester-jelöltje 2010-ben, akit Tarlós István legyőzött?",
+   "a": [
+    "Horváth Csaba",
+    "Demszky Gábor",
+    "Hiller István",
+    "Kiss Péter"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Budapest_mayoral_election",
+   "n": "Tarlós 53,37%-ot, Horváth Csaba 29,47%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Jobbik főpolgármester-jelöltje 2010-ben Budapesten?",
+   "a": [
+    "Staudt Gábor",
+    "Vona Gábor",
+    "Novák Előd",
+    "Gaudi-Nagy Tamás"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Budapest_mayoral_election",
+   "n": "Staudt Gábor 7,27%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az LMP főpolgármester-jelöltje 2010-ben?",
+   "a": [
+    "Jávor Benedek",
+    "Schiffer András",
+    "Karácsony Gergely",
+    "Scheiring Gábor"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Budapest_mayoral_election",
+   "n": "Jávor Benedek 9,89%-kal a harmadik helyen végzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kerület polgármestere volt Tarlós István, mielőtt 2010-ben Budapest főpolgármestere lett?",
+   "a": [
+    "Óbuda-Békásmegyer (III. ker.)",
+    "Újbuda (XI. ker.)",
+    "Józsefváros (VIII. ker.)",
+    "Zugló (XIV. ker.)"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Budapest_mayoral_election",
+   "n": "Tarlós korábban Óbuda polgármestere volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt Budapest főpolgármestere 2010 októberéig, aki már nem indult újra?",
+   "a": [
+    "Demszky Gábor",
+    "Horváth Csaba",
+    "Kuncze Gábor",
+    "Hagyó Miklós"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Budapest_mayoral_election",
+   "n": "Demszky Gábor nem indult újra, utódja Tarlós István lett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit követett Matolcsy György 2013 márciusában a Magyar Nemzeti Bank elnöki székében?",
+   "a": [
+    "Simor Andrást",
+    "Járai Zsigmondot",
+    "Surányi Györgyöt",
+    "Bod Péter Ákost"
+   ],
+   "y": 2013,
+   "s": "https://hvg.hu/gazdasag/20130301_Az_uj_jegybankelnok_matolcsy_gyorgy",
+   "n": "Simor András mandátuma 2013 márciusában lejárt, utódja Matolcsy lett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett nemzetgazdasági miniszter, amikor Matolcsy György 2013 márciusában a jegybank élére távozott?",
+   "a": [
+    "Varga Mihály",
+    "Fellegi Tamás",
+    "Lázár János",
+    "Rogán Antal"
+   ],
+   "y": 2013,
+   "s": "https://hvg.hu/gazdasag/20130301_Az_uj_jegybankelnok_matolcsy_gyorgy",
+   "n": "Orbán Viktor bejelentése szerint a minisztériumot Varga Mihály vette át.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik nemzetközi pénzintézet alelnökévé választották Simor Andrást 2013 márciusában?",
+   "a": [
+    "EBRD (Európai Újjáépítési és Fejlesztési Bank)",
+    "Nemzetközi Valutaalap",
+    "Világbank",
+    "Európai Központi Bank"
+   ],
+   "y": 2013,
+   "s": "https://index.hu/gazdasag/2013/03/27/simor_andras_az_ebrd_alelnoke_lesz",
+   "n": "Az EBRD 2013. március végén jelentette be, hogy Simor András július 1-jétől az alelnöke lesz (Index, 2013. márc. 27.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti frekvenciára kiírt pályázaton maradt alul a Klubrádió 2011 decemberében a Médiatanács döntése szerint?",
+   "a": [
+    "95,3 MHz",
+    "88,1 MHz",
+    "98,6 MHz",
+    "104,3 MHz"
+   ],
+   "y": 2011,
+   "s": "https://www.economx.hu/vallalatok/2011/12/20/ezek_a_radiok_nyertek_a_palyazaton_budapesten-505602/",
+   "n": "A Médiatanács 2011. december 20-án az Autórádió Kft.-t hirdette ki a 95,3 MHz nyertesének.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik cég nyerte a Médiatanács 2011. decemberi döntése szerint a Klubrádió által használt 95,3 MHz-es frekvenciát?",
+   "a": [
+    "Autórádió Kft.",
+    "Lánchíd Rádió",
+    "Class FM",
+    "Neo FM"
+   ],
+   "y": 2011,
+   "s": "https://www.economx.hu/vallalatok/2011/12/20/ezek_a_radiok_nyertek_a_palyazaton_budapesten-505602/",
+   "n": "A Médiatanács az Autórádió Kft.-t hirdette ki győztesnek; a bíróság később formailag érvénytelennek találta a pályázatát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek az alakját retusálták ki 2011 decemberében a közmédia híradós anyagaiból, ami miatt két szakszervezeti vezető éhségsztrájkba kezdett?",
+   "a": [
+    "Lomnici Zoltánt",
+    "Baka Andrást",
+    "Sólyom Lászlót",
+    "Paczolay Pétert"
+   ],
+   "y": 2011,
+   "s": "https://hvg.hu/itthon/20111213_mtva_ehsegsztrajk",
+   "n": "Lomnici Zoltán volt főbírót retusálták ki; az éhségsztrájk december 10-én kezdődött.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik napon fogadta el az Országgyűlés az Alaptörvény negyedik módosítását?",
+   "a": [
+    "2013. március 11.",
+    "2012. december 24.",
+    "2013. április 1.",
+    "2013. október 23."
+   ],
+   "y": 2013,
+   "s": "https://infostart.hu/belfold/2013/03/13/ader-alairja-az-alaptorveny-modositasat-551104",
+   "n": "A negyedik módosítást 2013. március 11-én fogadták el; 2013. április 1-jén lépett hatályba.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 2013-as Tavares-jelentés készítője, Rui Tavares, milyen nemzetiségű európai parlamenti képviselő volt?",
+   "a": [
+    "portugál",
+    "spanyol",
+    "brazil",
+    "olasz"
+   ],
+   "y": 2013,
+   "s": "https://theorangefiles.hu/the-tavares-report/",
+   "n": "A jelentéstevő Rui Tavares portugál EP-képviselő volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon fogadta el az Európai Parlament a Magyarország alapjogi helyzetéről szóló Tavares-jelentést?",
+   "a": [
+    "2013. július 3.",
+    "2012. január 18.",
+    "2013. március 11.",
+    "2014. április 6."
+   ],
+   "y": 2013,
+   "s": "https://www.economx.hu/magyar-gazdasag/2013/07/03/orban_ezt_nem_tudjuk_elfogadni-558393/",
+   "n": "Az EP 2013. július 3-án 370 igen, 249 nem, 82 tartózkodás mellett fogadta el.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter írta alá 2014. január 14-én a paksi bővítésről szóló magyar–orosz megállapodást?",
+   "a": [
+    "Németh Lászlóné",
+    "Martonyi János",
+    "Varga Mihály",
+    "Fellegi Tamás"
+   ],
+   "y": 2014,
+   "s": "https://www.economx.hu/magyar-gazdasag/2014/01/14/orban_alairta_oroszoke_a_paksi_gigauzlet-573795/",
+   "n": "Az Economx szerint a szerződést Németh Lászlóné nemzeti fejlesztési miniszter és a Roszatom-vezér Szergej Kirijenko írta alá.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki vezette a Roszatomot, amikor 2014 januárjában aláírták a paksi bővítésről szóló megállapodást?",
+   "a": [
+    "Szergej Kirijenko",
+    "Alekszej Miller",
+    "Igor Szecsin",
+    "Dmitrij Medvegyev"
+   ],
+   "y": 2014,
+   "s": "https://www.economx.hu/magyar-gazdasag/2014/01/14/orban_alairta_oroszoke_a_paksi_gigauzlet-573795/",
+   "n": "A Roszatom részéről Szergej Kirijenko írta alá a szerződést.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban írták alá 2014 januárjában a Paks II-ről szóló magyar–orosz kormányközi egyezményt?",
+   "a": [
+    "Moszkva",
+    "Budapest",
+    "Szentpétervár",
+    "Paks"
+   ],
+   "y": 2014,
+   "s": "https://www.osw.waw.pl/en/publikacje/analyses/2014-01-15/russian-hungarian-nuclear-agreement?page=0",
+   "n": "Az egyezményt 2014. január 14-én Moszkvában, Orbán és Putyin jelenlétében írták alá.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon állt le a Malév, a magyar nemzeti légitársaság?",
+   "a": [
+    "2012. február 3.",
+    "2011. december 31.",
+    "2012. április 2.",
+    "2013. február 3."
+   ],
+   "y": 2012,
+   "s": "https://www.penzcentrum.hu/utazas/20120203/kesz-vege-nem-szall-fel-tobb-malev-gep-1031434",
+   "n": "2012. február 3-án reggel 6 órától nem szálltak fel Malév-gépek.",
+   "v2": "ok"
+  },
+  {
+   "q": "Honnan érkezett a Malév utolsó járata, az MA745-ös, 2012. február 3-án?",
+   "a": [
+    "Helsinkiből",
+    "Moszkvából",
+    "Londonból",
+    "Tel-Avivból"
+   ],
+   "y": 2012,
+   "s": "https://www.penzcentrum.hu/utazas/20120203/kesz-vege-nem-szall-fel-tobb-malev-gep-1031434",
+   "n": "Az utolsó Malév-járat, az MA745-ös, Helsinkiből landolt Budapesten 2012. február 3-án.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik jobbikos képviselő tartotta időszerűnek 2012 novemberében a parlamentben a zsidó származású képviselők és kormánytagok „számbavételét”?",
+   "a": [
+    "Gyöngyösi Márton",
+    "Novák Előd",
+    "Szávay István",
+    "Vona Gábor"
+   ],
+   "y": 2012,
+   "s": "https://infostart.hu/belfold/2012/11/27/a-kormany-eliteli-a-jobbik-kepviselojenek-kijelenteset-532160/amp",
+   "n": "Gyöngyösi Márton 2012. november 26-án mondta; a kormány a leghatározottabban elítélte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek címezte Gyöngyösi Márton azt a 2012. novemberi azonnali kérdést, amelyben zsidó származású politikusok listázását vetette fel?",
+   "a": [
+    "Németh Zsolt külügyi államtitkárnak",
+    "Orbán Viktor miniszterelnöknek",
+    "Martonyi János külügyminiszternek",
+    "Pintér Sándor belügyminiszternek"
+   ],
+   "y": 2012,
+   "s": "https://infostart.hu/belfold/2012/12/03/fonagy-rossz-gyakorlat-a-bocsanatkeres-533442/amp",
+   "n": "A kérdés Németh Zsolt külügyi államtitkárnak szólt a gázai konfliktus kapcsán.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik Heves megyei községben vonultak fel 2011 márciusában a Szebb Jövőért Polgárőr Egyesület egyenruhás tagjai?",
+   "a": [
+    "Gyöngyöspata",
+    "Hejőszalonta",
+    "Tatárszentgyörgy",
+    "Olaszliszka"
+   ],
+   "y": 2011,
+   "s": "https://en.wikipedia.org/wiki/Civil_Guard_Association_for_a_Better_Future",
+   "n": "A polgárőrök 2011 márciusától járőröztek Gyöngyöspatán; március 6-án a Jobbik vonulást szervezett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelöltjeként lett Juhász Oszkár 2011-ben Gyöngyöspata polgármestere?",
+   "a": [
+    "Jobbik",
+    "Fidesz",
+    "MSZP",
+    "LMP"
+   ],
+   "y": 2011,
+   "s": "https://hvg.hu/itthon/20110412_jobbik_videken",
+   "n": "A hvg.hu Juhász Oszkárt Gyöngyöspata jobbikos polgármestereként említi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen gúnynéven emlegették a Jobbik 2014-es, a korábbinál mérsékeltebb hangvételű kampányát?",
+   "a": [
+    "cukiságkampány",
+    "bársonykampány",
+    "mosolykampány",
+    "nyuszikampány"
+   ],
+   "y": 2014,
+   "s": "https://444.hu/2017/05/15/vona-ebben-a-valasztasi-rendszerben-is-meg-lehet-verni-a-fideszt",
+   "n": "A 444 2017-es Vona-interjúja a 2014-es kampányt cukiságkampányként említi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik pártszövetség kapta a második legtöbb listás szavazatot a 2014-es választáson?",
+   "a": [
+    "Kormányváltás (MSZP–Együtt–PM–DK–MLP)",
+    "Jobbik",
+    "LMP",
+    "Haza Nem Eladó"
+   ],
+   "y": 2014,
+   "s": "https://4liberty.eu/?p=4830",
+   "n": "A baloldali szövetség 25,57%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány fős lett az Országgyűlés a 2014-es választástól az új választójogi törvény szerint?",
+   "a": [
+    "199",
+    "386",
+    "200",
+    "250"
+   ],
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_parliamentary_election",
+   "n": "A 2011-es választójogi törvény a 386 fős parlamentet 199 fősre csökkentette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ügyben hozott ítéletet 2012. november 6-án az Európai Unió Bírósága Magyarország ellen (C-286/12)?",
+   "a": [
+    "a bírák és ügyészek kényszernyugdíjazása",
+    "a magánnyugdíjpénztárak megszüntetése",
+    "a médiatörvény",
+    "a trafiktörvény"
+   ],
+   "y": 2012,
+   "s": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2012-11/cp120139hu.pdf",
+   "n": "A Bíróság szerint a bírák, ügyészek és közjegyzők nyugdíjkorhatárának 62 évre csökkentése sértette az uniós jogot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mikor fogadta el a parlament a bankadóként ismert különadót bevezető törvényt?",
+   "a": [
+    "2010. július 22.",
+    "2011. január 1.",
+    "2010. április 25.",
+    "2012. május 9."
+   ],
+   "y": 2010,
+   "s": "https://adozona.hu/archive/20101019_valsagadok",
+   "n": "A parlament 2010. július 22-én fogadta el a pénzügyi szervezetek különadójáról szóló törvényt.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik három ágazatra vetett ki válságadót a kormány 2010-ben (a bankadó mellett)?",
+   "a": [
+    "távközlés, energia, kiskereskedelmi láncok",
+    "gyógyszeripar, autóipar, építőipar",
+    "mezőgazdaság, turizmus, közlekedés",
+    "szerencsejáték, dohány, szeszesital"
+   ],
+   "y": 2010,
+   "s": "https://adozona.hu/archive/20101019_valsagadok",
+   "n": "A válságadók a távközlési, az energetikai szektort és a kereskedelmi áruházláncokat érintették.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen formában működött a Demokratikus Koalíció 2011 októbere előtt?",
+   "a": [
+    "az MSZP egyik platformjaként",
+    "az SZDSZ ifjúsági tagozataként",
+    "a Milla szárnyaként",
+    "független civil egyesületként"
+   ],
+   "y": 2011,
+   "s": "https://hvg.hu/itthon/20111020_gyurcsany_ferenc_demokratikus_platform",
+   "n": "A DK 2010-ben az MSZP egyik platformjaként alakult, 2011-ben vált önálló párttá.",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Hány mandátum kellett 2010-ben a 386 fős Országgyűlésben a kétharmados többséghez?",
+   "v": 258,
+   "u": "mandátum",
+   "y": 2010,
+   "s": "https://www.foxnews.com/world/hungarys-center-right-fidesz-wins-2-3-majority",
+   "n": "Az AP szerint 258 mandátum kellett, a Fidesz–KDNP 263-at szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot kapott a KDNP a 2010-es Fidesz–KDNP-frakcióból?",
+   "v": 36,
+   "u": "mandátum",
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Hungarian_parliamentary_election",
+   "n": "A Fidesz 227, a KDNP 36 mandátumot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány évre választották a Médiatanács elnökét és tagjait a 2010-es médiatörvény szerint?",
+   "v": 9,
+   "u": "év",
+   "y": 2010,
+   "s": "https://njt.jog.gov.hu/jogszabaly/2010-82-00-00",
+   "n": "A Médiatanács elnökét és tagjait az Országgyűlés kilenc évre választotta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Fidesz–KDNP a 2014-es országgyűlési választáson (199-ből)?",
+   "v": 133,
+   "u": "mandátum",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_parliamentary_election",
+   "n": "Fidesz–KDNP 133, Kormányváltás 38, Jobbik 23, LMP 5.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a baloldali Kormányváltás szövetség 2014-ben?",
+   "v": 38,
+   "u": "mandátum",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_parliamentary_election",
+   "n": "Fidesz–KDNP 133, Kormányváltás 38, Jobbik 23, LMP 5.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Jobbik a 2014-es országgyűlési választáson?",
+   "v": 23,
+   "u": "mandátum",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_parliamentary_election",
+   "n": "Fidesz–KDNP 133, Kormányváltás 38, Jobbik 23, LMP 5.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett az LMP a 2014-es országgyűlési választáson?",
+   "v": 5,
+   "u": "mandátum",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_parliamentary_election",
+   "n": "Fidesz–KDNP 133, Kormányváltás 38, Jobbik 23, LMP 5.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Fidesz–KDNP listája a 2014-es országgyűlési választáson (egészre kerekítve)?",
+   "v": 45,
+   "u": "%",
+   "y": 2014,
+   "s": "https://static.valasztas.hu/dyn/pv14/szavossz/en/orszjkv_e.html",
+   "n": "A végleges eredmény 44,87%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Jobbik listája a 2014-es országgyűlési választáson (egészre kerekítve)?",
+   "v": 20,
+   "u": "%",
+   "y": 2014,
+   "s": "https://4liberty.eu/?p=4830",
+   "n": "A Jobbik 20,22%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a baloldali Kormányváltás szövetség listája 2014-ben (egészre kerekítve)?",
+   "v": 26,
+   "u": "%",
+   "y": 2014,
+   "s": "https://4liberty.eu/?p=4830",
+   "n": "A szövetség 25,57%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mekkora volt a részvétel a 2014-es országgyűlési választáson (egészre kerekítve)?",
+   "v": 62,
+   "u": "%",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_parliamentary_election",
+   "n": "A végleges részvétel 61,73% volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány ezer tag döntött úgy 2011 elején, hogy a magánnyugdíjpénztárában marad?",
+   "v": 100,
+   "u": "ezer fő",
+   "y": 2011,
+   "s": "https://privatbankar.hu/cikkek/migracio/magannyugdij_sokan_a_vegen_futottak_be-233323.html",
+   "n": "Az ONYF szerint a január 31-i határidőig 97 422-en, a végleges összesítés szerint 102 019-en nyilatkoztak a maradásról – kb. 100 ezer.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Hány forintos rögzített árfolyamon lehetett 2011-ben végtörleszteni a svájcifrank-hiteleket?",
+   "v": 180,
+   "u": "Ft",
+   "y": 2011,
+   "s": "https://www.penzcentrum.hu/hitel/20110919/eldolt-igy-lehet-vegtorleszteni-1029836",
+   "n": "A végtörlesztési árfolyamok: 180 Ft/CHF, 250 Ft/EUR, 2 Ft/JPY.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány forintos rögzített árfolyamon lehetett 2011-ben végtörleszteni az euróalapú hiteleket?",
+   "v": 250,
+   "u": "Ft",
+   "y": 2011,
+   "s": "https://www.penzcentrum.hu/hitel/20110919/eldolt-igy-lehet-vegtorleszteni-1029836",
+   "n": "A végtörlesztési árfolyamok: 180 Ft/CHF, 250 Ft/EUR, 2 Ft/JPY.",
+   "v2": "ok"
+  },
+  {
+   "q": "A jegybank szerint nagyjából hány ezer szerződés esetében éltek a végtörlesztés lehetőségével?",
+   "v": 170,
+   "u": "ezer szerződés",
+   "y": 2012,
+   "s": "https://www.vg.hu/penz-es-tokepiac/2012/03/vegtorlesztes-170-ezernek-sikerult",
+   "n": "A VG szerint közel 170 ezer szerződést végtörlesztettek.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hány forintos svájcifrank-árfolyam fölött vállalta át az állam az árfolyamgát-rendszerben a többletterhet?",
+   "v": 270,
+   "u": "Ft",
+   "y": 2012,
+   "s": "https://www.penzcentrum.hu/hitel/20130208/mar-a-devizahitelesek-negyede-igent-mondott-az-arfolyamgatra-1035437",
+   "n": "270 Ft/CHF fölött a gyűjtőszámla-tartozás nem nőtt tovább, a különbözetet az állam fizette.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hány évre tervezték a 2010-ben bejelentett távközlési, energetikai és kiskereskedelmi válságadókat?",
+   "v": 3,
+   "u": "év",
+   "y": 2010,
+   "s": "https://adozona.hu/archive/20101019_valsagadok",
+   "n": "Orbán Viktor bejelentése szerint a válságadókat 3 évre vezették be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány forint volt percenként a 2012-ben elfogadott telefonadó?",
+   "v": 2,
+   "u": "Ft",
+   "y": 2012,
+   "s": "https://www.penzcentrum.hu/karrier/20120509/matolcsy-bejelentese-itt-vannak-a-konkret-adoemelesi-javaslatok-1032538",
+   "n": "A távközlési adó percenként 2 Ft, magánszemélyeknél havonta legfeljebb 700 Ft.",
+   "v2": "ok"
+  },
+  {
+   "q": "Legfeljebb hány forint telefonadót kellett fizetni egy magánszemély előfizetése után havonta a 2012-es szabályok szerint?",
+   "v": 700,
+   "u": "Ft",
+   "y": 2012,
+   "s": "https://www.penzcentrum.hu/karrier/20120509/matolcsy-bejelentese-itt-vannak-a-konkret-adoemelesi-javaslatok-1032538",
+   "n": "Magánszemélyeknél havi legfeljebb 700, cégeknél 2500 Ft.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos lett 2011-től az egykulcsos személyi jövedelemadó?",
+   "v": 16,
+   "u": "%",
+   "y": 2011,
+   "s": "https://privatbankar.hu/cikkek/ado/eletbe_lepett_az_egykulcsos_adorendszer-232949.html",
+   "n": "2011. január 1-jétől 16%-os egykulcsos szja lépett életbe.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány dohánybolt nyílhatott 2013. július 1-jével a koncessziós pályázat eredménye szerint?",
+   "v": 5415,
+   "u": "bolt",
+   "y": 2013,
+   "s": "https://www.vg.hu/cegvilag/2013/04/gozerovel-keszulhetnek-a-nyitasra-a-jovo-trafikosai",
+   "n": "Gyulay Zsolt szerint 5415 dohánybolt nyílhatott.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hány százalékkal csökkent a háztartási gáz, áram és távhő ára 2013. november 1-jén?",
+   "v": 11.1,
+   "u": "%",
+   "y": 2013,
+   "s": "https://economx.hu/magyar_gazdasag/atment_az_ujabb_rezsicsokkentes.567097.html",
+   "n": "A parlament döntése szerint november 1-jétől 11,1%-kal csökkentek az árak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékkal csökkent összesen a gáz, az áram és a távhő ára 2012 decemberéhez képest a 2013. novemberi lépés után?",
+   "v": 20,
+   "u": "%",
+   "y": 2013,
+   "s": "https://economx.hu/magyar_gazdasag/atment_az_ujabb_rezsicsokkentes.567097.html",
+   "n": "A két 2013-as lépéssel együtt összesen 20%-kal estek vissza az árak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékkal csökkent a háztartási áram ára 2014 szeptemberétől a 2014 februárjában elfogadott törvény szerint?",
+   "v": 5.7,
+   "u": "%",
+   "y": 2014,
+   "s": "https://444.hu/2014/02/03/top-x-magyar-rezsicsokkentes",
+   "n": "Az áram lakossági ára 2014 szeptemberétől 5,7%-kal csökkent.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány képviselő tömörült Gyurcsány Ferenc körül, amikor a DK 2011 októberében kivált az MSZP-ből?",
+   "v": 10,
+   "u": "fő",
+   "y": 2011,
+   "s": "https://hvg.hu/cimke/gyurcsany-ferenc/112",
+   "n": "A kiválás után a Gyurcsány körüli tíz képviselőnek fél évig nem lehetett frakciója.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "A 15 fős LMP-frakcióból hány képviselő tartozott a 2013 januárjában kilépő Párbeszéd Magyarországért platformhoz?",
+   "v": 8,
+   "u": "fő",
+   "y": 2013,
+   "s": "https://infostart.hu/belfold/2013/01/27/szakad-az-lmp-542827/amp",
+   "n": "A 15 fős frakcióból nyolcan voltak a platform tagjai.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott Tarlós István a 2010-es főpolgármester-választáson (egészre kerekítve)?",
+   "v": 53,
+   "u": "%",
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/2010_Budapest_mayoral_election",
+   "n": "Tarlós 321 908 szavazattal 53,37%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hányadik módosítását fogadta el az Országgyűlés az Alaptörvénynek 2013. március 11-én?",
+   "v": 4,
+   "u": "",
+   "y": 2013,
+   "s": "https://infostart.hu/belfold/2013/03/11/az-alaptorveny-negyedik-modositasarol-donthet-a-parlament-550487/amp",
+   "n": "2013. március 11-én az Alaptörvény negyedik módosítását fogadták el.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány évre csökkentették 2012-től a bírák kötelező nyugdíjkorhatárát, amit az EU Bírósága uniós jogot sértőnek ítélt?",
+   "v": 62,
+   "u": "év",
+   "y": 2012,
+   "s": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2012-11/cp120139hu.pdf",
+   "n": "A korhatárt 70-ről 62 évre csökkentették.",
+   "v2": "ok"
+  },
+  {
+   "q": "Brüsszel adatai szerint hány bíró és ügyész veszítette el állását a 2012-es kényszernyugdíjazás miatt?",
+   "v": 274,
+   "u": "fő",
+   "y": 2012,
+   "s": "https://hvg.hu/itthon/20131120_Birak_nyugdijazasa__Hivatalosan_megszunt",
+   "n": "274 bíró és ügyész veszítette el az állását.",
+   "v2": "ok"
+  },
+  {
+   "q": "Legfeljebb hány milliárd eurós orosz államkölcsönről szólt a 2014-es Paks II-megállapodás?",
+   "v": 10,
+   "u": "milliárd euró",
+   "y": 2014,
+   "s": "https://njt.jog.gov.hu/jogszabaly/2014-24-00-00",
+   "n": "A 2014. évi XXIV. törvény legfeljebb 10 milliárd eurós hitelt rögzít.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány év üzemelés után állt le 2012 februárjában a Malév?",
+   "v": 66,
+   "u": "év",
+   "y": 2012,
+   "s": "https://www.penzcentrum.hu/utazas/20120203/kesz-vege-nem-szall-fel-tobb-malev-gep-1031434",
+   "n": "„66 évnyi csaknem folyamatos működés után” nem szálltak fel Malév-gépek.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 444 szerint nagyjából hány millió forint volt Simon Gábor fel nem tüntetett osztrák bankszámláján 2014 elején?",
+   "v": 240,
+   "u": "millió Ft",
+   "y": 2014,
+   "s": "https://444.hu/2014/02/12/az-mszp-szerint-most-hogy-lemondott-mar-nem-is-erdekes-honnan-lett-240-millioja-simonnak",
+   "n": "Mintegy 770 ezer euró, kb. 240 millió forint (444, 2014). Büntetőügyében 2026 márciusában első fokon a költségvetési csalás vádja alól felmentették, más vádpontban pénzbüntetést kapott; nem jogerős (másodfok 2027-ben). A kérdés csak a számlán lévő összegre kérdez.",
+   "v2": "ok"
+  }
+ ]
+}

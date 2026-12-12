@@ -1,0 +1,1598 @@
+{
+ "choice": [
+  {
+   "q": "Gigabájtonként hány forintos adót tartalmazott a 2014 októberében bejelentett internetadó-javaslat?",
+   "a": [
+    "150 forintot",
+    "15 forintot",
+    "50 forintot",
+    "500 forintot"
+   ],
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_Internet_tax_protests",
+   "n": "A javaslat szerint a szolgáltatók gigabájtonként 150 Ft adót fizettek volna.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter jelentette be 2014. október 21-én az internetadó tervét?",
+   "a": [
+    "Varga Mihály",
+    "Matolcsy György",
+    "Lázár János",
+    "Rogán Antal"
+   ],
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_Internet_tax_protests",
+   "n": "A javaslatot Varga Mihály nemzetgazdasági miniszter jelentette be október 21-én.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett a 2014-es internetadó-javaslat sorsa a tömegtüntetések után?",
+   "a": [
+    "Visszavonták, nem vezették be",
+    "Bevezették, de csak cégekre",
+    "Bevezették gigabájtonként 50 Ft-tal",
+    "Népszavazás döntött róla"
+   ],
+   "y": 2014,
+   "s": "https://www.economx.hu/archivum/ado/2014/11/05/visszavontak_az_internetados_javaslatot-589124/",
+   "n": "Orbán október 31-én bejelentette, hogy ebben a formában nem vezetik be, november 5-én a bizottság visszavonta a javaslatot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon jelentette be Orbán Viktor rádióinterjúban, hogy az internetadót ebben a formában nem vezetik be?",
+   "a": [
+    "2014. október 31.",
+    "2014. október 21.",
+    "2014. november 25.",
+    "2014. december 24."
+   ],
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_Internet_tax_protests",
+   "n": "Az internetadó elhalasztását Orbán október 31-én jelentette be a rádióban.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a NAV elnöke, aki 2014-ben elismerte, hogy szerepel az amerikai beutazási tilalommal sújtottak között?",
+   "a": [
+    "Vida Ildikó",
+    "Varga Mihály",
+    "Polt Péter",
+    "Domokos László"
+   ],
+   "y": 2014,
+   "s": "https://index.hu/belfold/2014/11/05/vida_ildiko_bevallotta/",
+   "n": "Vida Ildikó a Magyar Nemzetnek mondta el, hogy kitiltották.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az amerikai nagykövetség ideiglenes ügyvivője, aki 2014-ben a kitiltási ügyről nyilatkozott?",
+   "a": [
+    "André Goodfriend",
+    "David Cornstein",
+    "Eleni Kounalakis",
+    "Tom Lantos"
+   ],
+   "y": 2014,
+   "s": "https://444.hu/2014/10/20/a-nav-nem-mondja-nem-tudja-nem-arulja-el/",
+   "n": "André Goodfriend ügyvivő korrupciós gyanúra hivatkozott, nevet nem mondott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik lap cikkével kezdődött 2014 októberében a NAV-vezetők amerikai kitiltásáról szóló botrány?",
+   "a": [
+    "Napi Gazdaság",
+    "Népszabadság",
+    "Magyar Nemzet",
+    "Heti Válasz"
+   ],
+   "y": 2014,
+   "s": "https://444.hu/2014/10/20/a-nav-nem-mondja-nem-tudja-nem-arulja-el/",
+   "n": "Az ügy a Napi Gazdaság cikkével robbant ki, amely amerikai cégek elleni NAV-vizsgálattal kötötte össze a tilalmat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit válaszolt az Egyesült Államok 2015 januárjában, amikor a magyar hatóságok Vida Ildikó rágalmazási feljelentése nyomán André Goodfriend diplomáciai mentességének feloldását kérték?",
+   "a": [
+    "Nem oldotta fel a mentességét",
+    "Feloldotta a mentességét",
+    "Kihallgatásra kiadta Goodfriendet",
+    "Nemzetközi bíróságra bízta a döntést"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/01/21/az-egyesult-allamok-nem-adja-ki-goodfriendet",
+   "n": "A 444 szerint az USA nem mondott le Goodfriend diplomáciai mentességéről, nem adta ki őt.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik napon volt a „G-nap”, amikor Simicska Lajos nyilvánosan szakított Orbán Viktorral?",
+   "a": [
+    "2015. február 6.",
+    "2014. április 6.",
+    "2015. március 15.",
+    "2016. október 2."
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2020/02/06/ot-eve-mondta-ki-azt-simicska-orbanra",
+   "n": "Simicska 2015. február 6-án mondta ki az elhíresült mondatot Orbánról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hírportálnak nyilatkozta először Simicska Lajos a „G-napon” Orbán Viktorról a durva minősítést?",
+   "a": [
+    "Index",
+    "444",
+    "Origo",
+    "hvg.hu"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2020/02/06/ot-eve-mondta-ki-azt-simicska-orbanra",
+   "n": "A 444 szerint Simicska először az Indexnek mondta, aztán mindenkinek megismételte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napilap főszerkesztője, Liszkay Gábor mondott le a „G-napon”?",
+   "a": [
+    "Magyar Nemzet",
+    "Népszabadság",
+    "Magyar Hírlap",
+    "Napi Gazdaság"
+   ],
+   "y": 2015,
+   "s": "https://hvg.hu/gazdasag/20150206_Lemondott_a_Hir_TV_a_Magyar_Nemzet_az_mno",
+   "n": "Lelkiismereti okokra hivatkozva lemondott Liszkay Gábor, a Magyar Nemzet főszerkesztője.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik Simicska-tulajdonú televízió vezetői közül is többen lemondtak a „G-napon” (2015. február 6.)?",
+   "a": [
+    "Hír TV",
+    "Echo TV",
+    "TV2",
+    "ATV"
+   ],
+   "y": 2015,
+   "s": "https://hvg.hu/gazdasag/20150206_Lemondott_a_Hir_TV_a_Magyar_Nemzet_az_mno",
+   "n": "Lemondott Liszkay Gábor, a Hír TV elnöke és Szikszai Péter vezérigazgató-helyettes is; Simicska csak rövid ideig vette át az elnökséget, február 16-án kiszállt.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki volt a Lánchíd Rádió főszerkesztője, aki a „G-napon” lemondott?",
+   "a": [
+    "Gajdics Ottó",
+    "Liszkay Gábor",
+    "Élő Gábor",
+    "Bayer Zsolt"
+   ],
+   "y": 2015,
+   "s": "https://hvg.hu/gazdasag/20150206_Lemondott_a_Hir_TV_a_Magyar_Nemzet_az_mno",
+   "n": "A lemondók között volt Gajdics Ottó, a Lánchíd Rádió főszerkesztője.",
+   "v2": "ok"
+  },
+  {
+   "q": "Miért lett érvénytelen a 2016. október 2-i kvótanépszavazás?",
+   "a": [
+    "A választópolgárok kevesebb mint fele szavazott érvényesen",
+    "Az igen szavazatok voltak többségben",
+    "Az Alkotmánybíróság megsemmisítette",
+    "A Kúria elrendelte a megismétlését"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/10/06/befejeztek-a-nepszavazas-utani-szamolgatast-62-szazalek-szavazott-ervenytelenul",
+   "n": "Az érvényességhez a választók több mint felének kellett volna érvényesen szavaznia; csak 41,31% tette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon tartották a kvótanépszavazást?",
+   "a": [
+    "2016. október 2.",
+    "2016. április 3.",
+    "2015. szeptember 15.",
+    "2017. április 9."
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/10/06/befejeztek-a-nepszavazas-utani-szamolgatast-62-szazalek-szavazott-ervenytelenul",
+   "n": "A kötelező betelepítési kvótáról szóló népszavazás 2016. október 2-án volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan szavazott az érvényes szavazatok döntő többsége a 2016-os kvótanépszavazáson?",
+   "a": [
+    "Nemmel",
+    "Igennel",
+    "Fele-fele arányban",
+    "Érvénytelenül"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/10/06/befejeztek-a-nepszavazas-utani-szamolgatast-62-szazalek-szavazott-ervenytelenul",
+   "n": "3 361 415 nem és 56 157 igen szavazat született.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt tartózkodása miatt bukott el 2016. november 8-án a kvótaellenes alaptörvény-módosítás?",
+   "a": [
+    "Jobbik",
+    "MSZP",
+    "LMP",
+    "DK"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/11/08/megbukott-orban-alkotmanymodositasa",
+   "n": "A Jobbik nem szavazta meg, így két szavazat hiányzott a kétharmadhoz.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen konstrukció megszüntetését követelte a Jobbik a kvótaellenes alaptörvény-módosítás megszavazásáért 2016-ban?",
+   "a": [
+    "A letelepedési kötvényét",
+    "A devizahitelekét",
+    "A trafikkoncesszióét",
+    "A stadionépítésekét"
+   ],
+   "y": 2016,
+   "s": "https://www.economx.hu/magyar-gazdasag/2016/11/08/alaptorveny-modositas_megszolalt_orban-623831/",
+   "n": "Orbán azt mondta, ha a letelepedési kötvényt kivezetik, 24 órán belül megszavazhatják a módosítást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a 2015 tavaszán összeomlott Quaestor brókercég vezetője?",
+   "a": [
+    "Tarsoly Csaba",
+    "Dióssy László",
+    "Simicska Lajos",
+    "Csányi Sándor"
+   ],
+   "y": 2015,
+   "s": "https://index.hu/belfold/2015/03/27/orizetbe_vettek_tarsoly_csabat/",
+   "n": "Tarsoly Csabát 2015 márciusában őrizetbe vették; a fő Quaestor-ügyben 2024-ben első fokon, nem jogerősen 13 évet kapott, a másodfok 2026 decemberében is folyt.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik minisztérium háttérintézménye, a Magyar Nemzeti Kereskedőház vett ki 3,8 milliárd forintnyi állampapírt a Quaestortól nem sokkal a csőd előtt?",
+   "a": [
+    "Külgazdasági és Külügyminisztérium",
+    "Nemzetgazdasági Minisztérium",
+    "Belügyminisztérium",
+    "Miniszterelnökség"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/04/07/tarsoly-a-quaestor-bukasa-elott-par-nappal-hivta-szijjartot-varosfejlesztesben-is-segitett-volna-a-cegnek-a-kulugy",
+   "n": "A külügy felügyelete alá tartozó Kereskedőház 3,8 milliárdnyi állampapírt kapott vissza a csőd előtt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter hagyta jóvá Tarsoly Csaba diplomataútlevelét, amelyet a Quaestor-ügy kirobbanása után visszavont?",
+   "a": [
+    "Szijjártó Péter",
+    "Lázár János",
+    "Varga Mihály",
+    "Pintér Sándor"
+   ],
+   "y": 2015,
+   "s": "https://privatbankar.hu/penzugyek/szijjarto-adott-diplomatautlevelet-tarsoly-csabanak-279557",
+   "n": "Szijjártó Péter hagyta jóvá a diplomataútlevelet, majd visszavonta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik két brókercég bukására hivatkozott a külügy, amikor a Quaestor-csőd előtti pénzkivonását magyarázta?",
+   "a": [
+    "Buda-Cash és Hungária Értékpapír",
+    "Lehman Brothers és Bear Stearns",
+    "Concorde és Equilor",
+    "Erste Befektetési és K&H Alapkezelő"
+   ],
+   "y": 2015,
+   "s": "https://hvg.hu/gazdasag/20150330_Szijjarto_a_KKM_Orban_utasitasara_szuntet",
+   "n": "A minisztérium szerint a Buda-Cash és a Hungária Értékpapír csődje után rendült meg a bizalom.",
+   "v2": "ok"
+  },
+  {
+   "q": "Orbán Viktor melyik rokona volt korábban az Elios Zrt. egyik tulajdonosa?",
+   "a": [
+    "Veje, Tiborcz István",
+    "Apja, Orbán Győző",
+    "Öccse, Orbán Áron",
+    "Fia, Orbán Gáspár"
+   ],
+   "y": 2018,
+   "s": "https://index.hu/gazdasag/2018/03/02/elios_olaf",
+   "n": "Az Elios egyik tulajdonosa Tiborcz István, Orbán Viktor veje volt (2015 májusáig).",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen közbeszerzésekkel kapcsolatban vizsgálódott az OLAF az Elios-ügyben?",
+   "a": [
+    "Közvilágítás-korszerűsítés",
+    "Stadionépítés",
+    "Autópálya-építés",
+    "Kórházi gépbeszerzés"
+   ],
+   "y": 2018,
+   "s": "https://telex.hu/gazdasag/2022/02/04/tasz-olaf-jelentes-elios-tiborcz-kitakaras-gyal-kozvilagitas",
+   "n": "Az ügy uniós pénzből finanszírozott közvilágítási projektekről szólt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett 2018 novemberében az Elios-ügyben az OLAF-jelentés nyomán indult magyar nyomozás sorsa (amelyet 2026 decemberében újraindítottak)?",
+   "a": [
+    "Bűncselekmény hiányában megszüntették",
+    "Vádat emeltek Tiborcz István ellen",
+    "Első fokon elítélték a cégvezetőket",
+    "Átadták az Európai Ügyészségnek"
+   ],
+   "y": 2018,
+   "s": "https://444.hu/2018/11/06/buncselekmeny-hianyaban-megszuntette-az-eliosszal-szembeni-nyomozast-az-ugyeszseg",
+   "n": "2018. november 6-án bűncselekmény hiányában megszüntették a nyomozást. 2026. december 3-án a Legfőbb Ügyészség felhívására a megszüntető határozatot hatályon kívül helyezték, a nyomozás folytatódik; Tiborcz szerint a vizsgálat minden körülményt tisztázni fog.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik jogvédő szervezet perelte ki 2022-re az Európai Bizottságtól (az Eleven Gyál egyesület képviseletében) az Elios-ügyről szóló OLAF-jelentést?",
+   "a": [
+    "TASZ",
+    "Helsinki Bizottság",
+    "Transparency International",
+    "K-Monitor"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/gazdasag/2022/02/04/tasz-olaf-jelentes-elios-tiborcz-kitakaras-gyal-kozvilagitas",
+   "n": "A TASZ az uniós Törvényszéken nyert pert, majd 2022 februárjában közzétette a (részben kitakart) 133 oldalas jelentést.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik miniszter helikopteres utazása okozott botrányt 2016 októberében egy szabolcsi esküvő után?",
+   "a": [
+    "Rogán Antal",
+    "Lázár János",
+    "Szijjártó Péter",
+    "Seszták Miklós"
+   ],
+   "y": 2016,
+   "s": "https://hvg.hu/itthon/20161003_luxushelikopterrel_vittek_haza_a_rogan_csaladot_a_hetvegi_celebeskuvorol",
+   "n": "A Népszabadság szerint luxushelikopterrel vitték haza a Rogán családot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek az esküvőjéről utazott haza helikopterrel Rogán Antal 2016 októberében?",
+   "a": [
+    "Szabó Zsófi tévés műsorvezetőé",
+    "Hajdú Péteré",
+    "Mészáros Lőrincé",
+    "Tiborcz Istváné"
+   ],
+   "y": 2016,
+   "s": "https://hvg.hu/itthon/20161003_luxushelikopterrel_vittek_haza_a_rogan_csaladot_a_hetvegi_celebeskuvorol",
+   "n": "A Rogán család Szabó Zsófi tévés esküvőjéről ment haza helikopterrel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik lap online kiadása (Nol) derítette ki Rogán Antal helikopteres utazását 2016 októberében?",
+   "a": [
+    "Népszabadság",
+    "Magyar Nemzet",
+    "Blikk",
+    "Magyar Idők"
+   ],
+   "y": 2016,
+   "s": "https://hvg.hu/itthon/20161003_luxushelikopterrel_vittek_haza_a_rogan_csaladot_a_hetvegi_celebeskuvorol",
+   "n": "A hvg a Nol (Népszabadság Online) értesülésére hivatkozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit nevezett el korábban Rogán Antal „helikopterügyi miniszternek”?",
+   "a": [
+    "Kóka Jánost",
+    "Gyurcsány Ferencet",
+    "Szilvásy Györgyöt",
+    "Veres Jánost"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/10/05/pont-rogan-antal-nevezte-el-koka-janost-helikopterugyi-miniszternek",
+   "n": "A 444 felidézte: pont Rogán nevezte el Kóka Jánost helikopterügyi miniszternek.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott Rogán Antal a parlamentben 2016. október 10-én a helikopterügyről?",
+   "a": [
+    "„Hibáztam”",
+    "„Nem olvasom a 444-et”",
+    "„Ez egy lejárató kampány”",
+    "„Nem volt helikopter”"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/10/10/rogan-antal-hibaztam",
+   "n": "Rogán a parlamentben azt mondta: hibázott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt Mészáros Lőrinc eredeti szakmája?",
+   "a": [
+    "Gázszerelő",
+    "Kőműves",
+    "Villanyszerelő",
+    "Asztalos"
+   ],
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/L%C5%91rinc_M%C3%A9sz%C3%A1ros",
+   "n": "Mészáros gázszerelőként kezdte, sok felcsúti házba ő vezette be a gázt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik településnek volt polgármestere Mészáros Lőrinc 2011 és 2018 között?",
+   "a": [
+    "Felcsút",
+    "Alcsútdoboz",
+    "Bicske",
+    "Tatabánya"
+   ],
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/L%C5%91rinc_M%C3%A9sz%C3%A1ros",
+   "n": "Mészáros 2011 és 2018 között Felcsút polgármestere volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mészáros Lőrinc elhíresült magyarázata szerint sikerében a Jóisten és a szerencse mellett mi játszott szerepet?",
+   "a": [
+    "Orbán Viktor személye",
+    "Matolcsy György",
+    "Andy Vajna",
+    "A Puskás Akadémia"
+   ],
+   "y": 2014,
+   "s": "https://444.hu/2023/08/01/most-kepzeljuk-el-ha-teljesulne-gulyas-gergely-vagya-es-40-meszaros-lorince-lenne-ennek-az-orszagnak",
+   "n": "Szavai: „a Jóisten, a szerencse és Orbán Viktor személye” is szerepet játszott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik Mészáros Lőrinchez köthető cég vásárolta meg 2016 októberében a Népszabadságot kiadó Mediaworkst?",
+   "a": [
+    "Opimus",
+    "Modern Media Group",
+    "Magyar Broadcasting Co.",
+    "New Wave Media"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/10/25/a-meszaros-lorinc-kozeli-opimus-megvette-a-nepszabadsag-kiadojat",
+   "n": "Október 25-én derült ki, hogy az Opimus Press megszerezte a Mediaworks 100%-át.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik osztrák üzletember adta el a Mediaworkst 2016 októberében?",
+   "a": [
+    "Heinrich Pecina",
+    "Ronald Lauder",
+    "Frank Stronach",
+    "Dietrich Mateschitz"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/10/25/a-meszaros-lorinc-kozeli-opimus-megvette-a-nepszabadsag-kiadojat",
+   "n": "A tulajdonos Heinrich Pecina adta el a céget az Opimusnak.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Forbes magyar kiadásának 2018. decemberi listája szerint ki lett Magyarország leggazdagabb embere?",
+   "a": [
+    "Mészáros Lőrinc",
+    "Csányi Sándor",
+    "Simicska Lajos",
+    "Demján Sándor"
+   ],
+   "y": 2018,
+   "s": "https://infostart.hu/belfold/2018/12/28/leggazdagabb-magyarok-rangsora-mar-nem-csanyi-sandor-az-elso",
+   "n": "A Forbes 2018. decemberi listáján Mészáros (381,3 mrd Ft) megelőzte Csányi Sándort; a Napi.hu 2018. májusi listáján még Csányi volt az első.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik napon függesztette fel a Mediaworks azonnali hatállyal a Népszabadság megjelenését?",
+   "a": [
+    "2016. október 8.",
+    "2016. október 2.",
+    "2015. február 6.",
+    "2018. április 11."
+   ],
+   "y": 2016,
+   "s": "https://index.hu/belfold/2021/10/08/nepszabadsag-bezaras-evfordulo/",
+   "n": "A Mediaworks 2016. október 8-án (szombaton) függesztette fel a lapot; az utolsó nyomtatott szám az előző napon, október 7-én jelent meg.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Mivel indokolta a Mediaworks a Népszabadság megjelenésének 2016. októberi felfüggesztését?",
+   "a": [
+    "Gazdasági okokkal",
+    "Szerzői jogi perrel",
+    "Nyomdai tűzzel",
+    "Hatósági tiltással"
+   ],
+   "y": 2016,
+   "s": "https://index.hu/belfold/2021/10/08/nepszabadsag-bezaras-evfordulo/",
+   "n": "A kiadó hivatalosan gazdasági okokra hivatkozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik mozgalom gyűjtött aláírásokat 2017-ben a budapesti olimpiai pályázatról szóló népszavazásért (NOlimpia)?",
+   "a": [
+    "Momentum",
+    "Együtt",
+    "Közös Ország Mozgalom",
+    "Kétfarkú Kutya Párt"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/02/17/266-ezer-alairast-gyujtott-a-momentum",
+   "n": "A Momentum Mozgalom 2017. február 17-én adta le az aláírásokat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Momentum elnöke, amikor a NOlimpia-aláírásokat leadták 2017 februárjában?",
+   "a": [
+    "Fekete-Győr András",
+    "Donáth Anna",
+    "Cseh Katalin",
+    "Hadházy Ákos"
+   ],
+   "y": 2017,
+   "s": "https://privatbankar.hu/makro/megvan-a-pontos-szam-266-151-alairas-gyult-ossze-304060",
+   "n": "Az aláírásszámot Fekete-Győr András elnök jelentette be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik olimpia rendezési jogára pályázott Budapest, mielőtt 2017-ben visszalépett?",
+   "a": [
+    "2024-es nyári olimpia",
+    "2020-as nyári olimpia",
+    "2028-as nyári olimpia",
+    "2026-os téli olimpia"
+   ],
+   "y": 2017,
+   "s": "https://hvg.hu/itthon/20170217_momentum_olimpia_alairasgyujtes_nepszavazas",
+   "n": "A Budapest 2024 pályázatot vonták vissza az aláírásgyűjtés után.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt Budapest főpolgármestere, amikor 2017-ben visszavonták az olimpiai pályázatot?",
+   "a": [
+    "Tarlós István",
+    "Demszky Gábor",
+    "Karácsony Gergely",
+    "Bagdy Gábor"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/02/19/tarlos-istvan-meg-varja-hogy-aktivizalodjanak-az-olimpia-tamogatoi-de-lehet-hogy-hamarosan-mar-nem-lesz-mirol-nepszavazast-tartani",
+   "n": "Tarlós főpolgármester mondta, hogy a város népszavazás nélkül is visszaléphet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik nemzetközi sportszervezet elnöke mondta 2017-ben a NOlimpiáról, hogy a szervezők „csak fel akarják tenni magukat Magyarország politikai térképére”?",
+   "a": [
+    "NOB",
+    "FIFA",
+    "UEFA",
+    "FINA"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/02/19/beszolt-a-momentumnak-a-nob-elnoke",
+   "n": "A 444 szerint a NOB elnöke szólt be így a Momentumnak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki nyerte meg 2018. február 25-én a hódmezővásárhelyi időközi polgármester-választást?",
+   "a": [
+    "Márki-Zay Péter",
+    "Hegedűs Zoltán",
+    "Lázár János",
+    "Almási István"
+   ],
+   "y": 2018,
+   "s": "https://infostart.hu/belfold/2018/02/25/marki-zay-vezet-hodmezovasarhelyen",
+   "n": "A független, ellenzéki támogatású Márki-Zay Péter 57,49%-kal nyert.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Fidesz–KDNP vesztes jelöltje a 2018-as hódmezővásárhelyi időközi polgármester-választáson?",
+   "a": [
+    "Hegedűs Zoltán",
+    "Lázár János",
+    "Almási István",
+    "Némedi Lajos"
+   ],
+   "y": 2018,
+   "s": "https://infostart.hu/belfold/2018/02/25/marki-zay-vezet-hodmezovasarhelyen",
+   "n": "Hegedűs Zoltán alpolgármester 41,63%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Miért kellett 2018 februárjában időközi polgármester-választást tartani Hódmezővásárhelyen?",
+   "a": [
+    "Elhunyt a fideszes polgármester",
+    "Lemondott a polgármester",
+    "Feloszlatta magát a közgyűlés",
+    "Megsemmisítették az előző választást"
+   ],
+   "y": 2018,
+   "s": "https://infostart.hu/belfold/2018/02/25/marki-zay-vezet-hodmezovasarhelyen",
+   "n": "Almási István (Fidesz–KDNP) halála miatt írták ki a választást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kormánypárti politikus nevezte „kampányhibának” a hódmezővásárhelyi vereséget 2018 márciusában?",
+   "a": [
+    "Semjén Zsolt",
+    "Kósa Lajos",
+    "Szijjártó Péter",
+    "Gulyás Gergely"
+   ],
+   "y": 2018,
+   "s": "https://hvg.hu/itthon/20180307_Kampanyhiba__igy_ertekelte_Semjen_a_hodmezovasarhelyi_buktat",
+   "n": "A hvg szerint Semjén Zsolt „kampányhibaként” értékelte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek gratulált Márki-Zay Péter 2018. április 8-án, a hódmezővásárhelyi egyéni választókerület győztesének?",
+   "a": [
+    "Lázár Jánosnak",
+    "Hegedűs Zoltánnak",
+    "Rogán Antalnak",
+    "Orbán Viktornak"
+   ],
+   "y": 2018,
+   "s": "https://444.hu/2018/04/08/marki-zay-peter-gratulalt-lazar-janosnak",
+   "n": "A parlamenti választáson Lázár János nyerte a körzetet, Márki-Zay gratulált neki.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik egyetem ellen irányult a 2017 áprilisában elfogadott felsőoktatási törvénymódosítás, a „lex CEU”?",
+   "a": [
+    "Közép-európai Egyetem",
+    "Andrássy Gyula Egyetem",
+    "McDaniel College",
+    "Corvinus Egyetem"
+   ],
+   "y": 2017,
+   "s": "https://www.irishtimes.com/news/world/europe/hungary-approves-law-that-may-close-soros-funded-university-1.3044176",
+   "n": "A törvény a Soros György alapította CEU működését veszélyeztette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon fogadta el az Országgyűlés a „lex CEU”-t?",
+   "a": [
+    "2017. április 4.",
+    "2017. február 17.",
+    "2017. október 2.",
+    "2018. április 8."
+   ],
+   "y": 2017,
+   "s": "https://www.irishtimes.com/news/world/europe/hungary-approves-law-that-may-close-soros-funded-university-1.3044176",
+   "n": "A parlament 2017. április 4-én, kivételes eljárásban szavazta meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik államfő írta alá 2017. április 10-én a „lex CEU”-t?",
+   "a": [
+    "Áder János",
+    "Sólyom László",
+    "Schmitt Pál",
+    "Novák Katalin"
+   ],
+   "y": 2017,
+   "s": "https://www.bloomberg.com/news/articles/2017-04-10/hungarian-president-signs-university-law-sparking-protests",
+   "n": "Áder János a határidő előtt néhány órával aláírta a törvényt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit írt elő a „lex CEU” a Magyarországon működő külföldi egyetemeknek?",
+   "a": [
+    "Saját hazájukban is legyen kampuszuk",
+    "Csak magyar nyelven oktassanak",
+    "Állami fenntartásba kerüljenek",
+    "Fizessenek különadót"
+   ],
+   "y": 2017,
+   "s": "https://www.timeshighereducation.com/news/central-european-university-peril-hungary-passes-law",
+   "n": "A külföldi egyetemeknek a származási országukban is campust kellett fenntartaniuk.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hashtag alatt fejezték ki támogatásukat a CEU mellett tüntetők 2017-ben?",
+   "a": [
+    "#IStandWithCEU",
+    "#NOlimpia",
+    "#StopSoros",
+    "#JeSuisCEU"
+   ],
+   "y": 2017,
+   "s": "https://globalvoices.org/2017/04/04/hungary-fast-tracks-legislation-to-boot-out-central-european-university/",
+   "n": "A #IStandWithCEU hashtag lett a tiltakozás jelszava.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt lett a második legerősebb a 2018-as országgyűlési választáson?",
+   "a": [
+    "Jobbik",
+    "MSZP–Párbeszéd",
+    "DK",
+    "LMP"
+   ],
+   "y": 2018,
+   "s": "https://en.wikipedia.org/wiki/2018_Hungarian_parliamentary_election",
+   "n": "A Jobbik 26 mandátumot szerzett, a listán 19,06%-ot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik pártelnök jelentette be lemondását a 2018. április 8-i választás estéjén?",
+   "a": [
+    "Vona Gábor",
+    "Gyurcsány Ferenc",
+    "Fekete-Győr András",
+    "Tóbiás József"
+   ],
+   "y": 2018,
+   "s": "https://hvg.hu/itthon/20180408_lemond_vona_gabor",
+   "n": "A hvg már a választás éjszakáján megírta: lemond Vona Gábor.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ellenzéki párt jutott be egyetlen mandátummal a 2018-ban megválasztott Országgyűlésbe?",
+   "a": [
+    "Együtt",
+    "Momentum",
+    "Kétfarkú Kutya Párt",
+    "Munkáspárt"
+   ],
+   "y": 2018,
+   "s": "https://bbj.hu/politics/final-results-confirm-two-thirds-fidesz-majority-in-parliament-_148058",
+   "n": "Az Együtt egy mandátumot szerzett (egy-egy hely jutott még a német nemzetiségnek és egy függetlennek).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki volt az MSZP–Párbeszéd közös miniszterelnök-jelöltje a 2018-as választáson?",
+   "a": [
+    "Karácsony Gergely",
+    "Botka László",
+    "Molnár Gyula",
+    "Mesterházy Attila"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/12/13/karacsony-gergely-azt-allitja-aznap-tudta-meg-hogy-felkerik-az-mszp-miniszterelnok-jeloltjenek-amikor-bejelentettek-hogy-o-lesz-az",
+   "n": "Karácsony Gergelyt 2017 decemberében jelölték Botka László visszalépése után.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napilap jelent meg utoljára 2018. április 11-én, három nappal a választás után?",
+   "a": [
+    "Magyar Nemzet",
+    "Népszabadság",
+    "Magyar Idők",
+    "Népszava"
+   ],
+   "y": 2018,
+   "s": "https://444.hu/2018/04/10/holnap-jelenik-meg-utoljara-a-magyar-nemzet-ejfelkor-leall-a-lanchid-radio",
+   "n": "Simicska a választás után bezárta a Magyar Nemzetet és leállította a Lánchíd Rádiót.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik rádió hallgatott el végleg 2018 áprilisában a Magyar Nemzettel együtt?",
+   "a": [
+    "Lánchíd Rádió",
+    "Klubrádió",
+    "Info Rádió",
+    "Magyar Katolikus Rádió"
+   ],
+   "y": 2018,
+   "s": "https://444.hu/2018/04/10/holnap-jelenik-meg-utoljara-a-magyar-nemzet-ejfelkor-leall-a-lanchid-radio",
+   "n": "A Lánchíd Rádió éjfélkor véglegesen leállt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik Simicska-féle hetilap jelent meg utoljára nyomtatásban 2018 júniusában?",
+   "a": [
+    "Heti Válasz",
+    "168 Óra",
+    "Magyar Narancs",
+    "Figyelő"
+   ],
+   "y": 2018,
+   "s": "https://444.hu/2018/06/06/a-jobboldali-nyilvanossag-utolso-kritikus-lapja-is-elverzett",
+   "n": "Nem találtak befektetőt, a Heti Válasz megszűnt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ellenzéki szövetség lett a második a 2014-es országgyűlési választáson 38 mandátummal?",
+   "a": [
+    "A Kormányváltók szövetsége",
+    "Jobbik",
+    "LMP",
+    "Haza Nem Eladó Mozgalom"
+   ],
+   "y": 2014,
+   "s": "https://www.economx.hu/magyar-gazdasag/2014/04/13/most_mar_9999_szazalekban_biztos_a_fidesz_ketharmada-579937/",
+   "n": "Az NVI-adatok szerint a Kormányváltók 38, a Jobbik 23, az LMP 5 mandátumot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt „csúszott be” éppen hogy az Európai Parlamentbe a 2014-es EP-választáson?",
+   "a": [
+    "LMP",
+    "Jobbik",
+    "Fidesz–KDNP",
+    "MSZP"
+   ],
+   "y": 2014,
+   "s": "https://www.economx.hu/magyar-gazdasag/2014/05/25/gyozott_a_fidesz_de_az_lmp_is_becsuszott-581773/",
+   "n": "Az Economx címe szerint „győzött a Fidesz, de az LMP is becsúszott”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt a 2017 nyarán Soros György arcképével kitett kormányzati óriásplakátok szövege?",
+   "a": [
+    "„Ne hagyjuk, hogy Soros nevessen a végén!”",
+    "„Állítsuk meg Brüsszelt!”",
+    "„Ha Magyarországra jössz, tartsd tiszteletben a kultúránkat!”",
+    "„Ti dolgoztok, ők lopnak!”"
+   ],
+   "y": 2017,
+   "s": "https://bbj.hu/politics/hungarys-government-puts-laughing-soros-on-billboards_135194",
+   "n": "A kampány jelszava: „Ne hagyjuk, hogy Soros nevessen a végén!”",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik szervezet mondta 2017-ben, hogy a Soros-plakátok „rossz emlékeket ébresztenek”?",
+   "a": [
+    "Mazsihisz",
+    "MTA",
+    "Magyar Ügyvédi Kamara",
+    "Magyar Katolikus Püspöki Konferencia"
+   ],
+   "y": 2017,
+   "s": "https://hvg.hu/itthon/20170703_Mazsihisz_A_Sorosplakatok_rossz_emlekeket_ebresztenek",
+   "n": "A Mazsihisz szerint a kampány sokakban rossz emlékeket idézett fel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen nevű tervről szólt a 2017 őszén indított nemzeti konzultáció?",
+   "a": [
+    "Soros-terv",
+    "Juncker-terv",
+    "Sargentini-terv",
+    "Marshall-terv"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/09/26/a-kozmedian-mar-futnak-a-sorosozos-nemzeti-konzultacio-reklamjai",
+   "n": "A 2017-es őszi konzultáció az úgynevezett Soros-tervről szólt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan folytatódott a 2015 júniusi kormányzati plakát: „Ha Magyarországra jössz, …”?",
+   "a": [
+    "„…nem veheted el a magyarok munkáját!”",
+    "„…hozd magaddal a családodat!”",
+    "„…tanulj meg magyarul!”",
+    "„…regisztrálj a Keletiben!”"
+   ],
+   "y": 2015,
+   "s": "https://hvg.hu/itthon/20150604_Kiderult_milyen_feliratok_lesznek_meg_a_k",
+   "n": "Az első plakát: „Ha Magyarországra jössz, nem veheted el a magyarok munkáját!”",
+   "v2": "ok"
+  },
+  {
+   "q": "Miről szólt a 2015 első felében tartott nemzeti konzultáció, amelyet a „Ha Magyarországra jössz” plakátkampány kísért?",
+   "a": [
+    "A bevándorlásról és a terrorizmusról",
+    "A rezsicsökkentésről",
+    "A Soros-tervről",
+    "Brüsszel megállításáról"
+   ],
+   "y": 2015,
+   "s": "https://library.fes.de/pdf-files/bueros/budapest/13067.pdf",
+   "n": "A konzultáció a bevándorlásról és a terrorizmusról szólt, a kvótanépszavazás előzménye volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ENSZ-szervezet bírálta 2015 májusában a bevándorlásról szóló nemzeti konzultáció kérdéseit?",
+   "a": [
+    "UNHCR",
+    "UNICEF",
+    "UNESCO",
+    "WHO"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/05/08/az-ensz-menekultugyi-fobiztossaga-nekiment-a-kormanynak-a-nemzeti-konzultacio-miatt",
+   "n": "Az ENSZ Menekültügyi Főbiztossága nekiment a kormánynak a konzultáció miatt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti pályaudvart zárták le 2015. szeptember 1-jén a menekültválság idején?",
+   "a": [
+    "Keleti pályaudvar",
+    "Nyugati pályaudvar",
+    "Déli pályaudvar",
+    "Kelenföldi pályaudvar"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/09/01/bezart-a-keleti-palyaudvar-nem-inditanak-ma-vonatokat",
+   "n": "A rendőrség kiürítette a Keletit, vonatok nem indultak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik autópályán indult el gyalog több mint ezer menekült Ausztria felé 2015. szeptember 4-én?",
+   "a": [
+    "M1",
+    "M5",
+    "M7",
+    "M3"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/09/05/osszeomlott-a-magyar-allam",
+   "n": "Kb. 1200 ember gyalog indult el a Keletitől, az M1-en haladtak az osztrák határ felé.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik cég adta ki a 2015-ben indult, Habony Árpádhoz köthető Lokál című ingyenes lapot?",
+   "a": [
+    "Modern Media Group",
+    "Opimus Press",
+    "Mediaworks",
+    "Magyar Broadcasting Co."
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/05/28/egeszen-zavarbaejto-habony-ujsagja/",
+   "n": "A Lokál kiadója a Habony Árpád és Győri Tibor tulajdonában álló Modern Media Group.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik Simicska-féle ingyenes napilapnak lett riválisa Habony Árpád Lokálja 2016-ban?",
+   "a": [
+    "Metropol",
+    "Blikk",
+    "Népszava",
+    "Helyi Téma"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/06/03/habony-uj-ingyenes-napilapja-miatt-simicska-eladna-a-metropolt-is",
+   "n": "A 444 szerint Habony új ingyenes napilapja miatt Simicska a Metropolt is eladná.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki távozott a 444 2017. júniusi beszámolója szerint helikopterrel az őt kereső újságírók elől?",
+   "a": [
+    "Habony Árpád",
+    "Rogán Antal",
+    "Mészáros Lőrinc",
+    "Tiborcz István"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/06/17/habony-arpad-helikopterrel-menekult-el-az-ujsagirok-elol",
+   "n": "„Habony Árpád helikopterrel menekült el az újságírók elől” – írta a 444.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit írnak le hivatalos kormányzati poszt nélkül, 2006 óta Orbán Viktor fő stratégiai tanácsadójaként?",
+   "a": [
+    "Habony Árpád",
+    "Rogán Antal",
+    "Kubatov Gábor",
+    "Lázár János"
+   ],
+   "y": 2015,
+   "s": "https://en.wikipedia.org/wiki/%C3%81rp%C3%A1d_Habony",
+   "n": "Habony Árpádot 2006 óta Orbán fő stratégiai tanácsadójaként emlegetik.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki vásárolta meg a TV2-t 2015 októberében?",
+   "a": [
+    "Andy Vajna",
+    "Simicska Lajos",
+    "Mészáros Lőrinc",
+    "Habony Árpád"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/10/15/simicskaek-a-tv2-nem-vajnae-mert-mar-a-mienk",
+   "n": "Vajna cége október 15-én írta alá az adásvételi szerződést; a Simicska-közeli Megapolis vitatta ezt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a TV2 vezetője Andy Vajna vásárlása után?",
+   "a": [
+    "Dirk Gerkens",
+    "Liszkay Gábor",
+    "Gajdics Ottó",
+    "Polyák Gábor"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2016/01/03/andy-vajnaek-lezartnak-tekintik-a-tv2-megvetelet",
+   "n": "Vajnáék a volt RTL-es Dirk Gerkenst nevezték ki vezérigazgatónak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki nyerte a 2015. februári veszprémi időközi választást, amellyel a Fidesz elvesztette kétharmadát?",
+   "a": [
+    "Kész Zoltán",
+    "Rig Lajos",
+    "Navracsics Tibor",
+    "Némedi Lajos"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/02/22/bukta-a-fidesz-a-ketharmadot",
+   "n": "A baloldal által támogatott független Kész Zoltán nyert.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a mandátuma ürült meg, ami miatt 2015-ben időközi választást tartottak Veszprémben?",
+   "a": [
+    "Navracsics Tiboré, aki uniós biztos lett",
+    "Lasztovica Jenőé, aki elhunyt",
+    "Kész Zoltáné, aki lemondott",
+    "Porga Gyuláé, aki polgármester lett"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/02/22/bukta-a-fidesz-a-ketharmadot",
+   "n": "Navracsics Tibor 2014. november 1-jétől EU-biztos lett, ezért lemondott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Fidesz jelöltje a 2015. februári veszprémi időközi választáson?",
+   "a": [
+    "Némedi Lajos",
+    "Fenyvesi Zoltán",
+    "Hegedűs Zoltán",
+    "Kész Zoltán"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/02/09/fej-fej-mellett-a-ket-jelolt-veszpremben",
+   "n": "A Fidesz jelöltje Némedi Lajos veszprémi alpolgármester volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelöltje, Rig Lajos nyerte a 2015. áprilisi tapolcai időközi országgyűlési választást?",
+   "a": [
+    "Jobbik",
+    "Fidesz–KDNP",
+    "MSZP",
+    "LMP"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/04/16/most-mar-biztos-hogy-a-jobbik-lenyomta-a-fideszt-tapolcan",
+   "n": "A jobbikos Rig Lajos legyőzte a fideszes Fenyvesi Zoltánt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Minek nevezte Orbán Viktor a 2015-ös tapolcai időközi választást?",
+   "a": [
+    "Becsületbeli ügynek",
+    "Főpróbának",
+    "Népszavazásnak",
+    "Mellékes ügynek"
+   ],
+   "y": 2015,
+   "s": "https://444.hu/2015/04/09/orban-tapolca-becsuletbeli-ugy",
+   "n": "A 444 szerint Orbán „becsületbeli ügynek” nevezte Tapolcát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit akadályoztak meg kopasz férfiak 2016. február 23-án a Nemzeti Választási Irodában abban, hogy elsőként adja be népszavazási kérdését?",
+   "a": [
+    "Nyakó Istvánt (MSZP)",
+    "Fekete-Győr Andrást (Momentum)",
+    "Vona Gábort (Jobbik)",
+    "Schiffer Andrást (LMP)"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2016/02/23/a-kopaszok-gyoztek-az-mszp-nem-tudta-leadni-a-nepszavazasi-kezdemenyezeset",
+   "n": "A 444 szerint az MSZP-s Nyakó István nem tudta időben leadni kérdését.",
+   "v2": "ok"
+  },
+  {
+   "q": "Miről szólt Nyakó István 2016-os népszavazási kezdeményezése?",
+   "a": [
+    "A vasárnapi kötelező boltzár eltörléséről",
+    "Az internetadóról",
+    "A budapesti olimpiáról",
+    "A paksi bővítésről"
+   ],
+   "y": 2016,
+   "s": "https://hvg.hu/itthon/20160406_nyako_istvan_kezdemenyezeset_fogadta_el_a_kuria",
+   "n": "A kérdés a vasárnapi zárva tartásról szólt; a Kúria 2016. április 6-án átengedte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit tett a kormány, miután a Kúria 2016 áprilisában átengedte az MSZP vasárnapi boltzárról szóló népszavazási kérdését?",
+   "a": [
+    "Eltörölte a vasárnapi zárva tartást",
+    "Kiírta a népszavazást",
+    "Szigorította a boltzárat",
+    "Alkotmánybírósághoz fordult"
+   ],
+   "y": 2016,
+   "s": "https://index.hu/belfold/a_kormany_eltorolte_a_vasarnapi_zarvatartast/",
+   "n": "A kormány a népszavazás helyett eltörölte a vasárnapi zárva tartást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki köszöntötte Orbán Viktort „Hello, dictator!” felkiáltással 2015 májusában a rigai uniós csúcson?",
+   "a": [
+    "Jean-Claude Juncker",
+    "Donald Tusk",
+    "Martin Schulz",
+    "Angela Merkel"
+   ],
+   "y": 2015,
+   "s": "https://www.euronews.com/2015/05/22/juncker-to-hungarian-pm-orban-hello-dictator",
+   "n": "Az Európai Bizottság elnöke tréfásan köszöntötte így Orbánt Rigában.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban tartotta Orbán Viktor 2014. július 26-án az „illiberális államról” szóló beszédét?",
+   "a": [
+    "Tusnádfürdőn",
+    "Kötcsén",
+    "Felcsúton",
+    "Kolozsváron"
+   ],
+   "y": 2014,
+   "s": "https://index.hu/belfold/2014/07/29/ez_orban_uj_allamidealja/",
+   "n": "A 25. Bálványosi Nyári Szabadegyetemen, Tusnádfürdőn hangzott el.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen államot hirdetett meg Orbán Viktor a 2014-es tusványosi beszédében?",
+   "a": [
+    "Illiberális államot",
+    "Jóléti államot",
+    "Szövetségi államot",
+    "Szociális piacgazdaságot"
+   ],
+   "y": 2014,
+   "s": "https://index.hu/belfold/2014/07/29/ez_orban_uj_allamidealja/",
+   "n": "Orbán egy nem liberális, „illiberális” állam építését jelentette be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen árfolyamon forintosították 2014-ben a svájcifrank-alapú devizahiteleket?",
+   "a": [
+    "256,47 Ft/CHF",
+    "308,97 Ft/CHF",
+    "180 Ft/CHF",
+    "290 Ft/CHF"
+   ],
+   "y": 2014,
+   "s": "https://www.penzcentrum.hu/hitel/a_fel_orszag_varta_ezen_az_arfolyamon_forintositjak_a_devizahiteleket.1042571.html",
+   "n": "A rögzített árfolyam 256,47 Ft/frank, 308,97 Ft/euró volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi történt 2015 januárjában, ami miatt a forintosítás utólag kedvezőnek bizonyult a frankhiteleseknek?",
+   "a": [
+    "A svájci jegybank megszüntette a frank árfolyamküszöbét",
+    "Az MNB eltörölte az alapkamatot",
+    "Magyarország bevezette az eurót",
+    "A forint kilépett az ERM-ből"
+   ],
+   "y": 2015,
+   "s": "https://www.mnb.hu/letoltes/15-01-19-vonnak-balazs-mennyit-nyertek-a-forintositassal-a-devizahitelesek-es-mennyit-az-orszag-az-elmult-napokban.pdf",
+   "n": "A svájci jegybank feloldotta a frank euróhoz kötött küszöbét, a frank 320 Ft közelébe erősödött.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen név alatt hozta létre az MNB 2014-ben a több száz milliárdos vagyonú alapítványait?",
+   "a": [
+    "Pallas Athéné",
+    "Corvinus",
+    "Széchenyi",
+    "Szent István"
+   ],
+   "y": 2014,
+   "s": "https://444.hu/2016/04/21/ezt-a-birodalmat-akarta-eldugni-elolunk-matolcsy",
+   "n": "Az MNB Pallas Athéné alapítványokat hozott létre.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az MNB elnöke, amikor létrehozták a Pallas Athéné alapítványokat?",
+   "a": [
+    "Matolcsy György",
+    "Simor András",
+    "Varga Mihály",
+    "Járai Zsigmond"
+   ],
+   "y": 2014,
+   "s": "https://444.hu/2016/04/21/ezt-a-birodalmat-akarta-eldugni-elolunk-matolcsy",
+   "n": "Matolcsy György jegybankelnök alatt jöttek létre az alapítványok.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott ki a kormánypárti többség által megszavazott törvény a jegybanki alapítványoknak juttatott pénzről?",
+   "a": [
+    "Elvesztette közpénz jellegét",
+    "Vissza kell fizetni a költségvetésbe",
+    "Csak oktatásra költhető",
+    "Adómentes ajándék"
+   ],
+   "y": 2016,
+   "s": "https://444.hu/2025/03/20/a-kozpenzjelleg-nem-veszett-el-a-kozpenz-igen-vagyon-elleni-buncselekmenyt-gyanit-az-asz-matolcsy-jegybanki-alapitvanyanal",
+   "n": "A törvény szerint a pénz elvesztette közpénz jellegét; az ÁSZ 2025-ben vagyon elleni bűncselekményt gyanított.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt EP-képviselője volt Kovács Béla, akit a sajtó „KGBélaként” emlegetett?",
+   "a": [
+    "Jobbik",
+    "Fidesz",
+    "MSZP",
+    "LMP"
+   ],
+   "y": 2014,
+   "s": "https://hvg.hu/itthon/20220927_KGBela_itelet_5ev_Kuria_kemkedes",
+   "n": "Kovács Béla a Jobbik EP-képviselője volt; az ügy 2014-ben indult.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett 2022 szeptemberében a „KGBéla”-ügy vége a Kúrián?",
+   "a": [
+    "Jogerősen elítélték, távollétében",
+    "Jogerősen felmentették",
+    "Elévülés miatt megszüntették",
+    "Új eljárásra utasították a bíróságot"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/itthon/20220927_KGBela_itelet_5ev_Kuria_kemkedes",
+   "n": "A Kúria 2022. szeptember 27-én harmadfokon, távollétében jogerősen öt év fegyházra ítélte kémkedés, költségvetési csalás és magánokirat-hamisítás miatt (első fokon a kémkedés vádja alól felmentették). Kovács Moszkvában él, nemzetközi elfogatóparancs van ellene; tagadja, hogy kém lett volna.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki volt Áder János ellenjelöltje a 2017-es köztársaságielnök-választáson?",
+   "a": [
+    "Majtényi László",
+    "Sólyom László",
+    "Lengyel László",
+    "Jakab Péter"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/03/13/ader-janost-valasztottak-a-kormanypartok-ismet-allamfonek",
+   "n": "A baloldali ellenzék Majtényi Lászlót jelölte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt a Jobbik 2017 tavaszi, Simicska Lajos plakáthelyein megjelent kampányának jelszava?",
+   "a": [
+    "„Ti dolgoztok, ők lopnak”",
+    "„Nekünk Magyarország az első”",
+    "„Ne hagyjuk, hogy Soros nevessen a végén!”",
+    "„Folytatjuk!”"
+   ],
+   "y": 2017,
+   "s": "https://hvg.hu/itthon/20170419_Megsem_lesz_fideszes_valasz_a_Jobbik_Ti_dolgoztok_ok_lopnak_plakataira",
+   "n": "A plakátokon Orbán, Mészáros, Rogán és Habony szerepelt ezzel a felirattal.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen törvénnyel reagált a Fidesz a Jobbik 2017-es „Ti dolgoztok, ők lopnak” kampányára?",
+   "a": [
+    "Plakáttörvénnyel",
+    "Civiltörvénnyel",
+    "Lex CEU-val",
+    "Sajtótörvénnyel"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2018/01/11/a-plakathaboru-mutatta-meg-mire-kepes-az-apparatus-ha-a-fidesz-egy-kicsit-is-fenyegetve-erzi-magat",
+   "n": "A 444 szerint erre válaszul hozta a Fidesz a plakáttörvényt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik szerv kötelezte a Jobbikot 2017 decemberében több száz milliós befizetésre tiltott pártfinanszírozás miatt?",
+   "a": [
+    "Állami Számvevőszék",
+    "Nemzeti Választási Bizottság",
+    "NAV",
+    "Alkotmánybíróság"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/12/06/az-asz-331-millio-forintos-tiltott-partfinanszirozassal-vadolja-a-jobbikot",
+   "n": "Az ÁSZ 331 millió Ft tiltott támogatást állapított meg, büntetéssel együtt mintegy 660 milliót követelt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik MSZP-s miniszterelnök-jelölt lépett vissza 2017. október 2-án, „politikai maffiáról” beszélve?",
+   "a": [
+    "Botka László",
+    "Mesterházy Attila",
+    "Tóbiás József",
+    "Molnár Gyula"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/10/02/politikai-maffia-halozta-be-az-mszp-t-kemeny-szoveggel-bucsuzott-a-jeloltsegtol-botka-laszlo",
+   "n": "Botka László kemény beszéddel búcsúzott a jelöltségtől.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az MSZP elnöke, amikor Botka László 2017 októberében visszalépett?",
+   "a": [
+    "Molnár Gyula",
+    "Tóbiás József",
+    "Mesterházy Attila",
+    "Hiller István"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/10/02/molnar-gyula-nem-mondok-le-es-egyelore-nem-keresunk-uj-jeloltet",
+   "n": "Molnár Gyula pártelnök azt mondta, nem mond le.",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Havonta legfeljebb hány forintban maximálták volna magánszemélyeknél az internetadót a 2014. október 27-i módosító javaslat szerint?",
+   "v": 700,
+   "u": "Ft",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_Hungarian_Internet_tax_protests",
+   "n": "A módosító magánszemélyeknek havi 700, cégeknek 5000 Ft-os felső határt szabott volna.",
+   "v2": "ok"
+  },
+  {
+   "q": "André Goodfriend amerikai ügyvivő 2014. októberi közlése szerint hány magyar ellen rendeltek el beutazási tilalmat korrupciós gyanú miatt?",
+   "v": 6,
+   "u": "fő",
+   "y": 2014,
+   "s": "https://index.hu/belfold/2014/10/20/hat_embert_tiltottak_ki_amerikabol/",
+   "n": "Goodfriend 2014. október 20-án hat magyar érintettségét közölte; Vida Ildikó később elismerte, hogy ő is köztük van.",
+   "v2": "fixed"
+  },
+  {
+   "q": "A végleges eredmény szerint a választópolgárok hány százaléka szavazott érvényesen a 2016-os kvótanépszavazáson? (egészre kerekítve)",
+   "v": 41,
+   "u": "%",
+   "y": 2016,
+   "s": "https://444.hu/2016/10/06/befejeztek-a-nepszavazas-utani-szamolgatast-62-szazalek-szavazott-ervenytelenul",
+   "n": "A végleges NVI-adat 41,31%; a választás éjszakáján még kb. 40%-ot közöltek.",
+   "v2": "fixed"
+  },
+  {
+   "q": "A 2016-os kvótanépszavazáson a leadott szavazatok hány százaléka volt érvénytelen? (egészre kerekítve)",
+   "v": 6,
+   "u": "%",
+   "y": 2016,
+   "s": "https://444.hu/2016/10/06/befejeztek-a-nepszavazas-utani-szamolgatast-62-szazalek-szavazott-ervenytelenul",
+   "n": "225 099 érvénytelen szavazat volt, a leadottak 6,2 százaléka.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Hány százalék volt a „nem” szavazatok aránya az érvényes szavazatokon belül a 2016-os kvótanépszavazáson?",
+   "v": 98,
+   "u": "%",
+   "y": 2016,
+   "s": "https://444.hu/2016/10/06/befejeztek-a-nepszavazas-utani-szamolgatast-62-szazalek-szavazott-ervenytelenul",
+   "n": "3 361 415 nem a 3 417 572 érvényes szavazatból kb. 98,4%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kb. hány ezren szavaztak igennel a 2016-os kvótanépszavazáson?",
+   "v": 56,
+   "u": "ezer fő",
+   "y": 2016,
+   "s": "https://444.hu/2016/10/06/befejeztek-a-nepszavazas-utani-szamolgatast-62-szazalek-szavazott-ervenytelenul",
+   "n": "Az NVI végleges adatai szerint 56 157 igen szavazat született.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány szavazat hiányzott 2016. november 8-án a kvótaellenes alaptörvény-módosítás elfogadásához szükséges kétharmadhoz?",
+   "v": 2,
+   "u": "szavazat",
+   "y": 2016,
+   "s": "https://444.hu/2016/11/08/megbukott-orban-alkotmanymodositasa",
+   "n": "131 igen szavazat jött össze, 133 kellett volna.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány év fegyházra ítélte első fokon, nem jogerősen a Fővárosi Törvényszék Tarsoly Csabát a fő Quaestor-ügyben 2024 szeptemberében?",
+   "v": 13,
+   "u": "év",
+   "y": 2024,
+   "s": "https://444.hu/2024/09/02/tarsoly-csaba-13-evet-kapott",
+   "n": "Első fokon 13 év (csalás, sikkasztás); az ügyészség és a védelem is fellebbezett, a Fővárosi Ítélőtábla másodfokú tárgyalása 2026 novemberében is tartott. (Egy másik, soltvadkerti ügyben már jogerős ítélet alapján 2026 májusában bevonult a börtönbe.)",
+   "v2": "fixed"
+  },
+  {
+   "q": "Hány ezer aláírást adott le a Momentum 2017. február 17-én a NOlimpia-kampányban?",
+   "v": 266,
+   "u": "ezer",
+   "y": 2017,
+   "s": "https://444.hu/2017/02/17/266-ezer-alairast-gyujtott-a-momentum",
+   "n": "A Momentum szerint 266 151 aláírás gyűlt össze.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben vonta vissza Budapest az olimpiai pályázatát a NOlimpia-kampány után?",
+   "v": 2017,
+   "u": "év",
+   "y": 2017,
+   "s": "https://444.hu/2017/02/17/266-ezer-alairast-gyujtott-a-momentum",
+   "n": "Az aláírások leadása 2017 februárjában volt, a pályázatot még az ellenőrzés előtt visszavonták.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékkal nyert Márki-Zay Péter a 2018. februári hódmezővásárhelyi időközi választáson?",
+   "v": 57,
+   "u": "%",
+   "y": 2018,
+   "s": "https://infostart.hu/belfold/2018/02/25/marki-zay-vezet-hodmezovasarhelyen",
+   "n": "13 076 szavazattal, 57,49%-kal győzött.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Fidesz–KDNP a 2018-as országgyűlési választáson (199-ből)?",
+   "v": 133,
+   "u": "mandátum",
+   "y": 2018,
+   "s": "https://en.wikipedia.org/wiki/2018_Hungarian_parliamentary_election",
+   "n": "133 mandátum, éppen a kétharmadhoz szükséges szám.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Jobbik a 2018-as országgyűlési választáson?",
+   "v": 26,
+   "u": "mandátum",
+   "y": 2018,
+   "s": "https://en.wikipedia.org/wiki/2018_Hungarian_parliamentary_election",
+   "n": "A Jobbik 26 helyet kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett az MSZP–Párbeszéd a 2018-as választáson?",
+   "v": 20,
+   "u": "mandátum",
+   "y": 2018,
+   "s": "https://en.wikipedia.org/wiki/2018_Hungarian_parliamentary_election",
+   "n": "Az MSZP–Párbeszéd 20 mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a DK a 2018-as országgyűlési választáson?",
+   "v": 9,
+   "u": "mandátum",
+   "y": 2018,
+   "s": "https://en.wikipedia.org/wiki/2018_Hungarian_parliamentary_election",
+   "n": "A DK 9 mandátumot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Fidesz–KDNP listája a 2018-as választáson (egészre kerekítve)?",
+   "v": 49,
+   "u": "%",
+   "y": 2018,
+   "s": "https://en.wikipedia.org/wiki/2018_Hungarian_parliamentary_election",
+   "n": "A Fidesz–KDNP 49,27%-ot kapott a pártlistás szavazatokból.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2018-as országgyűlési választáson (egészre kerekítve)?",
+   "v": 70,
+   "u": "%",
+   "y": 2018,
+   "s": "https://valasztas.hu/documents/538536/968858/Report%2bof%2bthe%2bHead%2bof%2bthe%2bNational%2bElection%2bOffice%2bon%2bthe%2bpublic%2badministration%2bduties%2band%2bthe%2bimplementation%2bthereof%2bon%2bthe%2boccasion%2bof%2bthe%2b8%2bApril%2b2018%2bParliamentary%2bElections.pdf",
+   "n": "Az NVI jelentése szerint 69,73%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Fidesz–KDNP a 2014-es országgyűlési választáson (199-ből)?",
+   "v": 133,
+   "u": "mandátum",
+   "y": 2014,
+   "s": "https://www.economx.hu/magyar-gazdasag/2014/04/13/most_mar_9999_szazalekban_biztos_a_fidesz_ketharmada-579937/",
+   "n": "A 2014-es választáson is 133 mandátum lett, kétharmad.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Jobbik a 2014-es országgyűlési választáson?",
+   "v": 23,
+   "u": "mandátum",
+   "y": 2014,
+   "s": "https://www.economx.hu/magyar-gazdasag/2014/04/13/most_mar_9999_szazalekban_biztos_a_fidesz_ketharmada-579937/",
+   "n": "A Jobbik 23 mandátumot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett az LMP a 2014-es országgyűlési választáson?",
+   "v": 5,
+   "u": "mandátum",
+   "y": 2014,
+   "s": "https://www.economx.hu/magyar-gazdasag/2014/04/13/most_mar_9999_szazalekban_biztos_a_fidesz_ketharmada-579937/",
+   "n": "Az LMP 5 mandátummal jutott be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Jobbik listája a 2014-es országgyűlési választáson (egészre kerekítve)?",
+   "v": 20,
+   "u": "%",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2018_Hungarian_parliamentary_election",
+   "n": "A Jobbik 2014-ben 20,22%-ot kapott (2018-ban 19,06%-ot, −1,16 pont).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2014-es országgyűlési választáson (egészre kerekítve)?",
+   "v": 62,
+   "u": "%",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2018_Hungarian_parliamentary_election",
+   "n": "A 2018-as 69,73% 8 ponttal több volt a 2014-es 61,73%-nál.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Fidesz–KDNP a 2014-es EP-választáson (egészre kerekítve)?",
+   "v": 51,
+   "u": "%",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_European_Parliament_election_in_Hungary",
+   "n": "A közös lista 51,48%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány EP-mandátumot szerzett a Fidesz–KDNP 2014-ben?",
+   "v": 12,
+   "u": "mandátum",
+   "y": 2014,
+   "s": "https://en.wikipedia.org/wiki/2014_European_Parliament_election_in_Hungary",
+   "n": "A Fidesz–KDNP 12 mandátumot nyert a 21-ből.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2014-es EP-választáson Magyarországon (egészre kerekítve)?",
+   "v": 29,
+   "u": "%",
+   "y": 2014,
+   "s": "https://bgazrt.hu/wp-content/uploads/NPKI_elemz%C3%A9sek/EP_elemzes.pdf",
+   "n": "A választók 28,97%-a ment el szavazni.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben hangzott el Orbán Viktor „illiberális állam” beszéde Tusványoson?",
+   "v": 2014,
+   "u": "év",
+   "y": 2014,
+   "s": "https://index.hu/belfold/2014/07/29/ez_orban_uj_allamidealja/",
+   "n": "A beszéd 2014. július 26-án hangzott el.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen rögzített euróárfolyamon (Ft/EUR) forintosították az euróalapú devizahiteleket 2014-ben (egészre kerekítve)?",
+   "v": 309,
+   "u": "Ft",
+   "y": 2014,
+   "s": "https://www.penzcentrum.hu/hitel/a_fel_orszag_varta_ezen_az_arfolyamon_forintositjak_a_devizahiteleket.1042571.html",
+   "n": "Az euró átváltási árfolyama 308,97 Ft volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forint vagyonjuttatással hozta létre az MNB 2014-ben a Pallas Athéné alapítványokat (egészre kerekítve)?",
+   "v": 266,
+   "u": "milliárd Ft",
+   "y": 2014,
+   "s": "https://www.asz.hu/files/PADME_jelentes_osszefoglalo.pdf",
+   "n": "Az ÁSZ szerint 266,4 milliárd Ft volt a vagyonjuttatás.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány év fegyházra ítélte jogerősen, távollétében a Kúria 2022 szeptemberében a volt jobbikos EP-képviselő Kovács Bélát?",
+   "v": 5,
+   "u": "év",
+   "y": 2022,
+   "s": "https://444.hu/2022/09/27/kemkedes-miatt-ot-ev-fegyhazra-iteltek-kovacs-belat",
+   "n": "Kémkedés, költségvetési csalás és magánokirat-hamisítás miatt 5 év fegyház.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik évben lett Navracsics Tibor uniós biztos?",
+   "v": 2014,
+   "u": "év",
+   "y": 2014,
+   "s": "https://444.hu/2015/02/22/bukta-a-fidesz-a-ketharmadot",
+   "n": "Navracsics 2014. november 1-jétől lett EU-biztos.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben indították újra a Legfőbb Ügyészség felhívására a Tiborcz Istvánhoz köthető Elios-ügyben 2018-ban lezárt nyomozást?",
+   "v": 2026,
+   "u": "év",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/12/03/a-legfobb-ugyeszseg-ujrainditja-a-nyomozast-az-elios-ugyben-tiborcz-istvan",
+   "n": "2026. december 3-án a 2018-as megszüntető határozatot hatályon kívül helyezték, a nyomozás folytatódik (vádemelés nincs).",
+   "v2": "added"
+  }
+ ]
+}

@@ -1,0 +1,1155 @@
+{
+ "choice": [
+  {
+   "q": "Melyik napon mondta el Gyurcsány Ferenc a később kiszivárgott balatonőszödi beszédét az MSZP-frakció zárt ülésén?",
+   "a": [
+    "2006. május 26.",
+    "2006. április 23.",
+    "2006. június 9.",
+    "2006. szeptember 17."
+   ],
+   "y": 2006,
+   "s": "https://index.hu/belfold/2021/05/26/oszod-15/",
+   "n": "A beszéd 2006. május 26-án hangzott el, szeptember 17-én került nyilvánosságra.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik médium hozta nyilvánosságra elsőként 2006. szeptember 17-én az őszödi beszéd hangfelvételének részleteit?",
+   "a": [
+    "Magyar Rádió",
+    "Hír TV",
+    "Magyar Nemzet",
+    "TV2"
+   ],
+   "y": 2006,
+   "s": "https://infostart.hu/belfold/2006/09/17/a-nagy-gyurcsany-osszefoglalo---idezetekkel-hanggal-72406/amp",
+   "n": "A Magyar Rádió közölt először részleteket a felvételből szeptember 17-én délután.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan folytatódik az őszödi beszéd elhíresült mondata: „Nincsen sok választás. Azért nincsen, mert…”?",
+   "a": [
+    "elkúrtuk. Nem kicsit, nagyon.",
+    "hazudtunk. Nem kicsit, nagyon.",
+    "elfogyott a pénz.",
+    "nincs több ígéret."
+   ],
+   "y": 2006,
+   "s": "https://www.economx.hu/belfold/husz-eve-oszodi-beszed-nyilvanos-gyurcsany-ferenc/",
+   "n": "A beszéd szövege: „Azért nincsen, mert elkúrtuk. Nem kicsit, nagyon.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Az őszödi beszéd szerint mikor „hazudtunk”?",
+   "a": [
+    "reggel, éjjel meg este",
+    "hétfőtől péntekig",
+    "négy éven át minden nap",
+    "a kampányban és utána"
+   ],
+   "y": 2006,
+   "s": "https://infostart.hu/belfold/2006/09/17/gyurcsany-beszed-hazudtunk-reggel-ejjel-meg-este-2.-resz-72402/amp",
+   "n": "A leirat szerint: „hazudtunk reggel, éjjel meg este”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti épületet ostromolták meg tüntetők 2006. szeptember 18-ról 19-re virradó éjjel?",
+   "a": [
+    "a Magyar Televízió Szabadság téri székházát",
+    "a Parlamentet",
+    "az MSZP Köztársaság téri székházát",
+    "a Magyar Rádió Bródy Sándor utcai épületét"
+   ],
+   "y": 2006,
+   "s": "https://index.hu/belfold/ost060919/",
+   "n": "A tüntetők a Szabadság téren megostromolták és elfoglalták az MTV székházát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a budapesti rendőrfőkapitány a 2006. őszi zavargások idején?",
+   "a": [
+    "Gergényi Péter",
+    "Bene László",
+    "Tóth Gábor",
+    "Papp Károly"
+   ],
+   "y": 2006,
+   "s": "https://index.hu/belfold/gerg6286/",
+   "n": "Gergényi Péter BRFK-vezető 2006 őszén; nyugdíjazási kérelmét Petrétei József nem írta alá.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az igazságügyi és rendészeti miniszter a 2006. őszi zavargások idején?",
+   "a": [
+    "Petrétei József",
+    "Draskovics Tibor",
+    "Takács Albert",
+    "Lamperth Mónika"
+   ],
+   "y": 2006,
+   "s": "https://index.hu/belfold/gerg6286/",
+   "n": "Petrétei József igazságügyi és rendészeti miniszter nem írta alá Gergényi nyugdíjazási kérelmét.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mekkora összegű volt a vizitdíj, amelyet 2007. február 15-től kellett fizetni egy orvosi vizitért?",
+   "a": [
+    "300 Ft",
+    "100 Ft",
+    "500 Ft",
+    "1000 Ft"
+   ],
+   "y": 2007,
+   "s": "https://index.hu/belfold/vizit070215/",
+   "n": "2007. február 15-től 300 forint vizitdíjat kellett fizetni.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt kezdeményezte a vizitdíjról, a kórházi napidíjról és a tandíjról szóló 2008. március 9-i „szociális népszavazást”?",
+   "a": [
+    "Fidesz–KDNP",
+    "MDF",
+    "Jobbik",
+    "SZDSZ"
+   ],
+   "y": 2008,
+   "s": "https://infostart.hu/belfold/2008/03/09/ader-gyurcsany-ferenc-veszitett-185862/amp",
+   "n": "A népszavazást a Fidesz és a KDNP kezdeményezte; Áder János szerint Gyurcsány veszített.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány kérdésről szavaztak a 2008. március 9-i népszavazáson?",
+   "a": [
+    "3",
+    "1",
+    "2",
+    "5"
+   ],
+   "y": 2008,
+   "s": "https://index.hu/belfold/ofgl080309/",
+   "n": "A vizitdíjról, a kórházi napidíjról és a tandíjról szavaztak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az egészségügyi miniszter, akinek 2008-as menesztése az SZDSZ koalícióból való kilépéséhez vezetett?",
+   "a": [
+    "Horváth Ágnes",
+    "Molnár Lajos",
+    "Székely Tamás",
+    "Kökény Mihály"
+   ],
+   "y": 2008,
+   "s": "https://index.hu/belfold/hrvthgns2659/",
+   "n": "Gyurcsány április 30-i hatállyal menesztette Horváth Ágnest, az SZDSZ ezt elfogadhatatlannak tartotta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki jelentette be 2008. március 31-én SZDSZ-elnökként, hogy a párt kilép a kormánykoalícióból?",
+   "a": [
+    "Kóka János",
+    "Kuncze Gábor",
+    "Fodor Gábor",
+    "Retkes Attila"
+   ],
+   "y": 2008,
+   "s": "https://infostart.hu/belfold/2008/03/31/kilep-az-szdsz-a-koaliciobol---a-nap-legfontosabb-hirei-190585/amp",
+   "n": "Kóka János pártelnök jelentette be a kilépést, a miniszterek április 30-ával távoztak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen kormány maradt hivatalban az SZDSZ 2008-as kilépése után?",
+   "a": [
+    "MSZP-s kisebbségi kormány",
+    "MSZP–MDF koalíciós kormány",
+    "szakértői ügyvezető kormány",
+    "MSZP–KDNP koalíciós kormány"
+   ],
+   "y": 2008,
+   "s": "https://index.hu/belfold/gyfnk0402/",
+   "n": "Gyurcsány szerint a kisebbségi kormány „nem lesz béna kacsa”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki nyerte meg az SZDSZ elnöki posztját a 2008. júniusi rendkívüli tisztújításon?",
+   "a": [
+    "Fodor Gábor",
+    "Kóka János",
+    "Kuncze Gábor",
+    "Magyar Bálint"
+   ],
+   "y": 2008,
+   "s": "https://index.hu/belfold/szdszpp08070/",
+   "n": "Az Index szerint két szavazattal Fodor nyerte az elnökválasztást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit győzött le Kóka János a 2007-es SZDSZ-elnökválasztáson, ahol az első forduló döntetlen lett?",
+   "a": [
+    "Fodor Gábort",
+    "Kuncze Gábort",
+    "Magyar Bálintot",
+    "Horn Gábort"
+   ],
+   "y": 2007,
+   "s": "https://infostart.hu/belfold/2008/02/19/hogyan-lett-partelnok-koka-janos-181621/amp",
+   "n": "Az első fordulóban 377–377 volt az állás, az ismétlésen Kóka 380–367-re nyert.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik napon jelentette be Gyurcsány Ferenc, hogy lemond a miniszterelnökségről?",
+   "a": [
+    "2009. március 21.",
+    "2008. március 9.",
+    "2009. június 7.",
+    "2008. december 31."
+   ],
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/Ferenc_Gyurcs%C3%A1ny",
+   "n": "2009. március 21-én jelentette be lemondási szándékát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen eljárással lett Bajnai Gordon miniszterelnök 2009. április 14-én?",
+   "a": [
+    "konstruktív bizalmatlansági indítvánnyal",
+    "előrehozott választással",
+    "köztársasági elnöki kinevezéssel, szavazás nélkül",
+    "népszavazással"
+   ],
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/Gordon_Bajnai",
+   "n": "Az Országgyűlés konstruktív bizalmatlansági indítvánnyal Gyurcsány helyett Bajnait választotta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tették le esküjüket a Magyar Gárda első tagjai 2007. augusztus 25-én?",
+   "a": [
+    "a budai Várban, a Szent György téren",
+    "a Hősök terén",
+    "a Kossuth téren",
+    "a Szabadság téren"
+   ],
+   "y": 2007,
+   "s": "https://infostart.hu/belfold/2007/08/25/a-satan-ellen---kepriport-a-magyar-garda-megalakulasarol-144307/amp",
+   "n": "Az Infostart szerint a Szent György téren tette le az esküt a Gárda 55 tagja.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben oszlatták fel jogerősen a Magyar Gárda Egyesületet?",
+   "a": [
+    "2009",
+    "2007",
+    "2008",
+    "2010"
+   ],
+   "y": 2009,
+   "s": "https://index.hu/belfold/magyargard70/",
+   "n": "A Fővárosi Ítélőtábla 2009. július 2-án helybenhagyta a feloszlatást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Jobbik listavezetője a 2009-es európai parlamenti választáson?",
+   "a": [
+    "Morvai Krisztina",
+    "Vona Gábor",
+    "Balczó Zoltán",
+    "Szegedi Csanád"
+   ],
+   "y": 2009,
+   "s": "https://hvg.hu/360/20090514_ep-valasztas_morvai_jobbik_vona",
+   "n": "A Jobbik 2009-es EP-listáját Morvai Krisztina vezette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány EP-mandátumot szerzett a Jobbik a 2009-es európai parlamenti választáson?",
+   "a": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/Krisztina_Morvai",
+   "n": "Morvai két párttársával együtt jutott be; a Jobbik 3 mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik pártot alapították 2009 februárjában a Védegylet környezetvédő köréből?",
+   "a": [
+    "LMP – Lehet Más a Politika",
+    "Együtt",
+    "Párbeszéd Magyarországért",
+    "Zöld Demokraták"
+   ],
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/LMP_%E2%80%93_Hungary%27s_Green_Party",
+   "n": "Az LMP 2009. február 26-án alakult párttá.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az LMP egyik alapítója és első ismert arca, aki 2010-ben a frakció vezetője lett?",
+   "a": [
+    "Schiffer András",
+    "Jávor Benedek",
+    "Szél Bernadett",
+    "Ertsey Katalin"
+   ],
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/Andr%C3%A1s_Schiffer",
+   "n": "Schiffer András az LMP alapítója és szóvivője volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mennyi volt a 2008 októberében Magyarországnak nyújtott IMF–EU–Világbank mentőcsomag teljes összege?",
+   "a": [
+    "20 milliárd euró",
+    "5 milliárd euró",
+    "12,5 milliárd dollár",
+    "50 milliárd euró"
+   ],
+   "y": 2008,
+   "s": "https://www.imf.org/external/np/sec/pr/2008/pr08275.htm",
+   "n": "Az IMF, az EU (6,5 Mrd €) és a Világbank (1 Mrd €) együtt 20 milliárd eurót biztosított.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik intézmény adta a 2008-as magyar mentőcsomag legnagyobb részét?",
+   "a": [
+    "Nemzetközi Valutaalap (IMF)",
+    "Világbank",
+    "Európai Központi Bank",
+    "Európai Beruházási Bank"
+   ],
+   "y": 2008,
+   "s": "https://index.hu/gazdasag/magyar/euref081120",
+   "n": "Az IMF 12,5 milliárd euróval, az EU 6,5-tel, a Világbank 1 milliárddal szállt be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit ítélt jogerősen hat év börtönre a Szegedi Ítélőtábla 2011. január 31-én, enyhítve az első fokon kiszabott 8,5 évet?",
+   "a": [
+    "Zuschlag János",
+    "Hunvald György",
+    "Hagyó Miklós",
+    "Szilvásy György"
+   ],
+   "y": 2011,
+   "s": "https://index.hu/belfold/2011/01/31/zuschlag_jogerosen/",
+   "n": "A Szegedi Ítélőtábla 2011. január 31-én jogerősen hat év fegyházra ítélte (első fokon a Bács-Kiskun Megyei Bíróság 2010. márciusban 8,5 évet adott).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik város bíróságán ítélték el első fokon 8,5 év börtönre Zuschlag Jánost 2010 márciusában?",
+   "a": [
+    "Kecskemét",
+    "Szeged",
+    "Debrecen",
+    "Pécs"
+   ],
+   "y": 2010,
+   "s": "https://index.hu/belfold/2010/03/31/zuschlag_nyolc_evet_kapott",
+   "n": "A Kecskeméti bíróság 2010 márciusában 8,5 évet szabott ki.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti kerület MSZP-s polgármesterét vették őrizetbe 2009 februárjában ingatlanügyek miatt?",
+   "a": [
+    "Erzsébetváros (VII. kerület)",
+    "Józsefváros (VIII. kerület)",
+    "Terézváros (VI. kerület)",
+    "Ferencváros (IX. kerület)"
+   ],
+   "y": 2009,
+   "s": "https://hvg.hu/itthon/20090210_hunvald_erzsebetvaros_ingatlan_panama",
+   "n": "Hunvald Györgyöt 2009. február 10-én vette őrizetbe a Központi Nyomozó Főügyészség az erzsébetvárosi ingatlanügyekben (hvg, economx). A kérdés csak az őrizetbe vételt állítja.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen tervezett beruházáshoz kapcsolódott a 2008-ban aláírt sukorói telekcsere?",
+   "a": [
+    "kaszinó- és turisztikai komplexum",
+    "atomerőmű-bővítés",
+    "Forma–1-es versenypálya",
+    "autópálya-csomópont"
+   ],
+   "y": 2008,
+   "s": "https://hvg.hu/gazdasag/20161026_Masodfokon_felmentetttek_a_fovadlottakat_Sukorougyben",
+   "n": "A telekcsere a Joav Blum-féle kaszinóprojekthez kapcsolódott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik állami cég volt vezérigazgatója volt Tátrai Miklós, akit a Kúria 2017-ben jogerősen börtönre ítélt a sukorói telekcsere ügyében?",
+   "a": [
+    "Magyar Nemzeti Vagyonkezelő (MNV) Zrt.",
+    "MÁV Zrt.",
+    "Magyar Posta Zrt.",
+    "MVM Zrt."
+   ],
+   "y": 2017,
+   "s": "https://dailynewshungary.com/supreme-court-sentences-suspects-sukoro-case-prison",
+   "n": "A Kúria 2017-ben az MNV volt vezetőit, Tátrai Miklóst három, Császy Zsoltot két és fél év börtönre ítélte (a Szegedi Ítélőtábla előtte felmentette őket).",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik bankcsoport brókercégénél dolgozott Kulcsár Attila, akit a brókerbotrány miatt 2008-ban első fokon (nem jogerősen) elítéltek?",
+   "a": [
+    "K&H Equities",
+    "OTP Bróker",
+    "Erste Befektetési",
+    "CIB Értékpapír"
+   ],
+   "y": 2008,
+   "s": "https://privatbankar.hu/cikkek/penzugyi_szektor/lezarult-a-leghosszabb-brokerbotrany-kiszabadult-kulcsar-attila-311143.html",
+   "n": "Kulcsár a K&H Equities brókere volt; 2008-ban első fokon nyolc évet kapott, 2017-ben jogerősen ötöt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben született jogerős ítélet a Kulcsár-féle brókerbotrányban?",
+   "a": [
+    "2017",
+    "2008",
+    "2011",
+    "2014"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/03/22/ot-evet-es-otmillios-buntetest-kapott-kulcsar-attila",
+   "n": "2017 márciusában a táblabíróság jogerősen öt év börtönt szabott ki.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen kifejezéssel jellemezte Orbán Viktor a 2010-es választási győzelmet?",
+   "a": [
+    "fülkeforradalom",
+    "narancsos forradalom",
+    "csendes forradalom",
+    "urnaforradalom"
+   ],
+   "y": 2010,
+   "s": "https://telex.hu/belfold/2026/05/08/orban-viktor-2010-parlament-elso-beszed-miniszterelnok-ner-16-ev",
+   "n": "Orbán a szavazófülkében végbement forradalomról, „fülkeforradalomról” beszélt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartotta Orbán Viktor 2009 szeptemberében azt a beszédet, amelyben a „centrális politikai erőtér” gondolatát vázolta?",
+   "a": [
+    "Kötcsén",
+    "Tusnádfürdőn",
+    "Felcsúton",
+    "Szegeden"
+   ],
+   "y": 2009,
+   "s": "https://privatbankar.hu/cikkek/migracio/orban_20_evre_tervez-222055.html",
+   "n": "A szöveg Orbán 2009. szeptember 5-i kötcsei beszédének szerkesztett változata.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon tartották a 2006-os országgyűlési választás első fordulóját?",
+   "a": [
+    "2006. április 9.",
+    "2006. április 2.",
+    "2006. május 7.",
+    "2006. március 26."
+   ],
+   "y": 2006,
+   "s": "https://en.wikipedia.org/wiki/2006_Hungarian_parliamentary_election",
+   "n": "Az első fordulót április 9-én, a másodikat április 23-án tartották.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik pártot választotta koalíciós partnerül az MSZP a 2006-os választás után?",
+   "a": [
+    "SZDSZ",
+    "MDF",
+    "KDNP",
+    "Jobbik"
+   ],
+   "y": 2006,
+   "s": "https://index.hu/belfold/erd060423/",
+   "n": "Az MSZP–SZDSZ-koalíció 210 képviselővel folytatta a kormányzást.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Magyar Rádió és az RTL Klub mellett melyik hírportál főszerkesztője kapta meg szintén CD-n az őszödi felvételt 2006. szeptember 17-én?",
+   "a": [
+    "Origo",
+    "Index",
+    "hvg.hu",
+    "Népszabadság Online"
+   ],
+   "y": 2006,
+   "s": "https://en.wikipedia.org/wiki/%C5%90sz%C3%B6d_speech",
+   "n": "Szeptember 17-én a felvételt egyszerre kapta meg a Magyar Rádió, az RTL Klub és Weyer Balázs, az Origo főszerkesztője (Wikipédia, infostart).",
+   "v2": "ok"
+  },
+  {
+   "q": "Az Index tudósítása szerint melyik két focicsapat ultráinak „koalíciója” vett részt az MTV-székház ostromában?",
+   "a": [
+    "Ferencváros és Újpest",
+    "Honvéd és Vasas",
+    "MTK és Ferencváros",
+    "Debrecen és Diósgyőr"
+   ],
+   "y": 2006,
+   "s": "https://index.hu/belfold/ultra060919/",
+   "n": "Az Index címe: „Fradi-Újpest koalíció ostromolta a tévészékházat”.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Ki volt az országos rendőrfőkapitány a 2006. őszi zavargások idején?",
+   "a": [
+    "Bene László",
+    "Gergényi Péter",
+    "Papp Károly",
+    "Hatala József"
+   ],
+   "y": 2006,
+   "s": "https://infostart.hu/belfold/2006/11/21/bene-gergenyi-hibazott-de-ezert-nem-kell-meneszteni-87502/amp",
+   "n": "Bene László országos főkapitány szerint Gergényi hibázott, de nem kell meneszteni.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen választás vesztes eredménye után kért bizalmi szavazást Gyurcsány Ferenc 2006 októberében?",
+   "a": [
+    "az önkormányzati választás",
+    "az európai parlamenti választás",
+    "egy időközi parlamenti választás",
+    "a 2008-as népszavazás"
+   ],
+   "y": 2006,
+   "s": "https://www.aljazeera.com/news/2006/10/6/new-protests-as-hungary-pm-wins-vote",
+   "n": "A bizalmi szavazást a kormánypártok számára súlyos vereséget hozó helyhatósági választás után kérte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik Fidesz-politikus értékelte így a 2008-as népszavazás estéjén: „Gyurcsány Ferenc veszített”?",
+   "a": [
+    "Áder János",
+    "Kövér László",
+    "Navracsics Tibor",
+    "Szijjártó Péter"
+   ],
+   "y": 2008,
+   "s": "https://infostart.hu/belfold/2008/03/09/ader-gyurcsany-ferenc-veszitett-185862/amp",
+   "n": "Az Infostart címe: „Áder: Gyurcsány Ferenc veszített”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mennyit kellett fizetni egy vizitért 2007-ben, ha a beteg nem a saját háziorvosához ment?",
+   "a": [
+    "600 Ft",
+    "300 Ft",
+    "450 Ft",
+    "1000 Ft"
+   ],
+   "y": 2007,
+   "s": "https://index.hu/belfold/vizit2635/",
+   "n": "Nem a saját háziorvosnál, illetve otthoni ellátásnál 600 forint volt a díj.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mennyi volt a kórházi napidíj egy kórházban töltött napért 2007-ben?",
+   "a": [
+    "300 Ft",
+    "100 Ft",
+    "600 Ft",
+    "1000 Ft"
+   ],
+   "y": 2007,
+   "s": "https://index.hu/politika/belfold/eugy8615/",
+   "n": "Az Index címe: „300 forintba kerül az orvos és a kórház”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztérium élén állt Kóka János 2007 decemberéig?",
+   "a": [
+    "Gazdasági és Közlekedési Minisztérium",
+    "Pénzügyminisztérium",
+    "Egészségügyi Minisztérium",
+    "Oktatási és Kulturális Minisztérium"
+   ],
+   "y": 2007,
+   "s": "https://en.wikipedia.org/wiki/J%C3%A1nos_K%C3%B3ka",
+   "n": "Kóka 2004-től 2007 decemberéig gazdasági és közlekedési miniszter volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt Kóka János elődje az SZDSZ elnöki székében?",
+   "a": [
+    "Kuncze Gábor",
+    "Fodor Gábor",
+    "Magyar Bálint",
+    "Pető Iván"
+   ],
+   "y": 2007,
+   "s": "https://index.hu/belfold/szkuncze1/",
+   "n": "Kuncze Gábor 2007-ben búcsúzott a pártelnökségtől, utódja Kóka lett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Gyurcsány Ferenc 2008 áprilisában azt mondta, hogy a kisebbségi kormány nem lesz… mi?",
+   "a": [
+    "béna kacsa",
+    "ügyvezető kormány",
+    "szakértői kabinet",
+    "bábkormány"
+   ],
+   "y": 2008,
+   "s": "https://index.hu/belfold/gyfnk0402/",
+   "n": "Az Index címe: „A kisebbségi kormány nem lesz béna kacsa”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt listáján indult a 2010-es választáson az SZDSZ akkori elnöke, Retkes Attila?",
+   "a": [
+    "MDF",
+    "MSZP",
+    "LMP",
+    "Fidesz–KDNP"
+   ],
+   "y": 2010,
+   "s": "https://static.valasztas.hu/dyn/pv10vt/vertaj-static/pv10vt/j24p_e-jl17.html",
+   "n": "Az MDF 2010-es országos listáján Retkes Attila a 6. helyen szerepelt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az MDF miniszterelnök-jelöltje a 2010-es országgyűlési választáson?",
+   "a": [
+    "Bokros Lajos",
+    "Dávid Ibolya",
+    "Herényi Károly",
+    "Retkes Attila"
+   ],
+   "y": 2010,
+   "s": "https://en.wikipedia.org/wiki/Lajos_Bokros",
+   "n": "2010-ben az MDF Bokros Lajost indította miniszterelnök-jelöltként; a párt 2,67%-kal kiesett a parlamentből.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki vezette az MDF listáját a 2009-es európai parlamenti választáson?",
+   "a": [
+    "Bokros Lajos",
+    "Dávid Ibolya",
+    "Herényi Károly",
+    "Lezsák Sándor"
+   ],
+   "y": 2009,
+   "s": "https://www.doc.surf/wiki/2009-european-parliament-election-in-hungary",
+   "n": "Az MDF 2009-es EP-listáját Bokros Lajos vezette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon tartották a 2009-es európai parlamenti választást Magyarországon?",
+   "a": [
+    "2009. június 7.",
+    "2009. május 24.",
+    "2009. június 14.",
+    "2009. április 26."
+   ],
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/2009_European_Parliament_election_in_Hungary",
+   "n": "A választást 2009. június 7-én tartották.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hányadik helyen végzett a Jobbik a 2009-es európai parlamenti választáson?",
+   "a": [
+    "harmadik",
+    "második",
+    "negyedik",
+    "ötödik"
+   ],
+   "y": 2009,
+   "s": "https://www.sussex.ac.uk/sei/documents/epern-no-25-hungary-2009.pdf",
+   "n": "A Jobbik váratlanul a harmadik helyen végzett a Fidesz és az MSZP mögött.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt nem szerzett mandátumot a 2009-es EP-választáson a felsoroltak közül?",
+   "a": [
+    "SZDSZ",
+    "MDF",
+    "Jobbik",
+    "MSZP"
+   ],
+   "y": 2009,
+   "s": "https://en.wikipedia.com/wiki/MEPs_for_Hungary_2009%E2%80%932014",
+   "n": "A 22 helyen a Fidesz (14), az MSZP (4), a Jobbik (3) és az MDF (1) osztozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt köréből jött létre 2007-ben a Magyar Gárda?",
+   "a": [
+    "Jobbik",
+    "MIÉP",
+    "Fidesz",
+    "MDF"
+   ],
+   "y": 2007,
+   "s": "https://index.hu/belfold/magarda0804/",
+   "n": "Az Index a „jobbikos fekete seregről” írt; a Gárdát a Jobbik vezetői alapították.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik bíróság mondta ki 2013-ban, hogy a Magyar Gárda feloszlatása jogszerű volt?",
+   "a": [
+    "Emberi Jogok Európai Bírósága",
+    "Európai Unió Bírósága",
+    "Alkotmánybíróság",
+    "Nemzetközi Büntetőbíróság"
+   ],
+   "y": 2013,
+   "s": "https://www.euronews.com/2013/07/09/banning-hungarian-far-right-group-was-legal-says-echr",
+   "n": "A strasbourgi EJEB szerint a betiltás jogszerű volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a köztársasági elnök, amikor 2007 augusztusában megalakult a Magyar Gárda?",
+   "a": [
+    "Sólyom László",
+    "Mádl Ferenc",
+    "Schmitt Pál",
+    "Göncz Árpád"
+   ],
+   "y": 2007,
+   "s": "https://infostart.hu/belfold/2007/08/25/solyom-a-felelemkeltes-es-a-felelemmel-valo-manipulacio-ellen-144315/amp",
+   "n": "Sólyom László államfő a Gárda megalakulásának napján a félelemkeltés ellen szólalt fel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Magyar Nemzeti Bank elnöke, amikor Magyarország 2008 őszén az IMF-hez fordult?",
+   "a": [
+    "Simor András",
+    "Járai Zsigmond",
+    "Matolcsy György",
+    "Surányi György"
+   ],
+   "y": 2008,
+   "s": "https://hvg.hu/gazdasag/20081029_imf_mentocsomag_kamat_simor_flores",
+   "n": "A hvg a mentőcsomag feltételeiről Simor András jegybankelnököt idézte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hónapban érte el a forint 2009-ben addigi történelmi mélypontját az euróval szemben?",
+   "a": [
+    "2009. március",
+    "2009. január",
+    "2009. június",
+    "2009. október"
+   ],
+   "y": 2009,
+   "s": "https://www.penzcentrum.hu/megtakaritas/20090306/megtaltosodott-a-forint-meddig-birja-111317",
+   "n": "2009. március 5–6-án 316–317 forint fölé gyengült az euró árfolyama.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen budapesti tisztséget töltött be korábban Hagyó Miklós, a BKV-ügy fővádlottja?",
+   "a": [
+    "főpolgármester-helyettes",
+    "BKV-vezérigazgató",
+    "fővárosi rendőrfőkapitány",
+    "főpolgármester"
+   ],
+   "y": 2010,
+   "s": "https://dailynewshungary.com/former-budapest-deputy-mayors-sentence-embezzlement-reduced/",
+   "n": "Hagyó Miklós Budapest volt főpolgármester-helyettese.",
+   "v2": "ok"
+  },
+  {
+   "q": "A BKV-ügyben Hagyó Miklós ellen emelt, de az ügyészség által 2015-ben visszavont vád szerint milyen dobozban adtak át neki pénzt?",
+   "a": [
+    "Nokia-dobozban",
+    "cipősdobozban",
+    "pizzásdobozban",
+    "borosdobozban"
+   ],
+   "y": 2010,
+   "s": "https://www.origo.hu/itthon/2015/09/bkv-per-visszavonta-az-ugyeszseg-a-nokiadobozos-vadat",
+   "n": "Az ügyészség 2015-ben visszavonta a Nokia-dobozban átadott 15 millió forintról szóló vádpontot; 2017-ben a Szegedi Ítélőtábla hivatali visszaélés és hűtlen kezelés miatt másfél év felfüggesztettet szabott ki.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik bíróság hozott jogerős ítéletet Hagyó Miklós ügyében 2017 szeptemberében?",
+   "a": [
+    "Szegedi Ítélőtábla",
+    "Kúria",
+    "Fővárosi Ítélőtábla",
+    "Debreceni Ítélőtábla"
+   ],
+   "y": 2017,
+   "s": "https://444.hu/2017/09/29/enyhitettek-hagyo-miklos-bunteteset",
+   "n": "A Szegedi Ítélőtábla enyhítette a büntetést: másfél év, három évre felfüggesztve.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik város törvényszékén kezdődött 2013-ban a sukorói telekcsere-ügy büntetőpere?",
+   "a": [
+    "Szolnok",
+    "Székesfehérvár",
+    "Kecskemét",
+    "Szeged"
+   ],
+   "y": 2013,
+   "s": "https://infostart.hu/belfold/2013/01/04/sukoro-ugy-hetfon-kezdodik-a-buntetoper-a-szolnoki-torvenyszeken-538898/amp",
+   "n": "Az ügy büntetőpere a Szolnoki Törvényszéken kezdődött.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik üzletember kaszinóprojektjéhez kapcsolódott a sukorói telekcsere?",
+   "a": [
+    "Joav Blum",
+    "Demján Sándor",
+    "Csányi Sándor",
+    "Simicska Lajos"
+   ],
+   "y": 2008,
+   "s": "https://hvg.hu/gazdasag/201724__sukoroi_telekcsere__elszamoltatas__kirakatper__a_kaszino_vesztesei",
+   "n": "A szerződést 2008. július 30-án írták alá az izraeli-magyar Joav Blum befektetői körével.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik volt titokminisztert mentette fel jogerősen kémkedés vádja alól a Kúria 2018-ban, Galambos Lajos volt NBH-vezetővel együtt?",
+   "a": [
+    "Szilvásy György",
+    "Kiss Péter",
+    "Draskovics Tibor",
+    "Juhász Gábor"
+   ],
+   "y": 2018,
+   "s": "https://444.hu/2018/05/29/a-kuria-is-felmentette-a-kemkedessel-vadolt-volt-titkosszolgalati-vezetoket",
+   "n": "A Kúria elutasította az ügyészség felülvizsgálati indítványát, a felmentés jogerős.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt az MSZP miniszterelnök-jelöltje a 2010-es országgyűlési választáson?",
+   "a": [
+    "Mesterházy Attila",
+    "Bajnai Gordon",
+    "Lendvai Ildikó",
+    "Gyurcsány Ferenc"
+   ],
+   "y": 2010,
+   "s": "https://www.robert-schuman.eu/en/monitor/1010-the-right-party-led-by-viktor-orban-wins-a-resounding-victory-in-the-1st-round-of-general-elections-in-hungary",
+   "n": "A 2010-es MSZP-t Mesterházy Attila vezette.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Melyik napon tartották a 2010-es országgyűlési választás második fordulóját, amely után Orbán Viktor kétharmados győzelmet ünnepelt?",
+   "a": [
+    "2010. április 25.",
+    "2010. április 11.",
+    "2010. május 9.",
+    "2010. március 28."
+   ],
+   "y": 2010,
+   "s": "https://www.rferl.org/a/Hungarys_CenterRight_Fidesz_Party_Claims_Sweeping_Election_Victory/2024610.html",
+   "n": "A második forduló április 25-én volt; az első április 11-én.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik öt szóval foglalta össze Orbán Viktor programját a 2010. februári évértékelő beszédében?",
+   "a": [
+    "munka, otthon, család, egészség, rend",
+    "hit, haza, család, munka, béke",
+    "rend, biztonság, munka, adócsökkentés, család",
+    "szabadság, egyenlőség, testvériség, munka, haza"
+   ],
+   "y": 2010,
+   "s": "https://hvg.hu/itthon/20100205_orban_viktor_evertekelo_2010",
+   "n": "A hvg címe: „Orbán-beszéd: munka, otthon, család, egészség, rend”.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik hetilap közölte vitaindítóként Orbán Viktor 2009. szeptemberi kötcsei beszédének „Megőrizni a létezés magyar minőségét” című szerkesztett változatát?",
+   "a": [
+    "Nagyítás",
+    "Heti Válasz",
+    "Magyar Demokrata",
+    "168 Óra"
+   ],
+   "y": 2010,
+   "s": "https://privatbankar.hu/cikkek/migracio/orban_20_evre_tervez-222055.html",
+   "n": "Az MTI szerint a Nagyítás hetilap közölte a szöveget vitaindítóként.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Milyen nyilatkozatban írta le az új Országgyűlés 2010-ben a választást „forradalomként” és „új társadalmi szerződésként”?",
+   "a": [
+    "Nemzeti Együttműködés Nyilatkozata",
+    "Szent Korona-nyilatkozat",
+    "Kötcsei Kiáltvány",
+    "Polgári Magyarország Chartája"
+   ],
+   "y": 2010,
+   "s": "https://telex.hu/belfold/2026/05/08/orban-viktor-2010-parlament-elso-beszed-miniszterelnok-ner-16-ev",
+   "n": "A Telex szerint a NER-nyilatkozat a választást forradalomnak nevezte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki követte Gyurcsány Ferencet a miniszterelnöki poszton 2009 áprilisában?",
+   "a": [
+    "Bajnai Gordon",
+    "Mesterházy Attila",
+    "Kiss Péter",
+    "Szili Katalin"
+   ],
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/Bajnai_Government",
+   "n": "Bajnai Gordon 2009. április 14-én lett miniszterelnök, kisebbségi kormányt alakított.",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Hány százalékot kapott az MSZP pártlistája a 2006-os országgyűlési választáson (egészre kerekítve)?",
+   "v": 43,
+   "u": "%",
+   "y": 2006,
+   "s": "https://en.wikipedia.org/wiki/2006_Hungarian_parliamentary_election",
+   "n": "Az MSZP listája 43,21%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Fidesz–KDNP a 2006-os országgyűlési választáson?",
+   "v": 164,
+   "u": "mandátum",
+   "y": 2006,
+   "s": "https://en.wikipedia.org/wiki/2006_Hungarian_parliamentary_election",
+   "n": "A Fidesz–KDNP 164 mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány képviselője lett az MSZP–SZDSZ-koalíciónak a 2006-os választás után?",
+   "v": 210,
+   "u": "fő",
+   "y": 2006,
+   "s": "https://index.hu/belfold/erd060423/",
+   "n": "Az Index szerint a koalíciónak 210 képviselője lett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2006-os országgyűlési választás első fordulójában (egészre kerekítve)?",
+   "v": 68,
+   "u": "%",
+   "y": 2006,
+   "s": "https://en.wikipedia.org/wiki/2006_Hungarian_parliamentary_election",
+   "n": "Az első forduló részvétele 67,83% volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Fidesz–KDNP a 2010-es országgyűlési választáson?",
+   "v": 263,
+   "u": "mandátum",
+   "y": 2010,
+   "s": "https://robert-schuman.eu/en/monitor/1011",
+   "n": "A Fidesz–KDNP 263 mandátumot szerzett, ami a 386 fős parlamentben kétharmad feletti.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Fidesz–KDNP pártlistája a 2010-es országgyűlési választáson (egészre kerekítve)?",
+   "v": 53,
+   "u": "%",
+   "y": 2010,
+   "s": "https://static.valasztas.hu/dyn/pv10/outroot/vdin1/en/l50.htm",
+   "n": "A Fidesz–KDNP listája 52,73%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett az MSZP a 2010-es országgyűlési választáson?",
+   "v": 59,
+   "u": "mandátum",
+   "y": 2010,
+   "s": "https://robert-schuman.eu/en/monitor/1011",
+   "n": "Az MSZP 59 mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Jobbik a 2010-es országgyűlési választáson?",
+   "v": 47,
+   "u": "mandátum",
+   "y": 2010,
+   "s": "https://robert-schuman.eu/en/monitor/1011",
+   "n": "A Jobbik 47 mandátummal jutott be először a parlamentbe.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett az LMP a 2010-es országgyűlési választáson?",
+   "v": 16,
+   "u": "mandátum",
+   "y": 2010,
+   "s": "https://robert-schuman.eu/en/monitor/1011",
+   "n": "Az LMP 16 mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2008. március 9-i népszavazáson (egészre kerekítve)?",
+   "v": 51,
+   "u": "%",
+   "y": 2008,
+   "s": "https://static.valasztas.hu/nepszav08/outroot/en/0/emjk.htm",
+   "n": "A hivatalos részvétel 50,51% volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd euró hitelt vállalt az Európai Unió a 2008-as magyar mentőcsomagban?",
+   "v": 6.5,
+   "u": "milliárd euró",
+   "y": 2008,
+   "s": "https://www.imf.org/external/np/sec/pr/2008/pr08275.htm",
+   "n": "Az EU 6,5 milliárd euróval szállt be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány év börtönre ítélték jogerősen Zuschlag Jánost 2011-ben?",
+   "v": 6,
+   "u": "év",
+   "y": 2011,
+   "s": "https://index.hu/belfold/2011/01/31/zuschlag_jogerosen/",
+   "n": "A Szegedi Ítélőtábla az első fokú 8,5 évet hat évre enyhítette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Körülbelül hány forintot kellett adni egy euróért a forint 2009. márciusi történelmi mélypontján (egészre kerekítve)?",
+   "v": 317,
+   "u": "Ft",
+   "y": 2009,
+   "s": "https://www.portfolio.hu/en/economy/20111114/hungary-forint-shoved-to-new-all-time-low-vs-eur-31765-373253",
+   "n": "A 2009. márciusi rekordgyengeség 317 Ft/euró körül volt.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hány százalék szavazott igennel a kórházi napidíj eltörlésére a 2008-as népszavazáson (egészre kerekítve)?",
+   "v": 84,
+   "u": "%",
+   "y": 2008,
+   "s": "https://index.hu/belfold/ofgl080309/",
+   "n": "A kórházi napidíjas kérdésre 84%-os volt az igenek aránya.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalék szavazott igennel a vizitdíj eltörlésére a 2008-as népszavazáson (egészre kerekítve)?",
+   "v": 82,
+   "u": "%",
+   "y": 2008,
+   "s": "https://index.hu/belfold/ofgl080309/",
+   "n": "A tandíjas és a vizitdíjas kérdésre 82%-os volt az igenek aránya.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány évig kötötte az Országgyűlést a 2008-as eredményes népszavazás döntése?",
+   "v": 3,
+   "u": "év",
+   "y": 2008,
+   "s": "https://infostart.hu/belfold/2008/03/17/a-nepszavazas-eredmenye-immar-jogeros-187714",
+   "n": "Az OVB szerint az eredmény három évig köti az Országgyűlést.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány éves korig mentesültek a fiatalok a vizitdíj fizetése alól 2007-ben?",
+   "v": 18,
+   "u": "év",
+   "y": 2007,
+   "s": "https://index.hu/politika/belfold/vizit2156/",
+   "n": "Az Index címe: „…18 éves korig nem kell fizetni”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány EP-mandátumot szerzett a Fidesz–KDNP a 2009-es európai parlamenti választáson?",
+   "v": 14,
+   "u": "mandátum",
+   "y": 2009,
+   "s": "https://en.wikipedia.com/wiki/MEPs_for_Hungary_2009%E2%80%932014",
+   "n": "A 22 magyar helyből 14 jutott a Fidesz–KDNP-nek.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány európai parlamenti mandátumot osztottak ki Magyarországon 2009-ben?",
+   "v": 22,
+   "u": "mandátum",
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/2009_European_Parliament_election_in_Hungary",
+   "n": "Magyarország 22 EP-helyét töltötték be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2009-es európai parlamenti választáson Magyarországon (egészre kerekítve)?",
+   "v": 36,
+   "u": "%",
+   "y": 2009,
+   "s": "https://en.wikipedia.org/wiki/2009_European_Parliament_election_in_Hungary",
+   "n": "A részvétel 36% körül alakult.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott az MSZP a 2009-es EP-választáson (egészre kerekítve)?",
+   "v": 17,
+   "u": "%",
+   "y": 2009,
+   "s": "https://real.mtak.hu/112180/1/varnagy.pdf",
+   "n": "Az MSZP 17%-os eredménye mutatta meg először a kormánypártok visszaesését.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott az MSZP pártlistája a 2010-es országgyűlési választáson (egészre kerekítve)?",
+   "v": 19,
+   "u": "%",
+   "y": 2010,
+   "s": "https://static.valasztas.hu/dyn/pv10/outroot/vdin1/en/l50.htm",
+   "n": "Az MSZP listája 19,30%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Jobbik pártlistája a 2010-es országgyűlési választáson (egészre kerekítve)?",
+   "v": 17,
+   "u": "%",
+   "y": 2010,
+   "s": "https://politpro.eu/en/hungary/election/parliament/2010",
+   "n": "A Jobbik listája mintegy 16,7%-ot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "A parlamenti mandátumok hány százalékát szerezte meg a Fidesz–KDNP 2010-ben (egészre kerekítve)?",
+   "v": 68,
+   "u": "%",
+   "y": 2010,
+   "s": "https://infostart.hu/belfold/2020/05/29/orban-viktor-a-jovonek-nyernie-kell-ez-volt-az-en-elkepzelesem",
+   "n": "A Fidesz–KDNP a mandátumok 68 százalékát szerezte meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány vádlott ellen emeltek vádat 2012-ben a Hagyó-ügyben (Hagyó Miklóssal együtt)?",
+   "v": 15,
+   "u": "fő",
+   "y": 2012,
+   "s": "https://index.hu/belfold/2012/01/11/vadat_emeltek_hagyo_es_14_tarsa_ellen/",
+   "n": "Az Index címe: „Vádat emeltek Hagyó és 14 társa ellen”.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hány tüntetőre számított a rendőrség az MTV-székháznál 2006. szeptember 18-án az Index szerint?",
+   "v": 30,
+   "u": "fő",
+   "y": 2006,
+   "s": "https://index.hu/belfold/grgny9324/",
+   "n": "Az Index címe: „Harminc tüntetőre számítottak, nem háromezerre”.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hány év börtönre ítélte első fokon (nem jogerősen) 2008-ban a bíróság Kulcsár Attilát a K&H-brókerbotrányban?",
+   "v": 8,
+   "u": "év",
+   "y": 2008,
+   "s": "https://privatbankar.hu/cikkek/penzugyi_szektor/lezarult-a-leghosszabb-brokerbotrany-kiszabadult-kulcsar-attila-311143.html",
+   "n": "A 2008-as, nem jogerős ítélet nyolc év börtönt szabott ki; az ügyet később megismételték.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány év börtönre ítélte jogerősen a Kúria Tátrai Miklóst a sukorói ügyben?",
+   "v": 3,
+   "u": "év",
+   "y": 2017,
+   "s": "https://dailynewshungary.com/supreme-court-sentences-suspects-sukoro-case-prison",
+   "n": "A Kúria 2017-ben Tátrai Miklóst három, Császy Zsoltot két és fél év börtönre ítélte (első fokon 4 év, másodfokon felmentés).",
+   "v2": "ok"
+  }
+ ]
+}

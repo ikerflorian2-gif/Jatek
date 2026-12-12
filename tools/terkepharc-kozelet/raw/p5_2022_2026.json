@@ -1,0 +1,1580 @@
+{
+ "choice": [
+  {
+   "q": "2022 júliusában melyik adózási forma szigorítása ellen tüntettek fiatalok hídfoglalásokkal Budapesten?",
+   "a": [
+    "kata",
+    "szja",
+    "áfa",
+    "ekho"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/07/14/kata-tuntetes-demonstracio-tiltakozas-ketfarku-csutortok",
+   "n": "A katatörvény elleni tüntetők a Margit és az Erzsébet hidat is lezárták.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt hirdetett „grillpartit” az Erzsébet híd pesti hídfőjéhez a 2022-es katatüntetések idején?",
+   "a": [
+    "Magyar Kétfarkú Kutya Párt",
+    "Momentum",
+    "LMP",
+    "Mi Hazánk"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/07/14/kata-tuntetes-demonstracio-tiltakozas-ketfarku-csutortok",
+   "n": "A Kutyapárt hídfoglaló grillpartit hirdetett, a tüntetők teljes szélességében lezárták a hidat.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hogyan fogadta el az Országgyűlés 2022 júliusában az új katatörvényt?",
+   "a": [
+    "Kivételes eljárásban, a benyújtás utáni napon",
+    "Rendes eljárásban, két hónapos vita után",
+    "Népszavazás nyomán",
+    "Csak ősszel, a nyári szünet után"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/07/12/katatorveny-tuntetes-kedd-delelott-parlament-kossuth-ter",
+   "n": "Hétfőn nyújtották be, kedden kivételes eljárásban megszavazták.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik köztársasági elnök írta alá 2022 júliusában a katatörvényt a tüntetések ellenére?",
+   "a": [
+    "Novák Katalin",
+    "Áder János",
+    "Sulyok Tamás",
+    "Kövér László"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/07/22/katatorveny-novak-katalin-alairas-tuntetes-magyar-ketfarku-kutya-part-erzsebet-hid-julius-22",
+   "n": "A július 22-i Erzsébet hídi tüntetés már Novák Katalin aláírása után zajlott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kifejezés váltott ki nagy felháborodást Orbán Viktor 2022-es tusványosi beszédében?",
+   "a": [
+    "„kevert fajú”",
+    "„illiberális állam”",
+    "„munkaalapú társadalom”",
+    "„centrális erőtér”"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/07/26/egy-nemzeti-sot-europai-ambicioikat-dedelgeto-partvezeto-gondolatai-a-fajkeveredesrol",
+   "n": "Orbán azt mondta, nem akarnak kevert fajúvá válni; a beszéd nemzetközi felháborodást keltett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki jelentette be lemondását miniszterelnöki főtanácsadói posztjáról Orbán 2022-es tusványosi beszéde miatt, Hitlert emlegetve?",
+   "a": [
+    "Hegedüs Zsuzsa",
+    "Schmidt Mária",
+    "Szánthó Miklós",
+    "Békés Márton"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/07/26/hegedus-zsuzsa-lemond-orban-viktor-naci-beszede-miatt",
+   "n": "Hegedüs Zsuzsa a Telexnek: „Faji alapon meghatározni bárkit… ezt csinálta Hitler.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Mikor jelentette be a kormány a literenkénti 480 forintos hatósági üzemanyagár azonnali kivezetését?",
+   "a": [
+    "2022 decemberében",
+    "2022 márciusában",
+    "2022 augusztusában",
+    "2023 júliusában"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/12/06/egy-literenkent-480-forintos-ev-ezek-az-uzemanyagar-korlatozas-tortenetenek-allomasai",
+   "n": "A 480 forintos ársapka majdnem 13 hónapig élt, 2022. december 6-án vezették ki.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik naptól járt a rezsicsökkentett ár csak az átlagfogyasztásig?",
+   "a": [
+    "2022. augusztus 1.",
+    "2022. január 1.",
+    "2022. október 1.",
+    "2023. január 1."
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/gazdasag/2022/07/21/megjelent-a-rezsirendelet-63-70-forint-lesz-a-villany-21-22-forint-a-gaz-nem-tamogatott-ara",
+   "n": "2022. augusztus 1-jétől az átlag feletti fogyasztásért lakossági piaci árat kell fizetni.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex 2022. júliusi címe szerint az átlagfogyasztás feletti részre hányszorosára nőtt a lakossági gázár?",
+   "a": [
+    "hétszeresére",
+    "duplájára",
+    "tízszeresére",
+    "háromszorosára"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/gazdasag/2022/07/21/megjelent-a-rezsirendelet-63-70-forint-lesz-a-villany-21-22-forint-a-gaz-nem-tamogatott-ara",
+   "n": "„A gázár hétszeresére, az áramár duplájára nő az átlagfogyasztás felett.”",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Milyen ruhadarab okozott diplomáciai botrányt, amikor Orbán Viktor 2022 novemberében egy magyar–görög focimeccsen viselte?",
+   "a": [
+    "Nagy-Magyarországot ábrázoló sál",
+    "Árpád-sávos sapka",
+    "Székely zászlós mez",
+    "Turulmintás nyakkendő"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/kulfold/2022/11/22/kijev-magyar-nagykovet-horvat-allamfo-orban-nagy-magyarorszag-sal",
+   "n": "A nagy-magyarországos sál miatt Kijev bekérette a magyar nagykövetet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mivel reagált Orbán Viktor a nagy-magyarországos sál miatti tiltakozásokra 2022 novemberében?",
+   "a": [
+    "„A foci nem politika.”",
+    "„Ez csak egy ajándék volt.”",
+    "„A sál csak sál.”",
+    "„Nem én választottam.”"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/11/22/orban-reagalt-a-nagy-magyarorszagos-salra-a-foci-nem-politika",
+   "n": "Orbán Facebook-bejegyzésben írta: a foci nem politika.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ország külügyminisztere nevezte „undorítónak” Orbán nagy-magyarországos sálját 2022-ben?",
+   "a": [
+    "Szlovákia",
+    "Románia",
+    "Horvátország",
+    "Ukrajna"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/11/22/undoritonak-tartja-orban-nagy-magyarorszagos-saljat-a-szlovak-kulugyminiszter",
+   "n": "Rastislav Káčer szlovák külügyminiszter nevezte undorítónak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik focistával fotózkodott Orbán Viktor a nagy-magyarországos sálban a 2022. novemberi meccs után?",
+   "a": [
+    "Dzsudzsák Balázs",
+    "Szoboszlai Dominik",
+    "Gulácsi Péter",
+    "Sallai Roland"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/11/22/undoritonak-tartja-orban-nagy-magyarorszagos-saljat-a-szlovak-kulugyminiszter",
+   "n": "A szlovák külügyminiszter éppen a Dzsudzsákkal készült közös fotót kifogásolta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ország külügyminisztériuma jegyezte meg ironikusan a sálbotrány kapcsán, hogy tudomása szerint a Magyar Királyság mintegy száz éve megszűnt?",
+   "a": [
+    "Ausztria",
+    "Szlovákia",
+    "Szerbia",
+    "Horvátország"
+   ],
+   "y": 2022,
+   "s": "https://www.euronews.com/2022/11/22/viktor-orban-criticised-for-wearing-scarf-with-greater-hungary-map",
+   "n": "Az osztrák külügy a Politicónak tett ironikus megjegyzést.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Miért halasztották el a 2022. augusztus 20-i budapesti tűzijátékot?",
+   "a": [
+    "Viharos időjárás előrejelzése miatt",
+    "Az energiaválság miatti takarékosságból",
+    "Terrorfenyegetés miatt",
+    "Egy tűzszerész-sztrájk miatt"
+   ],
+   "y": 2022,
+   "s": "https://444.hu/2022/08/20/elmarad-a-tuzijatek",
+   "n": "Az eső és vihar esélye miatt biztonsági okból halasztottak; utólag kiderült, hogy az előrejelzés tévedett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon pótolták be az elhalasztott 2022-es augusztus 20-i budapesti tűzijátékot?",
+   "a": [
+    "augusztus 27-én",
+    "augusztus 21-én",
+    "szeptember 3-án",
+    "október 23-án"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/08/27/tuzijatek-augusztus-20-27-idojaras-omsz",
+   "n": "A Telex szerint augusztus 27-én pótolták „Európa legnagyobb elmaradt tűzijátékát”.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Mi történt a 2024. augusztus 20-i budapesti tűzijátékkal?",
+   "a": [
+    "Vihar miatt egyórás csúszással, 22 órakor indult",
+    "Teljesen elmaradt, nem pótolták",
+    "Drónshow váltotta fel",
+    "Csak a Balatonnál tartották meg"
+   ],
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20240820_Lecsapott-a-vihar-Budapestre-22-orara-halasztottak-a-tuzijatekot-ebx",
+   "n": "Lecsapott a vihar Budapestre, végül 22 órakor, egyórás halasztással indult a tűzijáték.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti gimnáziumból bocsátottak el hat tanárt 2022-ben polgári engedetlenségben való részvétel miatt?",
+   "a": [
+    "Karinthy Frigyes Gimnázium",
+    "Fazekas Mihály Gimnázium",
+    "Radnóti Miklós Gimnázium",
+    "Baár-Madas Református Gimnázium"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/12/02/karinthy-frigyes-gimnazium-kirugas-tanarok-diakok-kozosseg-iskola",
+   "n": "A XVIII. kerületi Karinthyból hat tanárt rúgtak ki a polgári engedetlenség miatt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter mondta 2022 októberében, hogy „ilyen jogi kategória nem létezik, szóval polgári engedetlenség nincs”?",
+   "a": [
+    "Gulyás Gergely",
+    "Pintér Sándor",
+    "Varga Judit",
+    "Szijjártó Péter"
+   ],
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/10/08/tanar-tankerulet-pedagogus-polgari-engedetlenseg-rendkivuli-felmentes-jog-figyelmeztetes-tasz",
+   "n": "A kirúgott tanárok ügyében Gulyás Gergely tagadta, hogy a polgári engedetlenség jogi kategória lenne.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Mi lett a Karinthy gimnáziumból elbocsátott tanárok munkaügyi perének eredménye 2024 júniusában?",
+   "a": [
+    "A bíróság elutasította a keresetüket",
+    "Visszahelyezték őket az állásukba",
+    "Kártérítést kaptak",
+    "Az ügyet a Kúria elé utalták"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/06/14/elutasitottak-a-polgari-engedetlenseg-miatt-kirugott-tanarok-keresetet",
+   "n": "A bíró szerint a polgári engedetlenség jogi szankcióval járó munkabeszüntetés.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan nevezték a kritikusok a pedagógusok új életpályájáról szóló, 2023 júliusában elfogadott törvényt?",
+   "a": [
+    "bosszútörvény",
+    "rabszolgatörvény",
+    "lex CEU",
+    "Stop Soros-törvény"
+   ],
+   "y": 2023,
+   "s": "https://444.hu/2023/07/04/elfogadtak-a-statusztorvenyt",
+   "n": "A köznyelv státusztörvénynek, a kritikusok bosszútörvénynek nevezték.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány év óta nem mértek olyan magas inflációt Magyarországon, mint 2023 januárjában (25,7%) az Economx szerint?",
+   "a": [
+    "27",
+    "10",
+    "15",
+    "50"
+   ],
+   "y": 2023,
+   "s": "https://www.economx.hu/magyar-gazdasag/januari-inflacios-adat-ksh-statisztika-257.767252.html",
+   "n": "Az Economx szerint 27 éve nem mértek ilyen magas értéket.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik hónapban mérte a KSH a 25,7 százalékos éves inflációs csúcsot?",
+   "a": [
+    "2023. január",
+    "2022. október",
+    "2022. december",
+    "2023. május"
+   ],
+   "y": 2023,
+   "s": "https://telex.hu/gazdasag/2023/02/10/inflacios-adat-januar-csucs-rekord-inflacio-dragulas",
+   "n": "A KSH szerint 2023 januárjában 25,7% volt az éves infláció.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt a neve a kormány 2025. március 17-én hatályba lépett, 30 alapvető élelmiszert érintő intézkedésének?",
+   "a": [
+    "árrésstop",
+    "kötelező akciózás",
+    "rezsistop",
+    "kamatstop"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2025/03/17/arresstop-profit-arres-nagy-marton-ngm-kiskereskedelem-boltok-inflacio",
+   "n": "Mától él az árrésstop – írta a Telex 2025. március 17-én.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mikor vezették ki a kötelező akciózást, amely az élelmiszer-ársapkát váltotta?",
+   "a": [
+    "2024. július 1.",
+    "2023. január 1.",
+    "2025. március 17.",
+    "2022. december 6."
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/g7/adat/2025/03/11/a-korabbinal-gyengebb-fegyverrel-kezdi-a-harcot-a-kormany-az-elelmiszer-inflacio-ellen",
+   "n": "2024. július 1-jén kivezették a kötelező akciózást is.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik uniós intézmény perelte be az Európai Bizottságot a Magyarországnak 2023 decemberében felszabadított mintegy 10,2 milliárd euró miatt?",
+   "a": [
+    "Európai Parlament",
+    "Európai Számvevőszék",
+    "Európai Ügyészség",
+    "Európai Központi Bank"
+   ],
+   "y": 2023,
+   "s": "https://hvg.hu/eurologus/20251103_unios-forrasok_europai-bizottsag_jogallamisag",
+   "n": "Az EP szerint a Bizottság jogtalanul engedte el a pénzt, ezért megsemmisítési pert indított.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen eljárásban függesztette fel a Tanács 2022 decemberében a három nagy kohéziós program forrásainak 55 százalékát?",
+   "a": [
+    "jogállamisági feltételességi eljárásban",
+    "kötelezettségszegési eljárásban",
+    "túlzottdeficit-eljárásban",
+    "a 7. cikk szerinti eljárásban"
+   ],
+   "y": 2022,
+   "s": "https://hvg.hu/eurologus/20251103_unios-forrasok_europai-bizottsag_jogallamisag",
+   "n": "A mintegy 6,3 milliárd eurót a jogállamisági feltételességi mechanizmus alapján fagyasztották be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mikor jelentette be lemondását Novák Katalin köztársasági elnök?",
+   "a": [
+    "2024. február 10.",
+    "2023. december 20.",
+    "2024. március 15.",
+    "2024. június 9."
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/02/10/novak-katalin-koztarsasagi-elnok-lemondas-elnoki-kegyelem-bicskei-gyermekotthon-pedofilia",
+   "n": "Novák Katalin 2024. február 10-én, szombaton mondott le a kegyelmi ügy miatt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik intézmény volt igazgatóhelyettese kapott elnöki kegyelmet 2023-ban, ami Novák Katalin lemondásához vezetett?",
+   "a": [
+    "a bicskei gyermekotthon",
+    "a Szőlő utcai javítóintézet",
+    "a fóti gyermekváros",
+    "a tököli fiatalkorúak börtöne"
+   ],
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20240202_Novak_Katalin_elnoki_kegyelmet_adott_a_bicskei_gyerekotthon_igazgatohelyettesenek",
+   "n": "A bicskei gyermekotthon volt igazgatóhelyettese kapott kegyelmet; a bíróság szerint segített eltussolni az igazgató ügyét.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik politikus jelentette be visszavonulását a közélettől a kegyelmi botrány nyomán 2024 februárjában, mivel ő ellenjegyezte a döntést?",
+   "a": [
+    "Varga Judit",
+    "Trócsányi László",
+    "Tuzson Bence",
+    "Navracsics Tibor"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/02/10/lemondott-novak-katalin-koztarsasagi-elnok",
+   "n": "A kegyelmet Varga Judit volt igazságügyi miniszter ellenjegyezte, ő is visszavonult.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ellenzéki politikus mondta Novák Katalinról a kegyelmi ügy kirobbanásakor: „Ilyet anya nem tehet”?",
+   "a": [
+    "Donáth Anna",
+    "Dobrev Klára",
+    "Szabó Tímea",
+    "Gál Kinga"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/02/03/donath-anna-ilyet-anya-nem-tehet-novak-katalinnak-le-kellene-mondania",
+   "n": "Donáth Anna (Momentum) már február 3-án Novák lemondását követelte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik országban tett látogatást Novák Katalin, amikor megszakította útját, hogy hazatérve bejelentse lemondását?",
+   "a": [
+    "Katar",
+    "Szaúd-Arábia",
+    "Kuvait",
+    "Egyesült Arab Emírségek"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/02/10/novak-katalin-koztarsasagi-elnok-lemondas-elnoki-kegyelem-bicskei-gyermekotthon-pedofilia",
+   "n": "Novák katari útját megszakítva tért haza és jelentette be lemondását.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik esemény alkalmából gyakorolt Novák Katalin kegyelmezési jogot 2023 áprilisában a hivatala magyarázata szerint?",
+   "a": [
+    "Ferenc pápa magyarországi látogatása",
+    "Az államalapítás ünnepe",
+    "Március 15.",
+    "Karácsony"
+   ],
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20240202_Novak_Katalin_elnoki_kegyelmet_adott_a_bicskei_gyerekotthon_igazgatohelyettesenek",
+   "n": "A Sándor-palota a pápalátogatáshoz kötött kegyelmezéssel magyarázta a döntést.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik fideszes frakcióvezető mondta Novák kegyelméről 2024 februárjában: „Ennek a helyzetnek nem szabadott volna előállnia”?",
+   "a": [
+    "Kocsis Máté",
+    "Gulyás Gergely",
+    "Rétvári Bence",
+    "Kövér László"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/02/09/kocsis-mate-novak-kegyelmerol-ennek-a-helyzetnek-nem-szabadott-volna-eloallnia",
+   "n": "Kocsis Máté szavait a 444 idézte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit választott köztársasági elnökké az Országgyűlés 2024. február 26-án?",
+   "a": [
+    "Sulyok Tamás",
+    "Trócsányi László",
+    "Áder János",
+    "Varga Mihály"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/02/26/sulyok-tamas-koztarsasagielnok-jelolt-fidesz-kdnp-alkotmanybirosag-jogasz",
+   "n": "Sulyok Tamást egyedüli jelöltként, 134 igen szavazattal választották meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen tisztséget töltött be Sulyok Tamás, mielőtt államfővé választották?",
+   "a": [
+    "az Alkotmánybíróság elnöke",
+    "a Kúria elnöke",
+    "legfőbb ügyész",
+    "az Állami Számvevőszék elnöke"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/02/26/sulyok-tamas-koztarsasagielnok-jelolt-fidesz-kdnp-alkotmanybirosag-jogasz",
+   "n": "A Telex a politikát kerülő jogászként, az Alkotmánybíróság elnökeként mutatta be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ország NATO-csatlakozását ratifikálta az Országgyűlés 2024. február 26-án, utolsó tagállamként?",
+   "a": [
+    "Svédország",
+    "Finnország",
+    "Ukrajna",
+    "Észak-Macedónia"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/02/26/az-orszaggyules-megszavazta-a-sved-nato-csatlakozast",
+   "n": "Több mint másfél év huzavona után 188 igen, 6 nem szavazattal ratifikálták.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik parlamenti párt képviselői nem támogatták 2024 februárjában a svéd NATO-csatlakozás ratifikálását?",
+   "a": [
+    "Mi Hazánk",
+    "DK",
+    "Momentum",
+    "LMP"
+   ],
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20240226_Megszavazta_az_orszaggyules_a_sved_NATOcsatlakozast",
+   "n": "A hvg szerint a Mi Hazánk képviselői szavaztak nemmel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a 2024 februárjában munkába állt Szuverenitásvédelmi Hivatal első elnöke?",
+   "a": [
+    "Lánczi Tamás",
+    "Szánthó Miklós",
+    "Kovács Zoltán",
+    "Bayer Zsolt"
+   ],
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20240110_Kinevezte_az_allamfo_a_Szuverenitasvedelmi_Hivatal_elnokenek_Lanczi_Tamast",
+   "n": "Novák Katalin 2024 januárjában nevezte ki Lánczi Tamást a hivatal élére.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kormányközeli agytrösztnek volt korábban igazgatója Lánczi Tamás, a Szuverenitásvédelmi Hivatal első elnöke?",
+   "a": [
+    "Századvég",
+    "Alapjogokért Központ",
+    "Nézőpont Intézet",
+    "Mathias Corvinus Collegium"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2023/12/28/szuverenitas-vedelmi-hivatal-lanczi-tamas-mtva-szazadveg-szuverenitasvedelmi-torveny",
+   "n": "Korábban az MTVA online igazgatója és a Századvég igazgatója volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik YouTube-csatornán adott 2024. február 11-én nagy visszhangot kiváltó interjút Magyar Péter?",
+   "a": [
+    "Partizán",
+    "Ultrahang",
+    "Hír TV",
+    "Mandiner"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/02/11/magyar-peter-ha-nem-akarjuk-azt-hogy-a-mi-gyerekeink-egy-csaladi-reszvenytarsasagban-nojenek-fol-ami-magyarorszag-akkor-erdemes-ezen-valtoztatni",
+   "n": "Novák és Varga Judit lemondása után a Partizánban szólalt meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik volt miniszter volt férjeként vált ismertté Magyar Péter 2024 februárjában?",
+   "a": [
+    "Varga Judit",
+    "Novák Katalin",
+    "Szentkirályi Alexandra",
+    "Gál Kinga"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/02/11/magyar-peter-varga-judit-volt-ferje-interju-partizan-ner-rogan-antal",
+   "n": "A Telex „Varga Judit volt férje” megjelöléssel tudósított a Partizán-interjúról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kire utalva mondta Magyar Péter 2024 februárjában: „Ha én lennék …, nagyon vigyáznék arra, hogy Magyar Péternek ne essen semmi baja”?",
+   "a": [
+    "Rogán Antal",
+    "Orbán Viktor",
+    "Pintér Sándor",
+    "Kocsis Máté"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/02/11/magyar-peter-varga-judit-volt-ferje-interju-partizan-ner-rogan-antal",
+   "n": "A Telex címe: „Ha én lennék Rogán Antal, nagyon vigyáznék arra, hogy Magyar Péternek ne essen semmi baja.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik részben állami bank felügyelőbizottságából távozott Magyar Péter 2024 februárjában?",
+   "a": [
+    "MBH Bank",
+    "OTP Bank",
+    "K&H Bank",
+    "CIB Bank"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/gazdasag/2024/02/13/index-magyar-peter-mbh-ngm",
+   "n": "Magyar Péter az MBH Bank felügyelőbizottsági tagságáról mondott le.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik állami intézményt vezette korábban Magyar Péter?",
+   "a": [
+    "Diákhitel Központ",
+    "Magyar Államkincstár",
+    "Szerencsejáték Zrt.",
+    "Nemzeti Vagyonkezelő"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/02/11/magyar-peter-ha-nem-akarjuk-azt-hogy-a-mi-gyerekeink-egy-csaladi-reszvenytarsasagban-nojenek-fol-ami-magyarorszag-akkor-erdemes-ezen-valtoztatni",
+   "n": "A Partizán-interjúban a Diákhitel Központ vezetőjeként szerzett tapasztalatairól is beszélt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Saját elmondása szerint hol fenyegették meg Magyar Pétert?",
+   "a": [
+    "a Karmelita kolostorban",
+    "a Sándor-palotában",
+    "a Parlamentben",
+    "a Várkert Bazárban"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/02/11/magyar-peter-ha-nem-akarjuk-azt-hogy-a-mi-gyerekeink-egy-csaladi-reszvenytarsasagban-nojenek-fol-ami-magyarorszag-akkor-erdemes-ezen-valtoztatni",
+   "n": "A 444 címe: „Magyar Péter azt mondja, a Karmelita-kolostorban fenyegették meg.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Magyar Péter állítása szerint Rogán Antal azt mondta neki, hogy melyik távközlési cég megszerzésére az állampolgárok adatai miatt volt szüksége a NER-nek?",
+   "a": [
+    "Vodafone",
+    "Telekom",
+    "Yettel",
+    "Digi"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/06/01/magyar-azt-allitja-rogan-elarulta-neki-hogy-az-allampolgarok-adatai-miatt-kellett-a-ner-nek-a-vodafone",
+   "n": "A 444 Magyar Péter állításaként közölte; bizonyított tényként nem.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta 2025 februárjában a Partizánnak: „Miniszterelnöki ambícióim nincsenek, de hogyha ez a felkérés, készen állok rá”?",
+   "a": [
+    "Magyar Péter",
+    "Karácsony Gergely",
+    "Vitézy Dávid",
+    "Toroczkai László"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/02/11/magyar-peter-egy-ev-partizan-tisza-part-kegyelmi-ugy-novak-katalin-varga-judit-rogan-antal-orban-viktor",
+   "n": "Az egyéves évfordulós Partizán-interjúban hangzott el.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta 2026 februárjában: „Nem Fidesz-lightot, nem Orbán Viktor 2-t építünk”?",
+   "a": [
+    "Magyar Péter",
+    "Toroczkai László",
+    "Dobrev Klára",
+    "Karácsony Gergely"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/12/magyar-peter-nem-fidesz-lightot-nem-orban-viktor-2-t-epitunk",
+   "n": "A 444 Magyar Pétert idézte a Partizán-interjú második évfordulóján.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik lista végzett a harmadik helyen a 2024-es magyarországi EP-választáson?",
+   "a": [
+    "DK–MSZP–Párbeszéd",
+    "Mi Hazánk",
+    "Momentum",
+    "Magyar Kétfarkú Kutya Párt"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/11/ep-es-onkormanyzati-valasztas-eredmenyek-abrakon",
+   "n": "Fidesz 44,52%, Tisza 29,74%, DK–MSZP–Párbeszéd 8,14%, Mi Hazánk 6,75%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány magyar képviselő jutott be 2024-ben az Európai Parlamentbe?",
+   "a": [
+    "21",
+    "19",
+    "22",
+    "25"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/10/magyar-ep-kepviselok-europai-parlament-fidesz-kdnp-dk-mi-hazank-tisza-part",
+   "n": "„Ők 21-en jutottak be Magyarországról az Európai Parlamentbe.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány EP-mandátumot szerzett a Mi Hazánk a 2024-es választáson?",
+   "a": [
+    "1",
+    "0",
+    "2",
+    "3"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/11/ep-es-onkormanyzati-valasztas-eredmenyek-abrakon",
+   "n": "A Mi Hazánk 6,75 százalékkal 1 mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot vesztett a Fidesz–KDNP a 2024-es EP-választáson a 2019-eshez képest?",
+   "a": [
+    "kettőt",
+    "egyet sem",
+    "egyet",
+    "ötöt"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/09/ep-valasztas-eredmenyek-fidesz-tisza-part",
+   "n": "„A Fidesz két mandátumot vesztett, a Tisza Párt hetet szerzett.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt kapta a külképviseleteken leadott szavazatok több mint felét a 2024-es EP-választáson?",
+   "a": [
+    "Tisza Párt",
+    "Fidesz–KDNP",
+    "DK–MSZP–Párbeszéd",
+    "Momentum"
+   ],
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20240613_ep-valasztas-kulkepviseleti-szavazatok-tisza-part",
+   "n": "A hvg szerint a külképviseleti szavazatok több mint fele a Tiszáé lett.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik, Magyarországon házi őrizetben tartott olasz aktivistát választották EP-képviselővé 2024-ben?",
+   "a": [
+    "Ilaria Salis",
+    "Carola Rackete",
+    "Francesca Albanese",
+    "Chiara Ferragni"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/melleklet/ep-2024/?oldal=20",
+   "n": "A Telex: megválasztották EP-képviselőnek a Magyarországon házi őrizetben tartott olasz antifa aktivistát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta 2024. június 9-én este: „Magyarországon két választást tartottak, mindkettőt megnyertük”?",
+   "a": [
+    "Orbán Viktor",
+    "Magyar Péter",
+    "Karácsony Gergely",
+    "Kocsis Máté"
+   ],
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20240609_orban-viktor",
+   "n": "Orbán az EP- és önkormányzati választás estéjén mondta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik főpolgármester-jelölt lépett vissza 2024. június 7-én, két nappal a választás előtt, és kérte szavazóit, hogy Vitézy Dávidot támogassák?",
+   "a": [
+    "Szentkirályi Alexandra",
+    "Grundtner András",
+    "Kerpel-Fronius Gábor",
+    "Tüttő Kata"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/07/szentkiralyi-alexandra-fopolgarmester-jelolt-fidesz-visszalep",
+   "n": "A Fidesz–KDNP jelöltje lépett vissza Vitézy javára.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kutatóintézet aznapi felmérése szerint győzhetett volna Vitézy Dávid, ha Szentkirályi Alexandra visszalép?",
+   "a": [
+    "Századvég",
+    "Medián",
+    "21 Kutatóközpont",
+    "Publicus"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/06/07/roganek-aktivaltak-a-vitezy-tervet",
+   "n": "A visszalépés napján megjelent Századvég-kutatás ezt hozta ki.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik jelölt maradt még versenyben Karácsony Gergely és Vitézy Dávid mellett Szentkirályi visszalépése után?",
+   "a": [
+    "Grundtner András",
+    "Szentkirályi Alexandra",
+    "Puzsér Róbert",
+    "Tarlós István"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/06/07/szentkiralyi-visszalepett-a-fopolgarmester-jeloltsegtol",
+   "n": "Három jelölt maradt: Karácsony Gergely, Vitézy Dávid és Grundtner András.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik főpolgármester-jelölt kampányának emlékezetes pillanatai közé sorolta a hvg a „méhlegelőt” és Vágási Ferit?",
+   "a": [
+    "Szentkirályi Alexandra",
+    "Vitézy Dávid",
+    "Karácsony Gergely",
+    "Grundtner András"
+   ],
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20240607_szentkiralyi-alexandra-kampany-legjobb-pillanatok-visszalepes",
+   "n": "„A méhlegelőtől Vágási Feriig – mutatjuk a Szentkirályi-kampány legemlékezetesebb pillanatait.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik politikus „támadta meg a Kúrián a saját választási győzelmét” a 444 2024. júniusi címe szerint?",
+   "a": [
+    "Karácsony Gergely",
+    "Vitézy Dávid",
+    "Szentkirályi Alexandra",
+    "Magyar Péter"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/06/17/karacsony-megtamadta-a-kurian-a-sajat-valasztasi-gyozelmet",
+   "n": "Karácsony a teljes főpolgármester-választás megismétlését kérte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik testület semmisítette meg 2024 júliusában Vitézy Dávid panaszára a Kúria Karácsony győzelmét helybenhagyó döntését?",
+   "a": [
+    "Alkotmánybíróság",
+    "Nemzeti Választási Bizottság",
+    "Fővárosi Ítélőtábla",
+    "Európai Emberi Jogi Bíróság"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/07/05/vitezy-david-alkotmanyjogi-panasz-alkotmanybirosag-dontes",
+   "n": "Az AB döntése után a Kúria elrendelte az összes érvényes szavazat újraszámlálását.",
+   "v2": "ok"
+  },
+  {
+   "q": "Az érvénytelen szavazatok újraszámlálása után hány szavazattal vezetett Karácsony Gergely Vitézy Dávid előtt 2024 júniusában?",
+   "a": [
+    "41",
+    "17",
+    "88",
+    "156"
+   ],
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/26/kuria-fellebbezes-karacsony-gergely-dontes-fopolgarmester-valasztas",
+   "n": "Az NVB az érvénytelen szavazatok átszámolása után 41 szavazatos előnyt állapított meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen tisztséget kapott Vitézy Dávid 2024 őszén a fővárosnál?",
+   "a": [
+    "főpolgármester-helyettes",
+    "főjegyző",
+    "kerületi polgármester",
+    "BKV-vezérigazgató"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/09/28/szentkiralyi-alexandra-szerint-vitezy-david-fopolgarmester-helyettessege-a-jobboldali-szavazok-durva-arculcsapasa",
+   "n": "Szentkirályi szerint Vitézy főpolgármester-helyettessége a jobboldali szavazók arculcsapása volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen intézmény a 2025-ben kirobbant „Szőlő utcai ügy” helyszíne Budapesten?",
+   "a": [
+    "javítóintézet",
+    "idősotthon",
+    "menekülttábor",
+    "egyetemi kollégium"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/09/17/szolo-utca-juhasz-peter-prostitucio-buntetougy-politika",
+   "n": "A Szőlő utcai javítóintézet volt igazgatója ellen folyik büntetőeljárás.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen bűncselekmény gyanújával rendelték el 2025 májusában a Szőlő utcai javítóintézet igazgatójának letartóztatását?",
+   "a": [
+    "emberkereskedelem",
+    "adócsalás",
+    "választási csalás",
+    "kémkedés"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/11/04/hutlen-kezelessel-es-hamis-maganokirat-felhasznalasaval-is-meggyanusitottak-a-szolo-utcai-javitointezet-volt-igazgatojat",
+   "n": "Juhász Péter Pált emberkereskedelem és kényszermunka gyanújával tartóztatták le; ítélet nincs.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter erősítette meg 2025 júniusában, hogy a Szőlő utcai igazgató elsőre átment a kifogástalan életvitel ellenőrzésén?",
+   "a": [
+    "Gulyás Gergely",
+    "Pintér Sándor",
+    "Rétvári Bence",
+    "Tuzson Bence"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/06/04/gulyas-megerositette-elsore-atment-a-kifogastalan-eletvitel-ellenorzesen-a-szolo-utcai-javitointezet-igazgatoja",
+   "n": "A 444 Gulyás Gergely megerősítéséről írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen újabb gyanúval gyanúsították meg 2025 novemberében a Szőlő utcai javítóintézet volt igazgatóját?",
+   "a": [
+    "pénzmosás",
+    "kémkedés",
+    "választási csalás",
+    "embercsempészés"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/11/11/penzmosassal-is-meggyanusitottak-a-szolo-utcai-javitointezet-volt-igazgatojat",
+   "n": "„Pénzmosással is meggyanúsították a Szőlő utcai javítóintézet volt igazgatóját.”",
+   "v2": "ok"
+  },
+  {
+   "q": "A Direkt36 2025. októberi cikke szerint kinek a cége állta a fedezetet Orbán Győző egyik milliárdos hatvanpusztai beruházásánál?",
+   "a": [
+    "Mészáros Lőrinc",
+    "Tiborcz István",
+    "Garancsi István",
+    "Szíjj László"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/direkt36/2025/10/02/itt-egy-eros-bizonyitek-arra-hogy-meszaros-lorinc-all-orban-apjanak-milliardos-epitkezese-mogott-1",
+   "n": "A Direkt36 szerint a Mészároshoz tartozó Talentis Group biztosította a fedezetet; Orbán Győző nem válaszolt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a nevén van a sokat vizsgált hatvanpusztai majorság?",
+   "a": [
+    "Orbán Győző",
+    "Orbán Ráhel",
+    "Tiborcz István",
+    "Mészáros Lőrinc"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2020/12/03/nagyban-zajlik-az-epitkezes-az-orban-apjanak-neven-levo-hatvanpusztai-majorsagban",
+   "n": "A birtok Orbán Viktor apjának, Orbán Győzőnek a nevén van; a Direkt36 szerint cége 2011-ben vette meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a javaslatára kérdezte meg a 444 2025 augusztusában Orbán Győzőt a hatvanpusztai gazdasági tevékenységről?",
+   "a": [
+    "Orbán Viktor",
+    "Magyar Péter",
+    "Gulyás Gergely",
+    "Rogán Antal"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/08/14/megfogadtuk-orban-viktor-javaslatat-es-megkerdeztuk-az-apjat-hogy-milyen-gazdasagi-tevekenyseg-zajlik-hatvanpusztan",
+   "n": "„Megfogadtuk Orbán Viktor javaslatát, és megkérdeztük az apját…”",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott Orbán Győző 2025 augusztusában a 444-nek arról, mikor indul a gazdálkodás Hatvanpusztán?",
+   "a": [
+    "jövőre",
+    "már évek óta folyik",
+    "soha nem lesz",
+    "már tavaly elindult"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/08/25/orban-gyozo-hatvanpusztarol-jovore-indul-a-gazdalkodas-de-van-medence-konyvtar-vendeghaz-es-szocialis-helyisegek-is",
+   "n": "„Jövőre indul a gazdálkodás, de van medence, könyvtár, vendégház és szociális helyiségek is.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi a neve annak az alapítványnak, amelybe 2019-ben az MNB által létrehozott Pallas Athéné-alapítványok összeolvadtak?",
+   "a": [
+    "Pallas Athéné Domus Meriti Alapítvány",
+    "Mathias Corvinus Collegium Alapítvány",
+    "Közszolgálati Közalapítvány",
+    "Batthyány Lajos Alapítvány"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2025/03/21/asz-mnb-jelentes-padme-alapitvany-neumann-janos-vagyon",
+   "n": "A hat alapítvány 2019-ben a PADME-be olvadt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik intézmény tett 2025 márciusában feljelentést az MNB-alapítványok gazdálkodása miatt?",
+   "a": [
+    "Állami Számvevőszék",
+    "OLAF",
+    "Nemzeti Adó- és Vámhivatal",
+    "Szuverenitásvédelmi Hivatal"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2025/03/19/az-allami-szamvevoszek-feljelentest-tett-az-ugyeszsegnel-az-mnb-s-alapitvanyok-gazdalkodasa-miatt-matolcsy-gyorgy-volt-jegybankelnok",
+   "n": "Az ÁSZ ismeretlen tettes ellen tett feljelentést az ügyészségen.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen bűncselekmény gyanújával nyomozott a rendőrség 2025 márciusától az MNB-alapítványok ügyében?",
+   "a": [
+    "hűtlen kezelés",
+    "kémkedés",
+    "embercsempészés",
+    "választási csalás"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/03/25/rendorseg-hutlen-kezeles-miatt-nyomoznak-az-mnb-alapitvanyok-ugyeben",
+   "n": "„Rendőrség: Hűtlen kezelés miatt nyomoznak az MNB-alapítványok ügyében.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett 2025-ben Matolcsy György utódja a Magyar Nemzeti Bank élén?",
+   "a": [
+    "Varga Mihály",
+    "Nagy Márton",
+    "Kármán András",
+    "Parragh László"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/03/25/varga-mihaly-levelben-irta-meg-orban-viktornak-hogy-szerinte-az-mnb-nek-nincs-szuksege-alapitvanyokra",
+   "n": "Varga Mihály új MNB-elnökként azt írta Orbánnak, hogy az MNB-nek nincs szüksége alapítványokra.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Válasz Online 2025-ös értesülése szerint milyen női fedőnévhez kötött e-mail-címről irányította Matolcsy Ádám jegybanki pénzt kapó cégek működését?",
+   "a": [
+    "Kovács Petra",
+    "Nagy Anna",
+    "Kiss Éva",
+    "Szabó Kata"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/03/14/matolcsy-adam-noi-fedonevvel-iranyitotta-a-jegybank-vagyonat-atvevo-cegek-mukodeset",
+   "n": "A 444 a Válasz Online értesülését közölte; bírósági megállapítás nincs.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "A 444 2025-ös cikke szerint melyik budavári épület került egy MNB-alapítványtól végül Matolcsy Ádám cégéhez?",
+   "a": [
+    "az egykori Kincstárépület",
+    "a Sándor-palota",
+    "a Karmelita kolostor",
+    "a Nemzeti Táncszínház épülete"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/05/01/egy-mnb-alapitvany-megvette-egy-matolcsy-haver-felujitotta-majd-matolcsy-adam-cegee-lett-az-egykori-budavari-kincstarepulet",
+   "n": "A 444 szerint az alapítvány megvette, egy Matolcsy-barát felújította, majd Matolcsy Ádám cégéé lett.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 444 2026. márciusi cikke szerint hová szállították konténerekben a Matolcsy család vagyontárgyait?",
+   "a": [
+    "Dubajba",
+    "Monacóba",
+    "Szingapúrba",
+    "Miamiba"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/03/26/kontenerekben-hordjak-dubajba-a-matolcsy-csalad-vagyontargyait",
+   "n": "A 444 értesülése; Matolcsy Ádám a Telexnek vitatta, hogy a választás előtt menekítette volna a vagyonát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik amerikai szankciós program alapján került Rogán Antal 2025 januárjában az USA szankciós listájára?",
+   "a": [
+    "Global Magnyickij",
+    "CAATSA",
+    "Kingpin Act",
+    "Helms–Burton-törvény"
+   ],
+   "y": 2025,
+   "s": "https://home.treasury.gov/news/press-releases/jy2773",
+   "n": "Az amerikai pénzügyminisztérium 2025. január 7-én a Global Magnitsky program alapján jelölte ki.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hónapban került le Rogán Antal az amerikai szankciós listáról 2025-ben?",
+   "a": [
+    "áprilisban",
+    "januárban",
+    "júniusban",
+    "szeptemberben"
+   ],
+   "y": 2025,
+   "s": "https://www.bloomberg.com/news/articles/2025-04-15/us-lifts-sanctions-on-hungary-minister-in-trump-s-gift-to-orban",
+   "n": "2025. április közepén az OFAC levette a listáról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen technológia alkalmazását tette lehetővé a 2025 márciusában elfogadott Pride-tilalom a résztvevők azonosítására?",
+   "a": [
+    "arcfelismerés",
+    "ujjlenyomat-vétel",
+    "mobiltelefonos helymeghatározás",
+    "DNS-mintavétel"
+   ],
+   "y": 2025,
+   "s": "https://www.ilga-europe.org/news/hungarys-parliament-passes-law-banning-pride/",
+   "n": "A törvény arcfelismerő rendszer használatát engedte a résztvevők azonosítására.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hónapban fogadta el az Országgyűlés – kivételes eljárásban – a Pride-rendezvényeket betiltó 2025-ös gyülekezésitörvény-módosítást?",
+   "a": [
+    "2025. március",
+    "2025. január",
+    "2025. május",
+    "2024. november"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/03/19/sulyok-tamas-alairas-pride-betiltas",
+   "n": "Március 18-án fogadták el, Sulyok Tamás március 19-én aláírta, kihirdetésével hatályba lépett.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Ki hirdette meg fővárosi rendezvényként a 2025. június 28-i budapesti Pride-ot, miután a rendőrség megtiltotta?",
+   "a": [
+    "Karácsony Gergely",
+    "Vitézy Dávid",
+    "Hadházy Ákos",
+    "Magyar Péter"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/06/19/hiaba-rendezne-a-fovaros-a-rendorseg-betiltotta-a-pride-ot",
+   "n": "A főváros saját rendezvényként szervezte; a Telex szerint minden idők legnagyobb hazai Pride-ja lett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett 2026 júniusában a 2025-ös budapesti Pride megszervezése miatt Karácsony Gergely ellen indított büntetőeljárás sorsa?",
+   "a": [
+    "A bíróság tárgyalás nélkül megszüntette",
+    "Jogerősen pénzbüntetésre ítélték",
+    "Próbára bocsátották",
+    "Felfüggesztett börtönbüntetést kapott"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260627_megszuntetes-pride-buntetoeljaras-karacsony-gergely",
+   "n": "2025 júliusában gyanúsítottként hallgatták ki, 2026 januárjában vádat emeltek; az ügyészség júniusban elejtette a vádat, a bíróság június 17-én megszüntette az eljárást.",
+   "v2": "fixed"
+  },
+  {
+   "q": "Mit közölt a rendőrség 2025 júliusában a betiltott budapesti Pride résztvevőiről?",
+   "a": [
+    "Nem indít eljárást ellenük",
+    "Mindegyiküket megbírságolja",
+    "Arcfelismeréssel azonosította őket",
+    "Feljelentést tett ellenük"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/07/07/nem-indit-eljarast-a-rendorseg-a-pride-resztvevoi-ellen",
+   "n": "„Nem indít eljárást a rendőrség a Pride résztvevői ellen.”",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hogyan nevezte Orbán Viktor a 2024. júliusi kijevi, majd moszkvai útját, amelyet a magyar EU-elnökség elején tett?",
+   "a": [
+    "békemisszió",
+    "keleti nyitás",
+    "Kárpát-medencei turné",
+    "szuverenitási körút"
+   ],
+   "y": 2024,
+   "s": "https://www.aljazeera.com/news/2024/7/5/peace-mission-hungarys-orban-meets-putin-in-russia-defying-eu-leaders",
+   "n": "Orbán Putyinnal 2024. július 5-én tárgyalt, és az utat békemissziónak nevezte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik félévben töltötte be Magyarország az EU Tanácsának soros elnökségét?",
+   "a": [
+    "2024. július–december",
+    "2024. január–június",
+    "2023. július–december",
+    "2025. január–június"
+   ],
+   "y": 2024,
+   "s": "https://www.osw.waw.pl/en/publikacje/analyses/2024-07-12/orbans-self-proclaimed-peace-mission-beginning-hungarys-eu-council",
+   "n": "Orbán moszkvai útja a magyar EU-elnökség elején, 2024 júliusában volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik orosz politikus szerint csak „az európai kretének hisztiznek” Orbán 2024-es moszkvai látogatása miatt?",
+   "a": [
+    "Dmitrij Medvegyev",
+    "Szergej Lavrov",
+    "Dmitrij Peszkov",
+    "Marija Zaharova"
+   ],
+   "y": 2024,
+   "s": "https://444.hu/2024/07/06/medvegyev-szerint-csak-az-europai-kretenek-hisztiznek-orban-moszkvai-latogatasa-miatt",
+   "n": "A 444 Medvegyev reakcióját idézte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi a Tisza Párt 2026-os, 240 oldalas választási programjának címe?",
+   "a": [
+    "A működő és emberséges Magyarország alapjai",
+    "Nemzeti Együttműködés Programja",
+    "Magyarország jobban teljesít",
+    "Folytatjuk!"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/07/tisza-part-teljes-program-vagyonado-euro-egeszsegugy-gyermekvedelem-propagandastop",
+   "n": "A programot 2026. február 7-én mutatta be Magyar Péter.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Milyen betűkkel írták ki a „Tisza” nevet a 2026. márciusi Békemeneten osztott egyik táblán?",
+   "a": [
+    "cirill betűkkel",
+    "rovásírással",
+    "görög betűkkel",
+    "héber betűkkel"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/15/magyar-peter-es-zelenszkij-athuzott-portrejaval-diszitett-plakatot-is-osztogatnak",
+   "n": "A Telex szerint az egyik táblán cirill betűkkel szerepelt a Tisza név, egy másikon Magyar és Zelenszkij áthúzott portréja.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Kinek az áthúzott portréja szerepelt Magyar Péteré mellett a 2026. márciusi Békemeneten osztott táblán?",
+   "a": [
+    "Volodimir Zelenszkij",
+    "Ursula von der Leyen",
+    "Soros György",
+    "Karácsony Gergely"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/15/magyar-peter-es-zelenszkij-athuzott-portrejaval-diszitett-plakatot-is-osztogatnak",
+   "n": "„Magyar Péter és Zelenszkij áthúzott portréjával díszített plakátokat is osztogatnak.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt a Nemzeti Választási Bizottság álláspontja 2026 áprilisában arról, hogy Németh Balázs fideszes jelölt átragasztott, Zelenszkijt ábrázoló Tisza-plakátokkal kampányolt?",
+   "a": [
+    "politikai véleménynyilvánítás",
+    "választási csalás",
+    "tiltott sajtótermék",
+    "közérdekű közlemény"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/04/az-nvb-szerint-politikai-velemeny-hogy-nemeth-balazs-atragasztott-zelenszkijt-abrazolo-plakatokkal-kampanyol?amp=&amp=",
+   "n": "Az NVB többségi döntéssel elutasította a Tisza panaszát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik szervezet helyezte ki hivatalosan a Magyar Pétert és Zelenszkijt tojáshéjban ülve ábrázoló plakátokat a 2026-os kampányban?",
+   "a": [
+    "Nemzeti Ellenállás Mozgalom",
+    "CÖF",
+    "Alapjogokért Központ",
+    "Fidelitas"
+   ],
+   "y": 2026,
+   "s": "https://nepszava.hu/3285942_ukrajna-zelenszkij-plakat-fidesz-reakcio",
+   "n": "Az Apáti Bence-féle Nemzeti Ellenállás Mozgalom helyezte ki; az ukrán külügy „ostobának, unalmasnak” nevezte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan hívják azt a fideszes Facebook-közösséget, amely 2025-ben AI-generált kampányvideóiról vált ismertté?",
+   "a": [
+    "Harcosok Klubja",
+    "Nemzeti Ellenállás Klub",
+    "Orbán Brigád",
+    "Fidesz Fanklub"
+   ],
+   "y": 2025,
+   "s": "https://hvg.hu/itthon/20250804_Apat-rangatnak-el-a-csaladja-mellol-majd-halalra-verik-az-ukran-katonak-a-Harcosok-Klubja-altal-terjesztett-AI-videoban-ebx",
+   "n": "A hvg a Harcosok Klubja által terjesztett AI-videóról írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik két párt nem érte el az 5 százalékos küszöböt a 2026-os országgyűlési választáson?",
+   "a": [
+    "DK és MKKP",
+    "Mi Hazánk és DK",
+    "Tisza és MKKP",
+    "Mi Hazánk és MKKP"
+   ],
+   "y": 2026,
+   "s": "https://www.penzcentrum.hu/gazdasag/20260418/itt-a-2026-os-valasztas-vegeredmenye-ennyi-mandatummal-zart-a-tisza-part-fidesz-mi-hazank-9999-a-feldolgozottsag-1197184",
+   "n": "A Pénzcentrum szerint a DK és az MKKP nem jutott be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol mondta el Orbán Viktor 2026. április 12-én este a vereséget elismerő beszédét?",
+   "a": [
+    "a Bálnában",
+    "a Karmelitában",
+    "a Várkert Bazárban",
+    "a Kossuth téren"
+   ],
+   "y": 2026,
+   "s": "https://nepszava.hu/3318619_hamar-kodde-valtak-a-fideszes-remenyek-es-politikusok-vasarnap-a-balnaban",
+   "n": "A Fidesz eredményváróját a Bálnában tartották, Orbán 21 óra után mondott beszédet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan gratulált Orbán Viktor Magyar Péternek a 2026-os választás estéjén Magyar közlése szerint?",
+   "a": [
+    "telefonon",
+    "levélben",
+    "személyesen a Parlamentben",
+    "az X-en"
+   ],
+   "y": 2026,
+   "s": "https://biharinaplo.ro/cikk/vilag/orban-viktor-gratulalt-magyar-petereknek-elismerte-a-fidesz-kdnp-vereseget-127641",
+   "n": "Magyar Péter a közösségi oldalán írta, hogy Orbán felhívta és gratulált.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta 2026. április 12-én este: „Mi nem adjuk fel, soha, de soha”?",
+   "a": [
+    "Orbán Viktor",
+    "Toroczkai László",
+    "Kocsis Máté",
+    "Gulyás Gergely"
+   ],
+   "y": 2026,
+   "s": "https://propeller.hu/itthon/4403180-orban-viktor-elismerte-vereseget-de-mi-nem-adjuk",
+   "n": "Orbán a vereség elismerésekor üzent így.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Melyik vármegyében volt a legmagasabb a részvétel 18.30-kor a 2026. április 12-i választáson?",
+   "a": [
+    "Győr-Moson-Sopron",
+    "Pest",
+    "Hajdú-Bihar",
+    "Szabolcs-Szatmár-Bereg"
+   ],
+   "y": 2026,
+   "s": "https://mti.hu/hirek/2026/04/12/valasztas-2026-reszveteli-arany-1830-ora-778-szazalek",
+   "n": "Az NVI szerint Győr-Moson-Sopronban 81,95% volt 18.30-kor.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "A 444 szerint a 2026-os választáson tízből hány fideszes egyéni jelölt bukott el?",
+   "a": [
+    "9",
+    "5",
+    "7",
+    "3"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/18/a-foldcsuszamlas-egyetlen-adatban-10-bol-9-fideszes-elbukott-az-egyeni-valasztokeruletben",
+   "n": "„A földcsuszamlás egyetlen adatban: 10-ből 9 fideszes elbukott az egyéni választókerületben.”",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Hány forint volt literenként a 2022 decemberében kivezetett hatósági üzemanyagár?",
+   "v": 480,
+   "u": "Ft",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/12/06/egy-literenkent-480-forintos-ev-ezek-az-uzemanyagar-korlatozas-tortenetenek-allomasai",
+   "n": "A 480 forintos ársapka majdnem 13 hónapig élt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány köbméter volt egy évre a 2022 augusztusától kedvezményes áron vehető lakossági gázmennyiség (az átlagfogyasztás)?",
+   "v": 1729,
+   "u": "m³",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/08/05/rezsicsokkentes-csokkentese-tudnivalok-gyorstalpalo",
+   "n": "A kedvezményes mennyiség évi 1729 m³ (59 132 MJ) volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány kilowattóra éves áramfogyasztásig maradt meg a rezsicsökkentett ár 2022 augusztusától?",
+   "v": 2523,
+   "u": "kWh",
+   "y": 2022,
+   "s": "https://telex.hu/gazdasag/2022/07/21/megjelent-a-rezsirendelet-63-70-forint-lesz-a-villany-21-22-forint-a-gaz-nem-tamogatott-ara",
+   "n": "A kedvezményes határ évi 2523 kWh volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány tanárt bocsátottak el 2022-ben a Karinthy Frigyes Gimnáziumból polgári engedetlenség miatt?",
+   "v": 6,
+   "u": "fő",
+   "y": 2022,
+   "s": "https://telex.hu/belfold/2022/12/02/karinthy-frigyes-gimnazium-kirugas-tanarok-diakok-kozosseg-iskola",
+   "n": "Hat tanárt rúgtak ki a XVIII. kerületi gimnáziumból.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalék volt a KSH szerint az éves infláció 2023 januárjában?",
+   "v": 25.7,
+   "u": "%",
+   "y": 2023,
+   "s": "https://telex.hu/gazdasag/2023/02/10/inflacios-adat-januar-csucs-rekord-inflacio-dragulas",
+   "n": "Ez volt a csúcs: 25,7%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékkal drágultak az élelmiszerek egy év alatt 2022 decemberében a KSH szerint?",
+   "v": 44.8,
+   "u": "%",
+   "y": 2022,
+   "s": "https://444.hu/2023/01/13/245-szazalek-a-decemberi-inflacio",
+   "n": "24,5%-os általános infláció mellett az élelmiszerek 44,8%-kal drágultak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Legfeljebb hány százalék lehetett a 2025. március 17-én bevezetett árrésstop szerint az érintett élelmiszerek árrése?",
+   "v": 10,
+   "u": "%",
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2025/03/12/arresstop-arres-korlatozas-magyar-kozlony-kormanyrendelet-inflacio-kereskedelem",
+   "n": "A januári átlagos árrés nem haladhatta meg a 10%-ot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány alapvető élelmiszerre (termékkategóriára) vonatkozott a 2025. márciusi árrésstop?",
+   "v": 30,
+   "u": "db",
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2025/03/17/arresstop-profit-arres-nagy-marton-ngm-kiskereskedelem-boltok-inflacio",
+   "n": "Az intézkedés 30 élelmiszerre vonatkozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd euró uniós kohéziós forrást függesztett fel a Tanács 2022 decemberében a jogállamisági eljárásban?",
+   "v": 6.3,
+   "u": "milliárd euró",
+   "y": 2022,
+   "s": "https://hvg.hu/eurologus/20251103_unios-forrasok_europai-bizottsag_jogallamisag",
+   "n": "2022. december 12-én mintegy 6,3 milliárd eurót függesztettek fel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékát függesztették fel 2022 decemberében a három legnagyobb magyar kohéziós operatív program forrásainak?",
+   "v": 55,
+   "u": "%",
+   "y": 2022,
+   "s": "https://hvg.hu/eurologus/20251103_unios-forrasok_europai-bizottsag_jogallamisag",
+   "n": "A KEHOP Plusz, IKOP Plusz és TOP Plusz forrásainak 55%-át.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd euró igénylését tette lehetővé az Európai Bizottság 2023 decemberi döntése?",
+   "v": 10.2,
+   "u": "milliárd euró",
+   "y": 2023,
+   "s": "https://444.hu/2023/12/13/europai-bizottsag-befagyasztott-tamogatas-felold-igazsagugyi-reform",
+   "n": "Az igazságügyi reform után mintegy 10,2 milliárd eurót oldottak fel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd eurót veszített el végleg Magyarország 2024 végén a befagyasztott kohéziós forrásokból?",
+   "v": 1,
+   "u": "milliárd euró",
+   "y": 2024,
+   "s": "https://hvg.hu/eurologus/20251103_unios-forrasok_europai-bizottsag_jogallamisag",
+   "n": "2024 végén 1 milliárd euró végleg elveszett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Havi hány millió forintos fizetésért lett a Szuverenitásvédelmi Hivatal elnöke Lánczi Tamás a hvg szerint?",
+   "v": 5,
+   "u": "millió Ft",
+   "y": 2024,
+   "s": "https://hvg.hu/itthon/20231228_Megvan_ki_lesz_havi_otmillios_fizetesert_a_Szuverenitasi_Hivatal_elnoke",
+   "n": "„Megvan, ki lesz havi ötmilliós fizetésért a Szuverenitásvédelmi Hivatal elnöke.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány mandátumot szerzett a Tisza Párt a 2024-es EP-választáson?",
+   "v": 7,
+   "u": "mandátum",
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/09/ep-valasztas-eredmenyek-fidesz-tisza-part",
+   "n": "A Tisza Párt hét mandátumot szerzett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány EP-mandátumot szerzett a Fidesz–KDNP 2024-ben?",
+   "v": 11,
+   "u": "mandátum",
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/11/ep-es-onkormanyzati-valasztas-eredmenyek-abrakon",
+   "n": "Fidesz–KDNP: 44,52% – 11 mandátum.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Fidesz–KDNP a 2024-es EP-választáson? (egészre kerekítve)",
+   "v": 45,
+   "u": "%",
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/11/ep-es-onkormanyzati-valasztas-eredmenyek-abrakon",
+   "n": "44,52% – a Fidesz addigi leggyengébb EP-eredménye.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Tisza Párt a 2024-es EP-választáson? (egészre kerekítve)",
+   "v": 30,
+   "u": "%",
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/11/ep-es-onkormanyzati-valasztas-eredmenyek-abrakon",
+   "n": "Tisza Párt: 29,74%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a DK–MSZP–Párbeszéd listája a 2024-es EP-választáson? (egészre kerekítve)",
+   "v": 8,
+   "u": "%",
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/11/ep-es-onkormanyzati-valasztas-eredmenyek-abrakon",
+   "n": "DK–MSZP–Párbeszéd: 8,14% – 2 mandátum.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Mi Hazánk a 2024-es EP-választáson? (egészre kerekítve)",
+   "v": 7,
+   "u": "%",
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/06/11/ep-es-onkormanyzati-valasztas-eredmenyek-abrakon",
+   "n": "Mi Hazánk: 6,75% – 1 mandátum.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány szavazattal nyert Karácsony Gergely Vitézy Dávid ellen a 2024-es főpolgármester-választáson az összes érvényes szavazat újraszámlálása után?",
+   "v": 293,
+   "u": "szavazat",
+   "y": 2024,
+   "s": "https://telex.hu/belfold/2024/07/12/karacsony-gergely-vitezy-david-ujraszamlalas-nvb-budapest-fopolgarmester-valasztas-eredmenyek",
+   "n": "Karácsony 371 538, Vitézy 371 245 szavazatot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány gyanúsítottja volt 2026 júniusában a Szőlő utcai ügynek?",
+   "v": 11,
+   "u": "fő",
+   "y": 2026,
+   "s": "https://444.hu/2026/06/21/mar-11-gyanusitott-van-a-szolo-utcai-ugyben",
+   "n": "„Már 11 gyanúsított van a Szőlő utcai ügyben.”",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forintba került a Direkt36 szerint Orbán Győző 2023–2024-es beruházása, amelynek fedezetét Mészáros Lőrinc cége biztosította?",
+   "v": 3.6,
+   "u": "milliárd Ft",
+   "y": 2025,
+   "s": "https://444.hu/2025/10/02/direkt36-meszaros-allta-a-fedezetet-orban-gyozo-egyik-hatvanpusztai-beruhazasanal",
+   "n": "A Direkt36 cikke szerint 3,6 milliárd forintos projektről volt szó.",
+   "v2": "unverified-kept"
+  },
+  {
+   "q": "Hány milliárd forintot juttatott az MNB 2014-ben a hat Pallas Athéné-alapítványba (az ÁSZ-vizsgálat kapcsán közölt adat szerint)?",
+   "v": 266.4,
+   "u": "milliárd Ft",
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2025/03/21/asz-mnb-jelentes-padme-alapitvany-neumann-janos-vagyon",
+   "n": "Az MNB összesen 266,4 milliárd forintot juttatott az alapítványokba.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány oldalas volt a Tisza Párt 2026. februárban bemutatott választási programja?",
+   "v": 240,
+   "u": "oldal",
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/02/07/magyar-peter-tisza-part-program-valasztasok-2026/",
+   "n": "240 oldalas programmal állt elő a Tisza Párt.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 106 egyéni választókerületből hányat nyert a Tisza Párt 2026-ban?",
+   "v": 96,
+   "u": "körzet",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/18/valasztas-vegeredmeny-mandatumok-tisza-fidesz-mi-hazank",
+   "n": "A Tisza 96, a Fidesz 10 egyéni körzetet nyert.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány egyéni választókerületet nyert a Fidesz–KDNP 2026-ban?",
+   "v": 10,
+   "u": "körzet",
+   "y": 2026,
+   "s": "https://www.alon.hu/orszagos-hirek/2026/04/valasztas-2026-mandatumok-vegleges-eredmenyek-a-nemzeti-valasztasi-iroda-adatai-alapjan",
+   "n": "A Fidesz–KDNP 10 egyéni és 42 listás mandátumot kapott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány listás mandátumot kapott a Tisza Párt 2026-ban?",
+   "v": 45,
+   "u": "mandátum",
+   "y": 2026,
+   "s": "https://www.alon.hu/orszagos-hirek/2026/04/valasztas-2026-mandatumok-vegleges-eredmenyek-a-nemzeti-valasztasi-iroda-adatai-alapjan",
+   "n": "96 egyéni + 45 listás = 141 mandátum.",
+   "v2": "ok"
+  },
+  {
+   "q": "A listás szavazatok hány százalékát kapta a Mi Hazánk 2026-ban? (egészre kerekítve)",
+   "v": 6,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/18/valasztas-vegeredmeny-mandatumok-tisza-fidesz-mi-hazank",
+   "n": "A Mi Hazánk 5,63%-kal jutott be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány millió listás szavazatot kapott a Tisza Párt 2026-ban? (egy tizedesre)",
+   "v": 3.4,
+   "u": "millió",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/19/orszaggyulesi-valasztas-vegeredmeny-tisza-part-elsopro-gyozelem-fidesz",
+   "n": "A Tisza listája 3 385 890 szavazatot kapott.",
+   "v2": "unverified-kept"
+  }
+ ]
+}
