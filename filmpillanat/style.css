@@ -22,7 +22,7 @@ button { font: inherit; color: inherit; }
 .top-mid small { color: #A1A1AA; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 
 /* --- játékossáv --- */
-.pbar { display: flex; gap: 6px; padding: 2px 10px 6px; flex: none; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+.pbar { display: flex; justify-content: safe center; gap: 6px; padding: 2px 10px 6px; flex: none; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
 .pbar::-webkit-scrollbar { display: none; }
 .pc { flex: 1 0 auto; min-width: 74px; max-width: 160px; background: var(--s1); border-radius: 14px; padding: 6px 9px 6px 11px; position: relative; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; border: 0; text-align: left; transition: box-shadow .25s, opacity .25s; }
 .pc::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pc); }
@@ -134,6 +134,8 @@ button { font: inherit; color: inherit; }
 .screen-wrap { flex: none; padding: 0; }
 .screen { position: relative; width: 100%; max-width: 640px; margin: 0 auto; aspect-ratio: 16 / 9; min-height: 200px; background: #000; overflow: hidden; }
 @media (min-width: 641px) { .screen { border-radius: 16px; } }
+/* tablet / asztali: a videó ne nyomja ki a válaszokat */
+@media (min-width: 500px) { .screen { max-width: min(640px, max(356px, calc((100vh - 400px) * 16 / 9))); } }
 .ytbox { position: absolute; inset: 0; visibility: hidden; background: #000; }
 .ytbox.on { visibility: visible; }
 .ytbox iframe, .ytbox > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
@@ -297,7 +299,7 @@ button { font: inherit; color: inherit; }
   #app { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "top top" "scr stage" "clip bar" "hint bar"; column-gap: 4px; }
   .top { grid-area: top; }
   .screen-wrap { grid-area: scr; align-self: center; padding-left: 10px; }
-  .screen { border-radius: 12px; }
+  .screen { border-radius: 12px; max-width: none; }
   .cliprow { grid-area: clip; padding: 4px 4px 8px 14px; }
   .fb-hint { grid-area: hint; margin: 0 0 6px; }
   .stage { grid-area: stage; padding: 4px 10px 0 6px; }

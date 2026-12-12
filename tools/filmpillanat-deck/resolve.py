@@ -7,6 +7,8 @@ Bemenet: films.csv (pontosvesszővel tagolt, UTF-8)
   q   egyedi keresőkifejezés(ek) '|'-lel (üres: "<fo> <y> official trailer", magyarnál "<f> <y> előzetes")
   yt  kézi felülbírálás: videoId (kézzel ellenőrzött), vagy "skip" (kihagyás, ok a note-ban)
   note megjegyzés
+  alt további címváltozatok '|'-lel (a videócím-egyeztetéshez)
+  x   reserve = működik, de a pakliméret / magyar arány miatt most kimarad
 
 Menet: a keresési találatoldal (ytInitialData) jelöltjeit pontozza (csatorna, cím, év, hossz),
 a legjobbat oEmbeddel ellenőrzi (200 = beágyazható; 401/404 -> következő jelölt).
@@ -43,7 +45,9 @@ OFFICIAL = [  # normalizált csatornanév-részletek: hivatalos stúdió / forga
     'intercom', 'uip duna', 'forum hungary', 'vertigo media', 'nemzeti filmintezet', 'nfi', 'filmarchivum',
     'mtva', 'mozinet', 'cirko film', 'budapest film', 'pannonia', 'big bang media', 'ads service', 'magyar nemzeti filmalap',
     'filmalap', 'rtl', 'hbo max magyarorszag', 'max magyarorszag', 'laokoon', 'proton cinema', 'mafilm',
-    'filmio', 'magyar filmakademia', 'nemzeti filmintezet filmarchivum', 'hungarian national film', 'kecskemetfilm',
+    'filmio', 'magyar filmakademia', 'megafilm', 'mega film', 'skyfilm2008', 'skyfilm', 'filmpartners', 'cafefilmhungary',
+    'bergendy', 'magichandfilmkft', 'artcam films', 'here tv', 'bud spencer official', 'rialto film', 'tobis', 'intramovies',
+    'warner bros rewind', 'nemzeti filmintezet filmarchivum', 'hungarian national film', 'kecskemetfilm',
 ]
 AGGREGATOR = ['filmisnow', 'kinocheck', 'movie trailers source', 'trailer vault', 'flickdirect', 'ign', 'fandango',
               'screen rant', 'joblo', 'collider', 'trailers', 'ft depot', 'movie coverage', 'film trailer zone']
@@ -82,17 +86,18 @@ def has(words, text):
     return [w for w in words if ' ' + w + ' ' in t]
 
 
-GENERIC = set('''official trailer trailers teaser theatrical original hd hq 4k fhd uhd 1080p 720p movie movies film the a
+GENERIC = set('''official trailer trailers teaser theatrical original hd hq 4k fhd uhd 1080p 720p movie movies film
 new final international us uk re release rerelease reissue remastered restored remaster classic main full version
 edition special diamond anniversary th 50th 40th 30th 25th 20th 10th tbt english eng hungarian magyar elozetes
 szinkronos feliratos hivatalos digitalisan felujitva felujitott imax in 1 2 3 4 5 6 7 8 9 10 trailer1 trailer2
-no nr number official2 cinema premiere exclusive teaser1 extended 70mm presented'''.split())
+no nr number official2 cinema premiere exclusive teaser1 extended 70mm presented
+marvel studios s disney disneys pixar dreamworks walt movieclips trailers'''.split())
 
 
 def title_match(names, raw):
     """A film neve a cím egy szegmensében (| - – : ( ) [ ] mentén tagolva) szerepel, és a szegmens
     többi szava csak általános szó (official, trailer, évszám, ...)."""
-    segs = [norm(x) for x in re.split(r'[|:()\[\]\u2013\u2014\u2502/"]|\s-\s|\s-|-\s', raw)]
+    segs = [norm(x) for x in re.split(r'[|()\[\]\u2013\u2014\u2502/"]|\s-\s|\s-|-\s', raw)]
     whole = norm(raw)
     for seg in segs + [whole]:
         for n in names:
@@ -199,7 +204,8 @@ def load():
             films.append({'f': r['f'].strip(), 'fo': r['fo'].strip(), 'y': int(r['y']), 'hu': r['hu'].strip() == '1',
                           'q': (r.get('q') or '').strip(), 'yt': (r.get('yt') or '').strip(),
                           'note': (r.get('note') or '').strip(),
-                          'alt': [a for a in (r.get('alt') or '').split('|') if a.strip()]})
+                          'alt': [a for a in (r.get('alt') or '').split('|') if a.strip()],
+                          'x': (r.get('x') or '').strip()})
     return films
 
 
@@ -270,6 +276,92 @@ def main():
         return
     with open(os.path.join(HERE, 'resolved.json'), 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
+    build(out)
+
+
+def build(out):
+    deck, dropped, reserve = [], [], []
+    seen_ids = {}
+    for r in out:
+        if r['status'] != 'ok':
+            dropped.append(r)
+            continue
+        vid = r['chosen']['id']
+        if vid in seen_ids:
+            r['status'], r['reason'] = 'drop', f"ugyanaz a videó, mint: {seen_ids[vid]}"
+            dropped.append(r)
+            continue
+        seen_ids[vid] = r['f']
+        if r.get('x') == 'reserve':
+            reserve.append(r)
+            continue
+        deck.append(r)
+    deck.sort(key=lambda r: (r['y'], r['f']))
+    lines = ['// Filmpillanat pakli – generálta: tools/filmpillanat-deck/resolve.py (films.csv alapján).',
+             '// f: magyar cím, fo: eredeti cím, y: bemutató éve, hu: magyar film, yt: hivatalos előzetes YouTube-azonosítója',
+             'window.FP_DECK = [']
+    for i, r in enumerate(deck):
+        e = {'f': r['f'], 'fo': r['fo'], 'y': r['y'], 'hu': r['hu'], 'yt': r['chosen']['id']}
+        lines.append('  ' + json.dumps(e, ensure_ascii=False) + (',' if i < len(deck) - 1 else ''))
+    lines.append('];')
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(lines) + '\n')
+    report(out, deck, dropped, reserve)
+    print(f'deck.js: {len(deck)} film ({sum(r["hu"] for r in deck)} magyar), kiesett {len(dropped)}, tartalék {len(reserve)}')
+
+
+def report(out, deck, dropped, reserve):
+    dec = collections.Counter()
+    for r in deck:
+        dec[(r['y'] // 10 * 10, r['hu'])] += 1
+    tiers = collections.Counter((r['chosen'].get('tier') or '?').split('-')[0] for r in deck)
+    clips = [r for r in deck if 'clip' in (r['chosen'].get('tier') or '')]
+    nhu = sum(r['hu'] for r in deck)
+    L = ['# Filmpillanat pakli – jelentés', '',
+         f'Generálta: `resolve.py` a `films.csv` alapján. Jelöltlista: {len(out)} film; a pakliban **{len(deck)}** film '
+         f'(**{nhu} magyar**, {len(deck) - nhu} külföldi, a magyar arány {100 * nhu / max(1, len(deck)):.0f}%).', '',
+         'Minden `yt` azonosítót oEmbeddel ellenőriztünk (HTTP 200 = beágyazható).', '',
+         '## Évtizedek szerint', '', '| Évtized | Magyar | Külföldi | Összesen |', '|---|---:|---:|---:|']
+    for d in sorted({k[0] for k in dec}):
+        h, f = dec[(d, True)], dec[(d, False)]
+        L.append(f'| {d}-as évek | {h} | {f} | {h + f} |')
+    L.append(f'| **Összesen** | **{nhu}** | **{len(deck) - nhu}** | **{len(deck)}** |')
+    L += ['', '## Forrás-szintek', '',
+          '- **A** – hivatalos stúdió / forgalmazó / archívum csatornája (pl. Movieclips/Rotten Tomatoes Classic Trailers, '
+          'Warner Bros., Paramount, Disney, Netflix, Nemzeti Filmintézet, InterCom, Vertigo Média, Fórum Hungary, Mozinet)',
+          '- **B** – ellenőrzött (verified) vagy ismert előzetes-gyűjtő csatorna, hivatalos előzetes hiányában',
+          '- **C** – egyéb feltöltés; csak az eredeti előzetes (helyes év, nem fan-edit) esetén, hivatalos hiányában',
+          '- **manual** – kézzel választott és ellenőrzött azonosító (indoklás a `films.csv` note oszlopában)', '']
+    for t in sorted(tiers):
+        L.append(f'- {t}: {tiers[t]}')
+    nonA = [r for r in deck if (r['chosen'].get('tier') or '')[:1] in 'BC']
+    if nonA:
+        L += ['', '### Nem hivatalos csatornás (B/C) tételek', '']
+        for r in nonA:
+            c = r['chosen']
+            L.append(f"- {r['f']} ({r['y']}) – `{c['id']}` – {c.get('channel')}: „{c.get('title')}”")
+    man = [r for r in deck if r['chosen'].get('tier') == 'manual']
+    if man:
+        L += ['', '### Kézi választások', '']
+        for r in man:
+            c = r['chosen']
+            L.append(f"- {r['f']} ({r['y']}) – `{c['id']}` – {c.get('channel')}: „{c.get('title')}” – {r['note']}")
+    if clips:
+        L += ['', '### Előzetes helyett hivatalos archív részlet (magyar filmek)', '']
+        for r in clips:
+            L.append(f"- {r['f']} ({r['y']}) – `{r['chosen']['id']}` – {r['chosen'].get('channel')}: „{r['chosen'].get('title')}”")
+    L += ['', f'## Kiesett filmek ({len(dropped)})', '']
+    for r in sorted(dropped, key=lambda r: (not r['hu'], r['y'])):
+        L.append(f"- {r['f']} ({r['y']}{', magyar' if r['hu'] else ''}) – {r['reason']}")
+    if reserve:
+        L += ['', f'## Tartalék ({len(reserve)})', '',
+              'Működő, ellenőrzött tételek, amelyek a pakliméret és a magyar arány miatt most kimaradtak '
+              '(`films.csv` x oszlop = reserve; törölve bekerülnek).', '']
+        for r in sorted(reserve, key=lambda r: r['y']):
+            L.append(f"- {r['f']} ({r['y']}) – `{r['chosen']['id']}`")
+    with open(os.path.join(HERE, 'report.md'), 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':
