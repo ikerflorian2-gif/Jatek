@@ -68,7 +68,8 @@
   // ---------- overlay-ek ----------
   const OVS = ['ov-start', 'ov-setup', 'ov-settings', 'ov-rules', 'ov-menu', 'ov-hand', 'ov-ch', 'ov-all', 'ov-confirm', 'ov-end'];
   const stack = [];
-  function show(id) { $(id).hidden = false; if (stack[stack.length - 1] !== id) stack.push(id); }
+  let zTop = 100;
+  function show(id) { const el = $(id); el.hidden = false; el.style.zIndex = ++zTop; if (stack[stack.length - 1] !== id) stack.push(id); }
   function hide(id) { $(id).hidden = true; const i = stack.lastIndexOf(id); if (i >= 0) stack.splice(i, 1); }
   function only(id) { OVS.forEach((o) => { if (o !== id) $(o).hidden = true; }); stack.length = 0; if (id) show(id); }
   let cfCb = null;
@@ -262,8 +263,15 @@
     const url = c.u || (c.id ? 'https://music.apple.com/hu/song/' + c.id : '');
     const a = $('rv-art');
     if (url) a.href = url; else a.removeAttribute('href');
-    $('rv-img').src = c.art || '';
-    a.style.setProperty('--ph', 'none');
+    const img = $('rv-img');
+    if (img.dataset.src !== (c.art || '')) {
+      img.dataset.src = c.art || '';
+      img.style.opacity = '0';
+      img.onload = () => { img.style.opacity = '1'; };
+      img.onerror = () => { img.style.opacity = '0'; };
+      img.removeAttribute('src');
+      if (c.art) img.src = c.art;
+    }
     $('rv-year').textContent = c.y;
     if (film) {
       $('rv-t').textContent = c.f;

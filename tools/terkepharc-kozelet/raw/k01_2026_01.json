@@ -1,0 +1,1148 @@
+{
+ "choice": [
+  {
+   "q": "Ki tűzte ki 2026. január 13-án az országgyűlési választás időpontját?",
+   "a": [
+    "Sulyok Tamás köztársasági elnök",
+    "Kövér László házelnök",
+    "Orbán Viktor miniszterelnök",
+    "a Nemzeti Választási Bizottság elnöke"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/13/aprilis-12-ere-kiirta-a-valasztasokat-sulyok-tamas-koztarsasagi-elnok",
+   "n": "444 és Telex (2026.01.13.): Sulyok Tamás április 12-re írta ki a választást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon írta ki Sulyok Tamás a 2026-os országgyűlési választást?",
+   "a": [
+    "2026. január 13.",
+    "2026. január 5.",
+    "2026. február 1.",
+    "2025. december 20."
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/13/sulyok-tamas-koztarsasagi-elnok-kituzte-a-2026-os-orszaggyulesi-valasztast-idopont",
+   "n": "Telex és hvg (2026.01.13.) egyezően.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt jellemző a 2026-os választás április 12-i időpontjára?",
+   "a": [
+    "A törvény szerinti legkorábbi lehetséges nap volt",
+    "A legkésőbbi lehetséges nap volt",
+    "Pünkösdvasárnapra esett",
+    "Hétköznapra esett"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/13/sulyok-tamas-koztarsasagi-elnok-kituzte-a-2026-os-orszaggyulesi-valasztast-idopont",
+   "n": "Telex és bne IntelliNews: a legkorábbi lehetséges napot választotta az államfő.",
+   "v2": "ok"
+  },
+  {
+   "q": "A szabályok szerint hány nappal a szavazás előtt kell kitűzni az országgyűlési választást?",
+   "a": [
+    "70–90 nappal",
+    "30–45 nappal",
+    "100–120 nappal",
+    "pontosan 60 nappal"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/12/orszaggyulesi-valasztas-kituzese-sulyok-tamas",
+   "n": "Telex (2026.01.12.) és Economx: a kiírásnak 70–90 nappal a szavazás előtt kell történnie.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik volt az első nap, amikor Sulyok Tamás kiírhatta a 2026. áprilisi országgyűlési választást?",
+   "a": [
+    "2026. január 12.",
+    "2026. január 1.",
+    "2026. február 12.",
+    "2025. december 12."
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/12/orszaggyulesi-valasztas-kituzese-sulyok-tamas",
+   "n": "Telex (2026.01.12.) és Economx: január 12-től lehetett kiírni; másnap meg is történt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartotta Orbán Viktor 2026. január 5-én évnyitó nemzetközi sajtótájékoztatóját?",
+   "a": [
+    "A Karmelita kolostorban",
+    "A Várkert Bazárban",
+    "Az Országház Kupolatermében",
+    "A Sándor-palotában"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/05/orban-viktor-evnyito-nemzetkozi-sajtotajekoztato-karmelita-kormanyinfo",
+   "n": "Telex, Infostart és kormany.hu galéria: a Karmelitában, január 5-én 11 órától.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen jelszóval hirdették meg Orbán Viktor 2026. január 5-i évnyitó nemzetközi sajtótájékoztatóját?",
+   "a": [
+    "„Kérdés nem marad válasz nélkül”",
+    "„Minden kérdés jogos”",
+    "„Nincs tabutéma”",
+    "„Szemtől szemben a sajtóval”"
+   ],
+   "y": 2026,
+   "s": "https://www.origo.hu/belpol/2026/01/orban-viktor-evnyito",
+   "n": "Origo és Magyar Nemzet előzetese egyezően idézi a jelszót.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mivel kapcsolatban mondta Magyar Péter 2026. január elején, hogy konkrét információi vannak arról, hogyan kelthetnek pánikot a választás előtt?",
+   "a": [
+    "Önmerénylettel vagy drónokkal",
+    "Áramszünettel és benzinhiánnyal",
+    "Hamis bombariadóval a szavazókörökben",
+    "Bankcsőd-hírekkel"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/05/magyar-azt-mondta-kapott-konkret-informaciokat-arrol-hogy-onmerenylettel-vagy-dronokkal-kelthetnek-panikot-a-valasztas-elott",
+   "n": "444 (2026.01.05.); a Telex január 10-én Orbán erre adott reakcióját idézi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott Orbán Viktor a Fidesz 2026. január 10-i kongresszusán azokról, akik választási csalásról és önmerényletről beszélnek?",
+   "a": [
+    "Hogy ezzel előre a választási vereségüket magyarázzák",
+    "Hogy a titkosszolgálatok kivizsgálják az állításaikat",
+    "Hogy feljelentést tesz ellenük",
+    "Hogy nemzetközi megfigyelőket hív a választásra"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/10/fidesz-kongresszus-orban-viktor-kampanynyito-kepviselojeloltek-hungexpo",
+   "n": "Telex (2026.01.10.) címe szó szerint; a 444 is beszámolt a beszédről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan mutatták be a Fidesz 106 egyéni képviselőjelöltjét a párt 2026. január 10-i kongresszusán?",
+   "a": [
+    "Orbán felállásra kérte őket, a nevüket nem olvasták fel",
+    "Egyenként, névvel szólították őket a színpadra",
+    "Mindegyikük egyperces videóban mutatkozott be",
+    "Sorsolással derült ki, ki melyik körzetben indul"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/10/fidesz-kongresszus-orban-viktor-kampanynyito-kepviselojeloltek-hungexpo",
+   "n": "Telex és 444 tudósítása: a jelöltek felálltak, nevüket csak kivetítőn mutatták.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mikorra ígérte Orbán Viktor a Fidesz 2026. januári kongresszusán az országos lista és a miniszterelnök-jelölt bemutatását?",
+   "a": [
+    "február 20-ig",
+    "január 31-ig",
+    "március 15-ig",
+    "április 1-jéig"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/10/fidesz-kongresszus-orban-viktor-kampanynyito-kepviselojeloltek-hungexpo",
+   "n": "Telex és Economx (2026.01.10.); a listát végül február 16-án hirdették ki.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik fideszes miniszter jelentette be 2026 januárjában, hogy bár egyéni körzetben nem indul, minden választókerületbe elmegy kampányolni?",
+   "a": [
+    "Lázár János",
+    "Gulyás Gergely",
+    "Szijjártó Péter",
+    "Rogán Antal"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/10/terkepre-vittuk-a-fidesz-jeloltjeit-egy-miniszter-is-feltunt-az-ujak-kozott",
+   "n": "444 (2026.01.10.) és Telex jelöltlistája: Lázár nem indul egyéniben.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen tisztséget töltött be Ferencz Orsolya, akit a Fidesz 2026 januárjában budapesti egyéni jelöltként mutatott be?",
+   "a": [
+    "Az űrkutatásért felelős miniszteri biztos",
+    "Kormányszóvivő",
+    "Fővárosi főispán",
+    "Az MTVA hírigazgatója"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/07/rengeteg-uj-arcot-kuld-a-fidesz-a-budapesti-valasztokeruletekbe-az-urbiztost-es-nemeth-balazst-is-bevetik",
+   "n": "444 (2026.01.07.) és hvg (2026.01.08.) „űrbiztosként” említi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik fideszes frakciószóvivőt indította a Fidesz budapesti egyéni választókerületben 2026-ban?",
+   "a": [
+    "Németh Balázst",
+    "Hidvéghi Balázst",
+    "Takács Pétert",
+    "Kocsis Mátét"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/07/rengeteg-uj-arcot-kuld-a-fidesz-a-budapesti-valasztokeruletekbe-az-urbiztost-es-nemeth-balazst-is-bevetik",
+   "n": "444 (2026.01.07.) és Infostart (2026.01.08.) budapesti jelöltlistája.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik közvélemény-kutató mérte 2026 januárjában 51:39-re a Tisza előnyét a biztos szavazó pártválasztók körében?",
+   "a": [
+    "Medián",
+    "Nézőpont Intézet",
+    "Századvég",
+    "Magyar Társadalomkutató"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/14/5139-a-median-szerint-ismet-nyilik-az-ollo-a-tisza-es-a-fidesz-kozott",
+   "n": "444 (2026.01.14.); az Economx/hvg szerint a Medián-féle különbség két hónap alatt 10-ről 12 pontra nőtt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik intézet mért 2026. január 19–24. között 10 százalékpontos Tisza-előnyt a biztos szavazók körében?",
+   "a": [
+    "Závecz Research",
+    "Nézőpont Intézet",
+    "Századvég",
+    "Magyar Társadalomkutató"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/26/tisza-part-fidesz-zavech-research-partlreferenciak-kozvelemeny-kutatas",
+   "n": "Telex és 444 (2026.01.26.) egyezően.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kormányközelinek tartott cég mért 2026. január végén 51–41-es Fidesz-előnyt az aktív pártválasztók körében?",
+   "a": [
+    "Magyar Társadalomkutató",
+    "Medián",
+    "Závecz Research",
+    "Republikon Intézet"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260126_partpreferencia-fidesz-tisza-part-kormanykozeli-kozvelemeny-kutato-tarsadalomkutato",
+   "n": "hvg (2026.01.26.); a Wikipedia közvélemény-kutatási táblázata is 51–41-et közöl.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan nevezték a kormány 2026-os, a rendkívüli hideg miatti energiaár-kedvezményét?",
+   "a": [
+    "januári rezsistop",
+    "téli rezsipajzs",
+    "fagyosszentek-csomag",
+    "fűtési Erzsébet-utalvány"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/01/29/itt-vannak-a-januari-rezsistop-reszletei",
+   "n": "Telex, 444 és hvg is „januári rezsistopként” írt róla.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter ismertette 2026 januárjában a januári rezsistop részleteit?",
+   "a": [
+    "Lantos Csaba energiaügyi miniszter",
+    "Nagy Márton nemzetgazdasági miniszter",
+    "Lázár János közlekedési miniszter",
+    "Szijjártó Péter külügyminiszter"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/gazdasag/20260126_rezsistop-lantos-csaba-gazfogyasztas-rezsicsokkentes",
+   "n": "hvg (2026.01.26.) és Infostart (2026.01.29., Gulyással közös kormányinfó).",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi történt a januári rezsistop szabályai szerint, ha valaki gázzal és árammal is fűtött, de nem nyilatkozott?",
+   "a": [
+    "A gázszámlájára kapta a kedvezményt",
+    "Elesett a kedvezménytől",
+    "Az áramszámlájára kapta a kedvezményt",
+    "Mindkét számlájára fele-fele arányban kapta"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/gazdasag/2026/01/29/30-szazalekos-rezsistop-itt-van-ki-hogyan-kapja-meg-a-gaz-aram-tavfutes-kedvezmenyt",
+   "n": "Infostart és Pénzcentrum (2026.01.29.): nyilatkozat hiányában a gázra jár.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon jelentették be a kormányinfón a januári rezsistop részleteit?",
+   "a": [
+    "2026. január 29.",
+    "2026. január 2.",
+    "2026. január 13.",
+    "2026. február 15."
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/01/29/itt-vannak-a-januari-rezsistop-reszletei",
+   "n": "Telex, Infostart és Economx (2026.01.29.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi ellen indította a kormány a 2026 januárjában bejelentett „nemzeti petíciót”?",
+   "a": [
+    "Az Ukrajnának szánt uniós pénzügyi támogatás ellen",
+    "Az uniós migrációs paktum ellen",
+    "A Tisza Párt adótervei ellen",
+    "A fővárosi szolidaritási hozzájárulás eltörlése ellen"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/english/2026/01/21/ukraine-summons-hungarian-ambassador-1",
+   "n": "Telex English (2026.01.21.) és Kyiv Independent.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki jelentette be a „nemzeti petíciót” a 2026. január 15-i kormányinfón, azzal, hogy Brüsszelnek „háborús tervei vannak”?",
+   "a": [
+    "Gulyás Gergely",
+    "Szijjártó Péter",
+    "Rogán Antal",
+    "Hidvéghi Balázs"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/28/szijjarto-peter-ukrajna-tisza-part",
+   "n": "Telex (2026.01.28.) és Telex English (2026.01.21.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ország kérette be tiltakozásul a magyar nagykövetet 2026 januárjában a kormány nemzeti petíciója miatt?",
+   "a": [
+    "Ukrajna",
+    "Szlovákia",
+    "Lengyelország",
+    "Románia"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/english/2026/01/21/ukraine-summons-hungarian-ambassador-1",
+   "n": "Telex English és Infostart (2026.01.21.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit kérettek be Orbán Viktor utasítására 2026. január végén a Külügyminisztériumba, a magyar választásba való beavatkozás vádjával?",
+   "a": [
+    "Ukrajna budapesti nagykövetét",
+    "Az Európai Bizottság magyarországi képviseletének vezetőjét",
+    "Az Egyesült Államok nagykövetét",
+    "Szlovákia budapesti nagykövetét"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/27/szijjarto-peter-ukran-nagy-kovet-szlovak-nagykovet",
+   "n": "Telex és Economx (2026.01.27.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt Ukrajna budapesti nagykövete 2026 januárjában, akit Szijjártó Péter bekérettetett?",
+   "a": [
+    "Fegyir Sándor",
+    "Ljubov Nepop",
+    "Andrij Szibiha",
+    "Dmitro Kuleba"
+   ],
+   "y": 2026,
+   "s": "https://www.economx.hu/belfold/2026/01/27/szijjarto-peter-ukrajna-nagykovetseg-valasztas-tisza-part-822984/",
+   "n": "Economx (2026.01.27.); a hvg 2026. márciusi interjúja is Sándor Fegyir nagykövetként említi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ország nagykövetét hiányolta a Tisza, amikor azt kérdezte, miért csak az ukránt kérették be 2026 januárjában?",
+   "a": [
+    "Szlovákiáét",
+    "Ausztriáét",
+    "Szerbiáét",
+    "Horvátországét"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/27/szijjarto-peter-ukran-nagy-kovet-szlovak-nagykovet",
+   "n": "Telex (2026.01.27.); az Economx is a Tisza reakcióját közli.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik rendezvényen szólt be Volodimir Zelenszkij 2026. január 22-én Orbán Viktornak?",
+   "a": [
+    "A davosi Világgazdasági Fórumon",
+    "A müncheni biztonsági konferencián",
+    "Az ENSZ Közgyűlésén",
+    "Egy brüsszeli EU-csúcson"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/kulfold/2026/01/22/zelenszkij-meg-orbannak-is-beszolt-davosban",
+   "n": "Telex, 444 és hvg (2026.01.22.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Zelenszkij 2026. januári davosi célzása alapján mit érdemelne Orbán Viktor a hvg címe szerint?",
+   "a": [
+    "Egy tockost",
+    "Egy Nobel-békedíjat",
+    "Egy kitüntetést",
+    "Egy Oscar-díjat"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/vilag/20260122_davos-vilaggazdasagi-forum-volodimir-zelenszkij-orban-viktor-valasz",
+   "n": "hvg (2026.01.22.); a liga.net is „tarkón csapásról” (slap on the neck) írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Zelenszkij davosi beszéde szerint mivé akarják egyes vezetők tenni a saját városaikat?",
+   "a": [
+    "Kis Moszkvává",
+    "Kis Pekinggé",
+    "Kis Washingtonná",
+    "Kis Minszkké"
+   ],
+   "y": 2026,
+   "s": "https://www.intellinews.com/hungarian-pm-takes-zelenskiy-s-little-moscow-remarks-in-davos-speech-personally-421823/",
+   "n": "bne IntelliNews és a 444/hvg tudósításai a „little Moscow” fordulatról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki írta Volodimir Zelenszkijnek 2026. január 22-én: „Te egy szorult helyzetben lévő ember vagy”?",
+   "a": [
+    "Orbán Viktor",
+    "Szijjártó Péter",
+    "Magyar Péter",
+    "Robert Fico"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/kulfold/2026/01/22/orban-viktor-reagalt-zelenszkij-davosi-beszedere",
+   "n": "Telex és 444 (2026.01.22.) címe egyezően.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan folytatta Orbán Viktor a Zelenszkijnek szóló 2026. januári üzenetét: „Én egy szabad ember vagyok, aki …”?",
+   "a": [
+    "a magyarokat szolgálja",
+    "senkinek sem tartozik",
+    "Brüsszel előtt sem hajol meg",
+    "Moszkvától sem fél"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/vilag/20260122_davos-vilaggazdasagi-forum-volodimir-zelenszkij-orban-viktor-valasz",
+   "n": "hvg és Telex (2026.01.22.) idézi Orbán Facebook-posztját.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik testület alapító okiratát írta alá Orbán Viktor Davosban 2026. január 22-én?",
+   "a": [
+    "Donald Trump Béketanácsáét (Board of Peace)",
+    "A Patrióták Európáért pártcsaládét",
+    "A Türk Államok Szervezetéét",
+    "A BRICS-ét"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/english/2026/01/22/orban-among-signatories-of-trumps-board-of-peace-charter-in-davos",
+   "n": "Telex English és Infostart (2026.01.22.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen minőségben csatlakozott Magyarország 2026 januárjában Donald Trump Béketanácsához?",
+   "a": [
+    "Alapító tagként",
+    "Megfigyelőként",
+    "Társult partnerként",
+    "Ideiglenes elnökként"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/kulfold/2026/01/22/orban-viktor-igy-uzent-a-beketanacs-megalapitasa-utan",
+   "n": "Infostart és Daily News Hungary: alapító országként.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik térség háború utáni rendezéséhez kapcsolódva jött létre a Trump-féle Béketanács, amelyhez Magyarország 2026 januárjában csatlakozott?",
+   "a": [
+    "A Gázai övezet",
+    "Grönland",
+    "Venezuela",
+    "A Koreai-félsziget"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/english/2026/01/22/orban-among-signatories-of-trumps-board-of-peace-charter-in-davos",
+   "n": "Telex English és Report.az („Gaza Board of Peace”).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan indokolta Orbán Viktor 2026 januárjában, hogy Magyarország csatlakozott a Béketanácshoz?",
+   "a": [
+    "Magyarországnak békére van szüksége a további fejlődéshez",
+    "Így kaphat amerikai fegyvereket",
+    "Így mentesül az uniós szankciók alól",
+    "Így lehet az ENSZ Biztonsági Tanácsának állandó tagja"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/kulfold/2026/01/22/orban-viktor-igy-uzent-a-beketanacs-megalapitasa-utan",
+   "n": "Infostart és Hungarian Conservative idézi Orbán posztját.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik településen tartott Lázárinfón beszélt Lázár János 2026. január 22-én arról, hogy migránsok helyett a cigányok takaríthatják mások mosdóját?",
+   "a": [
+    "Balatonalmádiban",
+    "Gyöngyösön",
+    "Siófokon",
+    "Győrben"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/23/lazar-szerint-ha-nincsenek-migransok-akkor-ott-vannak-a-ciganyok-hogy-masnak-a-szaros-mosdojat-takaritsak",
+   "n": "444 (2026.01.23.) és a Telex Szájkarate-összefoglalója a balatonalmádi Lázárinfóról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Lázár János 2026. januári kijelentése szerint ha nincsenek migránsok, kik takarítják „másnak a mosdóját”?",
+   "a": [
+    "a cigányok",
+    "a vendégmunkások",
+    "a közmunkások",
+    "a fogvatartottak"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/23/lazar-szerint-ha-nincsenek-migransok-akkor-ott-vannak-a-ciganyok-hogy-masnak-a-szaros-mosdojat-takaritsak",
+   "n": "444, Telex és hvg (2026. január vége) egyezően.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol kért először bocsánatot Lázár János a cigányságtól a 2026. januári balatonalmádi kijelentése miatt?",
+   "a": [
+    "A kaposvári DPK-gyűlésen",
+    "Az Országgyűlésben",
+    "Egy Facebook-videóban",
+    "A Kossuth Rádióban"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/24/lazar-janos-bocsanatot-kert-a-ciganyoktol-a-kaposvari-dpk-gyulesen",
+   "n": "444 (2026.01.24.); a Telex is beszámolt Lázár kaposvári DPK-felszólalásáról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban zavarták meg tüntetők „Lázár, takarodj!” bekiabálással Lázár János fórumát 2026. január 29-én?",
+   "a": [
+    "Gyöngyösön",
+    "Kaposváron",
+    "Balatonalmádiban",
+    "Hódmezővásárhelyen"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/29/lazar-janos-lazarinfo-gyongyos-horvath-laszlo-romak-tuntetes",
+   "n": "Telex, hvg és 444 (2026.01.29.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan nevezte Orbán Viktor a Lázár János gyöngyösi fórumán tiltakozó cigányokat 2026 januárjában?",
+   "a": [
+    "Bandába verődött bűnözőknek",
+    "Ukrán ügynököknek",
+    "Soros-katonáknak",
+    "Megtévedt báránykáknak"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/31/orban-viktor-lazar-janos-reakcio-gyongyosi-lakossagi-forum-ellentuntetok",
+   "n": "Telex (2026.01.31.); a 444 (2026.02.04.) a tiltakozók bűnügyi adatokkal való lejáratásáról írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit tett a kormány a 2026. január 19-én megjelent rendeletével a Szőlő utcai javítóintézettel?",
+   "a": [
+    "Megszüntette az intézetet",
+    "Új igazgatót nevezett ki",
+    "Egyházi fenntartásba adta",
+    "Teljes felújítást rendelt el"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/19/a-kormany-azonnali-hatallyal-megszuntette-a-szolo-utcai-javitointezetet",
+   "n": "444 és Telex (2026.01.19.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik miniszter rendeletével szűnt meg 2026 januárjában a Szőlő utcai javítóintézet?",
+   "a": [
+    "Pintér Sándor belügyminiszter",
+    "Tuzson Bence igazságügyi miniszter",
+    "Hankó Balázs kulturális és innovációs miniszter",
+    "Gulyás Gergely, a Miniszterelnökséget vezető miniszter"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/19/szolo-utca-javitointezet-bezaras-kozlony",
+   "n": "Telex és 444: belügyminiszteri rendelet, Pintér Sándor szignálta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kik vettek részt 2026 januárjában a Szőlő utcai javítóintézet épületének kiürítésében?",
+   "a": [
+    "Fogvatartottak (rabok)",
+    "Katonák",
+    "Közmunkások",
+    "Önkéntes egyetemisták"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260130_szolo-utca-rabok-munka",
+   "n": "hvg és 444 (2026.01.30.) egyezően.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hová szállították a Szőlő utcai javítóintézet lánylakóit az intézmény 2026. januári megszüntetésekor?",
+   "a": [
+    "A rákospalotai javítóintézetbe",
+    "Az aszódi javítóintézetbe",
+    "A debreceni javítóintézetbe",
+    "A nagykanizsai javítóintézetbe"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/20/szolo-utca-rendorseg-megszuntetes-bvop-buntetes-vegrehajtas-debrecen-aszod",
+   "n": "Telex és 444 (2026.01.20.) a BM közlése alapján: lányok Rákospalotára, fiúk Aszódra, Debrecenbe, Nagykanizsára.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban működő javítóintézetbe is vittek fiúkat a Szőlő utcából 2026 januárjában?",
+   "a": [
+    "Aszódon",
+    "Szegeden",
+    "Sopronban",
+    "Egerben"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/20/szolo-utca-rendorseg-megszuntetes-bvop-buntetes-vegrehajtas-debrecen-aszod",
+   "n": "Telex és 444 (2026.01.20.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt döntött 2026. január 17-i kongresszusán arról, hogy nem indul az áprilisi országgyűlési választáson?",
+   "a": [
+    "LMP",
+    "MSZP",
+    "Mi Hazánk",
+    "Demokratikus Koalíció"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/17/az-lmp-nem-indul-el-a-valasztason",
+   "n": "444 és Infostart (2026.01.17.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelentette be 2026 januárjában Vona Gábor vezetésével, hogy sem listát, sem jelöltet nem állít az áprilisi választásra?",
+   "a": [
+    "Második Reformkor",
+    "Jobbik",
+    "Megoldás Mozgalom",
+    "Mi Hazánk"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/17/vona-gabor-partja-nem-indul-a-valasztason",
+   "n": "444 és Economx (2026.01.17.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik üzletember pártja, a Megoldás Mozgalom jelentette be 2026 januárjában, hogy nem indul a választáson?",
+   "a": [
+    "Gattyán György",
+    "Simicska Lajos",
+    "Mészáros Lőrinc",
+    "Spéder Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/21/valasztas-kispartok-indulasa-visszalepes-lmp-masodik-reformkor-megoldas-mozgalom",
+   "n": "Telex (2026.01.21.) és Infostart (2026.01.17.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelentette be 2026. január 29-én, hogy mégsem indul az áprilisi választáson?",
+   "a": [
+    "Humanisták",
+    "MSZP",
+    "Mi Hazánk",
+    "Magyar Kétfarkú Kutya Párt"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/29/humanistak-nem-indul-2026-os-valasztas-cseh-katalin-bejelentes",
+   "n": "Telex (2026.01.29.) és hvg; az MSZP csak februárban döntött hasonlóan.",
+   "v2": "ok"
+  },
+  {
+   "q": "Cseh Katalin mellett ki volt a Humanisták másik vezető arca (a párt 2026 januárjában lépett vissza a választástól)?",
+   "a": [
+    "Barabás Richárd",
+    "Fekete-Győr András",
+    "Gelencsér Ferenc",
+    "Hadházy Ákos"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2025/11/14/humanistak-partizan-cseh-katalin-barabas-richard",
+   "n": "Telex (2025.11.14.) és 444 (2025.12.10.) közös interjúja.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelöltjeként indult Jakab Péter a 2026-os országgyűlési választáson, ahogy 2026. január 26-án bejelentették?",
+   "a": [
+    "Demokratikus Koalíció",
+    "Tisza Párt",
+    "Jobbik",
+    "Mi Hazánk"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/26/jakab-peter-dk-jeloltje-valasztas-aprilis-12-miskolc-borsod-abauj-zemplen-megye-1-szamu-oevk",
+   "n": "Telex és Infostart (2026.01.26.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik város központú választókerületben indult Jakab Péter a DK jelöltjeként 2026-ban?",
+   "a": [
+    "Miskolc",
+    "Ózd",
+    "Eger",
+    "Nyíregyháza"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/26/jakab-peter-dk-jeloltje-valasztas-aprilis-12-miskolc-borsod-abauj-zemplen-megye-1-szamu-oevk",
+   "n": "Telex (Borsod-Abaúj-Zemplén 1., Miskolc) és Infostart.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt elnöke volt Jakab Péter, amikor 2026 januárjában a DK jelöltje lett?",
+   "a": [
+    "Nép Pártján",
+    "Jobbik",
+    "Második Reformkor",
+    "Mi Hazánk"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/26/jakab-peter-dk-jeloltje-valasztas-aprilis-12-miskolc-borsod-abauj-zemplen-megye-1-szamu-oevk",
+   "n": "Telex és Infostart: a Jobbik volt, a Nép Pártján akkori elnöke.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik olajcég korábbi globális alelnökét mutatta be a Tisza Párt 2026. január 17-én Kapitány István személyében?",
+   "a": [
+    "Shell",
+    "MOL",
+    "BP",
+    "ExxonMobil"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/17/kapitany-istvant-a-shell-korabbi-alelnoket-igazolta-le-magyar-peter",
+   "n": "444, Index és hvg (2026.01.17.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan harangozta be a Tisza saját csatornáján Kapitány István érkezését 2026 januárjában: „Íme az év első nagy …”?",
+   "a": [
+    "igazolása",
+    "góllövője",
+    "edzőcseréje",
+    "bajnoka"
+   ],
+   "y": 2026,
+   "s": "https://magyartisza.hu/hirek/tv/%C3%ADme-az-%C3%A9v-els%C5%91-nagy-igazol%C3%A1sa-ismerj%C3%A9tek-meg-kapit%C3%A1ny-istv%C3%A1nt",
+   "n": "A Tisza videójának címe; a 444 is úgy írt, hogy Magyar Péter „leigazolta”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit ígért Orbán Viktor a 2026. január 17-i miskolci DPK-gyűlésen a háborúval kapcsolatban?",
+   "a": [
+    "Hogy Ukrajnába se katonát, se pénzt nem küldenek",
+    "Hogy visszaállítják a sorkatonaságot",
+    "Hogy békefenntartókat küldenek Ukrajnába",
+    "Hogy népszavazást írnak ki az ukrán EU-tagságról"
+   ],
+   "y": 2026,
+   "s": "https://magyarnemzet.hu/english/2026/01/pm-orban-in-miskolc-let-hungarians-be-great-prosperous-and-strong-again-video",
+   "n": "Magyar Nemzet (angol) és Economx tudósítása a DVTK Arénában tartott DPK-ról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hatóság rendelte el 2026 januárjában a Polymarket fogadási oldal ideiglenes blokkolását Magyarországon?",
+   "a": [
+    "Szabályozott Tevékenységek Felügyeleti Hatósága (SZTFH)",
+    "Nemzeti Média- és Hírközlési Hatóság (NMHH)",
+    "Magyar Nemzeti Bank",
+    "Nemzeti Adó- és Vámhivatal"
+   ],
+   "y": 2026,
+   "s": "https://cms.law/en/hun/legal-updates/hungary-temporarily-blocks-access-to-polymarket-over-alleged-illegal-gambling",
+   "n": "CMS jogi összefoglaló és 444 (2026.01.20.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Mire lehet fogadni a Polymarketen, amelyet 2026 januárjában letiltottak Magyarországon?",
+   "a": [
+    "Valós eseményekre, például választások kimenetelére",
+    "Kizárólag lóversenyekre",
+    "Kizárólag e-sport-meccsekre",
+    "Kizárólag lottószámokra"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/20/egy-ismeretlen-felhasznalo-70-millio-forint-ertekben-fogadott-arra-a-polymarketen-hogy-magyar-peter-lesz-a-kovetkezo-miniszterelnok",
+   "n": "444 (2026.01.20.) és Cointelegraph: előrejelzési piac választásokra, eseményekre.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik másik uniós ország tiltotta le nagyjából Magyarországgal egy időben, 2026 januárjában a Polymarketet?",
+   "a": [
+    "Portugália",
+    "Ausztria",
+    "Szlovákia",
+    "Írország"
+   ],
+   "y": 2026,
+   "s": "https://cointelegraph.com/news/hungary-portugal-block-polymarket-prediction-market",
+   "n": "Cointelegraph és Decrypt egyezően.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik ország volt igazságügy-miniszterének adott menedékjogot Magyarország 2026 januárjában?",
+   "a": [
+    "Lengyelország",
+    "Szlovákia",
+    "Csehország",
+    "Románia"
+   ],
+   "y": 2026,
+   "s": "https://www.irishtimes.com/world/europe/2026/01/12/hungary-grants-asylum-to-former-polish-minister-amid-abuse-of-power-investigation/",
+   "n": "Irish Times, Notes from Poland és Telex English (2026.01.12–14.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki az a volt lengyel igazságügy-miniszter, aki 2026. január 12-én bejelentette, hogy Magyarországon menedékjogot kapott?",
+   "a": [
+    "Zbigniew Ziobro",
+    "Mateusz Morawiecki",
+    "Jarosław Kaczyński",
+    "Andrzej Duda"
+   ],
+   "y": 2026,
+   "s": "https://notesfrompoland.com/2026/01/12/hungary-grants-asylum-to-polish-former-justice-minister-ziobro/",
+   "n": "Notes from Poland és AP (Washington Times) 2026.01.12.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik lengyel miniszterelnök gúnyolta ki 2026 januárjában Zbigniew Ziobro magyarországi menedékkérelmét?",
+   "a": [
+    "Donald Tusk",
+    "Mateusz Morawiecki",
+    "Beata Szydło",
+    "Ewa Kopacz"
+   ],
+   "y": 2026,
+   "s": "https://www.irishtimes.com/world/europe/2026/01/12/hungary-grants-asylum-to-former-polish-minister-amid-abuse-of-power-investigation/",
+   "n": "Irish Times és Polskie Radio („Tusk mocks Ziobro's asylum bid”).",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen pénzalap forrásaival való visszaéléssel is vádolják Lengyelországban Zbigniew Ziobrót, aki 2026 januárjában Magyarországon kapott menedékjogot?",
+   "a": [
+    "A bűncselekmények áldozatait segítő alap",
+    "Az uniós helyreállítási alap",
+    "A lengyel nyugdíjalap",
+    "A katasztrófavédelmi alap"
+   ],
+   "y": 2026,
+   "s": "https://www.pap.pl/aktualnosci/hungary-grants-asylum-polish-ex-justice-minister-accused-fraud",
+   "n": "PAP és AP tudósítása.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik szerb olajtársaság többségi részesedésének megvételéről írt alá kötelező érvényű keretmegállapodást a MOL 2026 januárjában?",
+   "a": [
+    "NIS",
+    "INA",
+    "Slovnaft",
+    "Petrol"
+   ],
+   "y": 2026,
+   "s": "https://finance.yahoo.com/news/mol-acquire-gazprom-neft-stake-145552509.html",
+   "n": "Reuters/Yahoo (2026. január) és hvg (2026.06.16.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik orosz cégtől vásárolná meg a MOL a NIS-részesedést a 2026. januári megállapodás szerint?",
+   "a": [
+    "Gazprom Nyefty",
+    "Lukoil",
+    "Rosznyefty",
+    "Roszatom"
+   ],
+   "y": 2026,
+   "s": "https://finance.yahoo.com/news/mol-acquire-gazprom-neft-stake-145552509.html",
+   "n": "Reuters/Yahoo és a Gazprom Nyefty megerősítése; hvg 2026.06.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik amerikai hivatal jóváhagyásától függött a MOL 2026 januárjában bejelentett NIS-vásárlása?",
+   "a": [
+    "OFAC (Külföldi Vagyonokat Ellenőrző Hivatal)",
+    "SEC (Értékpapír- és Tőzsdefelügyelet)",
+    "FBI",
+    "Federal Reserve"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/kkv/20260616_mol-nis-reszvenyesi-megallapodas-szerbia",
+   "n": "hvg (2026.06.16.) és 444 (2026.06.10.): OFAC-jóváhagyás kellett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi miatt állt le 2026. január 13-án a ferihegyi repülőtér forgalma?",
+   "a": [
+    "Ónos eső és extrém jegesedés miatt",
+    "Drónészlelés miatt",
+    "Légiirányítói sztrájk miatt",
+    "Áramszünet miatt"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/01/13/leallt-a-jeg-miatt-a-ferihegyi-repuloter-is",
+   "n": "Infostart, 444 és Telex (2026.01.13.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik légitársaság Boeing 777F teherszállító gépe csúszott le a gurulóútról Ferihegyen 2026. január 13-án?",
+   "a": [
+    "Ethiopian Cargo",
+    "Wizz Air",
+    "Lufthansa Cargo",
+    "Qatar Airways Cargo"
+   ],
+   "y": 2026,
+   "s": "https://www.vg.hu/kozelet/2026/01/megcsuszott-ferihegy-boeing-777f-teherszallito-repulog",
+   "n": "Világgazdaság és 444 (2026.01.13.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen korhatárig lettek szja-mentesek a kétgyermekes anyák 2026. január 1-jétől?",
+   "a": [
+    "40 éves korig",
+    "30 éves korig",
+    "35 éves korig",
+    "50 éves korig"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/01/01/2026-januar-valtozasok-ado-szja-csaladi-kedvezmeny-utdij-aremeles-anyak-alanyi-adomentesseg-minimalber",
+   "n": "444 (2026.01.01.) és money.hu/NAV összefoglaló: januártól a 40 év alatti kétgyermekesek.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen juttatást kaptak a hivatásos és szerződéses katonák 2026. január 30-án?",
+   "a": [
+    "Hathavi illetménynek megfelelő fegyverpénzt",
+    "14. havi illetményt",
+    "Egyszeri hidegpénzt",
+    "Ingyenes vasúti bérletet"
+   ],
+   "y": 2026,
+   "s": "https://www.origo.hu/belpol/2026/01/fegyverpenz-a-katonaknak-2",
+   "n": "Origo (Szalay-Bobrovniczky bejelentése) és hvg (2026.03.31.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi torzította a hvg és a 444 elemzése szerint a KSH kiugró 2026. januári átlagkereset-adatát?",
+   "a": [
+    "A fegyverpénz kifizetése",
+    "A 14. havi nyugdíj",
+    "A januári rezsistop",
+    "A minimálbér befagyasztása"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/gazdasag/20260331_2026-januar-ksh-atlagkereset-fegyverpenz-median",
+   "n": "hvg és 444 (2026.03.31.) a januári keresetekről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit mondott ki az Alkotmánybíróság 2026. január 20-án a fővárosi szolidaritási hozzájárulás szabályairól?",
+   "a": [
+    "Hogy nem alaptörvény-ellenesek",
+    "Hogy alaptörvény-ellenesek, ezért megsemmisítette őket",
+    "Hogy az ügyet a Kúria elé utalja",
+    "Hogy az Európai Bíróság elé utalja"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/20/szolidaritasi-hozzajarulas-nem-alaptorveny-ellenes-alkotmanybirosag-szerint",
+   "n": "Telex (2026.01.20–21.) és Economx; később, 2026 szeptemberében az AB más szempontból alaptörvény-ellenességet állapított meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kiknek akart képviseletet szerezni a parlamentben a Kutyapárt 2026. január 30-i kampánynyitója szerint?",
+   "a": [
+    "A „Tiszántúlon” rekedt embereknek",
+    "A Duna-kanyarban ragadtaknak",
+    "A Balaton-felvidéki nyaralótulajdonosoknak",
+    "A Hortobágyon eltévedt turistáknak"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/30/magyar-ketfarku-kutya-part-parlamenti-valasztas-program-jeloltek-nagy-david",
+   "n": "Telex és 444 (2026.01.30.) egyezően.",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Hány nap telt el a választás 2026. január 13-i kiírásától a szavazás napjáig, április 12-ig?",
+   "v": 89,
+   "u": "nap",
+   "y": 2026,
+   "s": "https://444.hu/2026/01/13/aprilis-12-ere-kiirta-a-valasztasokat-sulyok-tamas-koztarsasagi-elnok",
+   "n": "Kiírás 01.13. (444, Telex), szavazás 04.12.: 18+28+31+12 = 89 nap.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány választókerületben állított új egyéni jelöltet a Fidesz 2026-ban 2022-höz képest, a január 10-i kongresszus idején?",
+   "v": 41,
+   "u": "körzet",
+   "y": 2026,
+   "s": "https://444.hu/2026/01/10/41-helyen-allit-uj-jeloltet-a-fidesz-kover-peter-magyarkent-emlegette-a-tisza-elnoket",
+   "n": "444 és Telex (2026.01.10.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány egyéni választókerület volt Budapesten a 2026-os országgyűlési választáson?",
+   "v": 16,
+   "u": "körzet",
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260108_fidesz-budapest-jeloltek",
+   "n": "hvg (16 budapesti fideszes jelölt) és Index: 18-ról 16-ra csökkent.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékon állt a Tisza a biztos szavazó pártválasztók körében a Medián 2026. januári mérésében?",
+   "v": 51,
+   "u": "%",
+   "y": 2026,
+   "s": "https://444.hu/2026/01/14/5139-a-median-szerint-ismet-nyilik-az-ollo-a-tisza-es-a-fidesz-kozott",
+   "n": "444 (51:39); Economx/hvg: a különbség 12 pontra nőtt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékon állt a Fidesz a biztos szavazó pártválasztók körében a Medián 2026. januári mérésében?",
+   "v": 39,
+   "u": "%",
+   "y": 2026,
+   "s": "https://444.hu/2026/01/14/5139-a-median-szerint-ismet-nyilik-az-ollo-a-tisza-es-a-fidesz-kozott",
+   "n": "444 (51:39); Economx/hvg: 12 pontos különbség.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékpont volt a Tisza előnye a biztos szavazók körében a Závecz Research 2026. január 19–24-i mérésében?",
+   "v": 10,
+   "u": "százalékpont",
+   "y": 2026,
+   "s": "https://444.hu/2026/01/26/zavecz-research-10-szazalekpont-a-tisza-elonye-a-biztos-reszvetelt-igero-partot-valasztok-koreben",
+   "n": "444 és Telex (2026.01.26.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Tisza a biztos szavazó pártválasztók körében a Závecz Research 2026. januári mérésében?",
+   "v": 49,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/26/tisza-part-fidesz-zavech-research-partlreferenciak-kozvelemeny-kutatas",
+   "n": "Telex és 444: Tisza 49, Fidesz 39.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Fidesz a biztos szavazó pártválasztók körében a Závecz Research 2026. januári mérésében?",
+   "v": 39,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/26/tisza-part-fidesz-zavech-research-partlreferenciak-kozvelemeny-kutatas",
+   "n": "Telex és 444: Tisza 49, Fidesz 39.",
+   "v2": "ok"
+  },
+  {
+   "q": "A januári fogyasztás hány százalékára adott kedvezményt a kormány a 2026-os januári rezsistopban?",
+   "v": 30,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/01/29/itt-vannak-a-januari-rezsistop-reszletei",
+   "n": "Telex, Infostart és Economx (2026.01.29.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány milliárd forintjába került a költségvetésnek a januári rezsistop a 2026. január 29-i bejelentés szerint?",
+   "v": 50,
+   "u": "milliárd Ft",
+   "y": 2026,
+   "s": "https://infostart.hu/gazdasag/2026/01/29/30-szazalekos-rezsistop-itt-van-ki-hogyan-kapja-meg-a-gaz-aram-tavfutes-kedvezmenyt",
+   "n": "Infostart és Pénzcentrum: közel 50 milliárd forint.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd dolláros, Ukrajnának szánt uniós támogatásról beszélt a kormány a 2026. januári nemzeti petíció kapcsán?",
+   "v": 800,
+   "u": "milliárd dollár",
+   "y": 2026,
+   "s": "https://unn.ua/en/news/the-hungarian-government-launched-a-petition-against-financial-aid-to-ukraine-before-the-elections-with-provocative-images-of-zelenskyy",
+   "n": "UNN és Telex: a kormány 800 milliárd dollárról beszélt; az EU ezt dezinformációnak minősítette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány rendbeli vád elől talált menedéket Zbigniew Ziobro, amikor 2026 januárjában Magyarországon menedékjogot kapott?",
+   "v": 26,
+   "u": "vádpont",
+   "y": 2026,
+   "s": "https://www.irishtimes.com/world/europe/2026/01/12/hungary-grants-asylum-to-former-polish-minister-amid-abuse-of-power-investigation/",
+   "n": "Irish Times és AP/Yahoo: 26 vádpont.",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány százalékos NIS-részesedést vásárolna meg a MOL a Gazprom Nyeftytől a 2026. januári megállapodás szerint? (egészre kerekítve)",
+   "v": 56,
+   "u": "%",
+   "y": 2026,
+   "s": "https://finance.yahoo.com/news/mol-acquire-gazprom-neft-stake-145552509.html",
+   "n": "MOL: 56,15%, más forrás 56,17% – egészre kerekítve 56.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalék volt az éves infláció 2026 januárjában a KSH szerint?",
+   "v": 2.1,
+   "u": "%",
+   "y": 2026,
+   "s": "https://www.economx.hu/magyar-gazdasag/2026/02/12/ksh-inflacio-fogyasztoi-arak-2026-januar-823790/",
+   "n": "Economx és Index (2026.02.12.): decemberi 3,3% után 2,1%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalék volt a maginfláció 2026 januárjában?",
+   "v": 2.7,
+   "u": "%",
+   "y": 2026,
+   "s": "https://www.mnb.hu/letoltes/gyorselemzes-az-inflacio-alakulasarol-hu-2026-januar.pdf",
+   "n": "MNB gyorselemzés és Economx: 2,7%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány ezer forint lett a bruttó minimálbér 2026. január 1-jétől? (egy tizedesre)",
+   "v": 322.8,
+   "u": "ezer Ft",
+   "y": 2026,
+   "s": "https://444.hu/2026/01/01/2026-januar-valtozasok-ado-szja-csaladi-kedvezmeny-utdij-aremeles-anyak-alanyi-adomentesseg-minimalber",
+   "n": "444 és Telex: 322 800 forint.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékkal emelkedett a minimálbér 2026. január 1-jén?",
+   "v": 11,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/biztos-dontes/2026/01/04/igy-valtozik-az-eletunk-penzugyi-szempontbol-2026-ban",
+   "n": "Telex és Világgazdaság: 11%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány ezer forint lett a garantált bérminimum 2026. január 1-jétől? (egy tizedesre)",
+   "v": 373.2,
+   "u": "ezer Ft",
+   "y": 2026,
+   "s": "https://www.vg.hu/vilaggazdasag-magyar-gazdasag/2026/01/minimalber-garantalt-berminimum-szakmunkasok",
+   "n": "Világgazdaság és 444: 373 200 forint.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékkal emelkedett a garantált bérminimum 2026. január 1-jén?",
+   "v": 7,
+   "u": "%",
+   "y": 2026,
+   "s": "https://www.vg.hu/vilaggazdasag-magyar-gazdasag/2026/01/minimalber-garantalt-berminimum-szakmunkasok",
+   "n": "Világgazdaság és 444: 7%.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány havi illetménynek megfelelő fegyverpénzt kaptak a katonák 2026. január 30-án?",
+   "v": 6,
+   "u": "hónap",
+   "y": 2026,
+   "s": "https://www.origo.hu/belpol/2026/01/fegyverpenz-a-katonaknak-2",
+   "n": "Origo és hvg/444: hathavi illetmény.",
+   "v2": "ok"
+  }
+ ]
+}
