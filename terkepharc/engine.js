@@ -399,7 +399,25 @@
       const P = pool(kind, G.map);
       const used = G.used[kind === 'tip' ? 'tip' : 'ch'];
       const usedS = new Set(used);
-      const pickFrom = (arr) => { const f = arr.filter((i) => !usedS.has(i)); return f.length ? f[Math.floor(rng() * f.length)] : -1; };
+      const src = (kind === 'tip' ? bank.tip : bank.choice) || [];
+      const pickFrom = (arr) => {
+        const f = arr.filter((i) => !usedS.has(i));
+        if (!f.length) return -1;
+        // évenkénti súlyozás (pl. Közélet-csomag: bank.yw = { 2026: 50, 2021: 5, ... })
+        if (bank.yw) {
+          const by = {};
+          f.forEach((i) => { const y = src[i].y; if (bank.yw[y] > 0) (by[y] = by[y] || []).push(i); });
+          const ys = Object.keys(by);
+          if (ys.length) {
+            const tot = ys.reduce((a, y) => a + bank.yw[y], 0);
+            let r = rng() * tot, y = ys[ys.length - 1];
+            for (const k of ys) { r -= bank.yw[k]; if (r < 0) { y = k; break; } }
+            const g = by[y];
+            return g[Math.floor(rng() * g.length)];
+          }
+        }
+        return f[Math.floor(rng() * f.length)];
+      };
       let i = -1;
       if (G.map === 'us' && P.us.length && rng() < 0.45) i = pickFrom(P.us);
       if (i < 0) i = pickFrom(P.gen);
