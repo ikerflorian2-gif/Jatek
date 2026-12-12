@@ -16,15 +16,17 @@ ch, tp, seen = [], [], set()
 def norm(q): return re.sub(r'\W+', ' ', q.lower()).strip()
 for f in sorted(glob.glob(os.path.join(HERE, 'raw', '*.json'))):
     d = json.load(open(f, encoding='utf-8'))
+    # a k*-fájlok (5x bővítés) csak a második ellenőrzés (v3) után kerülnek a játékba
+    need3 = os.path.basename(f).startswith('k')
     for q in d.get('choice', []):
         k = norm(q['q'])
-        if q['q'] in drop or k in seen or q.get('y', 0) < MIN_YEAR: continue
+        if q['q'] in drop or k in seen or q.get('y', 0) < MIN_YEAR or (need3 and not q.get('v3')): continue
         a = q['a']
         assert len(a) == 4 and len(set(a)) == 4, (f, q['q'])
         seen.add(k); ch.append({'q': q['q'], 'a': a, 'c': 'pol', 'm': 'hu', 'y': q['y']})
     for q in d.get('tip', []):
         k = norm(q['q'])
-        if q['q'] in drop or k in seen or q.get('y', 0) < MIN_YEAR: continue
+        if q['q'] in drop or k in seen or q.get('y', 0) < MIN_YEAR or (need3 and not q.get('v3')): continue
         v = q['v']; assert isinstance(v, (int, float)), (f, q['q'])
         seen.add(k); tp.append({'q': q['q'], 'v': v, 'u': q.get('u', ''), 'c': 'pol', 'm': 'hu', 'y': q['y']})
 with open(OUT, 'w', encoding='utf-8') as o:
