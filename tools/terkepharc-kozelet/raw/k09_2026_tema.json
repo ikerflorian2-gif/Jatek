@@ -1,0 +1,1242 @@
+{
+ "choice": [
+  {
+   "q": "Mit keresett a Telex 2026 májusában indított Szájkarate 3.0 olvasói versenye?",
+   "a": [
+    "A választási kampány legbizarrabb történetét",
+    "A kampány legjobb óriásplakátját",
+    "Az év legutáltabb magyar szavát",
+    "A legjobb kampánydalt"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/11/itt-a-szajkarate-3-0-a-valasztasi-kampany-legbizarrabb-tortenetet-keressuk",
+   "n": "A Telex saját versenyének felhívása; a hirnavigator.hu is átvette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik két induló jutott a Telex Szájkarate 3.0 (a kampány legbizarrabb története) döntőjébe 2026 májusában?",
+   "a": [
+    "„Orbán színészi pályája” és „Az aranykonvoj”",
+    "„Gundalf” és „Lázár blamái”",
+    "„Trashcelebek” és „Hann Endre, közellenség”",
+    "„Tisza-adó” és „Humanisták”"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/25/szajkarate-donto",
+   "n": "Telex, 2026. május 25.: Szájkarate döntő; a hirnavigator.hu is közölte. A többi páros korábbi fordulók párosítása volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex Szájkarate 3.0 leírása szerint milyen összeesküvés-elmélet állt „Az aranykonvoj” nevű induló mögött?",
+   "a": [
+    "Hogy Brüsszel titokban Zelenszkijnek küldte a pénzt, hogy az Magyar Pétert finanszírozza",
+    "Hogy a Tisza aranyat csempészett Dubajba",
+    "Hogy az MNB aranytartalékát Moszkvába szállították",
+    "Hogy Mészáros Lőrinc aranyrudakat ásott el Felcsúton"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/26/szajkarate-valasztasi-kampany-eredmenyhirdetes",
+   "n": "A Telex eredményhirdető cikke így foglalja össze a hetekig terjesztett elméletet; az aranykonvoj-ügyet a 444 és a Telex is tárgyalta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik közvélemény-kutató vezetője szerepelt „közellenségként” a Telex Szájkarate 3.0 egyik indulójának címében?",
+   "a": [
+    "Hann Endre",
+    "Mráz Ágoston Sámuel",
+    "Závecz Tibor",
+    "Török Gábor"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/18/szajkarate-elso-fordulo-8",
+   "n": "Telex: „Szájkarate: Hann Endre, közellenség vs. Csercsa Balázs, a belső ember”; a hirnavigator.hu is átvette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit keres a Telex 2026 decemberében indított Szájkarate 4. versenye?",
+   "a": [
+    "A legutáltabb magyar szót",
+    "Az év politikusát",
+    "Az év legjobb mémjét",
+    "A legviccesebb kampányplakátot"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/karakter/kultura/2026/12/09/szajkarate-negyedik-undorito-gyuloletes",
+   "n": "Telex Karakter, 2026. december 9.; az ELTE nyelvészei is részt vesznek.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett 2026-ban az év (magyar) szava – Magyar Péter egyik kedvenc kifejezése?",
+   "a": [
+    "abszolút filmszínház",
+    "Tisztítótűz",
+    "rendszerváltás",
+    "Most vagy soha"
+   ],
+   "y": 2026,
+   "s": "https://www.hodpress.hu/az-abszolut-filmszinhaz-lett-az-ev-szava-a-gatya-az-ev-ifjusagi-szava/",
+   "n": "A hodpress.hu, a contextus.hu és a femcafe.hu is beszámolt róla 2026 decemberében.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik angol nyelvű internetes mémből ered 2026 év szava, az „abszolút filmszínház”?",
+   "a": [
+    "absolute cinema",
+    "absolute unit",
+    "it's giving",
+    "main character energy"
+   ],
+   "y": 2026,
+   "s": "https://contextus.hu/magyar-peter-2026-ev-szava-abszolut/",
+   "n": "A contextus.hu és a femcafe.hu szerint az „absolute cinema” mémből lett, Magyar Péter révén politikai szólás.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett 2026-ban az év ifjúsági szava (jelentése: gyenge, béna, rossz minőségű)?",
+   "a": [
+    "gatya",
+    "cringe",
+    "flex",
+    "sigma"
+   ],
+   "y": 2026,
+   "s": "https://www.hodpress.hu/az-abszolut-filmszinhaz-lett-az-ev-szava-a-gatya-az-ev-ifjusagi-szava/",
+   "n": "hodpress.hu és e-nyelv.hu, 2026. december.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik két szó lett 2026-ban az év antiszava?",
+   "a": [
+    "ügynökakták és vezetőszár",
+    "vagyonadó és Tisztítótűz",
+    "rezsistop és fegyverpénz",
+    "aranykonvoj és Gamechanger"
+   ],
+   "y": 2026,
+   "s": "https://e-nyelv.hu/2026-12-07/az-ev-magyar-szavai-2026/",
+   "n": "e-nyelv.hu, 2026. december 7.; a kapos.hu és a contextus.hu is közölte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hajdú-bihari település neve nyerte az év szavai 2026-os online közönségszavazását?",
+   "a": [
+    "Újszentmargita",
+    "Hortobágy",
+    "Balmazújváros",
+    "Nádudvar"
+   ],
+   "y": 2026,
+   "s": "https://www.haon.hu/helyi-kozelet/2026/12/az-ev-szavai-2026-ujszentmargita-abszolut-filmszinha",
+   "n": "haon.hu és e-nyelv.hu, 2026. december.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett 2026 júniusában a kampányban kompromittáló anyagokkal „fenyegető” radnaimark.hu domain sorsa?",
+   "a": [
+    "Radnai Márk megszerezte, és a választókerülete oldalát indította el rajta",
+    "A rendőrség lefoglalta",
+    "A Fidesz kampányoldala lett",
+    "A domain megszűnt, és senki sem vette meg"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/06/14/felkerult-egy-video-a-radnaimark-hu-oldalra",
+   "n": "Telex és 444 (2026. június 14.): Radnai a saját oldalaként használja.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt látható a radnaimark.hu „hamarosan” feliratú oldalán 2026 februárjában?",
+   "a": [
+    "Egy biztonsági kamera felvétele egy feldúlt ágyról",
+    "Magyar Péter kartonfigurája",
+    "Egy visszaszámláló óra a választásig",
+    "Egy Tisza-logó áthúzva"
+   ],
+   "y": 2026,
+   "s": "https://www.economx.hu/belfold/2026/02/10/valasztasok-kampany-agy-kamerafelvetellel-radnai-mark-domain-magyar-peter-823725/",
+   "n": "Economx (az Index ellenőrzésére is hivatkozva) és a 444 is írt az oldalról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik vármegye 2. számú választókerületét nyerte meg Radnai Márk, a Tisza alelnöke 2026-ban?",
+   "a": [
+    "Komárom-Esztergom",
+    "Fejér",
+    "Pest",
+    "Győr-Moson-Sopron"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/06/14/felkerult-egy-video-a-radnaimark-hu-oldalra",
+   "n": "Telex: a radnaimark.hu-n a Komárom-Esztergom 2. körzet problémáit lehet bejelenteni; 444 is írta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mivel válaszolt Pócs János fideszes képviselő 2026 januárjában a kartonfigurás kampánytrendre?",
+   "a": [
+    "Egy kitömött, cserélhető kartonfejű Magyar Péter-bábuval",
+    "Egy életnagyságú Orbán-szoborral",
+    "Egy Magyar Péter-maszkos disznóvágással",
+    "Egy MI-vel készült Magyar Péter-dallal"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/zacc/2026/01/15/pocs-janos-kartonfigura-magyar-peter-babu",
+   "n": "Telex Zacc, 2026. január 15.; az Infostart a CPAC-on is látta a bábut.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik rendezvény színpadán jelent meg Pócs János 2026 márciusában a cserélhető arcú Magyar Péter-bábuval?",
+   "a": [
+    "A CPAC Hungary konferencián",
+    "A Fidesz évértékelőjén",
+    "A Békemeneten",
+    "A Tisza debreceni kampányzáróján"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/03/21/bevittek-magyar-petert-a-cpac-re",
+   "n": "Infostart, 2026. március 21.; a Telex is írt a bábuval „haknizó” Pócsról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi váltotta ki, hogy Forsthoffer Ágnes 2026 novemberében kitiltotta Pócs Jánost az Országgyűlésből?",
+   "a": [
+    "A szavazás lezárása után utólag próbált szavazni",
+    "Disznóvágós videót forgatott a teremben",
+    "Füstgyertyát gyújtott",
+    "Megütött egy tiszás képviselőt"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/11/05/pocs-janost-harom-ulesnapra-kitiltotta-az-orszaggyulesbol-forsthoffer-agnes",
+   "n": "444, 2026. november 5.; a Daily News Hungary is beszámolt róla. A házelnök a sorozatos zavarásra is hivatkozott.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit tiltott ki Forsthoffer Ágnes 2026 júliusában a stábjával együtt három hónapra az Országházból, mert sajtótudósítói engedély nélkül, a Fidesz-frakció vendégeként forgatott?",
+   "a": [
+    "Bohár Dánielt",
+    "Deák Dánielt",
+    "Ábrahám Róbertet",
+    "Kaszás Márkot"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/07/14/forsthoffer-agnes-harom-honapra-kitiltotta-bohar-danielt-a-parlamentbol",
+   "n": "Telex és 444, 2026. július 14.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan kommentálta Bohár Dániel, hogy 2026 júliusában kitiltották az Országházból?",
+   "a": [
+    "„Ez már a tiszás szólásszabadság”",
+    "„Reszkessetek, betörők!”",
+    "„A bíróságon találkozunk”",
+    "„Nincs második esély”"
+   ],
+   "y": 2026,
+   "s": "https://www.economx.hu/belfold/2026/07/14/forsthoffer-agnes-kitiltas-bohar-daniel-parlament/",
+   "n": "Economx és Telex, 2026. július 14.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik szerkesztőség megkeresése után rendelt el vizsgálatot Forsthoffer Ágnes 2026 júliusában Bohár Dániel országházi forgatásai miatt?",
+   "a": [
+    "A Telexé",
+    "A Partizáné",
+    "A 444-é",
+    "A HVG-é"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/07/06/bohar-daniel-fidesz-parlament-propagandista",
+   "n": "Telex, 2026. július 6.; a 444 is megírta a kitiltást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik fitneszedző búcsúzott el 2026 áprilisában egy videóban Orbán Viktortól, „Ne bántsatok, hadd gyászoljak!” kéréssel?",
+   "a": [
+    "Schobert Norbert",
+    "Rubint Réka",
+    "Ábrahám Róbert",
+    "Kaszás Márk"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/elet/20260423_schobert-norbert-orban-viktor-2026-os-valasztasok-kormanyvaltas",
+   "n": "HVG, 2026. április 23.; a 444 korábban is írt Schobert Orbán-rajongásáról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik pártelnök kifogásolta 2026. február 14-én, hogy Orbán Viktor drogügyekkel hírbe került celebekről posztolt az évértékelője után?",
+   "a": [
+    "Toroczkai László",
+    "Dobrev Klára",
+    "Magyar Péter",
+    "Kovács Gergely"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/14/orban-viktor-evertekelo-reakcio-dobrev-klara-toroczkai-laszlo",
+   "n": "Telex, 2026. február 14.; a 444 is írt a celebvideóról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi a címe a Magyar Péterről szóló dokumentumfilmnek, amely 2026. március 12-én került a mozikba?",
+   "a": [
+    "Tavaszi szél – Az ébredés",
+    "Most vagy soha",
+    "Árad a Tisza",
+    "A biztos választás"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/11/tavaszi-szel-magyar-peter-tisza-interju-dokumentumfilm-topolanszky-tamas-yvan-sumeghy-claudia",
+   "n": "Telex, 2026. március 11.; a 444 és az Euronews is írt a filmről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki rendezte a Magyar Péterről szóló Tavaszi szél – Az ébredés című, 2026-os dokumentumfilmet?",
+   "a": [
+    "Topolánszky Tamás Yvan",
+    "Radnai Márk",
+    "Gulyás Márton",
+    "Puzsér Róbert"
+   ],
+   "y": 2026,
+   "s": "https://cineuropa.org/film/490997/",
+   "n": "Cineuropa és Telex (2026. március 11.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik munkacsoportot vezette a Tisza Pártban Csercsa Balázs, aki 2026 januárjában kilépett, és az Indexnek adott interjúban bírálta Magyar Pétert?",
+   "a": [
+    "Az egyházügyit",
+    "Az oktatásit",
+    "Az egészségügyit",
+    "Az agrárt"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/01/28/csercsa-balazs-elmondta-miert-hagyta-ott-a-tisza-partot",
+   "n": "Infostart és Telex, 2026. január 28.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik lapnak adott interjút Csercsa Balázs 2026 januárjában, miután kilépett a Tiszából?",
+   "a": [
+    "Az Indexnek",
+    "A Mandinernek",
+    "A Telexnek",
+    "A Partizánnak"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/28/egy-volt-tiszassal-kozolt-interjut-az-index-magyar-szerint-csak-visszamondattak-vele-a-propaganda-hazugsagait",
+   "n": "Telex és Infostart, 2026. január 28.; Magyar Péter jogi lépéseket jelentett be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit hozott nyilvánosságra Csercsa Balázs 2026. március 30-án?",
+   "a": [
+    "A Tisza általa hitelesnek mondott energiatervét",
+    "A Fidesz kampányköltéseit",
+    "Szijjártó Péter telefonbeszélgetéseit",
+    "Az MKKP kampány-elszámolását"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/03/30/csercsa-balazs-kozzetette-a-tisza-part-energiatervet-eltorolnek-a-rezsicsokkentest-es-vedett-uzemanyagarat/amp",
+   "n": "Infostart és Origo; a 444 „állítólagos Tisza-programnak” nevezte, a párt cáfolta.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit mentettek fel 2026. április 16-án, a választás utáni héten a TV2 hírigazgatói posztjáról, amely meg is szűnt?",
+   "a": [
+    "Szalai Viviant",
+    "Vaszily Miklóst",
+    "Pálffy Istvánt",
+    "Rákay Philipet"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/16/megszunik-szalai-vivien-hirigazgatoi-pozicioja-a-tv2-nel",
+   "n": "Telex és 444, 2026. április 16.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik TV2-es hírműsor megszűnését jelentette be Vaszily Miklós 2026 májusában?",
+   "a": [
+    "Tények",
+    "Napló",
+    "Mokka",
+    "Aktív"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/05/07/vege-a-tenyeknek-megszunik-a-tv2-hiradonak-alcazott-propagandamusora",
+   "n": "444 és HVG, 2026. május 7–8.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a TV2 elnök-vezérigazgatója, aki 2026 májusában a Tények megszűnését bejelentette?",
+   "a": [
+    "Vaszily Miklós",
+    "Vida József",
+    "Szalai Vivien",
+    "Mészáros Lőrinc"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/kultura/20260507_rtl-hirado-eros-antonia-szello-istvan-tv2-tenyek",
+   "n": "HVG és 444, 2026. május 7.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen néven indult újra 2026 augusztusában a TV2 híradója a megszűnt Tények helyett?",
+   "a": [
+    "TV2 Híradó",
+    "Tények Plusz",
+    "Kettő Esti",
+    "Napló Híradó"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/after/2026/08/02/tv2-tenyek-tv2-hirado-pachmann-peter-szedmak-zita",
+   "n": "Telex (2026. augusztus 2.) és 444 (augusztus 3.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit ismert el először nyilvánosan Mészáros Lőrinc csoportja 2026. április 27-én, Magyar Péternek írt levele kapcsán?",
+   "a": [
+    "Hogy a TV2 az övé, és nem tervezik eladni",
+    "Hogy eladja az Opus Globalt",
+    "Hogy visszalép a Puskás Akadémia éléről",
+    "Hogy feljelentést tesz Magyar Péter ellen"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/04/27/meszaros-lorinc-tv2-nem-elado-eloszor-nevezte-sajatjanak",
+   "n": "Telex és 444, 2026. április 27.",
+   "v2": "ok"
+  },
+  {
+   "q": "Minek nevezte Magyar Péter Mészáros Lőrinc 2026. április 27-i levelét?",
+   "a": [
+    "Egyszerre könyörgésnek és fenyegetőzésnek",
+    "Szerelmes levélnek",
+    "Feljelentésnek",
+    "Vallomásnak"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/27/magyar-peter-koszoni-hogy-meszaros-lorinc-vegre-beismeri-hogy-o-all-a-tv2-nevu-gobbelsi-stilusu-propagandagyar-mogott",
+   "n": "444 és Economx, 2026. április 27.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit állított Magyar Péter 2026 áprilisában a TV2-ről, ami Mészáros Lőrinc levelét kiváltotta?",
+   "a": [
+    "Hogy a TV2-t és más médiumokat áron alul akarják eladni",
+    "Hogy a TV2-t államosítják",
+    "Hogy a TV2 csődöt jelentett",
+    "Hogy a TV2-t az RTL veszi meg"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/27/meszaros-lorinc-levelet-irt-magyar-peternek-egyben-kozolte-nem-tervezik-eladni-a-tv2-t",
+   "n": "444 és Economx, 2026. április 27.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta 2026 áprilisában a HVG-nek, hogy „a TV2 tényleges tulajdonosa nem Mészáros Lőrinc”?",
+   "a": [
+    "Vida József, a csatorna papíron többségi tulajdonosa",
+    "Vaszily Miklós",
+    "Balásy Gyula",
+    "Rogán Antal"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/360/20260430_vida-jozsef-tv2-meszaros-lorinc-tenyleges-tulajdonos",
+   "n": "HVG360, 2026. április 30.; a szeretlekmagyarorszag.hu is idézte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik reklámcég-csoportot adta el Mészáros Lőrinc 2026 novemberében (a cég a közmédiával és a TV2-vel is dolgozott)?",
+   "a": [
+    "Atmedia",
+    "Lounge",
+    "New Land Media",
+    "Mediaworks"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/11/12/atmedia-merszaros-lorinc-puch-laszlo-reklamceg-tv2-kozmedia",
+   "n": "Telex és Infostart, 2026. november 12.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a kezébe kerül teljes egészében az Indexet kiadó Indamedia-csoport a 2026 decemberében a GVH-nak bejelentett ügylet szerint?",
+   "a": [
+    "Vaszily Miklóséba",
+    "Mészáros Lőrincébe",
+    "Ziegler Gáborébe",
+    "Balásy Gyuláéba"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/after/2026/12/07/vaszily-miklos-indamedia-network-zrt-ziegler-gabor-gazdasagi-versenyhivatal",
+   "n": "Telex (december 7.) és HVG360 (december 9.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Kitől vásárolja meg Vaszily Miklós az Indamedia Network Zrt. 50 százalékát a 2026. decemberi bejelentés szerint?",
+   "a": [
+    "Ziegler Gábortól",
+    "Mészáros Lőrinctől",
+    "Vida Józseftől",
+    "Matolcsy Ádámtól"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/after/2026/12/07/vaszily-miklos-indamedia-network-zrt-ziegler-gabor-gazdasagi-versenyhivatal",
+   "n": "Telex és HVG360, 2026. december.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek az M1 Híradó főszerkesztői megbízását vonták vissza 2026 augusztusában, alig egy nappal a bejelentés után?",
+   "a": [
+    "Hajdú Gáborét",
+    "Kert Attiláét",
+    "Bodacz Balázsét",
+    "Császár Attiláét"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/08/04/maris-visszavontak-hajdu-gabor-es-borsa-miklos-megbizatasat-egyikuk-sem-lesz-az-m1-hirado-munkatarsa",
+   "n": "444 és Telex, 2026. augusztus 4.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a sajtósa volt korábban Hajdú Gábor, akit 2026 augusztusában fél nap után menesztettek az M1 Híradó éléről?",
+   "a": [
+    "Mészáros Lőrincé",
+    "Rogán Antalé",
+    "Lázár Jánosé",
+    "Matolcsy Györgyé"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/08/05/virtualis-lincselesrol-beszel-az-m1-hirado-elerol-fel-nap-utan-kirugott-hajdu-gabor-meszaros-lorinc-korabbi-sajtosa",
+   "n": "444 és Telex (Mészáros-csoport, Hír TV, Echo TV), 2026. augusztus.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen rövid kommentet írt Magyar Péter 2026 augusztusában Hajdú Gábor M1-es kinevezésének hírére, ami után a kinevezést visszavonták?",
+   "a": [
+    "„nem hinném…”",
+    "„Reszkessetek!”",
+    "„Gratulálok!”",
+    "„Ez vicc?”"
+   ],
+   "y": 2026,
+   "s": "https://www.origo.hu/belpol/2026/08/koztelevizio-magyar-peter-hajdu-gabor-borsa-miklos",
+   "n": "Origo; a 444 címe: „Magyar Péter nem hitte, nem is lett belőle semmise”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik volt közmédiás műsorvezető megbízását vonták vissza Hajdú Gáborével együtt 2026 augusztusában?",
+   "a": [
+    "Borsa Miklósét",
+    "Császár Attiláét",
+    "Pálffy Istvánét",
+    "Szalai Vivienét"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/after/2026/08/04/m1-hirado-kozmedia-visszavonas",
+   "n": "Telex és 444, 2026. augusztus 4.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mivel jellemezte Hajdú Gábor a 2026. augusztusi menesztése körüli eseményeket?",
+   "a": [
+    "Virtuális lincselésnek",
+    "Rendszerváltásnak",
+    "Szakmai félreértésnek",
+    "Kémkedésnek"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/08/05/virtualis-lincselesrol-beszel-az-m1-hirado-elerol-fel-nap-utan-kirugott-hajdu-gabor-meszaros-lorinc-korabbi-sajtosa",
+   "n": "444 és Origo, 2026. augusztus 5.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta a Hajdú-ügy után 2026 augusztusában: „Ha a miniszterelnök mondja meg, hogy ki (nem) lehet a köztévé vezetője, akkor az kormánytévé”?",
+   "a": [
+    "Török Gábor",
+    "Hann Endre",
+    "Gulyás Márton",
+    "Lakner Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/08/04/torok-gabor-kozmedia-hajdu-gabor-borsa-miklos-megbizatas-visszavonas-magyar-peter-reakcio",
+   "n": "Telex és Economx, 2026. augusztus 4.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett 2026 júliusában a közmédia hírigazgatója, aki korábban a Hír TV Célpont című műsorában dolgozott?",
+   "a": [
+    "Bodacz Balázs",
+    "Hajdú Gábor",
+    "Kert Attila",
+    "Horváth András"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/07/04/mindent-vallalok-az-elmult-tobb-mint-ket-evtizedbol-megszolalt-a-piko-andras-kiskoru-lanyat-lejarato-leendo-kozmedia-vezetokent-emlegetett-bodacz-balazs",
+   "n": "444 és Media1; a Portfolio is közölte a közmédia új vezetőinek névsorát (2026. július 3.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett 2026 nyarán a Partizán főszerkesztője, aki novemberben bejelentette, hogy az év végén lemond?",
+   "a": [
+    "Földiák Vince",
+    "Gulyás Márton",
+    "Pottyondy Edina",
+    "Kálmán Olga"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/11/13/a-csapat-negyedet-elkuldik-a-partizantol-az-ev-vegevel-a-foszerkeszto-is-lemond",
+   "n": "444, 2026. november 13.; a Partizán angol Wikipédia-szócikke is rögzíti.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki veszi át középtávon a Partizán szerkesztőségének irányítását Földiák Vince 2026 év végi lemondása után?",
+   "a": [
+    "Gulyás Márton, a Partizán alapítója",
+    "Magyar Márton",
+    "Kálmán Olga",
+    "Pottyondy Edina"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/11/13/a-csapat-negyedet-elkuldik-a-partizantol-az-ev-vegevel-a-foszerkeszto-is-lemond",
+   "n": "444 és en.wikipedia (Partizán).",
+   "v2": "ok"
+  },
+  {
+   "q": "Kinek a tulajdonában áll a Kontroll nevű médium, amelynek Balásy Gyula 2026 májusában sírós interjút adott?",
+   "a": [
+    "Magyar Mártonéban, Magyar Péter öccséében",
+    "Gulyás Mártonéban",
+    "Vaszily Miklóséban",
+    "A Tisza Pártéban"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/pillanatkep/2026/12/11/pillanatkep-bango-sandor-pocs-janos-magyar-peter-orban-viktor-fidesz-tisza-kormany-nvvh-alkotmanyvedelmi-hivatal/",
+   "n": "Index (2026. december 11.) és 444 (2024): a Kontroll alapítója és egyedüli tulajdonosa Magyar Márton.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett a Fidesz-közeli influenszerközpont, a Megafon sorsa 2026 nyarán?",
+   "a": [
+    "Megszüntette működését, az utolsó munkatárs is távozott",
+    "Átvette a Tisza",
+    "Beolvadt a közmédiába",
+    "Új néven, állami pénzből folytatta"
+   ],
+   "y": 2026,
+   "s": "https://www.economx.hu/belfold/2026/06/25/szethullik-a-fideszes-media-az-utolso-megafonos-is-osszepakolt-mar/",
+   "n": "Economx (Media1-re hivatkozva) és a magyar Wikipédia; az Index már májusban leépítésekről írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik operaénekesnő nyerte meg Tisza-jelöltként a szolnoki (Jász-Nagykun-Szolnok 1.) választókerületet 2026-ban?",
+   "a": [
+    "Rost Andrea",
+    "Miklósa Erika",
+    "Kolonits Klára",
+    "Szulák Andrea"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/melleklet/valasztas-2026/valasztokeruletek/1101",
+   "n": "Telex választási melléklet; az angol Wikipédia körzetszócikke is rögzíti.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik háromszoros olimpiai bajnok vízilabdázó jutott be a Fidesz–KDNP listájáról 2026-ban, de végül nem ült be az Országgyűlésbe?",
+   "a": [
+    "Szécsi Zoltán",
+    "Kásás Tamás",
+    "Biros Péter",
+    "Varga Dénes"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/30/szecsi-zoltan-megsem-ul-be-a-parlamentbe",
+   "n": "Telex, Index, HVG és 444, 2026. április 30. – május 1.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki kapta meg a Fidesz-frakcióban Szécsi Zoltán helyét, miután az olimpiai bajnok 2026 tavaszán lemondott a mandátumáról?",
+   "a": [
+    "Horváth László",
+    "Pócs János",
+    "Menczer Tamás",
+    "Kocsis Máté"
+   ],
+   "y": 2026,
+   "s": "https://www.economx.hu/belfold/2026/05/02/gulyas-gergely-szecsi-zoltan-fidesz-frakcio/",
+   "n": "Economx (Gulyás Gergely bejelentése) és Pénzcentrum, 2026. május.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelöltjeinek támogatására kérte a szegedieket Botka László polgármester 2026 februárjában, miután az MSZP nem indított jelöltet?",
+   "a": [
+    "A Tiszáéra",
+    "A DK-éra",
+    "A Fidesz–KDNP-éra",
+    "A Mi Hazánkéra"
+   ],
+   "y": 2026,
+   "s": "https://10perc.hu/hir/belfold/2026/02/21/botka-laszlo-beallt-a-tisza-part-moge-szeged-a-tisza-legnagyobb-varosa",
+   "n": "10perc.hu és szeged.hu, 2026. február.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan nevezte Botka László Szegedet 2026 februárjában, a Tisza támogatására buzdítva?",
+   "a": [
+    "„A Tisza legnagyobb városa”",
+    "„A napfény fővárosa”",
+    "„Az ellenállás fellegvára”",
+    "„A baloldal utolsó bástyája”"
+   ],
+   "y": 2026,
+   "s": "https://szeged.hu/cikk/botka-laszlo-mutassunk-peldat-a-tisza-legnagyobb-varosaban",
+   "n": "szeged.hu és 10perc.hu, 2026. február; szójáték a folyóval.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik testület ülésén állapodott meg 2026. október 1-jén a kormány és a főváros a 120 milliárdos egyszeri támogatásról?",
+   "a": [
+    "A Fővárosi Közfejlesztések Tanácsa (FKT)",
+    "A Fővárosi Közgyűlés",
+    "A Nemzeti Gazdasági Tanács",
+    "A Költségvetési Tanács"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/10/01/egyszeri-120-milliardos-tamogatas-az-allamtol-a-fovarosnak-regionalis-bkk-parkolasi-bevetelek-atcsatornazasa-ezekrol-dontott-az-fkt",
+   "n": "444 és Telex, 2026. október 1.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mitől kellett elállnia a fővárosnak a kormánytól kapott, 2026. októberi 120 milliárdos egyszeri támogatásért cserébe?",
+   "a": [
+    "A szolidaritási hozzájárulás miatt indított perektől",
+    "A Lánchíd felújításától",
+    "A parkolási díjak emelésétől",
+    "Az olimpiai pályázattól"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/10/02/aranykor-vagy-arulas-ki-orulhet-annak-hogy-megallapodott-a-kormany-es-a-fovaros",
+   "n": "444, Portfolio és VG, 2026. október.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen felügyelőt rendelt a kormány Budapesthez a 2026. októberi kormány–főváros megállapodás részeként?",
+   "a": [
+    "Költségvetési felügyelőt",
+    "Kormánybiztost",
+    "Csődgondnokot",
+    "Rendőrségi összekötőt"
+   ],
+   "y": 2026,
+   "s": "https://hang.hu/belfold/karacsony-szerint-o-meg-orul-is-hogy-koltsegvetesi-felugyelot-kuld-a-fovarosra-a-tisza-kormany-192666",
+   "n": "hang.hu és 444, 2026. október.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen bevételek kerülnek a kerületektől a fővároshoz a 2026. október 1-jei FKT-megállapodás szerint, kiváltva a kerületi polgármesterek tiltakozását?",
+   "a": [
+    "A parkolási bevételek",
+    "Az iparűzési adó",
+    "Az építményadó",
+    "A közterület-használati díjak"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/10/02/parkolasi-rendszer-egysegesites-budapest-fovaros-keruletek",
+   "n": "Telex és 444, 2026. október.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik közlekedési szervezet regionálissá alakításáról is megállapodott a kormány és a főváros 2026. október 1-jén?",
+   "a": [
+    "A BKK-éról",
+    "A MÁV-éról",
+    "A Volánbuszéról",
+    "A HÉV-társaságéról"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/10/01/egyszeri-120-milliardos-tamogatas-az-allamtol-a-fovarosnak-regionalis-bkk-parkolasi-bevetelek-atcsatornazasa-ezekrol-dontott-az-fkt",
+   "n": "444 és Telex, 2026. október 1.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit tett Karácsony Gergely 2026. október 13-án a kerületi polgármesterekkel kapcsolatban?",
+   "a": [
+    "Bocsánatot kért, mert az utolsó pillanatban szólt nekik a parkolási megállapodásról",
+    "Beperelte őket",
+    "Lemondott a főpolgármesterségről",
+    "Kizárta őket a Fővárosi Közgyűlésből"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/10/13/karacsony-gergely-bocsanatot-kert-a-keruleti-polgarmesterektol",
+   "n": "444, Infostart és Origo, 2026. október 13.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik frakció kezdeményezett 2026 októberében rendkívüli fővárosi közgyűlést Karácsony Gergely jogköreinek korlátozására – sikertelenül?",
+   "a": [
+    "A Fidesz–KDNP",
+    "A Tisza",
+    "A DK",
+    "Az MKKP"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/10/16/rendkivuli-ulesen-nyestek-volna-le-karacsony-szarnyait-a-fideszesek-de-nem-sikerult",
+   "n": "444 (október 16.) és Origo.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a Tisza fővárosi közgyűlési frakciójának vezetője 2026 tavaszán, miután Bujdosó Andrea a parlamentbe került?",
+   "a": [
+    "Orbán Árpád",
+    "Porcher Áron",
+    "Vitézy Dávid",
+    "Tarr Zoltán"
+   ],
+   "y": 2026,
+   "s": "https://www.atv.hu/belfold/20260529/orban-arpad-tisza-frakciovezeto/",
+   "n": "ATV (május 29.) és hang.hu.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 2026. augusztus 16-i négy időközi önkormányzati választás közül hol kapott ki egyedül a Tisza Sziget által támogatott jelölt?",
+   "a": [
+    "Mohácson",
+    "Makón",
+    "Mátészalkán",
+    "Mezőtúron"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/08/17/vasarnap-idokozi-valasztasok-mohacs-mako-mateszalka-mezotur",
+   "n": "Telex és Index, 2026. augusztus 17.",
+   "v2": "ok"
+  },
+  {
+   "q": "Miért kellett 2026 nyarán időközi önkormányzati választásokat tartani például Mohácson, Makón, Mátészalkán és Mezőtúron?",
+   "a": [
+    "A helyi képviselők parlamenti képviselők lettek, és összeférhetetlenség miatt lemondtak",
+    "Megsemmisítették a 2024-es eredményeket",
+    "Feloszlatták a testületeket",
+    "Összevonták a településeket"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/08/17/vasarnap-idokozi-valasztasok-mohacs-mako-mateszalka-mezotur",
+   "n": "Telex és Index, 2026. augusztus 17.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban indult csak egyetlen jelölt a 2026. augusztus 16-i időközi önkormányzati választáson?",
+   "a": [
+    "Mezőtúron",
+    "Mohácson",
+    "Makón",
+    "Mátészalkán"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/08/17/idokozi-valasztas-mohacs-mako-mateszalka-mezotur/",
+   "n": "Index és dehir.hu, 2026. augusztus 17.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kik nyertek Magyar Péter szerint 2026. augusztus 30-án az enyingi, hajdúböszörményi, hajdúbagosi és sárvári időközi választásokon?",
+   "a": [
+    "A Tisza Szigetek által támogatott jelöltek",
+    "A Fidesz jelöltjei",
+    "A Mi Hazánk jelöltjei",
+    "A DK jelöltjei"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260830_enying-uj-polgarmestert-valasztott",
+   "n": "HVG és Népszava, 2026. augusztus 30.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelöltje nyerte a 2026. október 4-i nagykátai időközi önkormányzati választást?",
+   "a": [
+    "A Fideszé",
+    "A Tiszáé",
+    "A Mi Hazánké",
+    "Az MKKP-é"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/10/05/fideszes-jelolt-nyerte-meg-a-nagykatai-idokozi-valasztast",
+   "n": "444 és Telex, 2026. október 4–5.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit kértek 2026 őszén a megyei jogú városok a Tisza-kormánytól, a fővárosi megállapodásra hivatkozva?",
+   "a": [
+    "A Budapestnek járóval arányos támogatást",
+    "Saját rendőrséget",
+    "A szolidaritási hozzájárulás megduplázását",
+    "Hogy fővárosi rangot kapjanak"
+   ],
+   "y": 2026,
+   "s": "https://10perc.hu/hir/belfold/2026/10/06/a-megyei-jogu-varosok-is-a-budapestnek-jaroval-aranyos-tamogatast-kernek",
+   "n": "10perc.hu (október 6.); már májusban tíz megyei jogú város polgármestere fordult a kormányhoz (budaorsiinfo.hu).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kínai akkumulátorgyártó debreceni gyára miatt adott ki közleményt Debrecen önkormányzata 2026 májusában szennyezési hírek után?",
+   "a": [
+    "CATL",
+    "BYD",
+    "Samsung SDI",
+    "EVE Energy"
+   ],
+   "y": 2026,
+   "s": "https://www.debreceninap.hu/helyi/2026/05/28/catl-szennyezes-kozlemenyt-adott-ki-debrecen-onkormanyzata/",
+   "n": "Debreceni Nap és haon.hu, 2026.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki Debrecen fideszes polgármestere, aki 2026 októberében cáfolta, hogy a város egyedi adókedvezményt adott a CATL-nek?",
+   "a": [
+    "Papp László",
+    "Kósa Lajos",
+    "Barcsa Lajos",
+    "Pósán László"
+   ],
+   "y": 2026,
+   "s": "https://www.haon.hu/helyi-kozelet/2026/10/debrecen-polgarmester-papp-laszlo-tarkanyi-zsolt-catl",
+   "n": "haon.hu és Debreciner, 2026.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki lett a Tisza-kormány sportért felelős államtitkára 2026 májusában?",
+   "a": [
+    "Kálnoki-Kiss Attila",
+    "Schmidt Ádám",
+    "Szántó Dávid",
+    "Kulcsár Krisztián"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/24/allamtitkarok-miniszteriumok-vegzettseg-eletpalya-kinevezes",
+   "n": "Telex (május 24.) és HVG (július 22.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik minisztériumhoz került a sport a Tisza-kormányban 2026-ban?",
+   "a": [
+    "A Belügyminisztériumhoz",
+    "A Miniszterelnökséghez",
+    "A Társadalmi Kapcsolatokért és Kultúráért Felelős Minisztériumhoz",
+    "Az Oktatási és Gyermekügyi Minisztériumhoz"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/24/allamtitkarok-miniszteriumok-vegzettseg-eletpalya-kinevezes",
+   "n": "Telex; a 444 szerint a belügyminiszter nyilatkozott a sporttámogatásokról (2026. május 25.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen sportágban volt világbajnok Kálnoki-Kiss Attila, aki 2026-ban sportállamtitkár lett?",
+   "a": [
+    "Öttusában",
+    "Kajak-kenuban",
+    "Vívásban",
+    "Úszásban"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/24/allamtitkarok-miniszteriumok-vegzettseg-eletpalya-kinevezes",
+   "n": "Telex „Ki kicsoda” cikke; HVG.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik sportnapilap főszerkesztője volt korábban Kálnoki-Kiss Attila, a Tisza-kormány sportállamtitkára?",
+   "a": [
+    "A Nemzeti Sporté",
+    "A Sport Ticketé",
+    "A Csakfoci.hu-é",
+    "Az Index Sporté"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/24/allamtitkarok-miniszteriumok-vegzettseg-eletpalya-kinevezes",
+   "n": "Telex és HVG, 2026.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit állított Kálnoki-Kiss Attila sportállamtitkár 2026 júliusában a korábban Magyarországon rendezett világversenyekről?",
+   "a": [
+    "Masszívan túlárazhatták őket",
+    "Mind nyereségesek voltak",
+    "Mind uniós pénzből készültek",
+    "Egyiket sem kellett volna megrendezni"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/sport/2026/07/22/tularazas-sport-vilagversenyek-kalnoki-kiss-attila",
+   "n": "Telex és HVG, 2026. július 22.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen nemzetközi sportversenyeket nem támogat a jövőben az állam a sportállamtitkárság 2026. júliusi bejelentése szerint?",
+   "a": [
+    "Amelyek szinte teljesen állami pénzből valósulnának meg",
+    "Amelyeket nem Budapesten rendeznek",
+    "A téli sportágakéit",
+    "Amelyeken nincs magyar induló"
+   ],
+   "y": 2026,
+   "s": "https://xpatloop.com/channels/2026/07/spending-on-sports-events-in-hungary-to-be-slashed-by-govt.html",
+   "n": "Xpatloop és Telex, 2026. július.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit javasolt Kálnoki-Kiss Attila 2026 júliusában a sukorói Kovács Katalin Nemzeti Kajak-Kenu Akadémiával kapcsolatban?",
+   "a": [
+    "Hogy augusztus 1-jétől fizessen bérleti díjat",
+    "Hogy zárják be",
+    "Hogy adják el egy külföldi befektetőnek",
+    "Hogy költözzön Budapestre"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/sport/2026/07/27/kalnoki-kiss-attila-javasolja-hogy-fizessen-berleti-dijat-a-kovacs-katalin-nemzeti-kajak-kenu-akademia",
+   "n": "Telex és 444, 2026. július 27.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik korábbi sportállamtitkár döntése alapján használta bérleti díj nélkül a sukorói kajak-kenu akadémia az állami létesítményt (a 444 2026. júliusi cikke szerint)?",
+   "a": [
+    "Schmidt Ádámé",
+    "Szabó Tündéé",
+    "Fürjes Balázsé",
+    "Kálnoki-Kiss Attiláé"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/07/27/sajat-ferje-mentesitette-kovacs-katalint-hogy-az-akademiaja-berleti-dijat-fizessen-de-augusztustol-varhatoan-pengetniuk-kell",
+   "n": "444 és Telex, 2026. július 27.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan reagált a Puskás Akadémia a kormány 2026 októberében közzétett taotérképére?",
+   "a": [
+    "Megtévesztőnek nevezte",
+    "Megköszönte az átláthatóságot",
+    "Visszafizette a támogatást",
+    "Pert indított az MLSZ ellen"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/sport/futball/2026/10/29/puskas-akademia-tao-terkep-magyar-kormany-kozlemeny",
+   "n": "Index (október 29.) és Délmagyar/Beol (november).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik alapítvány működteti a Puskás Akadémiát, amely a kormány 2026-os taotérképe szerint 11 év alatt mintegy 45 milliárd forint támogatáshoz jutott?",
+   "a": [
+    "A Felcsúti Utánpótlás Neveléséért Alapítvány",
+    "A Pallas Athéné Domus Meriti Alapítvány",
+    "A Nemzeti Sportügynökség Alapítvány",
+    "A Mathias Corvinus Collegium Alapítvány"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/sport/futball/2026/10/29/puskas-akademia-tao-terkep-magyar-kormany-kozlemeny",
+   "n": "Index és Délmagyar, 2026; a tulajdonost az angol Wikipédia Pancho Aréna-szócikke is rögzíti.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi történt 2026. október 27-én a Ferencváros tisztújításán, a sportvezetői összeférhetetlenségi törvény előkészítése idején?",
+   "a": [
+    "Újraválasztották Kubatov Gábort elnöknek",
+    "Kubatov Gábor visszalépett",
+    "Deutsch Tamást választották elnöknek",
+    "Elhalasztották a tisztújítást"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/10/27/ujravalasztottak-kubatov-gabort-a-fradi-elnokekent",
+   "n": "444 (október 27.) és Telex (október 20.: Kubatov Magyar Péter fenyegetése ellenére is indul).",
+   "v2": "ok"
+  },
+  {
+   "q": "Kihez fordult videóban Kubatov Gábor 2026 novemberében, hogy maradhasson a Fradi elnöke?",
+   "a": [
+    "Baka András köztársasági elnökhöz",
+    "Magyar Péter miniszterelnökhöz",
+    "Forsthoffer Ágnes házelnökhöz",
+    "Az UEFA elnökéhez"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/11/24/kubatov-gabor-az-allamfot-keri-hadd-maradhasson-fradi-elnok",
+   "n": "444 (november 24.); Baka András végül az Alkotmánybírósághoz küldte a törvényt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol működtetett melegedő- és segítősátrat („Helpsátor”) a Kétfarkú Kutya Párt 2026 januárjában?",
+   "a": [
+    "A Nyugati téren",
+    "A Blahán",
+    "A Kossuth téren",
+    "A Széll Kálmán téren"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/22/ketfarku-kutyapart-nyugati-ter-melegedosator-helpsator-hajektalansag-aktivistak-szabo-marton-csoki",
+   "n": "Telex (január 22.) és az MKKP honlapja.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogy hívták a Kétfarkú Kutya Párt 2026-os kampánybuszát?",
+   "a": [
+    "Országos Hiánypótló Busz",
+    "Kutyabusz Expressz",
+    "Rendszerbontó Járat",
+    "Embert Szállító Busz"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/03/12/mkkp-magyar-ketfarku-kutya-part-orszagjaras-kampany-valasztas-2026-busz/",
+   "n": "Index, 2026. március 12.; az MKKP kampányoldala is bemutatta.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Telex szerint miért költötte el a Kétfarkú Kutya Párt a teljes, 686 millió forintos kampánytámogatást 2026-ban?",
+   "a": [
+    "Mert fel sem merült bennük, hogy nem érik el az egy százalékot",
+    "Mert művészeti akciónak szánták",
+    "Mert elírták a költségvetést",
+    "Mert adományokból akarták visszafizetni már előre"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/18/valasztas-2026-magyar-ketfarku-kutyapart-kampanytamogatas",
+   "n": "Telex (április 18.); az Infostart a kampány-elszámolásról írt.",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Nagyjából hány ezer szavazat érkezett összesen a Telex 2026. májusi Szájkarate 3.0 olvasói versenyében?",
+   "v": 110,
+   "u": "ezer szavazat",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/26/szajkarate-valasztasi-kampany-eredmenyhirdetes",
+   "n": "Telex eredményhirdetés: több mint 110 ezer szavazat; a hirnavigator.hu is átvette.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány induló (szó) versenyez a Telex 2026. decemberi Szájkarate 4. versenyében a legutáltabb magyar szó címért?",
+   "v": 16,
+   "u": "szó",
+   "y": 2026,
+   "s": "https://telex.hu/karakter/kultura/2026/12/09/szajkarate-negyedik-undorito-gyuloletes",
+   "n": "Telex Karakter, 2026. december 9.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány ülésnapra tiltotta ki Forsthoffer Ágnes Pócs Jánost az Országgyűlésből 2026 novemberében?",
+   "v": 3,
+   "u": "ülésnap",
+   "y": 2026,
+   "s": "https://444.hu/2026/11/05/pocs-janost-harom-ulesnapra-kitiltotta-az-orszaggyulesbol-forsthoffer-agnes",
+   "n": "444 (november 5. és december 7.), Daily News Hungary.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány igen szavazattal függesztette fel az Országgyűlés 2026. december 7-én Pócs János mentelmi jogát?",
+   "v": 134,
+   "u": "szavazat",
+   "y": 2026,
+   "s": "https://444.hu/2026/12/07/harom-ulesnapra-kitiltottak-pocs-janost-az-orszaggyulesbol-es-a-mentelmi-jogat-is-felfuggesztettek",
+   "n": "444 és Daily News Hungary: 134 igen, 42 nem, 1 tartózkodás.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány hónapra tiltották ki Bohár Dánielt és stábját az Országházból 2026 júliusában?",
+   "v": 3,
+   "u": "hónap",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/07/14/forsthoffer-agnes-harom-honapra-kitiltotta-bohar-danielt-a-parlamentbol",
+   "n": "Telex, 444 és Economx, 2026. július 14.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány év után adott ismét interjút a Kossuth Rádiónak Gulyás Márton 2026 szeptemberében?",
+   "v": 12,
+   "u": "év",
+   "y": 2026,
+   "s": "https://contextus.hu/gulyas-marton-kossuth-radio-interju-kozmedia/",
+   "n": "contextus.hu és napiujsag.hu, 2026. szeptember.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Partizán stábjának hány százalékától vált meg a csatorna a 2026. novemberi bejelentés szerint (az év végével)?",
+   "v": 26,
+   "u": "%",
+   "y": 2026,
+   "s": "https://444.hu/2026/11/13/a-csapat-negyedet-elkuldik-a-partizantol-az-ev-vegevel-a-foszerkeszto-is-lemond",
+   "n": "444: a 72 fős stáb 26 százaléka; az angol Wikipédia is említi az átalakítást.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forint egyszeri állami támogatást kapott Budapest a 2026. október 1-jei kormány–főváros megállapodás alapján?",
+   "v": 120,
+   "u": "milliárd Ft",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/10/22/fovarosi-onkormanyzat-tamogatas-kormany-megallapodas",
+   "n": "Telex, 444, Portfolio és VG, 2026. október.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forintos működési megtakarítást vállalt a főváros 2027-re a 2026. októberi kormány–főváros megállapodásban?",
+   "v": 20,
+   "u": "milliárd Ft",
+   "y": 2026,
+   "s": "https://444.hu/2026/10/02/aranykor-vagy-arulas-ki-orulhet-annak-hogy-megallapodott-a-kormany-es-a-fovaros",
+   "n": "444 és hang.hu, 2026. október.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány milliárd forint szolidaritási hozzájárulást fizetett be a főváros 2026. október 15-én, a 120 milliárdos állami támogatás után?",
+   "v": 86,
+   "u": "milliárd Ft",
+   "y": 2026,
+   "s": "https://444.hu/2026/10/02/aranykor-vagy-arulas-ki-orulhet-annak-hogy-megallapodott-a-kormany-es-a-fovaros",
+   "n": "444 és Portfolio; a Telex szerint ezután kb. 30 milliárd maradt a városnál.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2026. augusztus 16-i mohácsi időközi önkormányzati választáson? (egészre kerekítve)",
+   "v": 21,
+   "u": "%",
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/08/17/idokozi-valasztas-mohacs-mako-mateszalka-mezotur/",
+   "n": "Index és Hungary Today: 2538 jogosultból 522 szavazott (20,57%).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2026. augusztus 16-i makói időközi önkormányzati választáson?",
+   "v": 24,
+   "u": "%",
+   "y": 2026,
+   "s": "https://szeged365.hu/2026/08/17/idokozi-onkormanyzati-valasztast-tartottak-makon-csupan-24-szazalekos-volt-a-reszveteli-arany/",
+   "n": "szeged365.hu és Telex, 2026. augusztus 17.",
+   "v2": "ok"
+  },
+  {
+   "q": "A kormány 2026. októberi taotérképe szerint nagyjából hány milliárd forint támogatást kapott 11 év alatt a Puskás Akadémiát működtető alapítvány?",
+   "v": 45,
+   "u": "milliárd Ft",
+   "y": 2026,
+   "s": "https://index.hu/sport/futball/2026/10/29/puskas-akademia-tao-terkep-magyar-kormany-kozlemeny",
+   "n": "Index és Délmagyar/Beol, 2026.",
+   "v2": "ok"
+  },
+  {
+   "q": "A 2026 őszén benyújtott sportvezetői összeférhetetlenségi szabályok szerint hány évig nem lehet sportvezető egy volt képviselő a mandátuma megszűnése után?",
+   "v": 4,
+   "u": "év",
+   "y": 2026,
+   "s": "https://444.hu/2026/11/11/szigoritanak-a-torvenyjavaslatot-ami-ellehetetlenitene-kubatov-gabort-a-fradi-elnokekent",
+   "n": "444 (november 11.) és Telex (szeptember 18.).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány millió forintra csökkentette a Kétfarkú Kutya Párt 2026 áprilisában a kampánytámogatás visszafizetésére indított adománygyűjtése célösszegét?",
+   "v": 643,
+   "u": "millió Ft",
+   "y": 2026,
+   "s": "https://kontroll.hu/cikk/belfold/2026/04/25/mar-csak-643-milliot-akar-oesszeszedni-az-mkkp",
+   "n": "Kontroll (április 25.) és 10perc.hu.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik napon (2026. március hányadikán) került a mozikba a Magyar Péterről szóló Tavaszi szél – Az ébredés című dokumentumfilm?",
+   "v": 12,
+   "u": "március",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/11/tavaszi-szel-magyar-peter-tisza-interju-dokumentumfilm-topolanszky-tamas-yvan-sumeghy-claudia",
+   "n": "Telex és 444 (2026. március 12.), IMDb.",
+   "v2": "ok"
+  }
+ ]
+}
