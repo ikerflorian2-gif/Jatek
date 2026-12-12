@@ -16,15 +16,15 @@
   {
    "q": "Kiknek jár elsősorban a Tisza-kormány 2026 őszén kifizetett, gyermekenként 100 ezer forintos iskolakezdési támogatása?",
    "a": [
-    "A rendszeres gyermekvédelmi kedvezményben részesülő családoknak",
-    "Minden általános iskolás gyereknek",
+    "Gyermekvédelmi kedvezményben részesülőknek",
+    "Minden általános iskolásnak",
     "Csak az első osztályosoknak",
     "A köztisztviselők gyermekeinek"
    ],
    "y": 2026,
    "s": "https://telex.hu/gazdasag/2026/07/02/raszorulo-csaladok-iskolakezdesi-tamogatas",
    "n": "A Telex és a NAV tájékoztatója szerint a rászoruló (rgyk-s, illetve egyszülős) családok kapják.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik hivatal megszüntetését szavazta meg az Országgyűlés 2026. június 30-án?",
@@ -37,7 +37,7 @@
    "y": 2026,
    "s": "https://444.hu/2026/06/30/az-orszaggyules-megszavazta-a-szuverenitasvedelmi-hivatal-megszunteteset",
    "n": "A 444 és a Telex is megírta a június 30-i szavazást.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Ki volt a 2026 nyarán megszüntetett Szuverenitásvédelmi Hivatal elnöke, aki szerint a hivatal eltörlését Brüsszel rendelte meg?",
@@ -50,12 +50,12 @@
    "y": 2026,
    "s": "https://444.hu/2026/06/03/lanczi-tamas-brusszel-rendelte-meg-a-szuverenitasvedelmi-hivatal-eltorleset",
    "n": "A 444 több cikke és az Economx is Lánczi Tamásként, a hivatal elnökeként idézi.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik minisztériumba olvadt be a Szuverenitásvédelmi Hivatal a megszüntetéséről szóló 2026-os törvény szerint?",
    "a": [
-    "Az igazságügyért felelős minisztériumba",
+    "Az igazságügyi tárcába",
     "A Belügyminisztériumba",
     "A Külügyminisztériumba",
     "A Miniszterelnökségbe"
@@ -63,7 +63,7 @@
    "y": 2026,
    "s": "https://net.jogtar.hu/jogszabaly?docid=a2600024.tv",
    "n": "A 2026. évi XXIV. törvény szövege és az Infostart is az igazságügyi tárcába való beolvadást írja.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik napon váltak nyilvánossá 2026-ban az ügynökakták (lépett hatályba az erről szóló törvény érdemi része)?",
@@ -76,12 +76,12 @@
    "y": 2026,
    "s": "https://mult-kor.hu/november-4-en-hozhatjak-nyilvanossagra-az-ugynokaktakat-20260929",
    "n": "A Múlt-kor és az Aktum összefoglalója szerint a módosítás november 4-re tette a nyilvánosságra hozatalt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik intézmény teszi közzé a 2026-os törvény alapján a kádári állambiztonsági iratok (hatos kartonok, B-naplók) adatait?",
    "a": [
-    "Állambiztonsági Szolgálatok Történeti Levéltára (ÁBTL)",
+    "Állambiztonsági Levéltár (ÁBTL)",
     "Nemzeti Emlékezet Bizottsága",
     "Magyar Nemzeti Levéltár",
     "Terror Háza Múzeum"
@@ -89,7 +89,7 @@
    "y": 2026,
    "s": "https://gdpr.blog.hu/2026/09/16/megjelent_az_ugynokaktak_nyilvanossagra_hozatalara_vonatkozo_torvenyjavaslat",
    "n": "A GDPR blog és az Újpesti Hírmondó is az ÁBTL közzétételi feladatát írja.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik hónapban fogadta el az Országgyűlés 2026-ban az ügynökakták nyilvánosságáról szóló törvényt?",
@@ -102,12 +102,12 @@
    "y": 2026,
    "s": "https://egrielet.hu/2026/09/16/nevek-es-titkok-kerulhetnek-napvilagra-megnyilnak-az-ugynokaktak/",
    "n": "Az Egri Élet és az Újpesti Hírmondó szerint szeptember 15-én szavazták meg.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hol mondott beszédet Orbán Viktor 2026. július 25-én, 16 év után először ellenzéki pártvezetőként?",
    "a": [
-    "Tusványoson (Tusnádfürdőn)",
+    "Tusványoson",
     "Kötcsén",
     "Lakiteleken",
     "Felcsúton"
@@ -115,7 +115,7 @@
    "y": 2026,
    "s": "https://szekelyhon.ro/aktualis/a-nap-amikor-orban-viktor-16-ev-utan-ellenzeki-partvezetokent-mond-beszedet-tusvanyoson",
    "n": "A Székelyhon és az Index percről percre tudósítása is Tusványosról szól.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hol tartotta Orbán Viktor 2026 szeptemberében azt a zárt körű beszédét, amelynek felvétele később felkerült a YouTube-ra, és amelyben a választási vereség okairól is beszélt?",
@@ -128,7 +128,7 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/09/18/orban-viktor-kotcsei-beszed-fidesz-kdnp-valasztas-ertekelo",
    "n": "A Telex és az Euronews is a szeptemberi kötcsei pikniken elhangzott beszédről ír.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Milyen jelszóval tüntetett a Fidesz és a KDNP 2026. július 9-én a Sándor-palota előtt?",
@@ -146,9 +146,9 @@
   {
    "q": "Mi ellen tiltakozott a Fidesz–KDNP 2026. július 9-i „Stop Önkény” tüntetése?",
    "a": [
-    "Az Alaptörvény Sulyok Tamás elmozdítását célzó módosítása ellen",
+    "Sulyok Tamás elmozdítása ellen",
     "A vagyonadó bevezetése ellen",
-    "Az ügynökakták nyilvánosságra hozatala ellen",
+    "Az ügynökakták közzététele ellen",
     "A forint gyengülése ellen"
    ],
    "y": 2026,
@@ -196,7 +196,7 @@
    "v2": "ok"
   },
   {
-   "q": "Melyik volt fideszes miniszter minisztériumától kapott a Telex szerint mintegy 84 millió forintot Feledy Botond cége?",
+   "q": "Melyik volt fideszes miniszter minisztériumától kapott a Telex szerint megbízásokat Feledy Botond cége a kormányváltás előtt?",
    "a": [
     "Lázár János",
     "Rogán Antal",
@@ -206,7 +206,7 @@
    "y": 2026,
    "s": "https://444.hu/2026/11/03/telex-feledy-botond-cege-84-millio-forintot-kapott-lazar-janos-miniszteriumatol-harom-ev-alatt",
    "n": "A 444 a Telex értesülését idézi; a Telex angol cikke is Lázár minisztériumát nevezi meg.",
-   "v2": "ok"
+   "v2": "fixed"
   },
   {
    "q": "A Tisza-kormány melyik kulturális államtitkára ajánlotta fel lemondását 2026. november 30-án egy mintegy 3 milliárd forintos, pályázat nélküli támogatásosztás miatt?",
@@ -224,7 +224,7 @@
   {
    "q": "Milyen szervezetek kapták volna a Nagy Ervin államtitkár körüli 2026-os botrányban szereplő, mintegy 3 milliárd forintos támogatást?",
    "a": [
-    "Színházi, tánc- és cirkuszi szervezetek",
+    "Színházak, cirkuszok",
     "Sportegyesületek",
     "Egyházi iskolák",
     "Megyei kórházak"
@@ -235,17 +235,17 @@
    "v2": "ok"
   },
   {
-   "q": "Melyik kárpátaljai városban tárgyalt Magyar Péter és Volodimir Zelenszkij 2026. november 24-én?",
+   "q": "Melyik kárpátaljai városban tárgyalt és tartott közös sajtótájékoztatót Magyar Péter és Volodimir Zelenszkij 2026. november 24-én, miután Ungváron közösen koszorúztak?",
    "a": [
-    "Ungváron",
-    "Kijevben",
-    "Lvivben",
-    "Munkácson"
+    "Beregszászon",
+    "Munkácson",
+    "Huszton",
+    "Nagyszőlősön"
    ],
    "y": 2026,
-   "s": "https://twice.hu/hirek/magyar-peter-zelenszkij-talalkozo-ungvar",
-   "n": "A Twice és a Kárpátinfo is ungvári tárgyalásról számolt be.",
-   "v2": "ok"
+   "s": "https://444.hu/2026/11/24/magyar-peter-zelenszkij-mellett-allva-kozolte-olyan-uj-fejezetet-nyithatnak-ukrajnaval-amire-a-jo-szomszedoknak-szukseguk-van",
+   "n": "A 444 szerint Ungváron közösen koszorúztak, a tárgyalás és a sajtótájékoztató Beregszászon volt.",
+   "v2": "fixed"
   },
   {
    "q": "Hol tárgyalt négyszemközt Magyar Péter Volodimir Zelenszkijjel 2026. október 16-án, egy EU-csúcs keretében?",
@@ -261,7 +261,7 @@
    "v2": "ok"
   },
   {
-   "q": "Melyik uniós alap elleni, közel két éve fenntartott magyar vétót oldotta fel a Tisza-kormány 2026 júniusában, felszabadítva 6,6 milliárd eurónyi, Ukrajna fegyverellátásához kapcsolódó visszatérítést?",
+   "q": "Melyik uniós alap elleni, Ukrajna fegyverellátásához kapcsolódó visszatérítéseket blokkoló magyar vétót oldotta fel a Tisza-kormány 2026 júniusában?",
    "a": [
     "Európai Békekeret",
     "Helyreállítási és Rezilienciaépítési Eszköz",
@@ -271,7 +271,7 @@
    "y": 2026,
    "s": "https://www.vg.hu/kozelet/2026/06/magyarorszag-feloldotta-veto-europai-bekeeszkoz",
    "n": "A Világgazdaság és a Kyiv Post (Kaja Kallasra hivatkozva) is az Európai Békekeretről ír.",
-   "v2": "ok"
+   "v2": "fixed"
   },
   {
    "q": "Melyik orosz állami vállalattal kötött Paks II-szerződések felülvizsgálatát jelentette be a Tisza-kormány 2026-ban?",
@@ -284,7 +284,7 @@
    "y": 2026,
    "s": "https://telex.hu/gazdasag/2026/04/21/paks-ii-magyar-peter-atomenergia-roszatom-orban-viktor",
    "n": "A Telex és a TASS is a Roszatom-szerződések felülvizsgálatáról írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik amerikai politikussal tárgyalt Orbán Anita külügyminiszter 2026 októberének végén Washingtonban?",
@@ -297,7 +297,7 @@
    "y": 2026,
    "s": "https://444.hu/2026/10/29/orban-anita-talalkozott-az-amerikai-kulugyminiszterrel",
    "n": "A 444 és a Hungarian Conservative is a Rubióval tartott washingtoni találkozóról írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Milyen becenevet kapott a sportvezetői összeférhetetlenségről szóló törvény, amelyet Baka András köztársasági elnök 2026. november 30-án nem írt alá, hanem az Alkotmánybírósághoz küldött?",
@@ -339,30 +339,17 @@
    "v2": "ok"
   },
   {
-   "q": "Melyik törvényt írta alá Baka András 2026. november végén azzal, hogy koncepcionálisan nem kifogásolható, de részletszabályai vitás helyzetekhez vezethetnek?",
-   "a": [
-    "A vagyonadóról szóló törvényt",
-    "A lex Kubatovot",
-    "Az ügynökakták nyilvánosságáról szóló törvényt",
-    "A Szuverenitásvédelmi Hivatal megszüntetését"
-   ],
-   "y": 2026,
-   "s": "https://444.hu/2026/11/30/baka-andras-nem-irja-ala-hanem-az-alkotmanybirosaghoz-ele-terjeszti-a-lex-kubatovot",
-   "n": "A 444 és a Telex szerint a lex Kubatovot AB elé küldte, a vagyonadó-törvényt aláírta.",
-   "v2": "ok"
-  },
-  {
    "q": "Melyik törvényt (becenevén) kellett a Tisza-kormánynak 2026 decemberében kijavítania, miután Baka András Alkotmánybírósághoz fordult, és az AB egyetértett vele?",
    "a": [
     "lex MBH–4iG",
-    "lex Kubatov",
+    "lex Mészáros",
     "lex CEU",
     "lex Pride"
    ],
    "y": 2026,
    "s": "https://telex.hu/gazdasag/2026/12/08/baka-andras-allami-vagyon-vedelmerol-mbh-4ig-torveny-javitott-valtozat-bizottsag",
    "n": "A Telex és a HVG is az állami vagyon védelméről szóló törvény javított változatáról írt.",
-   "v2": "ok"
+   "v2": "fixed"
   },
   {
    "q": "Melyik közvélemény-kutató vezetője mondta 2026 szeptemberében intézete választás előtti mérési kudarcáról: „Az utolsó napokban nem hittünk a saját adatainknak sem”?",
@@ -401,20 +388,20 @@
    "y": 2026,
    "s": "https://444.hu/2026/10/21/megszolalt-az-ugyeszseg-az-mnb-ugyben-matolcsy-adamot-is-emlitik-es-nemzetkozi-elfogatoparancsot-is-kiadtak-ket-ember-ellen",
    "n": "A 444 és a HVG is az ügyészség PADME-ra vonatkozó közlését ismerteti; ezek gyanúsítások, nem ítéletek.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
-   "q": "Mit kért az ügyészség 2026 októberében az MNB-ügyben Matolcsy Ádám és Stofa György esetében?",
+   "q": "Mit adtak ki 2026 októberében az MNB-ügyben Matolcsy Ádám ellen?",
    "a": [
-    "Nemzetközi elfogatóparancs kiadását",
-    "Vádemelés nélküli megszüntetést",
-    "Tanúvédelmet",
-    "Mentelmi joguk felfüggesztését"
+    "Nemzetközi elfogatóparancsot",
+    "Megszüntető határozatot",
+    "Tanúvédelmi határozatot",
+    "Jogerős felmentő ítéletet"
    ],
    "y": 2026,
    "s": "https://telex.hu/gazdasag/2026/10/21/mnb-ugy-nemzetkozi-elfogatoparancs-gyanusitottak-matolcsy-gyorgy",
-   "n": "A Telex és a 444 is a két gyanúsított elleni nemzetközi elfogatóparancsról írt.",
-   "v2": "ok"
+   "n": "444 és Telex 2026.10.21: két gyanúsított ellen nemzetközi elfogatóparancsot adtak ki. Index 2026.12.09: Matolcsy Ádámot továbbra is keresik. Ezek gyanúsítások, nem ítéletek.",
+   "v2": "fixed"
   },
   {
    "q": "Melyik ügyészség vette őrizetbe 2026 októberében Matolcsy Györgyöt az MNB-ügyben?",
@@ -430,17 +417,17 @@
    "v2": "ok"
   },
   {
-   "q": "A Terrorelhárítási Központ (TEK) melyik volt főigazgatóját hallgatták ki gyanúsítottként 2026. június végén az úgynevezett aranykonvoj-ügyben?",
+   "q": "Melyik szervezet volt főigazgatóját, Hajdu Jánost hallgatták ki gyanúsítottként 2026. június 29-én az úgynevezett aranykonvoj-ügyben?",
    "a": [
-    "Hajdu János",
-    "Bakondi György",
-    "Papp Károly",
-    "Pintér Sándor"
+    "Terrorelhárítási Központ (TEK)",
+    "Készenléti Rendőrség",
+    "Nemzeti Védelmi Szolgálat",
+    "Katonai Nemzetbiztonsági Szolgálat"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/06/29/gyanusitottkent-hallgattak-ki-hajdu-janost-a-tek-volt-foigazgatojat",
-   "n": "A Telex és a 444 is a június 29-i gyanúsításról írt; Hajdu tagadta a bűncselekményt.",
-   "v2": "ok"
+   "n": "hvg, 444, Economx 2026.06.29: a Központi Nyomozó Főügyészség jogellenes fogva tartás gyanújával hallgatta ki; Hajdu tagadja a bűncselekményt, szabadlábon védekezik.",
+   "v2": "fixed"
   },
   {
    "q": "Melyik ország pénz- és aranyszállítmányának feltartóztatása áll a 2026-ban nyomozott aranykonvoj-ügy középpontjában?",
@@ -456,7 +443,7 @@
    "v2": "ok"
   },
   {
-   "q": "Mi a neve annak az elszámoltatási programnak, amelyet Magyar Péter 2026. június 22-én a parlament rendkívüli ülésén hirdetett meg a „maffiaállam” felszámolására?",
+   "q": "Mi a neve annak az elszámoltatási programnak, amelyet Magyar Péter 2026. június 22-én a parlament rendkívüli ülésén hirdetett meg a „politikai és gazdasági maffia” felszámolására?",
    "a": [
     "Tisztítótűz",
     "Vasseprű",
@@ -466,7 +453,7 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/06/22/parlament-magyar-peter-napirend-elott-sulyok-tamas-vagyonvisszaszerzesi-hivatal",
    "n": "A Telex és az Infostart is Tisztítótűz-műveletként írt Magyar Péter beszédéről.",
-   "v2": "ok"
+   "v2": "fixed"
   },
   {
    "q": "Melyik párt szervereit foglalta le az ügyészség 2026 júliusában a Nemzeti Kulturális Alap (NKA) támogatásaival kapcsolatos nyomozásban?",
@@ -478,34 +465,21 @@
    ],
    "y": 2026,
    "s": "https://444.hu/2026/07/21/az-nka-botrany-miatt-vonult-ki-az-ugyeszseg-a-fideszhez",
-   "n": "A 444, a HVG és az Origo is a Fidesz szervereinek lefoglalásáról írt.",
-   "v2": "ok"
+   "n": "Telex 2026.07.21 és 444 2026.07.27 (Bács-Kiskun megyei főügyészség megerősítette). A Legfőbb Ügyészség augusztusban helyt adott a panaszoknak (aránytalan lefoglalás), a szervereket megőrzésre visszaadták (hvg 2026.08.14).",
+   "v2": "fixed"
   },
   {
-   "q": "Mit tett közzé a Fidesz a honlapján 2026 decemberében, ami miatt a Fejér Vármegyei Főügyészség nyomozást rendelt el, a NAV pedig hatósági eljárást kezdeményezett?",
+   "q": "Mit tett közzé a Fidesz a honlapján („ÁVH-figyelő”) 2026 decemberében, ami miatt a Fejér Vármegyei Főügyészség nyomozást rendelt el?",
    "a": [
-    "A szerinte politikai büntetőügyekben eljáró nyomozók, ügyészek, bírák listáját",
+    "Nyomozók, ügyészek, bírák listáját",
     "Tisza-képviselők vagyonnyilatkozatait",
-    "Egy titkosszolgálati jelentés teljes szövegét",
+    "Egy titkosszolgálati jelentést",
     "A Tisza Párt tagnévsorát"
    ],
    "y": 2026,
    "s": "https://444.hu/2026/12/10/nyomozast-rendelt-el-a-fejer-megyei-fougyeszseg-a-fidesz-listazasa-miatt",
-   "n": "A 444 és a Telex is a Fidesz december 10-i listázásáról és a reakciókról írt.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik római császárhoz hasonlította Magyar Péter 2026 decemberében Orbán Viktort („hibbant …”), a Fidesz listázása miatt?",
-   "a": [
-    "Néróhoz",
-    "Caligulához",
-    "Julius Caesarhoz",
-    "Marcus Aureliushoz"
-   ],
-   "y": 2026,
-   "s": "https://hvg.hu/itthon/20261210_orban-viktor-listazas-fidesz",
-   "n": "A HVG szerint Magyar „hibbant Néróként” listázónak nevezte Orbánt; a Daily News Hungary is beszámolt a kirohanásról.",
-   "v2": "ok"
+   "n": "hvg, Portfolio, Contextus 2026.12.10: a Fejér megyei főügyészség hivatalos személy elleni erőszak kísérlete és más bűncselekmények gyanúja miatt rendelt el nyomozást; a NAIH adatvédelmi eljárást indított.",
+   "v2": "fixed"
   },
   {
    "q": "Melyik sakknagymestert kérte fel Magyar Péter 2026 júliusában köztársasági elnöknek, aki végül nemet mondott a felkérésre?",
@@ -537,14 +511,14 @@
    "q": "Kit, a „Hide the Pain Harold” mémből ismert nyugdíjas villamosmérnököt látták volna sokan szívesen köztársasági elnöknek informális online szavazásokon 2026 nyarán a Guardian szerint?",
    "a": [
     "Arató András",
-    "Rubik Ernő",
+    "Kovács András Péter",
     "Bödőcs Tibor",
     "Gálvölgyi János"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/08/03/guardian-magyar-koztarsasagi-elnok-hide-the-pain-harold-palvin-barbara-rubik-erno",
    "n": "A Telex a Guardianre hivatkozva írt róla; a Caliber és a Kursiv is Arató Andrást nevezi meg.",
-   "v2": "ok"
+   "v2": "fixed"
   },
   {
    "q": "Melyik világhírű magyar modell neve is felmerült 2026 nyarán a magyarok tréfás, online „államfőjelöltjei” között a Guardian szerint?",
@@ -573,17 +547,17 @@
    "v2": "ok"
   },
   {
-   "q": "Melyik produkció alatt vonultak ki a Mi Hazánk képviselői az Országgyűlés 2026. május 9-i alakuló ülésén?",
+   "q": "Melyik együttes gyermekeinek fellépésekor vonultak ki a Mi Hazánk képviselői az Országgyűlés 2026. május 9-i alakuló ülésén (a párt szerint az Örömóda miatt)?",
    "a": [
-    "A sükösdi tamburazenekar gyerekeinek műsora (Örömóda)",
-    "A Himnusz eléneklése",
-    "Magyar Péter eskütétele",
-    "Orbán Viktor búcsúbeszéde"
+    "A Sükösdi Danubia Tamburazenekar",
+    "A Honvéd Együttes",
+    "A Muzsikás együttes",
+    "A Budapesti Fesztiválzenekar"
    ],
    "y": 2026,
    "s": "https://168.hu/itthon/magyar-peter-mi-hazank-toroczkai-laszlo-sukosdi-tamburazenekar-tamburas-gyerekek-europai-unio-296973",
-   "n": "A 168 Óra és a 10perc is a tamburás gyerekek fellépése alatti kivonulásról írt; a Mi Hazánk az Örömódára hivatkozott.",
-   "v2": "ok"
+   "n": "444 2026.05.11 és Telex 2026.05.10: a Mi Hazánk a sükösdi tamburás gyerekek bevonulásakor távozott; Toroczkai szerint az Örömóda miatt, Magyar Péter szerint a Himnusznál sem voltak ott.",
+   "v2": "fixed"
   },
   {
    "q": "Melyik Fidesz-közeli influenszer gúnyolta 2026 júliusában a balatongyöröki „Nemzeti Hét” rendezvényen Kátai-Németh Vilmos szociális minisztert, amire a kormány több tagja is reagált?",
@@ -596,7 +570,7 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/07/12/abraham-robert-katai-nemeth-vilmos-magyar-peter",
    "n": "A Telex, a 444 és az Infostart is beszámolt az esetről.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik afrikai ország magyar katonai missziója miatt követelte a Fidesz 2026 decemberében Ruszin-Szendi Romulusz honvédelmi miniszter lemondását?",
@@ -622,7 +596,7 @@
    "y": 2026,
    "s": "https://444.hu/2026/08/12/magyar-peter-helikopterrel-ment-paksra-de-elmagyarazta-hogy-ez-most-mas-mint-amikor-a-fideszesek-helikoptereztek",
    "n": "A 444, az Infostart és az Origo is a honvédségi helikopteres útról írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik Tisza-kormánybeli miniszter választási örömtánca lett mém 2026-ban, amelyet a május 9-i alakuló ülés után a Kossuth téren is megismételt?",
@@ -638,17 +612,17 @@
    "v2": "ok"
   },
   {
-   "q": "Melyik brit énekes zenélt élőben a Kossuth téren 2026. május 9-én, amikor Hegedűs Zsolt újra eljárta híres táncát?",
+   "q": "Melyik brit énekesnő énekelt élőben a Kossuth téren 2026. május 9-én, amikor Hegedűs Zsolt újra eljárta híres táncát?",
    "a": [
     "Jalja",
-    "Ed Sheeran",
     "Dua Lipa",
-    "Robbie Williams"
+    "Adele",
+    "Rita Ora"
    ],
    "y": 2026,
    "s": "https://444.hu/2026/05/09/hegedus-oriasit-tancolt-megint-a-kossuth-teren-jalja-mar-eloben-zenelt-neki",
    "n": "A 444 cikke és a Képernyőidő mémes elemzése is Jalja nevét kapcsolja Hegedűs táncához.",
-   "v2": "ok"
+   "v2": "fixed"
   },
   {
    "q": "Mit jelentett be Magyar Péter 2026. április 16-án a budai Karmelita kolostorról?",
@@ -661,7 +635,7 @@
    "y": 2026,
    "s": "https://444.hu/2026/04/16/magyar-peter-miniszterelnoki-irodaja-nem-a-karmelitaban-lesz",
    "n": "A 444 és az Infostart is megírta, hogy Magyar nem költözik a Karmelitába.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Mit tett Magyar Péter 2026. május 15-én a Karmelita kolostornál?",
@@ -674,7 +648,7 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/05/15/magyar-peter-karmelita-kolostor-belugyminiszterium-miniszterelnokseg",
    "n": "A Telex, a 444 és az ABC News is a kordonbontásról írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Mit tartott Magyar Péter 2026. május 11-én az üresen álló Karmelita kolostorban?",
@@ -687,7 +661,7 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/05/11/magyar-peter-karmelita",
    "n": "A Telex és az Infostart is a Karmelitában tartott élő „leltározásról”, tárlatvezetésről írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Kit választott a Független Közmédia Testület 2026. november 21-én a közmédia (Magyar Rádió és Televízió Nonprofit Zrt.) vezérigazgatójává?",
@@ -742,19 +716,6 @@
    "v2": "ok"
   },
   {
-   "q": "Hányszorosára emeli 2027-től a Tisza-kormány a családi pótlék összegét?",
-   "a": [
-    "kétszeresére",
-    "másfélszeresére",
-    "háromszorosára",
-    "négyszeresére"
-   ],
-   "y": 2026,
-   "s": "https://444.hu/2026/10/19/csaladipotlek-duplazas-es-egyszamjegyu-szja-a-minimalbereseknek",
-   "n": "A 444 és az Eduline is a családi pótlék duplázásáról írt (a parlament novemberben megszavazta).",
-   "v2": "ok"
-  },
-  {
    "q": "Melyik program váltja fel a Tisza-kormány lakáspolitikájában az Orbán-kormány Otthon Start programját?",
    "a": [
     "Wekerle Plusz",
@@ -765,7 +726,7 @@
    "y": 2026,
    "s": "https://www.economx.hu/ingatlan/wekerle-lakaspiac-otthon-start-lakasepites-magyar-peter/",
    "n": "Az Economx és az Adózóna is a Wekerle Plusz programról írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Ki jelentette be a Facebookon a 2027-es minimálbér-megállapodást 2026 novemberében?",
@@ -778,7 +739,7 @@
    "y": 2026,
    "s": "https://adozona.hu/2027_es_adovaltozasok/minimalber_garantalt_berminimum_Karman_Andr_8D13NA",
    "n": "Az Adózóna és a Biztos Döntés is Kármán András bejelentésére hivatkozik.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik hitelminősítő javította 2026. november 20-án negatívról stabilra Magyarország adósbesorolásának kilátását?",
@@ -804,7 +765,7 @@
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260527_budapest-pride-karacsony-gergely-szivarvany-misszio-alapitvany-buszkeseg-menet-junius-27",
    "n": "A HVG előre jelezte, a PBS/AP pedig beszámolt a június 27-i felvonulásról.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hogyan döntött a rendőrség a 2026-os Budapest Pride-ról?",
@@ -817,20 +778,20 @@
    "y": 2026,
    "s": "https://www.pbs.org/newshour/world/tens-of-thousands-march-in-the-first-budapest-pride-since-viktor-orban-was-voted-out",
    "n": "A PBS/AP és az ORF is arról írt, hogy a rendőrség idén nem tiltotta be a menetet.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Mit irányzott elő a Tisza-kormány 2026. szeptember 14-én benyújtott törvényjavaslata a 2021-es gyermekvédelmi törvényről?",
    "a": [
-    "Az LMBTQ-tartalmakat korlátozó és a Pride ellehetetlenítésére használt rendelkezések eltörlését",
+    "Az LMBTQ-korlátozások eltörlését",
     "A törvény szigorítását",
-    "A törvény népszavazásra bocsátását",
-    "A törvény alaptörvénybe emelését"
+    "Népszavazásra bocsátását",
+    "Alaptörvénybe emelését"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/09/14/gyermekvedelmi-torveny-modositas-pride",
    "n": "A Telex és a Human Rights Watch is a szeptember 14-i javaslatról írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hogyan nevezte Magyar Péter 2026-ban a Fidesz által kinevezett, posztjukon kitartó közjogi tisztségviselőket?",
@@ -843,7 +804,7 @@
    "y": 2026,
    "s": "https://444.hu/2026/10/12/magyar-peter-javasolja-a-kitarto-orban-baboknak-hogy-tanuljanak-elodeik-hibaibol-es-ne-varjak-meg-a-dicstelen-veget",
    "n": "A 444 két októberi cikke és az Infostart („vége a bábszínháznak”) is a bábos szóhasználatról ír.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Mit kifogásolt Magyar Péter 2026 novemberében a kormányzati Facebook-posztok alatt, azt kérdezve: „Ez a botokon és a trollokon kívül vajon kinek vicces?”",
@@ -856,7 +817,7 @@
    "y": 2026,
    "s": "https://www.origo.hu/belpol/2026/11/magyar-peter-facebook-komment-kurucz-daniel",
    "n": "Az Origo és a Napi Újság is a nevető reakciók miatti kommentjéről írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Melyik hitelminősítő volt a szigorúbb 2026 tavaszán: melyik tartotta Magyarországot a befektetésre ajánlott kategória legalsó fokán (BBB-), negatív kilátással?",
@@ -869,19 +830,10 @@
    "y": 2026,
    "s": "https://telex.hu/gazdasag/2026/05/29/megerositette-a-magyar-allamados-osztalyzatot-az-s-p",
    "n": "A Telex és a 444 összefoglalója szerint az S&P BBB- besorolása a legszigorúbb a három nagy közül.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   }
  ],
  "tip": [
-  {
-   "q": "Hány forint iskolakezdési támogatást kaptak 2026 őszén a jogosult családok gyermekenként?",
-   "v": 100000,
-   "u": "Ft",
-   "y": 2026,
-   "s": "https://nav.gov.hu/ado/szja/Az_iskolakezdesi_tamogatas_adomentes",
-   "n": "A NAV és a Telex is 100 ezer forintot ír.",
-   "v2": "ok"
-  },
   {
    "q": "A kormány szerint nagyjából hány ezer gyermek részesült a 2026-os 100 ezer forintos iskolakezdési támogatásban?",
    "v": 400,
@@ -889,7 +841,7 @@
    "y": 2026,
    "s": "https://www.economx.hu/belfold/iskolakezdes-tamogatas-utalas-csaladi-potlek-tisza-kormany/",
    "n": "Az Economx és az Infostart is mintegy 400 ezer gyermekről ír.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hány millió forintot kapott a Telex szerint Feledy Botond cége három év alatt Lázár János minisztériumától?",
@@ -901,31 +853,13 @@
    "v2": "ok"
   },
   {
-   "q": "Hány milliárd forintos támogatásosztás miatt ajánlotta fel lemondását Nagy Ervin kulturális államtitkár 2026 novemberében?",
-   "v": 3,
-   "u": "milliárd Ft",
-   "y": 2026,
-   "s": "https://444.hu/2026/11/30/nagy-ervin-felajanlotta-a-lemondasat-a-3-milliardos-tamogatasi-botrany-miatt",
-   "n": "A 444 és az Economx is mintegy 3 milliárd forintról ír.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány milliárd eurónyi visszatérítés szabadult fel az Európai Békekeretben, amikor a Tisza-kormány 2026 júniusában feloldotta a magyar vétót?",
+   "q": "Hány milliárd eurós ukrajnai fegyverkezési csomag előtt nyitotta meg az utat a Tisza-kormány 2026 júniusában, amikor feloldotta az Európai Békekeret elleni magyar vétót?",
    "v": 6.6,
    "u": "milliárd euró",
    "y": 2026,
    "s": "https://www.kyivpost.com/post/77595",
-   "n": "A Kyiv Post és a Világgazdaság (Politicóra hivatkozva) is 6,6 milliárd eurót ír.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány évig tartotta fenn az Orbán-kormány az Európai Békekeret elleni vétót, mielőtt a Tisza-kormány 2026 júniusában feloldotta? (kerekítve)",
-   "v": 2,
-   "u": "év",
-   "y": 2026,
-   "s": "https://www.vg.hu/kozelet/2026/06/magyarorszag-feloldotta-veto-europai-bekeeszkoz",
-   "n": "A VG „közel két éven át” fenntartott vétóról ír, az Ukranews „two-year veto”-ról.",
-   "v2": "ok"
+   "n": "VG és Kyiv Post (Kaja Kallas): 6,6 milliárd euró; a tagállamok szeptember 25-én állapodtak meg róla (Euronews).",
+   "v2": "fixed"
   },
   {
    "q": "Hány százalékon állt a Tisza a biztos szavazók között a 21 Kutatóközpont 2026. novemberi felmérésében?",
@@ -934,25 +868,7 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/11/16/21-kutatokozpont-partpreferenciak-tisza-part-fidesz-november-felmeres",
    "n": "A Telex és az Economx is 68 százalékot közölt.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalékon állt a Fidesz a biztos szavazók között a 21 Kutatóközpont 2026. novemberi felmérésében?",
-   "v": 24,
-   "u": "%",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/11/16/21-kutatokozpont-partpreferenciak-tisza-part-fidesz-november-felmeres",
-   "n": "A Telex és a HVG is 24 százalékot közölt.",
-   "v2": "ok"
-  },
-  {
-   "q": "A 21 Kutatóközpont 2026. novemberi felmérésében hány százalékon állt a Tisza a teljes népesség körében?",
-   "v": 56,
-   "u": "%",
-   "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/11/16/felmeres-november-21-kutatokozpont-a-tisza-erosodos/",
-   "n": "Az Economx és a Szeged.hu összefoglalója szerint 56 százalék.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hány gyanúsítottja volt az aranykonvoj-ügynek 2026. október elején?",
@@ -979,7 +895,7 @@
    "y": 2026,
    "s": "https://telex.hu/english/2026/04/16/tisza-aims-to-create-conditions-for-adopting-the-euro-by-2030-1",
    "n": "A Telex és a HVG is 2030-at említi.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hány ezer forint lesz a bruttó minimálbér 2027. január 1-jétől a 2026 novemberi megállapodás szerint?",
@@ -988,16 +904,7 @@
    "y": 2026,
    "s": "https://adozona.hu/altalanos/Minimalber_2027_megallapodtak_az_emelesrol__9VSPHC",
    "n": "Az Adózóna és a Bankmonitor is 347 ezer forintot ír.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány ezer forint lesz a bruttó garantált bérminimum 2027. január 1-jétől?",
-   "v": 396,
-   "u": "ezer Ft",
-   "y": 2026,
-   "s": "https://adozona.hu/2027_es_adovaltozasok/minimalber_garantalt_berminimum_Karman_Andr_8D13NA",
-   "n": "Az Adózóna és a Biztos Döntés is 396 ezer forintot ír.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hány százalékkal emelkedik 2027-ben a minimálbér a 2026 novemberi megállapodás szerint?",
@@ -1006,7 +913,7 @@
    "y": 2026,
    "s": "https://adozona.hu/altalanos/Minimalber_2027_megallapodtak_az_emelesrol__9VSPHC",
    "n": "Az Adózóna és a Portfolio is 7,5 százalékos emelést ír.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hány százalékos GDP-arányos hiánnyal számol a Tisza-kormány 2027-es költségvetése?",
@@ -1018,31 +925,13 @@
    "v2": "ok"
   },
   {
-   "q": "Hány százalékos tényleges szja-t fizetnek majd a minimálbéresek 2027-től a Tisza-kormány adójóváírása után?",
-   "v": 9,
-   "u": "%",
-   "y": 2026,
-   "s": "https://hovege.hu/ugyes-bajos/2026/10/26/szja-minimalber-utan/",
-   "n": "A Hóvége és a 444 („egyszámjegyű szja a minimálbéreseknek”) is erről ír.",
-   "v2": "ok"
-  },
-  {
    "q": "Hány forint alá esett az euró árfolyama a 2026. április 12-i választás utáni napon (négy éve nem látott szintre)?",
    "v": 366,
    "u": "Ft",
    "y": 2026,
    "s": "https://www.atv.hu/belfold/20260413/forint-euro-arfolyam-3/",
    "n": "Az ATV és a Valódi Hírek is 366 forint alatti euróról írt.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány évre választották újra Kubatov Gábort a Ferencváros elnökévé 2026 októberében?",
-   "v": 4,
-   "u": "év",
-   "y": 2026,
-   "s": "https://telex.hu/sport/2026/08/15/ferencvaros-elnoke-kubatov-gabor-elnokseg-valasztas-politika",
-   "n": "A Telex („Még 4 év”) és a 444 is négyéves ciklusról írt.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hány évig volt Szijjártó Péter külügyminiszter a 2026-os kormányváltásig?",
@@ -1054,31 +943,13 @@
    "v2": "ok"
   },
   {
-   "q": "Hány év után mondott Orbán Viktor 2026 júliusában ismét ellenzéki pártvezetőként beszédet Tusványoson?",
-   "v": 16,
-   "u": "év",
-   "y": 2026,
-   "s": "https://szekelyhon.ro/aktualis/a-nap-amikor-orban-viktor-16-ev-utan-ellenzeki-partvezetokent-mond-beszedet-tusvanyoson",
-   "n": "A Székelyhon és a Szeged365 is 16 év utáni első ellenzéki beszédről írt.",
-   "v2": "ok"
-  },
-  {
    "q": "Hány hónapig volt Gulyás Gergely a Fidesz frakcióvezetője, mielőtt 2026 júliusában lemondott?",
    "v": 2,
    "u": "hónap",
    "y": 2026,
    "s": "https://www.atv.hu/belfold/20260721/fidesz-frakciovezeto-gulyas-boka/",
    "n": "Az ATV szerint mindössze két hónapig töltötte be; a Telex július 13-án írt a lemondásról.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány szavazatot kapott Kert Attila a Független Közmédia Testületben, amikor 2026 novemberében a közmédia vezérigazgatójává választották?",
-   "v": 6,
-   "u": "szavazat",
-   "y": 2026,
-   "s": "https://hvg.hu/itthon/20261121_kozmedia-vezerigazgatoi-palyazat-gyoztes",
-   "n": "A HVG és a Telex szerint 6:1 arányban nyert Szabó Stein Imrével szemben.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hány ezer forint lesz 2027. január 1-jétől az öregségi nyugdíj legkisebb összege a Tisza-kormány döntése szerint?",
@@ -1087,7 +958,7 @@
    "y": 2026,
    "s": "https://444.hu/2026/08/27/jon-a-120-ezres-minimalnyugdij",
    "n": "A 444 és az Adózóna is 120 ezer forintot ír.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   },
   {
    "q": "Hány milliárd eurós volt Magyarország helyreállítási alapból (RRF) benyújtott első és egyben utolsó kifizetési kérelme, amelyet a Bizottság 2026. november 20-án részben jóváhagyott?",
@@ -1096,16 +967,7 @@
    "y": 2026,
    "s": "https://hirlevel.egov.hu/2026/11/22/az-europai-bizottsag-reszben-jovahagyta-magyarorszag-elso-es-egyben-utolso-10-milliard-euros-kifizetesi-kerelmet-a-nextgenerationeu-kereteben/",
    "n": "Az egov hírlevél és a Pénzcentrum is a mintegy 10 milliárd eurós kérelemről írt.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik év februárjáig kell az ÁBTL-nek a 2026-os ügynökakta-törvény szerint közzétennie a B-dossziék anyagát?",
-   "v": 2027,
-   "u": "év",
-   "y": 2026,
-   "s": "https://ujpestihirmondo.hu/kozelet/elfogadtak-az-ugynokaktak-nyilvanossagarol-szolo-torvenyt/",
-   "n": "Az Újpesti Hírmondó és a GDPR blog szerint legkésőbb 2027. február 25-ig.",
-   "v2": "ok"
+   "v2": "unverified-kept"
   }
  ]
 }

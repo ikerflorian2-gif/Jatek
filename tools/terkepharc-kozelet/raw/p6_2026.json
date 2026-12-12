@@ -367,10 +367,10 @@
   {
    "q": "Milyen tisztséget töltött be Görög Márta, mielőtt 2026-ban igazságügyi miniszter lett?",
    "a": [
-    "A Szegedi Tudományegyetem jogi karának dékánja",
-    "A Kúria elnöke",
-    "Az Alkotmánybíróság elnöke",
-    "Az ELTE rektora"
+    "Szegedi jogi kari dékán",
+    "Kúria-elnök",
+    "Alkotmánybírósági elnök",
+    "ELTE-rektor"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/05/08/magyar-peter-tisza-bejelentes",
@@ -458,10 +458,10 @@
   {
    "q": "Mit mond ki az Alaptörvény 2026 júniusában elfogadott 16. módosítása?",
    "a": [
-    "Nem választható miniszterelnöknek, aki már legalább 8 évig az volt",
-    "A köztársasági elnököt közvetlenül választják",
+    "Aki már 8 évig volt kormányfő, nem lehet újra",
+    "Közvetlenül választják a köztársasági elnököt",
     "Bevezetik az eurót",
-    "Kötelező az EU-zászló kitűzése a középületekre"
+    "Kötelező az EU-zászló a középületeken"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/06/15/alaptorveny-modositas-tisza-part-orban-viktor-miniszterelnoki-ciklusok-kekvak-szuverenitasvedelmi-hivatal",
@@ -627,10 +627,10 @@
   {
    "q": "Mely ügyekhez kötődött a mintegy 2,6 milliárd eurós befagyasztott kohéziós forrás, amelynek felszabadításán 2026 decemberében dolgozott a kormány?",
    "a": [
-    "A gyermekvédelmi törvényhez és a közérdekű vagyonkezelő alapítványokhoz",
-    "A Paks II. beruházáshoz",
-    "Az MNB-alapítványokhoz",
-    "A migrációs paktum elutasításához"
+    "Gyermekvédelmi törvény és vagyonkezelő alapítványok",
+    "A Paks II. beruházás",
+    "Az MNB-alapítványok",
+    "A migrációs paktum elutasítása"
    ],
    "y": 2026,
    "s": "https://www.penzcentrum.hu/gazdasag/20261205/kozel-a-megallapodas-csaknem-ezermilliard-forintos-unios-forras-erkezhet-magyarorszag-szamara-1210249",
@@ -757,7 +757,7 @@
   {
    "q": "Hogyan zárult 2026 decemberében a Magyar Péter elleni telefonos ügy?",
    "a": [
-    "Az ügyészség megrovás mellett, vádemelés nélkül megszüntette az eljárást",
+    "Megrovással, vádemelés nélkül",
     "Vádat emeltek ellene",
     "Jogerősen felmentették",
     "Pénzbüntetésre ítélték"
