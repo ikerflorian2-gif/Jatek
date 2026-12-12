@@ -209,21 +209,21 @@ button { font: inherit; color: inherit; }
 
 .pick { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
 .pick button { display: flex; align-items: center; gap: 10px; border: 0; border-radius: 16px; background: var(--s2); padding: 12px 14px; font-weight: 700; font-size: 16px; cursor: pointer; text-align: left; }
-.pick button i { width: 14px; height: 14px; border-radius: 50%; background: var(--pc); flex: none; }
+.pick button > i { width: 14px; height: 14px; border-radius: 50%; background: var(--pc); flex: none; }
 .pick button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pick button em { font-style: normal; color: var(--coin); font-size: 14px; display: inline-flex; align-items: center; gap: 4px; }
 
 .all { text-align: left; margin-bottom: 12px; }
 .all-p { margin-bottom: 12px; }
 .all-p h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
-.all-p h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); }
+.all-p h3 > i { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); }
 .all-p h3 small { color: #8B8B96; font-weight: 600; font-size: 12.5px; margin-left: auto; display: inline-flex; gap: 6px; align-items: center; }
 .all-p .tl { padding: 2px 0 6px; min-height: 0; --cw: 74px; --ch: 92px; gap: 6px; }
 .all-p .tc .y { font-size: 18px; }
 
 .score-table, .end-table { margin: 4px 0 14px; display: flex; flex-direction: column; gap: 6px; }
 .srow { display: flex; align-items: center; gap: 10px; background: var(--s2); border-radius: 14px; padding: 9px 12px; text-align: left; }
-.srow i { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
+.srow > i { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; }
 .srow span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
 .srow b { font-variant-numeric: tabular-nums; }
 .srow em { font-style: normal; color: var(--coin); font-size: 13px; display: inline-flex; gap: 3px; align-items: center; width: 34px; justify-content: flex-end; }
