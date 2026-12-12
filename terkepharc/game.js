@@ -44,7 +44,7 @@
     if (window.TH_QPOL) return Promise.resolve();
     if (!polReady) polReady = new Promise((res) => {
       const s = document.createElement('script');
-      s.src = 'questions-kozelet.js?v=3';
+      s.src = 'questions-kozelet.js?v=4';
       s.onload = () => res(); s.onerror = () => { polReady = null; res(); };
       document.head.appendChild(s);
     });
