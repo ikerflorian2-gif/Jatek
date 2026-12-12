@@ -1444,19 +1444,6 @@
    "v2": "ok"
   },
   {
-   "q": "Melyik uniós intézmény ellen indított pert az Európai Parlament 2024 márciusában a Magyarországnak felszabadított 10,2 milliárd euró miatt?",
-   "a": [
-    "Az Európai Bizottság ellen",
-    "Az Európai Tanács ellen",
-    "Az Európai Központi Bank ellen",
-    "Az OLAF ellen"
-   ],
-   "y": 2024,
-   "s": "https://444.hu/2024/03/14/bevaltotta-igeretet-az-europai-parlament-pert-indit-a-decemberben-felszabaditott-102-milliard-euros-magyar-tamogatas-miatt",
-   "n": "A 444 szerint az EP pert indított a Bizottság decemberi döntése miatt.",
-   "v2": "ok"
-  },
-  {
    "q": "Melyik városban jelentette be Orbán Viktor, Herbert Kickl és Andrej Babiš 2024. június 30-án a Patrióták Európáért szövetséget?",
    "a": [
     "Bécsben",
@@ -1467,19 +1454,6 @@
    "y": 2024,
    "s": "https://444.hu/2024/06/30/orbanek-uj-europai-partszovetseget-jelentettek-be-becsben",
    "n": "A 444 címe: „Orbánék új európai pártszövetséget jelentettek be Bécsben”.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik cseh párt vezetője alapította Orbán Viktorral és Herbert Kickllel a Patrióták Európáért szövetséget 2024 júniusában?",
-   "a": [
-    "Andrej Babiš (ANO)",
-    "Petr Fiala (ODS)",
-    "Tomio Okamura (SPD)",
-    "Ivan Bartoš (Kalózpárt)"
-   ],
-   "y": 2024,
-   "s": "https://www.euronews.com/2024/06/30/hungarys-orban-announces-new-far-right-bloc-for-the-european-parliament",
-   "n": "Az Euronews és a 444 szerint a Fidesz, az FPÖ és Babiš ANO pártja jelentette be a szövetséget.",
    "v2": "ok"
   },
   {
