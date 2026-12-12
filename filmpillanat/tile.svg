@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#3A2214"/><stop offset=".65" stop-color="#18120F"/><stop offset="1" stop-color="#0F0F13"/></radialGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset=".55" stop-color="#F97316"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A4F"/><stop offset=".55" stop-color="#5B2A2A"/><stop offset="1" stop-color="#1B1420"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F1A26"/><stop offset="1" stop-color="#0E0C12"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#FB923C" flood-opacity=".75"/></filter>
+    <clipPath id="sc"><rect x="128" y="30" width="144" height="81" rx="5"/></clipPath>
+  </defs>
+  <rect width="400" height="150" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".5"><circle cx="40" cy="22" r="1"/><circle cx="355" cy="18" r="1.2"/><circle cx="318" cy="128" r=".8"/><circle cx="96" cy="132" r=".8"/><circle cx="250" cy="10" r="1"/></g>
+
+  <!-- filmszalag a háttérben -->
+  <g transform="rotate(-8 200 75)" opacity=".9">
+    <rect x="-20" y="40" width="440" height="62" fill="#1C1C23" stroke="#2A2A33" stroke-width="2"/>
+    <g fill="#0F0F13">
+      <rect x="-12" y="44" width="10" height="7" rx="2"/><rect x="8" y="44" width="10" height="7" rx="2"/><rect x="28" y="44" width="10" height="7" rx="2"/><rect x="48" y="44" width="10" height="7" rx="2"/><rect x="68" y="44" width="10" height="7" rx="2"/><rect x="88" y="44" width="10" height="7" rx="2"/><rect x="108" y="44" width="10" height="7" rx="2"/>
+      <rect x="288" y="44" width="10" height="7" rx="2"/><rect x="308" y="44" width="10" height="7" rx="2"/><rect x="328" y="44" width="10" height="7" rx="2"/><rect x="348" y="44" width="10" height="7" rx="2"/><rect x="368" y="44" width="10" height="7" rx="2"/><rect x="388" y="44" width="10" height="7" rx="2"/>
+      <rect x="-12" y="91" width="10" height="7" rx="2"/><rect x="8" y="91" width="10" height="7" rx="2"/><rect x="28" y="91" width="10" height="7" rx="2"/><rect x="48" y="91" width="10" height="7" rx="2"/><rect x="68" y="91" width="10" height="7" rx="2"/><rect x="88" y="91" width="10" height="7" rx="2"/><rect x="108" y="91" width="10" height="7" rx="2"/>
+      <rect x="288" y="91" width="10" height="7" rx="2"/><rect x="308" y="91" width="10" height="7" rx="2"/><rect x="328" y="91" width="10" height="7" rx="2"/><rect x="348" y="91" width="10" height="7" rx="2"/><rect x="368" y="91" width="10" height="7" rx="2"/><rect x="388" y="91" width="10" height="7" rx="2"/>
+    </g>
+    <g opacity=".55">
+      <rect x="2" y="55" width="46" height="32" rx="3" fill="#2B2440"/><rect x="58" y="55" width="46" height="32" rx="3" fill="#3A2420"/>
+      <rect x="298" y="55" width="46" height="32" rx="3" fill="#1E3550"/><rect x="354" y="55" width="46" height="32" rx="3" fill="#2A3A24"/>
+    </g>
+  </g>
+
+  <!-- csapó balra -->
+  <g transform="translate(52 84) rotate(-10)" filter="url(#sh)">
+    <rect x="0" y="14" width="58" height="40" rx="5" fill="#25252E" stroke="#3A3A46" stroke-width="1.5"/>
+    <rect x="6" y="24" width="30" height="4" rx="2" fill="#71717A"/><rect x="6" y="33" width="22" height="4" rx="2" fill="#52525B"/><rect x="6" y="42" width="38" height="4" rx="2" fill="#52525B"/>
+    <g transform="rotate(-16 0 14)">
+      <rect x="0" y="2" width="58" height="12" rx="2" fill="#F4F4F5"/>
+      <path d="M6 2l8 12M20 2l8 12M34 2l8 12M48 2l8 12" stroke="#0F0F13" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- vetítővászon középen -->
+  <g filter="url(#sh)">
+    <rect x="122" y="24" width="156" height="93" rx="9" fill="#141419" stroke="#3A3A46" stroke-width="2"/>
+    <g clip-path="url(#sc)">
+      <rect x="128" y="30" width="144" height="81" fill="url(#scr)"/>
+      <circle cx="238" cy="58" r="14" fill="#FDBA74" opacity=".85"/>
+      <path d="M128 98 L160 76 L182 90 L214 68 L250 94 L272 82 V111 H128z" fill="url(#hill)"/>
+      <rect x="128" y="104" width="144" height="7" fill="#000" opacity=".35"/>
+      <rect x="128" y="104" width="62" height="7" fill="url(#gr)"/>
+    </g>
+  </g>
+  <g transform="translate(200 68)" filter="url(#glow)">
+    <circle r="20" fill="url(#gr)"/>
+    <path d="M-6 -10v20l16-10z" fill="#fff"/>
+  </g>
+
+  <!-- válaszkártyák jobbra -->
+  <g transform="translate(296 76) rotate(7)" filter="url(#sh)">
+    <rect x="0" y="0" width="70" height="20" rx="7" fill="#25252E" stroke="#3A3A46"/>
+    <rect x="8" y="7" width="40" height="5" rx="2.5" fill="#A1A1AA" opacity=".8"/>
+    <rect x="0" y="25" width="70" height="20" rx="7" fill="#14532D" stroke="#4ADE80" stroke-width="1.6"/>
+    <rect x="8" y="32" width="46" height="5" rx="2.5" fill="#BBF7D0"/>
+    <path d="M58 34.5l3 3 5-6" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- pontcsillagok -->
+  <g fill="#FACC15">
+    <path transform="translate(306 34) scale(.9)" d="M10 0l3 6.3 6.9 1-5 4.8 1.2 6.8L10 15.7 3.9 18.9l1.2-6.8-5-4.8 6.9-1z"/>
+    <path transform="translate(330 24) scale(.6)" d="M10 0l3 6.3 6.9 1-5 4.8 1.2 6.8L10 15.7 3.9 18.9l1.2-6.8-5-4.8 6.9-1z" opacity=".85"/>
+    <path transform="translate(347 40) scale(.45)" d="M10 0l3 6.3 6.9 1-5 4.8 1.2 6.8L10 15.7 3.9 18.9l1.2-6.8-5-4.8 6.9-1z" opacity=".7"/>
+  </g>
+  <!-- pattogatott kukorica -->
+  <g transform="translate(22 14)" opacity=".9">
+    <path d="M6 22h22l-3 24H9z" fill="#F4F4F5"/><path d="M10 22l1.6 24M17 22v24M24 22l-1.6 24" stroke="#E11D48" stroke-width="3"/>
+    <g fill="#FDE68A"><circle cx="10" cy="19" r="5"/><circle cx="18" cy="16" r="6"/><circle cx="25" cy="20" r="5"/><circle cx="14" cy="12" r="4"/></g>
+  </g>
+</svg>
