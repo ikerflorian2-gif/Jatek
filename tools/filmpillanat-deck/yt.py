@@ -7,7 +7,7 @@ watch(id)      -> {status, embed, countries, author, title, seconds}  a nézőol
 import hashlib, json, os, re, time, urllib.parse, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, 'cache')
+CACHE = os.environ.get('FP_YT_CACHE') or os.path.join(HERE, 'cache')
 DELAY = 3.0
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 _last = [0.0]
@@ -41,7 +41,7 @@ def _get(url, kind):
     rec = {'url': url, 'status': status, 'body': body}
     if kind != 'oembed':
         rec['body'] = _extract(kind, body)
-    if status in (200, 401, 403, 404):
+    if status in (200, 401, 403, 404) and not (kind == 'search' and not rec['body']):
         with open(path, 'w', encoding='utf-8') as fh:
             json.dump(rec, fh, ensure_ascii=False)
     return rec

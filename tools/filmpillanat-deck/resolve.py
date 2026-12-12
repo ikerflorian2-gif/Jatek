@@ -13,7 +13,8 @@ Bemenet: films.csv (pontosvesszővel tagolt, UTF-8)
 Menet: a keresési találatoldal (ytInitialData) jelöltjeit pontozza (csatorna, cím, év, hossz),
 a legjobbat oEmbeddel ellenőrzi (200 = beágyazható; 401/404 -> következő jelölt).
 Kimenet: ../../filmpillanat/deck.js, resolved.json (diagnosztika), report.md.
-Futtatás: python3 resolve.py   (a válaszok a cache/ mappában maradnak; újrafuttatás gyors)
+Futtatás: python3 resolve.py   (a YouTube-válaszok a cache/ mappába kerülnek – vagy a FP_YT_CACHE mappába –,
+  így az újrafuttatás gyors; a cache/ nem része a repónak, ~3 MB)
 """
 import csv, json, os, re, sys, unicodedata, collections
 import yt
@@ -274,8 +275,14 @@ def main():
         print(f"{i+1:3d} {r['status']:4s} {ch.get('tier',''):7s} {film['f']} ({film['y']}) -> {ch.get('id','')} | {ch.get('channel','')} | {ch.get('title','')}", flush=True)
     if only:
         return
+    slim = []
+    for r in out:
+        d = {k: v for k, v in r.items() if k not in ('cands', 'q')}
+        d['cands'] = [{k: c[k] for k in ('id', 'title', 'channel', 'length', 'tier', 'score')}
+                      for c in r['cands'] if c['score'] is not None][:5]
+        slim.append(d)
     with open(os.path.join(HERE, 'resolved.json'), 'w', encoding='utf-8') as fh:
-        json.dump(out, fh, ensure_ascii=False, indent=1)
+        json.dump(slim, fh, ensure_ascii=False, indent=1)
     build(out)
 
 
@@ -352,6 +359,8 @@ def report(out, deck, dropped, reserve):
         for r in clips:
             L.append(f"- {r['f']} ({r['y']}) – `{r['chosen']['id']}` – {r['chosen'].get('channel')}: „{r['chosen'].get('title')}”")
     L += ['', f'## Kiesett filmek ({len(dropped)})', '']
+    L += ['A felkérésben említett, de fel sem vett címek: **Mátyás király** és **Ahogy te akarod** – ilyen címmel ismert, '
+          'moziban bemutatott magyar játékfilm (előzetessel) nem található, ezért nem kerültek a listára.', '']
     for r in sorted(dropped, key=lambda r: (not r['hu'], r['y'])):
         L.append(f"- {r['f']} ({r['y']}{', magyar' if r['hu'] else ''}) – {r['reason']}")
     if reserve:
