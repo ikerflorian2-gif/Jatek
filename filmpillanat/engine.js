@@ -2,13 +2,18 @@
 (function () {
   'use strict';
   const SOLO_FILMS = 10;
-  const MAX_CLIPS = 3;
+  const FRAMES = 5;      // ennyi képkockát mutatunk filmenként
+  const MIN_FRAMES = 3;  // ennél kevesebb betöltött kép esetén a film „rossz”
   const RECENT_MAX = 60;
   const COLORS = ['#F87171', '#60A5FA', '#4ADE80', '#FACC15', '#C084FC', '#2DD4BF', '#FB923C', '#F472B6'];
 
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-  // Nyers pakli -> egységes filmek: { id (yt), f, fo, y, hu }
+  // Képkocka-útvonal: <11 jeles videóazonosító>/<maxres|sd|hq|mq|üres><szám>
+  const FR_RE = /^[A-Za-z0-9_-]{11}\/(maxres|sd|hq|mq)?[0-9]$/;
+
+  // Nyers pakli -> egységes filmek: { id (yt), f, fo, y, hu, fr:[...] }
+  // A játszható filmekhez legalább FRAMES képkocka kell (playable); a többi csak kamu válasznak jó.
   function normalize(deck) {
     const out = [];
     const seenId = new Set(), seenT = new Set();
@@ -21,10 +26,12 @@
       const tk = norm(f) + '|' + y;
       if (seenId.has(id) || seenT.has(tk)) return;
       seenId.add(id); seenT.add(tk);
-      out.push({ id, f, fo: String(e.fo || f).trim(), y, hu: !!e.hu });
+      const fr = Array.isArray(e.fr) ? e.fr.map((x) => String(x || '').trim()).filter((x, i, a) => FR_RE.test(x) && a.indexOf(x) === i) : [];
+      out.push({ id, f, fo: String(e.fo || f).trim(), y, hu: !!e.hu, fr });
     });
     return out;
   }
+  const playable = (films) => films.filter((c) => c.fr && c.fr.length >= FRAMES);
 
   // Ugyanaz a film? (azonos videó, vagy azonos cím)
   function sameFilm(a, b) {
@@ -94,21 +101,30 @@
   }
 
   const brief = (c) => ({ id: c.id, f: c.f, fo: c.fo, y: c.y, hu: c.hu });
+  // Képkocka -> URL-ek, csökkenő felbontással (maxresN -> sdN -> hqN).
+  function frameUrls(path) {
+    const m = /^(.{11})\/(maxres|sd|hq|mq)?([0-9])$/.exec(path || '');
+    if (!m) return [];
+    const order = ['maxres', 'sd', 'hq'];
+    const k = m[2] ? order.indexOf(m[2]) : -1;
+    const kinds = k < 0 ? [m[2] || ''] : order.slice(k);
+    return kinds.map((r) => 'https://i.ytimg.com/vi/' + m[1] + '/' + r + m[3] + '.jpg');
+  }
 
   // Új játék. o: { mode:'solo'|'party', names:[...], rounds, ans:'choice'|'honor', set:{from,to,src} }
   function newGame(o) {
     const solo = o.mode === 'solo';
     const names = solo ? ['Te'] : o.names;
     return {
-      v: 1,
+      v: 2,
       mode: solo ? 'solo' : 'party',
       ans: o.ans === 'honor' ? 'honor' : 'choice',
       set: { from: o.set.from, to: o.set.to, src: o.set.src },
       rounds: solo ? SOLO_FILMS : o.rounds,
-      players: names.map((n, i) => ({ name: n, color: COLORS[i % COLORS.length], sc: 0, t3: 0, hits: 0 })),
+      players: names.map((n, i) => ({ name: n, color: COLORS[i % COLORS.length], sc: 0, t5: 0, hits: 0 })),
       round: 0, cur: 0, turn: 0,
       used: [],
-      film: null, opts: [], clips: 0, starts: [],
+      film: null, opts: [], fr: [], seen: 0,
       phase: 'ready', // ready | guess | judge (becsületből) | reveal | over
       pick: null, ok: null, pts: 0,
       over: false,
@@ -117,25 +133,28 @@
 
   const turnsTotal = (S) => S.rounds * S.players.length;
 
-  // Film beállítása az aktuális körhöz.
+  // Film beállítása az aktuális körhöz. A képkockák sorrendje véletlen (5–6 közül; a 6. tartalék).
+  // ctx.all: a kamu válaszokhoz használható összes film (képkocka nélküliek is).
   function setFilm(S, film, ctx) {
     S.film = brief(film);
-    S.opts = shuffle([S.film].concat(distractors(film, ctx.films, ctx.rng).map(brief)), ctx.rng || Math.random);
-    S.clips = 0; S.starts = []; S.phase = 'ready'; S.pick = null; S.ok = null; S.pts = 0;
+    S.opts = shuffle([S.film].concat(distractors(film, ctx.all || ctx.films, ctx.rng).map(brief)), ctx.rng || Math.random);
+    S.fr = shuffle((film.fr || []).slice(), ctx.rng || Math.random);
+    S.seen = 0; S.phase = 'ready'; S.pick = null; S.ok = null; S.pts = 0;
     S.used = S.used.filter((id) => id !== film.id); S.used.push(film.id);
   }
 
-  const pointsFor = (clips) => Math.max(1, Math.min(MAX_CLIPS, 4 - Math.max(1, clips)));
+  // k. képkocka a legutóbbi látott: 6−k pont (5, 4, 3, 2, 1).
+  const pointsFor = (seen) => Math.max(1, Math.min(FRAMES, FRAMES + 1 - Math.max(1, seen)));
 
   // Válasz kiértékelése. ok: eltalálta-e.
   function answer(S, ok, pickId) {
     if (S.phase !== (S.ans === 'honor' ? 'judge' : 'guess')) return 0;
     const p = S.players[S.cur];
     S.ok = !!ok; S.pick = pickId == null ? null : pickId;
-    S.pts = ok ? pointsFor(S.clips) : 0;
+    S.pts = ok ? pointsFor(S.seen) : 0;
     p.sc += S.pts;
     if (ok) p.hits++;
-    if (S.pts === 3) p.t3++;
+    if (S.pts === FRAMES) p.t5++;
     S.phase = 'reveal';
     return S.pts;
   }
@@ -146,34 +165,20 @@
     if (S.turn >= turnsTotal(S)) { S.over = true; S.phase = 'over'; return true; }
     S.cur = S.turn % S.players.length;
     S.round = Math.floor(S.turn / S.players.length);
-    S.film = null; S.opts = []; S.clips = 0; S.starts = []; S.phase = 'ready'; S.pick = null; S.ok = null; S.pts = 0;
+    S.film = null; S.opts = []; S.fr = []; S.seen = 0; S.phase = 'ready'; S.pick = null; S.ok = null; S.pts = 0;
     return false;
   }
 
-  // Sorrend: pont, döntetlennél a 3 pontos találatok száma.
+  // Sorrend: pont, döntetlennél az 5 pontos (első képkockás) találatok száma.
   function standings(S) {
     const list = S.players.map((p, i) => Object.assign({ i }, p));
-    list.sort((a, b) => b.sc - a.sc || b.t3 - a.t3 || a.i - b.i);
+    list.sort((a, b) => b.sc - a.sc || b.t5 - a.t5 || a.i - b.i);
     let rank = 0;
     list.forEach((p, k) => {
-      if (k === 0 || p.sc !== list[k - 1].sc || p.t3 !== list[k - 1].t3) rank = k;
+      if (k === 0 || p.sc !== list[k - 1].sc || p.t5 !== list[k - 1].t5) rank = k;
       p.rank = rank;
     });
     return list;
-  }
-
-  // Véletlen kezdőpont a videó 20–70%-a között, lehetőleg távol a korábbiaktól.
-  function pickStart(dur, prev, rng) {
-    rng = rng || Math.random;
-    const lo = dur * 0.2, hi = Math.max(lo, Math.min(dur * 0.7, dur - 6));
-    let best = lo + rng() * (hi - lo), bestGap = -1;
-    for (let k = 0; k < 12; k++) {
-      const t = lo + rng() * (hi - lo);
-      const gap = prev.length ? Math.min.apply(null, prev.map((p) => Math.abs(p - t))) : 999;
-      if (gap >= 10) return Math.round(t * 10) / 10;
-      if (gap > bestGap) { bestGap = gap; best = t; }
-    }
-    return Math.round(best * 10) / 10;
   }
 
   function pushRecent(recent, id) {
@@ -183,8 +188,8 @@
   }
 
   window.FP_E = {
-    SOLO_FILMS, MAX_CLIPS, RECENT_MAX, COLORS,
-    normalize, pool, sameFilm, showsOrig, shuffle, pickFilm, distractors, newGame, setFilm,
-    pointsFor, answer, advance, standings, pickStart, pushRecent, turnsTotal,
+    SOLO_FILMS, FRAMES, MIN_FRAMES, RECENT_MAX, COLORS,
+    normalize, playable, frameUrls, pool, sameFilm, showsOrig, shuffle, pickFilm, distractors, newGame, setFilm,
+    pointsFor, answer, advance, standings, pushRecent, turnsTotal,
   };
 })();

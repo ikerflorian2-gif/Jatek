@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div id="app">
@@ -26,33 +26,30 @@
 
     <section class="screen-wrap">
       <div class="screen" id="screen">
-        <!-- Saját kép: csak akkor látszik, amikor a YouTube-lejátszó rejtve van (sosem kerül a lejátszó fölé). -->
+        <!-- képkockák (áttűnéssel váltanak) -->
+        <div class="frames" id="frames"></div>
         <div class="ph" id="ph">
           <div class="ph-idle" id="ph-idle">
-            <button class="play-btn" id="play-btn" aria-label="Részlet lejátszása"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-load" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="30 20" stroke-linecap="round"/></svg></button>
+            <button class="play-btn" id="play-btn" aria-label="Indítás"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-load" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="30 20" stroke-linecap="round"/></svg></button>
             <div class="ph-l" id="ph-l"></div>
           </div>
-          <div class="ph-rv" id="ph-rv" hidden>
-            <div class="rv-bg" id="rv-bg"></div>
-            <div class="rv-in">
-              <div class="rv-year" id="rv-year"></div>
-              <div class="rv-t" id="rv-t"></div>
-              <div class="rv-o" id="rv-o"></div>
-            </div>
-            <a class="rv-link" id="rv-link" target="_blank" rel="noopener">Előzetes megnézése ›</a>
-          </div>
         </div>
-        <!-- A YouTube-lejátszó: visibility:hidden, amíg nem PLAYING (lásd game.js: setVideoVisible). -->
-        <div class="ytbox" id="ytbox"><div id="yt-player"></div></div>
+        <div class="sbar" id="sbar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <span class="fcnt" id="fcnt" hidden></span>
+        <span class="fpts" id="fpts" hidden></span>
+        <button class="fnext" id="fnext" hidden></button>
+        <div class="ph-rv" id="ph-rv" hidden>
+          <div class="rv-in">
+            <div class="rv-year" id="rv-year"></div>
+            <div class="rv-t" id="rv-t"></div>
+            <div class="rv-o" id="rv-o"></div>
+          </div>
+          <a class="rv-link" id="rv-link" target="_blank" rel="noopener">Előzetes megnézése ›</a>
+        </div>
       </div>
     </section>
 
-    <div class="cliprow" id="cliprow">
-      <div class="pips" id="pips"><i></i><i></i><i></i></div>
-      <div class="cbar"><i id="cbar-fill"></i></div>
-      <span class="cval" id="cval"></span>
-    </div>
-    <p class="fb-hint" id="fb-hint" hidden>Koppints a videóra az indításhoz</p>
+    <div class="strip" id="strip"></div>
 
     <section class="stage" id="stage"></section>
 
@@ -78,7 +75,7 @@
         </svg>
       </div>
       <h1 class="brand">Filmpillanat</h1>
-      <p class="sub">Pár másodperc egy filmből — melyik film ez? Minél kevesebb részletből találod ki, annál több pontot kapsz.</p>
+      <p class="sub">5 képkocka egy filmből, egymás után — melyik film ez? Minél kevesebb képből találod ki, annál több pontot kapsz.</p>
       <button class="btn btn-secondary" id="continue-btn" hidden><span>Folytatás</span><small id="continue-sub"></small></button>
       <button class="btn btn-primary" id="party-btn">Társasjáték (2–8 fő)</button>
       <button class="btn btn-secondary" id="solo-btn">Egyedül</button>
@@ -88,7 +85,7 @@
       </div>
       <a class="btn btn-link" href="../">‹ Játékok</a>
       <div class="best" id="best"></div>
-      <p class="src-note">Részletek: hivatalos filmelőzetesek a YouTube-ról</p>
+      <p class="src-note">Képkockák: hivatalos filmelőzetesekből (YouTube)</p>
     </div>
   </div>
 
@@ -126,6 +123,10 @@
         <div class="seg" data-opt="src"><button data-v="hu">magyar</button><button data-v="int">külföldi</button><button data-v="mix">vegyes</button></div>
       </div>
       <div class="opt">
+        <label>Képváltás<small id="iv-help"></small></label>
+        <div class="seg" data-opt="iv"><button data-v="2">2 mp</button><button data-v="3">3 mp</button><button data-v="4">4 mp</button></div>
+      </div>
+      <div class="opt">
         <label>Válaszok<small id="ans-help"></small></label>
         <div class="seg" data-opt="ans"><button data-v="choice">Választós</button><button data-v="honor">Becsületből</button></div>
       </div>
@@ -143,19 +144,19 @@
     <div class="panel rules">
       <p class="big">Hogyan kell játszani?</p>
       <div class="rules-body">
-        <p>Koppints a <b>▶</b> gombra: lejátszunk <b>5 másodpercet</b> egy film hivatalos előzeteséből, egy véletlenszerű pontról. Találd ki, <b>melyik film</b> ez!</p>
-        <p><b>Még egy részlet.</b> Ha nem ismered fel, kérhetsz még egy 5 másodperces részletet egy másik pontról. Filmenként legfeljebb 3 részlet van.</p>
-        <p><b>Pontok:</b></p>
+        <p>Koppints az <b>Indítás</b> gombra: <b>5 képkockát</b> mutatunk egy film hivatalos előzeteséből, egymás után, pár másodpercenként (a Beállításokban 2, 3 vagy 4 mp). Találd ki, <b>melyik film</b> ez!</p>
+        <p><b>Bármikor válaszolhatsz.</b> Minél korábban ismered fel, annál több pont jár. Ha nem akarsz várni, a <b>Következő kép ›</b> gombbal előre is léphetsz (ez is pontba kerül). Az 5. kép után a kis képekre koppintva visszanézheted őket.</p>
+        <p><b>Pontok</b> (az utolsó látott kép szerint):</p>
         <ul>
-          <li>1 részlet után eltalálva: <b>3 pont</b></li>
-          <li>2 részlet után: <b>2 pont</b></li>
-          <li>3 részlet után: <b>1 pont</b></li>
+          <li>1. képnél eltalálva: <b>5 pont</b></li>
+          <li>2. képnél: <b>4 pont</b> · 3. képnél: <b>3 pont</b></li>
+          <li>4. képnél: <b>2 pont</b> · 5. képnél: <b>1 pont</b></li>
           <li>rossz válasz: 0 pont</li>
         </ul>
-        <p><b>Választós:</b> 4 cím közül választasz. <b>Becsületből:</b> nincsenek válaszlehetőségek — mondd ki hangosan a címet, koppints a <b>Felfedés</b> gombra, és a társaság eldönti: <i>Eltalálta</i> vagy <i>Nem találta</i>.</p>
-        <p><b>Egyedül:</b> 10 film, legfeljebb 30 pont. Döntsd meg a rekordodat!</p>
-        <p><b>Társasjáték (2–8 fő):</b> egy telefont adtok körbe, minden körben mindenki saját filmet kap. A végén a legtöbb pont nyer; döntetlennél az, akinek több 3 pontos találata van.</p>
-        <p class="muted">A Beállításokban szűkítheted az éveket, és választhatsz magyar vagy külföldi filmeket. Ha egy előzetes épp nem játszható le, automatikusan jön a következő film, ez nem számít a pontokba. A játék állása mentődik, a „Folytatás” gombbal később is folytathatjátok.</p>
+        <p><b>Választós:</b> 4 cím közül választasz. <b>Becsületből:</b> nincsenek válaszlehetőségek — mondd ki hangosan a címet, koppints a <b>Felfedés</b> gombra (bármikor), és a társaság eldönti: <i>Eltalálta</i> vagy <i>Nem találta</i>. A pont attól függ, hány képet láttál a felfedésig.</p>
+        <p><b>Egyedül:</b> 10 film, legfeljebb 50 pont. Döntsd meg a rekordodat!</p>
+        <p><b>Társasjáték (2–8 fő):</b> egy telefont adtok körbe, minden körben mindenki saját filmet kap. A végén a legtöbb pont nyer; döntetlennél az, akinek több 5 pontos (első képes) találata van.</p>
+        <p class="muted">A Beállításokban szűkítheted az éveket, és választhatsz magyar vagy külföldi filmeket. A vetítés csak akkor indul, ha a képek betöltődtek; ha egy filmnek nem érhetők el a képei, automatikusan jön a következő, ez nem számít a pontokba. A játék állása mentődik, a „Folytatás” gombbal később is folytathatjátok.</p>
       </div>
       <button class="btn btn-primary" id="rules-close">Értem</button>
     </div>
@@ -209,9 +210,9 @@
     </div>
   </div>
 
-  <script src="deck.js?v=1" onerror="window.FP_DMISS=1"></script>
-  <script src="engine.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <script src="deck.js?v=2" onerror="window.FP_DMISS=1"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="game.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>
