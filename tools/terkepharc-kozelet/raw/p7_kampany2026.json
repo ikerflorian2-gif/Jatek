@@ -1,0 +1,1292 @@
+{
+ "choice": [
+  {
+   "q": "Mi volt a Fidesz központi kampányszlogenje a 2026-os országgyűlési választáson?",
+   "a": [
+    "A biztos választás",
+    "Előre, nem hátra!",
+    "Csak a Fidesz!",
+    "Magyarország többet érdemel"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/12/fidesz-biztos-valasztas-kampanyszlogen-tisza-part-magyar-peter-fidesz-sajtoosztaly",
+   "n": "Telex 2026.01.12; a Szeged Ma és a Telex angol kongresszusi tudósítása (2026.01.10) is ezt a szlogent közli.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartotta a Fidesz 2026. január 10-i kongresszusát, ahol bemutatta egyéni jelöltjeit és új kampányszlogenjét?",
+   "a": [
+    "A Hungexpón",
+    "A Várkert Bazárban",
+    "A Papp László Sportarénában",
+    "A Bálnában"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/10/fidesz-kongresszus-orban-viktor-kampanynyito-kepviselojeloltek-hungexpo",
+   "n": "Telex 2026.01.10; az Infostart 2026.01.10-i beszámolója is a Hungexpót nevezi meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik internetes domaint foglalta le a Tisza Párt 2026 januárjában, hogy kifigurázza a Fidesz kampányszlogenjét?",
+   "a": [
+    "biztosvalasztas.hu",
+    "fideszbiztos.hu",
+    "valasztasbiztos.hu",
+    "biztosbukas.hu"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/01/12/fidesz-biztos-valasztas-kampanyszlogen-tisza-part-magyar-peter-fidesz-sajtoosztaly",
+   "n": "Telex 2026.01.12; a Szeged Ma (2026. január) is írt a domainfoglalásról és a Tisza-paródiáról.",
+   "v2": "ok"
+  },
+  {
+   "q": "A hvg 2026. áprilisi összefoglalója szerint milyen egyszavas jelszó helyettesítette a Fidesz írott választási programját?",
+   "a": [
+    "Folytatjuk!",
+    "Csakazértis!",
+    "Mindent bele!",
+    "Hajrá, Magyarország!"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260402_fidesz-valasztasi-program-2026",
+   "n": "hvg 2026.04.02 („Folytatjuk! De mit?”); a Telex 2026.03.12-i cikke („Folytatjuk! Jó, de mit?”) ugyanerről szól.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen felirat előtt tartotta beszédeit Magyar Péter a 2026-os kampányban, amely a Tisza fő jelszava lett?",
+   "a": [
+    "Most vagy soha!",
+    "Itt az idő!",
+    "Elég volt!",
+    "Mostantól másképp!"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/18/magyar-peter-orszagjaras-hajduszoboszlo-nyiregyhaza-gajdos-laszlo",
+   "n": "Telex 2026.02.18: Magyar „Most vagy soha!” felirat előtt beszél; az angol Wikipedia Tisza-szócikke is 2026-os szlogenként sorolja fel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik rigmust skandálta rendszeresen Magyar Péter híveinek tömege, például 2026. március 15-én a Hősök terén is?",
+   "a": [
+    "Árad a Tisza!",
+    "Ria, ria, Tisza!",
+    "Kiönt a Duna!",
+    "Hajrá, Péter!"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/15/marcius-15-megemlekezes-bekemenet-nemzeti-menet-orban-viktor-magyar-peter-tisza-fidesz",
+   "n": "Telex 2026.03.15 tudósítása; a 444 már 2024-ben is beszámolt a rigmusról, az angol Wikipedia is a Tisza jelszavai közt említi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Óriásplakátok helyett mire kérte a Tisza Párt a támogatóit 2026 januárjában?",
+   "a": [
+    "Tegyenek ki Tisza-molinót az ablakukra, erkélyükre vagy kerítésükre",
+    "Fessék sárgára a kerítésüket",
+    "Tetováltassák magukra a Tisza logóját",
+    "Vigyenek Tisza-táblát a Békemenetre"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260116_oriasplakat-helyett-erkelyeken-plakatolna-a-tisza",
+   "n": "hvg 2026.01.16; a 444 2026.03.01-i cikke szerint a tiszások az otthonaikra erősített plakátokkal szálltak be a kampányba.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hírportál cikke indította el 2025 augusztusának végén a Fidesz „Tisza-adó” kampányát egy állítólagos belső Tisza-dokumentum alapján?",
+   "a": [
+    "Index",
+    "Origo",
+    "Mandiner",
+    "Magyar Nemzet"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/08/30/kampany-fidesz-tisza-adougy-magyar-peter-tarr-zoltan-kommunikacio",
+   "n": "Telex 2025.08.30 és 2025.11.25 („Megint Tisza-adóemelésről ír az Index”); a 444 2025.09.06-i cikke is az ügyről szól. A Tisza hamisítványnak nevezte a dokumentumot.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit állított a Fidesz 2025-ös „Tisza-adó” kampánya?",
+   "a": [
+    "Hogy a Tisza többkulcsos szja-val emelné az adókat",
+    "Hogy a Tisza adómentessé tenné a milliárdosokat",
+    "Hogy a Tisza megszüntetné az áfát",
+    "Hogy a Tisza hrivnyára cserélné a forintot"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/08/30/kampany-fidesz-tisza-adougy-magyar-peter-tarr-zoltan-kommunikacio",
+   "n": "Telex 2025.08.30; a 444 2025.09.13-i cikke a „Tisza adóemelési terveiről” szóló szórólapokról ír, amelyek Magyar Péterék szerint nem léteznek.",
+   "v2": "ok"
+  },
+  {
+   "q": "Miről indított nemzeti konzultációt a kormány 2025 szeptemberében?",
+   "a": [
+    "A Tisza állítólagos adóemelési terveiről",
+    "A Pride betiltásáról",
+    "Az árrésstopról",
+    "A rezsicsökkentés jövőjéről"
+   ],
+   "y": 2025,
+   "s": "https://hvg.hu/gazdasag/20250907_Nemzeti-konzultacio-Tisza-ado-ebx",
+   "n": "hvg 2025.09.07 („Nemzeti konzultáció indul a Tisza adóterveiről”); a Telex 2025.09.08-i cikke is erről ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik tiszás politikus mondta 2025 nyarán egy fórumon az adózásról: „választást kell nyerni, és utána mindent lehet”?",
+   "a": [
+    "Tarr Zoltán",
+    "Kapitány István",
+    "Radnai Márk",
+    "Ruszin-Szendi Romulusz"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/04/szajkarate-elso-fordulo-orban-viktor-tarr-zoltan",
+   "n": "Telex Szájkarate 2025.12.04; a 444-nek Tarr 2025.09.10-én elismerte, hogy bizonyos szempontból hibázott az etyeki fórumon.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik településen tartott tiszás fórumon hangzott el 2025 augusztusában Tarr Zoltán sokat idézett mondata az adózásról?",
+   "a": [
+    "Etyek",
+    "Kötcse",
+    "Tihany",
+    "Felcsút"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/09/10/tarr-zoltan-a-444-nek-bizonyos-szempontbol-hibaztam-az-etyeki-forumon",
+   "n": "444 2025.09.10; a Telex 2025.09.10-i cikke Tarrt idézi: „Etyek jó lecke volt”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik településen hirdette meg Magyar Péter 2025 szeptemberében kampányígéreteit (adócsökkentés, elszámoltatás) – szimbolikusan a Fidesz hagyományos polgári piknikjének helyszínén?",
+   "a": [
+    "Kötcse",
+    "Tusnádfürdő",
+    "Balatonőszöd",
+    "Felcsút"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/09/07/magyar-peter-tisza-kotcse-kampany",
+   "n": "Telex 2025.09.07 („Magyar kampányígéretei Kötcsén”); az Economx is beszámolt Magyar Péter kötcsei rendezvényéről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi történt a Fidesz 2026. februári, mesterséges intelligenciával készült kampányvideójában, amely miatt Magyar Péter szerint „minden határt átléptek”?",
+   "a": [
+    "Egy kislány apját kivégzik a fronton",
+    "Magyar Péter Zelenszkijjel táncol",
+    "Brüsszel elveszi a nyugdíjasok pénzét",
+    "Orbán Viktor egyedül megállít egy tankot"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/19/fidesz-mi-video-haboru-kislany-apa-katona",
+   "n": "Telex 2026.02.19; a Szegedi Nap 2026.02.19-i cikke szerint a videóban MI-vel készült háborús kivégzés látható.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik weboldalon jelent meg 2026 februárjában egy ágyat ábrázoló kép a Magyar Péter elleni lejárató kampány részeként, és vált elérhetetlenné a választás másnapján?",
+   "a": [
+    "radnaimark.hu",
+    "biztosvalasztas.hu",
+    "tiszaado.hu",
+    "magyarpeter.info"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260413_radnai-mark-rejtett-kamera-magyar-peter-haloszoba-eltunt-weboldal",
+   "n": "hvg 2026.04.13 (elérhetetlenné vált); a Telex 2026.02.12-i és az Infostart cikkei is az oldalról szólnak. A Fidesz tagadta, hogy köze lenne hozzá.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik város fideszes alpolgármesteréről, Barcsa Lajosról került ki hangfelvétel 2026 áprilisában, amelyet ő mesterséges intelligenciával manipuláltnak nevezett?",
+   "a": [
+    "Debrecen",
+    "Nyíregyháza",
+    "Miskolc",
+    "Szeged"
+   ],
+   "y": 2026,
+   "s": "https://mandiner.hu/belfold/2026/04/ujabb-botrany-korvonalazodik-manipulalt-hangfelvetellel-rukkolt-elo-a-tiszas-kepviselojelolt-video",
+   "n": "Mandiner 2026. április; a Debreceni Nap 2026.04.07-i cikke is a debreceni felvételről ír. A felvétel hitelességét hivatalosan nem erősítették meg.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik televízió miniszterelnök-jelölti vitára szóló meghívását fogadta el Magyar Péter 2026 márciusában?",
+   "a": [
+    "RTL",
+    "TV2",
+    "ATV",
+    "M1"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/17/magyar-peter-nagykoros-miniszterelnok-jelolti-vita-meghivas",
+   "n": "Telex 2026.03.17; a 444 ugyanaznap szintén megírta, hogy Magyar elfogadta az RTL meghívását.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi lett a sorsa a 2026-os Orbán–Magyar miniszterelnök-jelölti vitának?",
+   "a": [
+    "Nem jött létre, Orbán Viktor nem vállalta",
+    "Az RTL-en rendezték meg",
+    "Az M1-en rendezték meg, de Magyar Péter nem ment el",
+    "Két vitát is tartottak"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/08/valasztokerulet-kepviselojelolti-vita-fidesz-mi-hazank-dk-mkkp",
+   "n": "Telex 2026.04.08; az angol Wikipedia választási szócikke szerint Orbán elutasította a vitát.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban, egy kampányrendezvény színpadáról jelentette be Magyar Péter 2026. március 17-én, hogy elfogadja az RTL vitameghívását?",
+   "a": [
+    "Nagykőrös",
+    "Cegléd",
+    "Kecskemét",
+    "Szolnok"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/17/magyar-peter-nagykoros-miniszterelnok-jelolti-vita-meghivas",
+   "n": "Telex 2026.03.17 (nagykőrösi rendezvény); a 444 szerint Magyar „a színpadról jelentette be”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hová vonult a 2026. március 15-i Békemenet, ahol Orbán Viktor beszédet mondott?",
+   "a": [
+    "A Kossuth térre",
+    "A Hősök terére",
+    "A Szabadság térre",
+    "A Clark Ádám térre"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/03/09/cof-coka-bekemenet-marcius-15-nemzeti-unnep-utvonal-vonulas-orban-viktor-kossuth-ter-beszed/",
+   "n": "Index 2026.03.09 (útvonal); a 444 percről percre tudósítása és a hvg is a Kossuth téri Orbán-beszédről ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik szervezet rendezte a 2026. március 15-i Békemenetet?",
+   "a": [
+    "CÖF-CÖKA",
+    "Digitális Polgári Körök",
+    "Nemzeti Ellenállás Mozgalom",
+    "Fidelitas"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/03/09/cof-coka-bekemenet-marcius-15-nemzeti-unnep-utvonal-vonulas-orban-viktor-kossuth-ter-beszed/",
+   "n": "Index 2026.03.09; a Békemeneteket a hu.wikipedia szerint is hagyományosan a CÖF-CÖKA szervezi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogy hívták a Tisza 2026. március 15-i felvonulását, amelyet Magyar Péter a Békemenettel egy napra hirdetett meg?",
+   "a": [
+    "Nemzeti Menet",
+    "Szabadság Menet",
+    "Tavaszi Menet",
+    "Ellenmenet"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260217_nemzeti-menet-bekemenet-magyar-peter-marcius-15",
+   "n": "hvg 2026.02.17; az Index 2026.02.17-i cikke is a Nemzeti Menetről ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol mondott beszédet Magyar Péter 2026. március 15-én, a Nemzeti Menet végén?",
+   "a": [
+    "A Hősök terén",
+    "A Kossuth téren",
+    "A Múzeumkertben",
+    "A Szabadság téren"
+   ],
+   "y": 2026,
+   "s": "https://www.atv.hu/belfold/20260315/hosok-tere-magyar-nemzet-beszed/",
+   "n": "ATV 2026.03.15; a hvg 2026.03.15-i cikke is a Hősök terén elmondott beszédről szól.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan folytatódott Magyar Péter 2026. március 15-i esküje: „Én, Magyar Péter, esküszöm, hogy minden magyart fogok szolgálni, …”?",
+   "a": [
+    "határon innen és túl",
+    "Brüsszeltől Moszkváig",
+    "Hegyeshalomtól Záhonyig",
+    "reggeltől estig"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/15/marcius-15-megemlekezes-bekemenet-nemzeti-menet-orban-viktor-magyar-peter-tisza-fidesz",
+   "n": "Telex 2026.03.15 szó szerint idézi; a hang.hu is beszámolt az esküről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki mondta 2026. március 15-én: „Április 12. a magyar nemzet felemelkedésének kezdete lesz”?",
+   "a": [
+    "Magyar Péter",
+    "Orbán Viktor",
+    "Toroczkai László",
+    "Dobrev Klára"
+   ],
+   "y": 2026,
+   "s": "https://www.atv.hu/belfold/20260315/hosok-tere-magyar-nemzet-beszed/",
+   "n": "ATV 2026.03.15; a Kontroll és a hang.hu is ezzel a címmel közölte a beszédet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen feliratú molinóval vonult a 2026. március 15-i Békemenet?",
+   "a": [
+    "„Nem leszünk ukrán gyarmat!”",
+    "„Brüsszel, nem!”",
+    "„Ukrajna nélkülünk!”",
+    "„Hajrá, Fidesz!”"
+   ],
+   "y": 2026,
+   "s": "https://hang.hu/belfold/valasztas-elotti-utolso-nagy-seregszemle-nemzeti-unnep-percrol-percre-186478",
+   "n": "Magyar Hang 2026.03.15; az Ukrajinszka Pravda 2026.03.14-i híre szerint Orbán a Békemenetre hívva mondta, hogy nem leszünk ukrán gyarmat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Orbán Viktor 2026. március 15-i Kossuth téri beszéde szerint kik nem fognak meghalni Ukrajnáért?",
+   "a": [
+    "A fiaink",
+    "A nyugdíjasaink",
+    "A gazdáink",
+    "A brüsszeli bürokraták"
+   ],
+   "y": 2026,
+   "s": "https://euronews.com/my-europe/2026/03/15/our-sons-will-not-die-for-ukraine-orban-tells-supporters-ahead-of-crucial-april-elections",
+   "n": "Euronews 2026.03.15; a Hungarian Conservative is „Our Sons Will Not Die for Ukraine” címmel közölte.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik intézet mért 2026 februárjában 55–35-ös Tisza-vezetést a biztos pártválasztók körében?",
+   "a": [
+    "Medián",
+    "Nézőpont Intézet",
+    "Századvég",
+    "Real-PR 93"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/25/median-kutatas-tisza-part-fidesz-55-35",
+   "n": "Telex 2026.02.25; az Infostart 2026.02.25-i cikke ugyanezt az 55:35-ös arányt közli.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik, kormányközelinek tartott intézet mért 2026 februárjában is Fidesz-előnyt, miközben a Medián nagy Tisza-vezetést mutatott?",
+   "a": [
+    "Nézőpont Intézet",
+    "Medián",
+    "21 Kutatóközpont",
+    "Publicus Intézet"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/25/nezopont-median-utan-fidesz-elony",
+   "n": "Telex 2026.02.13 és 02.25; az Economx 2026.02.25-i cikke is a Nézőpont Fidesz-előnyt mutató méréséről ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik amerikai közvélemény-kutató cég – „Donald Trump kutatója” – mért 2026 áprilisában Fidesz-vezetést?",
+   "a": [
+    "McLaughlin & Associates",
+    "Gallup",
+    "Rasmussen Reports",
+    "YouGov"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/04/10/kozvelemeny-kutatas-felmeres-valasztas-2026-fidesz-tisza-part/",
+   "n": "Index 2026.04.10; a Világgazdaság is beszámolt a mérésről („Nem akárki mondta ki: A Fidesz vezet”).",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik intézet mérte 2026. április 7–9. között 52–39-es Tisza-előnyt a biztos szavazó pártválasztók körében?",
+   "a": [
+    "Publicus Intézet",
+    "Nézőpont Intézet",
+    "Századvég",
+    "McLaughlin & Associates"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/10/publicus-intezet-tisza-part-fidesz-kozvelemeny-kutatas",
+   "n": "Telex 2026.04.10; az Átlátszó választásnapi összefoglalója is idézi a Publicus 52–39-es mérését.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit jósolt a Medián 2026 áprilisában a Tiszának?",
+   "a": [
+    "Kétharmados többséget",
+    "Egyszerű többséget koalíciós partnerrel",
+    "Hajszálnyi vereséget",
+    "Döntetlen mandátumszámot"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/08/a-median-sima-ketharmadot-josol-a-tiszanak",
+   "n": "444 2026.04.08 („A Medián biztos kétharmadot jósol”); már a 2026.03.25-i Medián-mérés alapján is kétharmad jött ki (444).",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogy hívták a Tisza Párt mobilalkalmazását, amelyhez köthető felhasználói adatok 2025 őszén kiszivárogtak?",
+   "a": [
+    "Tisza Világ",
+    "Tisza Pont",
+    "Nemzet Hangja",
+    "ÁradApp"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/techtud/2025/10/07/tisza-part-tisza-vilag-adatszivargas-valos-adatbazis",
+   "n": "Telex 2025.10.06–07; a 444 2025.11.10-i és a hvg 2025.11.04-i cikke is a Tisza Világ appról ír. A párt szerint az adatok nem az alkalmazásból származtak.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik hatóság indított vizsgálatot 2025 őszén a Tisza Párt adatszivárgási ügyében?",
+   "a": [
+    "Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)",
+    "Gazdasági Versenyhivatal (GVH)",
+    "Nemzeti Média- és Hírközlési Hatóság (NMHH)",
+    "Nemzeti Adó- és Vámhivatal (NAV)"
+   ],
+   "y": 2025,
+   "s": "https://hvg.hu/itthon/20251104_naih-tisza-vilag-vizsgalat-adatszivargas",
+   "n": "hvg 2025.11.04; az Infostart 2025.10.08-i híre szerint is vizsgálatot indított az adatvédelmi hatóság.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik cég gödi akkumulátorgyáráról írta a Telex 2026 februárjában, hogy szennyezése miatt a kormány titkosszolgálatot is bevetett?",
+   "a": [
+    "Samsung SDI",
+    "CATL",
+    "BYD",
+    "SK On"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/komplex/2026/02/09/szoltak-hogy-a-viktor-levette-a-vedelmet-a-gyarrol-rogan-antal-rakuldte-a-titkosszolgalatot-a-samsung-godi-gyarara",
+   "n": "Telex 2026.02.09; a 444 ugyanaznap átvette („olyan súlyosan mérgező… hogy még a titkosszolgálatot is bevetette a kormány”). A Samsung szerint az üzem minden előírásnak megfelel.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik Pest vármegyei városban működik a Samsung akkumulátorgyára, amelynek ügye 2026 februárjában kampánytéma lett?",
+   "a": [
+    "Göd",
+    "Vác",
+    "Dunakeszi",
+    "Iváncsa"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/02/09/olyan-sulyosan-mergezo-rakkelto-anyagokkal-szennyezett-volt-a-godi-samsung-gyar-levegoje-hogy-meg-a-titkosszolgalatot-is-bevetette-a-kormany",
+   "n": "444 2026.02.09; a hvg 2026.02.26-i cikke is a gödi akkumulátorgyárról ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik oknyomozó portál hozta nyilvánosságra 2026. március 31-én Szijjártó Péter és Szergej Lavrov lehallgatott telefonbeszélgetését?",
+   "a": [
+    "VSquare",
+    "Átlátszó",
+    "Index",
+    "Mandiner"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260331_szijjarto-lavrov-telefonbeszelgetes-felvetele-panyi-szabolcs-eu-szankciok",
+   "n": "hvg 2026.03.31; az ATV 2026.03.31-i és a Telex 2026.04.01-i cikke is a VSquare által közölt felvételről ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Szijjártó–Lavrov hangfelvétel szerint kinek a lánytestvérét kellett volna levenni az EU szankciós listájáról?",
+   "a": [
+    "Aliser Uszmanov",
+    "Roman Abramovics",
+    "Oleg Gyeripaszka",
+    "Mihail Fridman"
+   ],
+   "y": 2026,
+   "s": "https://www.atv.hu/belfold/20260331/szijjarto-lavrov-szankcios-lista/",
+   "n": "ATV 2026.03.31; a hvg 2026.03.31-i cikke szerint Szijjártó készségesen megígéri, hogy teljesíti Lavrov kérését.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mivel magyarázta Szijjártó Péter 2026 tavaszán a Lavrovval folytatott beszélgetéseiről kikerült felvételeket?",
+   "a": [
+    "Külföldi titkosszolgálatok avatkoznak be a magyar választásba",
+    "A felvételek mesterséges intelligenciával készült hamisítványok",
+    "A Tisza informatikusai feltörték a telefonját",
+    "Lavrov maga szivárogtatta ki őket"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260331_szijjarto-peter-szergej-lavrov-telefon-lehallgatas-szankcio-reakcio-kulugyminiszter",
+   "n": "hvg 2026.03.31 („Ugyanazt mondtam a telefonon, amit nyilvánosan is”); az ATV szerint is a felvétel valódiságát nem vitatta, külföldi beavatkozásról beszélt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik oknyomozó portál írta meg 2026 márciusában, hogy az Alkotmányvédelmi Hivatal nyomására tartottak házkutatást a Tiszát segítő informatikusoknál?",
+   "a": [
+    "Direkt36",
+    "Átlátszó",
+    "Magyar Hang",
+    "Mandiner"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/03/24/direkt36-az-alkotmanyvedelmi-hivatal-nyomasara-fals-indokkal-tartottak-hazkutatast-a-tisza-informatikusainal",
+   "n": "444 2026.03.24; a Telex 2026.03.24-én közölte a Direkt36 cikkét. A kormány ukrán beavatkozásként keretezte az ügyet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik volt NNI-nyomozó állt ki névvel és arccal 2026 márciusában, állítva, hogy titkosszolgálati nyomásra tartottak házkutatást a Tisza informatikusainál?",
+   "a": [
+    "Szabó Bence",
+    "Panyi Szabolcs",
+    "Pethő András",
+    "Hadházy Ákos"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/03/27/szabo-bence-nni-nyomozo-gundalf-buddha-henry-interju-partizan",
+   "n": "Telex 2026.03.27; a 444 (2026.04.09) és a hvg (2026.03.31) is Szabó Bence nyomozóként idézi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen becenéven vált ismertté a Tisza egykori informatikusa, akinek alkotmányvédelmi kihallgatásáról a kormány videórészleteket tett közzé 2026 márciusában?",
+   "a": [
+    "Gundalf",
+    "Neo",
+    "Zorro",
+    "Morpheus"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/03/28/orban-es-szijjarto-szerint-a-tisza-informatikusa-bevallotta-hogy-az-ukranok-beszerveztek-de-gundalf-nem-mondott-ilyet",
+   "n": "444 2026.03.28 (Gundalf szerint nem mondta, hogy az ukránok beszervezték); a Telex 2026.03.28-i cikke is Gundalf kihallgatásáról szól.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik fideszes államtitkár volt Magyar Péter ellenfele a budapesti XI–XII. kerületi (Budapest 3.) választókerületben 2026-ban?",
+   "a": [
+    "Steiner Attila",
+    "Németh Balázs",
+    "Hidvéghi Balázs",
+    "Takács Péter"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2025/12/04/ki-az-a-steiner-attila-feliratu-plakatok-jelentek-meg-magyar-peter-valasztokeruleteben",
+   "n": "444 (2025.12.04 és 2026.02.09); az Infostart/MTI 2026.04.18-i végeredménye szerint Steiner Attila (Fidesz–KDNP) 29,90%-ot kapott Magyar Péter ellen.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik énekesnő győzte le Tisza-jelöltként a „verhetetlennek tartott” Tállai Andrást a mezőkövesdi választókerületben 2026-ban?",
+   "a": [
+    "Csézy",
+    "Szandi",
+    "Kovács Kati",
+    "Zséda"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/12/fidesz-vs-tisza-a-valasztas-napja-percrol-percre",
+   "n": "444 választásnapi tudósítás („Csézy agyonverte Tállait”); a Telex szerint Csézy 52:40 arányban nyert Mezőkövesden.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik közösségi oldalán adta Donald Trump 2026 februárjában „teljes és totális támogatását” Orbán Viktor újraválasztásához?",
+   "a": [
+    "Truth Social",
+    "X",
+    "Facebook",
+    "Instagram"
+   ],
+   "y": 2026,
+   "s": "https://www.aljazeera.com/news/2026/2/5/trump-endorses-prime-minister-viktor-orban-for-hungarys-april-election",
+   "n": "Al Jazeera 2026.02.05; az Euronews 2026.02.06-i cikke is a Truth Social-bejegyzésről ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan jellemezte Donald Trump Orbán Viktort a Truth Social-on, amikor 2026-ban támogatásáról biztosította?",
+   "a": [
+    "Igaz barát, harcos és GYŐZTES",
+    "Nagy vezető, nagy ember, nagy barát",
+    "Európa legokosabb politikusa",
+    "A béke egyetlen őre"
+   ],
+   "y": 2026,
+   "s": "https://kyivindependent.com/trump-urges-hungarians-to-vote-for-orban-calls-him-true-friend-fighter-and-winner",
+   "n": "Kyiv Independent; az AP-nek az AOL/Yahoo által átvett jelentése is idézi a „true friend, fighter, and WINNER” szavakat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik amerikai külügyminiszter állt ki Orbán újraválasztása mellett 2026. február 16-i budapesti látogatásán?",
+   "a": [
+    "Marco Rubio",
+    "Mike Pompeo",
+    "Antony Blinken",
+    "Richard Grenell"
+   ],
+   "y": 2026,
+   "s": "https://www.pbs.org/newshour/world/rubio-boosts-orbans-bid-for-another-term-during-budapest-visit",
+   "n": "PBS/AP 2026.02.16; az Euronews 2026.02.16-i cikke szerint is Rubio vitte el Trump kampányüzenetét Budapestre.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan fejezte be Marco Rubio a mondatát Budapesten 2026 februárjában: „Trump elnök elkötelezett a sikered mellett, mert a te sikered …”?",
+   "a": [
+    "a mi sikerünk",
+    "Európa sikere",
+    "a béke záloga",
+    "Amerika üzlete"
+   ],
+   "y": 2026,
+   "s": "https://www.thejakartapost.com/world/2026/02/17/your-success-is-our-success-rubio-tells-orban-ahead-of-hungary-polls",
+   "n": "The Jakarta Post (AFP) 2026.02.17; a PBS/AP is idézi: „your success is our success”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik amerikai alelnök kampányolt személyesen Orbán Viktor mellett Budapesten 2026. április 7-én?",
+   "a": [
+    "J. D. Vance",
+    "Mike Pence",
+    "Kamala Harris",
+    "Al Gore"
+   ],
+   "y": 2026,
+   "s": "https://www.cnbc.com/2026/04/07/jd-vance-visits-hungary-viktor-orban-trump-russia-eu.html",
+   "n": "CNBC 2026.04.07; az Al Jazeera 2026.04.07-i cikke is Vance budapesti útjáról ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti sportlétesítményben tartott közös nagygyűlést J. D. Vance és Orbán Viktor 2026. április 7-én?",
+   "a": [
+    "Az MTK Sportparkban",
+    "A Puskás Arénában",
+    "A Papp László Sportarénában",
+    "A Groupama Arénában"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/07/j-d-vance-orban-viktor-mtk-stadion",
+   "n": "Telex 2026.04.07; az Economx is az MTK Sportparkban tartott beszédről számolt be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit hívott fel telefonon, kihangosítva J. D. Vance a 2026. április 7-i budapesti nagygyűlés színpadán?",
+   "a": [
+    "Donald Trumpot",
+    "Elon Muskot",
+    "Benjamin Netanjahut",
+    "Vlagyimir Putyint"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/07/vance-telefonon-kapcsolta-trumpot-majd-a-nyugati-civilizacio-sorsa-felol-vezette-le-miert-kell-orbanra-szavaznia-a-magyaroknak",
+   "n": "444 2026.04.07; az Economx 2026.04.07-i tudósítása szerint is Trump telefonon „fantasztikus embernek” nevezte Orbánt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki kísérte el J. D. Vance-et 2026. áprilisi budapesti útjára?",
+   "a": [
+    "A felesége, Usha Vance",
+    "Marco Rubio külügyminiszter",
+    "Elon Musk",
+    "Donald Trump Jr."
+   ],
+   "y": 2026,
+   "s": "https://www.ksat.com/news/world/2026/04/07/jd-vance-arrives-in-hungary-days-before-election-hoping-to-boost-orbans-campaign/",
+   "n": "AP (KSAT) 2026.04.07; a CNBC is megírta, hogy Vance feleségével, Usha Vance-szel érkezett április 7–8-ra.",
+   "v2": "ok"
+  },
+  {
+   "q": "Kit vádolt J. D. Vance budapesti beszédében a magyar választásba való beavatkozással?",
+   "a": [
+    "Az Európai Uniót, a „brüsszeli bürokratákat”",
+    "Oroszországot",
+    "Ukrajnát",
+    "Kínát"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/07/jd-vance-a-brusszeli-burokratak-beavatkozasaitol-felti-a-magyar-valasztasokat",
+   "n": "444 2026.04.07; az AP szerint Vance az EU-t a külföldi választási beavatkozás egyik legrosszabb példájának nevezte, az orosz befolyásról nem beszélt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik amerikai színész-komikus biztatta szavazásra a magyarokat Orbán 2026. januári, külföldi jobboldali politikusokat felvonultató támogató videójában?",
+   "a": [
+    "Rob Schneider",
+    "Adam Sandler",
+    "Chuck Norris",
+    "Mel Gibson"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260112_felsorakozott-a-nemzetkozi-jobboldal-es-rob-schneider-a-fidesz-mellett",
+   "n": "hvg 2026.01.12; a CNN 2026.01.16-i és az Al Jazeera 2026.01.29-i cikke is Rob Schneider szerepléséről ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik olasz miniszterelnök is támogatta videóüzenetben Orbán Viktort 2026 januárjában?",
+   "a": [
+    "Giorgia Meloni",
+    "Mario Draghi",
+    "Matteo Renzi",
+    "Giuseppe Conte"
+   ],
+   "y": 2026,
+   "s": "https://www.cnn.com/2026/01/16/europe/orban-hungary-right-wing-campaign-election-intl",
+   "n": "CNN 2026.01.16; a vajma.info a Fidesz-kongresszusra küldött videóüzenetek közt szintén Melonit említi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik kormányfő nevezte Orbánt kiemelkedő államférfinak a Fidesz 2026. januári kongresszusára küldött videóüzenetében?",
+   "a": [
+    "Benjamin Netanjahu",
+    "Pedro Sánchez",
+    "Donald Tusk",
+    "Keir Starmer"
+   ],
+   "y": 2026,
+   "s": "https://www.vajma.info/cikk/magyarorszag/27148/Fidesz-kongresszus-Kulfoldi-politikusok-videouzeneteikben-Orban-Viktor-es-a-part-tevekenyseget-meltattak.html",
+   "n": "vajma.info (MTI alapján); a hvg 2026.01.12-i cikke szerint is Netanjahu kampányolt a Fidesz mellett.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit ígért a Tisza Párt 2026-os programja a családi pótlékkal?",
+   "a": [
+    "Megduplázza",
+    "Befagyasztja",
+    "Adókedvezménnyé alakítja",
+    "Csak az első gyermek után folyósítja"
+   ],
+   "y": 2026,
+   "s": "https://10perc.hu/hir/belfold/2026/02/07/itt-a-tisza-part-valasztasi-programja-eurobevezetes-dupla-csaladi-potlek-es-elszamoltatas",
+   "n": "10perc 2026.02.07; az Infostart is a duplázást közölte, a 444 2026.04.20-án írta, hogy még abban az évben megduplázzák.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik pénznem bevezetésének előkészítését vállalta a Tisza 2026-os programja?",
+   "a": [
+    "Az euróét",
+    "A svájci frankét",
+    "Az amerikai dollárét",
+    "A digitális forintét"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/07/tisza-part-teljes-program-vagyonado-euro-egeszsegugy-gyermekvedelem-propagandastop",
+   "n": "Telex 2026.02.07; a Privátbankár is megírta, hogy a Tisza bevezetné az eurót.",
+   "v2": "ok"
+  },
+  {
+   "q": "A hvg szerint melyik juttatás első részlete vitt el 145 milliárd forintot a 2026 eleji költségvetési hiányból?",
+   "a": [
+    "A 14. havi nyugdíj",
+    "A babaváró hitel",
+    "A fegyverpénz",
+    "A rezsiutalvány"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260402_fidesz-valasztasi-program-2026",
+   "n": "hvg 2026.04.02; a Telex 2025.11.14-i összesítése a Fidesz ígéretei közt tárgyalja a 14. havi nyugdíjat.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi volt a Magyar Kétfarkú Kutya Párt kampányszlogenje a 2026-os választáson?",
+   "a": [
+    "Embert juttatunk a parlamentbe!",
+    "Ugass velünk!",
+    "Most vagy soha!",
+    "Kutyául jó lesz!"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/01/30/magyar-ketfarku-kutyapart-mkkp-kampany-program-jeloltek-nagy-davad-sandor-balazs-csoki/",
+   "n": "Index 2026.01.30; az egriugyek.hu és a hu.wikipedia MKKP-szócikke is ezt a szlogent közli.",
+   "v2": "ok"
+  },
+  {
+   "q": "Miért kellett a Kétfarkú Kutya Pártnak 2026-ban visszafizetnie 686 millió forint kampánytámogatást?",
+   "a": [
+    "Nem érte el az 1 százalékot a listás szavazatokból",
+    "Nem állított elég egyéni jelöltet",
+    "Késve nyújtotta be a kampányjelentését",
+    "A Kúria szerint paródiapártként nem kaphatott volna támogatást"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/18/valasztas-2026-magyar-ketfarku-kutyapart-kampanytamogatas",
+   "n": "Telex 2026.04.18; az Infostart 2026.04.16-i cikke szerint 680 millió forintos mínuszban gyűjtést indított a párt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki vezette a Magyar Kétfarkú Kutya Pártot a 2026-os választáson?",
+   "a": [
+    "Kovács Gergely",
+    "Gulyás Márton",
+    "Puzsér Róbert",
+    "Tordai Bence"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/06/15/befejezi-kovacs-gergely-a-kutyapart-vezetojekent",
+   "n": "Infostart 2026.06.15 (befejezi a párt vezetését); a Telex 2026.04.26-i cikke is Kovács Gergelyt idézi pártvezetőként.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt döntött úgy 2025. június 7-én, hogy a kormányváltás elősegítése érdekében nem indul a 2026-os országgyűlési választáson?",
+   "a": [
+    "Momentum",
+    "Demokratikus Koalíció",
+    "Mi Hazánk",
+    "Magyar Kétfarkú Kutya Párt"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/06/07/nem-indul-el-a-momentum-a-2026-os-valasztasokon-igy-dontott-a-part-kozgyulese",
+   "n": "444 2025.06.07; az Index és a hvg ugyanaznap szintén beszámolt a döntésről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki volt a Demokratikus Koalíció elnöke a 2026-os választáson?",
+   "a": [
+    "Dobrev Klára",
+    "Gyurcsány Ferenc",
+    "Vadai Ágnes",
+    "Molnár Csaba"
+   ],
+   "y": 2026,
+   "s": "https://mti.hu/hirek/2026/04/12/valasztas-2026-dobrev-klara-lemondott-dk-elnoki-tisztsegerol",
+   "n": "MTI 2026.04.12; a Telex 2026.04.13-i cikke is Dobrev Klára DK-elnökként vett búcsút a parlamenttől.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mit jelentett be Dobrev Klára 2026. április 12-én este?",
+   "a": [
+    "Lemond a DK elnöki tisztségéről",
+    "Visszalép a Tisza javára",
+    "Megtámadja a választás eredményét",
+    "Új pártot alapít"
+   ],
+   "y": 2026,
+   "s": "https://mti.hu/hirek/2026/04/12/valasztas-2026-dobrev-klara-lemondott-dk-elnoki-tisztsegerol",
+   "n": "MTI 2026.04.12; a Telex 2026.04.17-i cikke szerint a DK nyáron választhatja meg Dobrev utódját.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt jelentette be 2026. február 20-án, hogy nem indít jelölteket az országgyűlési választáson, hanem a legerősebb ellenzéki jelölteket támogatja?",
+   "a": [
+    "MSZP",
+    "Demokratikus Koalíció",
+    "Mi Hazánk",
+    "Magyar Kétfarkú Kutya Párt"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/20/mszp-valasztas-nem-indul-2026",
+   "n": "Telex 2026.02.20; a 10perc ugyanaznap szintén megírta, hogy nem indul az MSZP.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik párt támadta meg 2026 áprilisában az országgyűlési választás eredményét, többek közt azzal, hogy a Meta akadályozta a kampányát?",
+   "a": [
+    "Mi Hazánk",
+    "Fidesz–KDNP",
+    "Demokratikus Koalíció",
+    "Magyar Kétfarkú Kutya Párt"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/04/13/megtamadja-az-orszaggyulesi-valasztas-eredmenyet-a-mi-hazank-mozgalom",
+   "n": "Infostart 2026.04.13; a HírTV is beszámolt a Mi Hazánk jogorvoslatáról.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki szervezte a választás előtt két nappal, 2026. április 10-én a Hősök terén tartott Rendszerbontó Nagykoncertet?",
+   "a": [
+    "Puzsér Róbert",
+    "Magyar Péter",
+    "Kovács Gergely",
+    "Majka"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/03/18/azahriah-es-co-lee-is-fellep-ket-nappal-a-valasztasok-elott-puzser-mozgalmanak-rendszerbonto-nagykoncertjen",
+   "n": "444 2026.03.18; a Telex 2026.04.10-i interjúja és élő tudósítása is Puzsér rendezvényeként mutatja be.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik népszerű előadó lépett fel a 2026. április 10-i Rendszerbontó Nagykoncerten?",
+   "a": [
+    "Azahriah",
+    "Ákos",
+    "Kis Grófo",
+    "Delhusa Gjon"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/03/18/azahriah-es-co-lee-is-fellep-ket-nappal-a-valasztasok-elott-puzser-mozgalmanak-rendszerbonto-nagykoncertjen",
+   "n": "444 2026.03.18 és 04.10 (élő tudósítás); a budappest.com fellépőlistája is Azahriah-t említi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Mi a neve Puzsér Róbert mozgalmának, amely a Rendszerbontó Nagykoncertet rendezte?",
+   "a": [
+    "Polgári Ellenállás",
+    "Magyar Ellenállás",
+    "Szabad Ellenállás",
+    "Nemzeti Ellenállás Mozgalom"
+   ],
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/valasztas/2026/04/10/orszaggyulesi-valasztas_2026_szavazas_reszvetel_eredmeny_percrol_percre/toroczkai-laszlo-mi-hazank-elnok-polgari-ellenallas-koncert/",
+   "n": "Index 2026.04.10 (Toroczkai bírálta Puzsért, hogy a „magyar ellenállás” jelszóból „polgári ellenállás” lett); a 444 és a Telex is Puzsér mozgalmaként írt a koncertről.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik városban tartotta Magyar Péter és a Tisza a kampányzáró rendezvényét 2026. április 11-én?",
+   "a": [
+    "Debrecenben",
+    "Szegeden",
+    "Győrben",
+    "Budapesten"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260411_magyar-peter-kampanyzaro-debrecen-beszed",
+   "n": "hvg 2026.04.11; a 444 („Magyar Péter Debrecenben elmondta még egyszer, utoljára”) és a Telex is a debreceni kampányzáróról ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartotta a Fidesz–KDNP Orbán Viktor részvételével a kampányzáróját 2026. április 11-én?",
+   "a": [
+    "A budai Szentháromság téren",
+    "A Kossuth téren",
+    "A Bálnában",
+    "Székesfehérváron"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/11/parlamenti-valasztas-orszaggyulesi-percrol-percre-kozvetites-kampany-fidesz-tisza-dk-mi-hazank-ketfarku-kutyapart-magyar-peter-orban-viktor",
+   "n": "Telex 2026.04.11 percről percre; az Economx 2026.04.11-i kampányzáró-tudósítása is a budapesti rendezvényről szól.",
+   "v2": "ok"
+  },
+  {
+   "q": "Magyar Péter visszatérő érve szerint mivel lehet csak lebontani az Orbán-rendszert, ha az is azzal épült fel?",
+   "a": [
+    "Kétharmados többséggel",
+    "Népszavazással",
+    "Uniós segítséggel",
+    "Általános sztrájkkal"
+   ],
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260411_magyar-peter-kampanyzaro-debrecen-beszed",
+   "n": "hvg 2026.04.11 („Tudom, hogy féltek a kétharmad szótól is”); az Euronews 2026.04.11-i kampányzáró-összefoglalója is idézi a kétharmad-érvet.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen választásként keretezte Orbán Viktor a 2026. április 12-i szavazást a kampányában?",
+   "a": [
+    "Háború vagy béke",
+    "Múlt vagy jövő",
+    "Euró vagy forint",
+    "Város vagy vidék"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/english/2026/01/10/kongresszus",
+   "n": "Telex (angol) 2026.01.10: „béke vagy háború”; az Euronews 2026.03.15-i cikke is a béke és háború közti választásként írja le Orbán üzenetét.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hol tartotta a Tisza Párt az eredményváróját 2026. április 12-én?",
+   "a": [
+    "A Batthyány téren és a Bem rakparton",
+    "A Bálnában",
+    "A Hősök terén",
+    "A Millenárison"
+   ],
+   "y": 2026,
+   "s": "https://estihirlap.hu/magyar-peter-tisza-part-valasztas-2026-budapest-batthyany-ter-beszed/",
+   "n": "Esti Hírlap 2026.04.12; a szeretlekmagyarorszag.hu előre beharangozta a helyszínt, az Index is a Bem rakparti eredményváróról tudósított.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan jellemezte Orbán Viktor a 2026. április 12-i választás eredményét a vereséget elismerő beszédében?",
+   "a": [
+    "„Fájdalmas, de egyértelmű”",
+    "„Váratlan, de átmeneti”",
+    "„Szoros, de igazságtalan”",
+    "„Szomorú, de megérdemelt”"
+   ],
+   "y": 2026,
+   "s": "https://www.portfolio.hu/gazdasag/20260412/megtartotta-beszedet-orban-viktor-egyertelmu-de-fajdalmas-valasztasi-eredmeny-szuletett-830118",
+   "n": "Portfolio 2026.04.12; az Economx és a Mandiner is „fájdalmas, de egyértelmű” szavakkal idézi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Orbán Viktor 2026. április 12-i beszéde szerint honnan fogja szolgálni a hazát a Fidesz?",
+   "a": [
+    "Ellenzékből",
+    "Brüsszelből",
+    "A Karmelitából",
+    "Felcsútról"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/12/orban-viktor-tisza-part-gyozelem-beszed",
+   "n": "Telex 2026.04.12 („Mi ellenzékből is a hazánkat fogjuk szolgálni”); a 444 aznapi beszámolója is ellenzéki szerepvállalásról idézi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hogyan folytatta Magyar Péter a győzelmi beszédében: „Közösen leváltottuk az Orbán-rendszert, … Magyarországot”?",
+   "a": [
+    "felszabadítottuk",
+    "megmentettük",
+    "kitakarítottuk",
+    "újraindítottuk"
+   ],
+   "y": 2026,
+   "s": "https://mti.hu/hirek/2026/04/12/valasztas-2026-magyar-peter-felszabaditottuk-magyarorszagot-visszavettuk-hazankat",
+   "n": "MTI 2026.04.12 („felszabadítottuk Magyarországot, visszavettük a hazánkat”); a 444 és a Seznam Zprávy is idézi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik budapesti hídon ünnepelt hatalmas tömeg a Tisza győzelme után, 2026. április 12-én éjjel?",
+   "a": [
+    "A Margit hídon",
+    "Az Erzsébet hídon",
+    "A Lánchídon",
+    "A Petőfi hídon"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/04/13/bulitudositas-ugy-luktetett-a-margit-hid-mint-az-er-szijjarto-peter-halantekan",
+   "n": "444 2026.04.13 bulitudósítás; a Telex is dudálással, tűzijátékkal kísért utcai ünneplésről számolt be a Batthyány tér környékén.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik külföldi városban álltak sorba magyarok már hajnali 4-kor, hogy szavazhassanak 2026. április 12-én?",
+   "a": [
+    "Londonban",
+    "Bécsben",
+    "Berlinben",
+    "Münchenben"
+   ],
+   "y": 2026,
+   "s": "https://infostart.hu/tudositoink/2026/04/12/londonban-mar-hajnali-4-kor-sorba-alltak-az-emberek-hogy-szavazhassanak",
+   "n": "Infostart 2026.04.12; a Portfolio és a 444 is hosszú londoni sorokról írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Ki ajánlotta fel sírva a cégeit a magyar államnak egy 2026. május 4-i interjúban?",
+   "a": [
+    "Balásy Gyula",
+    "Habony Árpád",
+    "Mészáros Lőrinc",
+    "Tiborcz István"
+   ],
+   "y": 2026,
+   "s": "https://telex.hu/gazdasag/2026/05/04/balasy-gyula-interju-kontroll-new-land-media-lounge-ner-reklamok",
+   "n": "Telex 2026.05.04; a 444 ugyanaznap idézte: „minden vagyoni joggal felajánlom a magyar állam részére”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik médiumnak adta Balásy Gyula a 2026. május 4-i, nagy visszhangot – és mémeket – kiváltó interjúját?",
+   "a": [
+    "Kontroll",
+    "Partizán",
+    "Hír TV",
+    "Index"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/05/04/balasy-gyula-a-kontrollnak-azt-a-cegcsoportot-amit-22-eve-epitek-minden-vagyoni-joggal-felajanlom-a-magyar-allam-reszere",
+   "n": "444 2026.05.04; a Telex 2026.05.04-i cikke is a Kontrollnak adott interjúról szól.",
+   "v2": "ok"
+  },
+  {
+   "q": "Milyen állami megrendelésekről voltak ismertek Balásy Gyula cégei?",
+   "a": [
+    "Kormányzati kommunikációs és plakátkampányok",
+    "Autópálya-építések",
+    "Stadionépítések",
+    "Gyógyszerbeszerzések"
+   ],
+   "y": 2026,
+   "s": "https://444.hu/2026/06/14/101-ev-plakathiszteria-rogan-antal-es-balasy-gyula-magyarorszagan",
+   "n": "444 2026.06.14 („10+1 év plakáthisztéria Rogán Antal és Balásy Gyula Magyarországán”); a Telex 2026.05.04-i cikke a NER-reklámokhoz köti cégeit.",
+   "v2": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "Hány millió szórólapot küldött szét a Fidesz 2025 szeptemberében a Tisza állítólagos adóemelési terveiről?",
+   "v": 4,
+   "u": "millió",
+   "y": 2025,
+   "s": "https://444.hu/2025/09/13/4-millio-szorolapot-kuld-szet-a-fidesz-a-tisza-adoemelesi-terveirol-amelyek-magyar-peterek-szerint-nem-leteznek",
+   "n": "444 2025.09.13; a Telex ugyanaznap: „négymillió szórólap”.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben indította el a Fidesz a „Tisza-adó” kampányát?",
+   "v": 2025,
+   "u": "",
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/08/30/kampany-fidesz-tisza-adougy-magyar-peter-tarr-zoltan-kommunikacio",
+   "n": "Telex 2025.08.30; a 444 2025.09.06-i cikke is erről szól.",
+   "v2": "ok"
+  },
+  {
+   "q": "Magyar Péter 2026 márciusi állítása szerint hány, mesterséges intelligenciával készült hamis videót készített elő a Fidesz egy Tisza-jelöltről és családjáról?",
+   "v": 14,
+   "u": "db",
+   "y": 2026,
+   "s": "https://index.hu/belfold/2026/03/10/magyar-peter-orban-viktor-valasztas-2026-lejarato-kampany-mesterseges-intelligencia/",
+   "n": "Index 2026.03.10; a szeretlekmagyarorszag.hu is 14 MI-videóról írt. Ez Magyar Péter állítása.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Medián 2026. februári mérésében hány százalékon állt a Tisza a biztos pártválasztók körében?",
+   "v": 55,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/25/median-kutatas-tisza-part-fidesz-55-35",
+   "n": "Telex 2026.02.25 (55–35); az Infostart ugyanezt közölte.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Medián 2026. februári mérésében hány százalékon állt a Fidesz a biztos pártválasztók körében?",
+   "v": 35,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/25/median-kutatas-tisza-part-fidesz-55-35",
+   "n": "Telex 2026.02.25 (55–35); az Infostart ugyanezt közölte.",
+   "v2": "ok"
+  },
+  {
+   "q": "A Medián választás utáni (2026. április 15–20.) mérésében hány százalékon állt a Fidesz a pártválasztók körében?",
+   "v": 25,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/22/66-25-brutalisan-elhuzott-a-tisza-a-valasztas-ota-egy-friss-median-kutatas-szerint",
+   "n": "Telex 2026.04.22; a 444 2026.04.22-i cikke is 25%-ot közöl.",
+   "v2": "ok"
+  },
+  {
+   "q": "Az első, 2025. októberi Tisza-adatszivárgás során nagyjából hány ezer felhasználó adatai kerültek ki?",
+   "v": 18,
+   "u": "ezer fő",
+   "y": 2025,
+   "s": "https://infostart.hu/belfold/2025/10/06/index-18-ezer-felhasznalo-szemelyes-adata-szivaroghatott-ki-a-tisza-applikaciobol/amp",
+   "n": "Infostart 2025.10.06 (Index nyomán); az Economx 2025.10.06-i cikke is 18 ezer felhasználóról ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékra csökkentené a Tisza 2026-os programja a minimálbér személyi jövedelemadóját (a 15 százalékról)?",
+   "v": 9,
+   "u": "%",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/02/07/ezek-a-tisza-programjanak-legfontosabb-pontjai",
+   "n": "Telex 2026.02.07; az Index és a 444 is 15-ről 9 százalékra csökkentést közöl.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évre teljesítené a maastrichti kritériumokat a Tisza 2026-os programja az euró bevezetése felé?",
+   "v": 2030,
+   "u": "",
+   "y": 2026,
+   "s": "https://privatbankar.hu/cikkek/kozerdeku/bevezetne-az-eurot-a-tisza-ha-kormanyra-kerulne.html",
+   "n": "Privátbankár; a Telex 2026.02.07-i programösszefoglalója szerint is az első ciklusban az euró bevezetésének határáig jutnának.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány ezer forintos minimálnyugdíjat ígért a Tisza 2026-os programja?",
+   "v": 120,
+   "u": "ezer Ft",
+   "y": 2026,
+   "s": "https://www.economx.hu/gazdasag/2026/04/21/tisza-part-valasztasi-igeretek-nyugdijasok-reform/",
+   "n": "Economx 2026.04.21; a program Telex-összefoglalója is 120 ezer forintos minimálnyugdíjat említ.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány millió forint kampánytámogatás visszafizetésére szólította fel az Államkincstár az MKKP-t a 2026-os választás után?",
+   "v": 686,
+   "u": "millió Ft",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/05/20/magyar-ketfarko-kutya-part-686-millio-forint-fizetesi-kotelezettseg-magyar-allamkincstar-felszolitas-megtamadjak",
+   "n": "Telex 2026.04.18 és 05.20; az Infostart 2026.04.16-án 680 milliós mínuszról írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott a Magyar Kétfarkú Kutya Párt listája 2026-ban? (egy tizedesre)",
+   "v": 0.8,
+   "u": "%",
+   "y": 2026,
+   "s": "https://hu.wikipedia.org/wiki/Magyar_K%C3%A9tfark%C3%BA_Kutya_P%C3%A1rt",
+   "n": "hu.wikipedia: 0,82%; az Infostart választás esti beszámolója 0,8% körüli eredményről írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott Magyar Péter a saját egyéni választókerületében (Budapest 3.) 2026-ban? (egészre kerekítve)",
+   "v": 64,
+   "u": "%",
+   "y": 2026,
+   "s": "https://infostart.hu/belfold/2026/04/18/valasztas-2026-egyeni-korzetek-a-teljes-feldolgozottsagnal",
+   "n": "Infostart/MTI 2026.04.18: 63,67%; a 444 választási adatoldala (Budapest 03) ugyanezt mutatja.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékot kapott Csézy a mezőkövesdi választókerületben 2026-ban? (egészre kerekítve)",
+   "v": 52,
+   "u": "%",
+   "y": 2026,
+   "s": "https://444.hu/2026/04/12/fidesz-vs-tisza-a-valasztas-napja-percrol-percre",
+   "n": "444 választásnapi tudósítás; a Telex szerint Csézy 52:40 arányban nyert, egy másik közlés 52,04%-ot ír 99%-os feldolgozottságnál.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány százalékos volt a részvétel a 2026. április 12-i országgyűlési választáson? (egy tizedesre)",
+   "v": 79.6,
+   "u": "%",
+   "y": 2026,
+   "s": "https://www.ksh.hu/infografika/2026/ogyv-reszveteli-arany_2026_hu.pdf",
+   "n": "KSH infografika (NVI-adat): 79,6%; az Euronews 79%-os, 1990 óta rekord részvételről írt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik év országgyűlési választásának részvételi rekordja dőlt meg 2026. április 12-én?",
+   "v": 2002,
+   "u": "",
+   "y": 2026,
+   "s": "https://www.economx.hu/belfold/2026/04/12/orszaggyulesi-valasztasok-elo-kozvetites-reszveteli-eredmenyek-szavazas-magyar-peter-orban-viktor/",
+   "n": "Economx élő tudósítás: a 2002-es 73,51%-os rekord már 17 órakor megdőlt; a hu.wikipedia választási szócikkei is 2002-t jelzik korábbi csúcsként.",
+   "v2": "ok"
+  },
+  {
+   "q": "Nagyjából hány órakor ismerte el Orbán Viktor a vereségét 2026. április 12-én este?",
+   "v": 21,
+   "u": "óra",
+   "y": 2026,
+   "s": "https://www.economx.hu/belfold/2026/04/12/orban-viktor-elcsuklo-hangon-ismerte-el-a-valasztasi-vereseget/",
+   "n": "Economx: 21 óra után nem sokkal; a Seznam Zprávy szerint fél tíz előtt.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány év után vesztette el a kormányzást Orbán Viktor rendszere 2026-ban?",
+   "v": 16,
+   "u": "év",
+   "y": 2026,
+   "s": "https://telex.hu/belfold/2026/04/12/a-tisza-part-nyerte-a-2026-os-valasztast",
+   "n": "Telex 2026.04.12 („16 év után megbukott”); az angol Wikipedia is a 16 éves Orbán-korszak végéről ír.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány nappal a 2026. április 12-i választás előtt kampányolt J. D. Vance amerikai alelnök Budapesten Orbán mellett?",
+   "v": 5,
+   "u": "nap",
+   "y": 2026,
+   "s": "https://www.cnbc.com/2026/04/07/jd-vance-visits-hungary-viktor-orban-trump-russia-eu.html",
+   "n": "CNBC és Al Jazeera: Vance április 7-én beszélt Budapesten.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány nappal a választás előtt tartották a Rendszerbontó Nagykoncertet a Hősök terén?",
+   "v": 2,
+   "u": "nap",
+   "y": 2026,
+   "s": "https://444.hu/2026/03/18/azahriah-es-co-lee-is-fellep-ket-nappal-a-valasztasok-elott-puzser-mozgalmanak-rendszerbonto-nagykoncertjen",
+   "n": "444 2026.03.18 („két nappal a választások előtt”); a Telex 2026.04.10-én élőben tudósított.",
+   "v2": "ok"
+  },
+  {
+   "q": "Hány nappal a választás előtt hozta nyilvánosságra a VSquare Szijjártó Péter és Szergej Lavrov lehallgatott beszélgetését (2026. március 31.)?",
+   "v": 12,
+   "u": "nap",
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260331_szijjarto-lavrov-telefonbeszelgetes-felvetele-panyi-szabolcs-eu-szankciok",
+   "n": "hvg és ATV 2026.03.31; a választás április 12-én volt.",
+   "v2": "ok"
+  },
+  {
+   "q": "A hvg szerint melyik évben készített utoljára részletes, szakpolitikánként kidolgozott írott programot a Fidesz?",
+   "v": 2010,
+   "u": "",
+   "y": 2026,
+   "s": "https://hvg.hu/itthon/20260402_fidesz-valasztasi-program-2026",
+   "n": "hvg 2026.04.02; a Telex 2026.03.12-i cikke a 16 évvel korábbi, 2010-es programot elemzi.",
+   "v2": "ok"
+  },
+  {
+   "q": "Melyik évben döntött a Momentum arról, hogy nem indul a 2026-os országgyűlési választáson?",
+   "v": 2025,
+   "u": "",
+   "y": 2025,
+   "s": "https://index.hu/belfold/2025/06/07/momentum-mozgalom-valasztas-indulas-orszaggyules/",
+   "n": "Index és 444 2025.06.07.",
+   "v2": "ok"
+  }
+ ]
+}
