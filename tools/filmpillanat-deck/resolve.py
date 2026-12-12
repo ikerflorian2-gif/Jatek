@@ -56,7 +56,8 @@ REJECT_WORDS = ['reaction', 'react', 'review', 'fan made', 'fanmade', 'fan trail
                 'reboot', 'style', 'animated version', 'opening scene', 'opening credits', 'title sequence',
                 'vs', 'side by side', 'tribute', 'super bowl', 'sneak peek', 'first look', 'shorts', 'short film',
                 'video game', 'game trailer', 'gameplay', 'musical trailer', 'broadway', 'stage', 'tv series',
-                'series trailer', 'season', 'documentary', 'dokumentumfilm', 'audio description', 'lyric']
+                'series trailer', 'season', 'documentary', 'dokumentumfilm', 'audio description', 'lyric', 'reakciok', 'reakcio', 'szinhaz', 'eloadas', 'musical',
+                'premier', 'kulisszak', 'forgatas', 'werbung']
 CLIP_WORDS = ['scene', 'clip', 'jelenet', 'reszlet', 'movie clip']
 SEQUEL = {'2', '3', '4', '5', '6', 'ii', 'iii', 'iv', 'v', 'part', 'returns', 'revenge', 'reloaded', 'revolutions',
           'resurrection', 'rises', 'legacy', 'origins', 'covenant', 'prometheus', 'romulus', 'genisys', 'salvation',
@@ -128,6 +129,8 @@ def evaluate(film, cand, rank):
     names.discard('')
     if not title_match(names, cand['title']):
         return None, '', 'cím nem egyezik'
+    if re.search(r'szinhaz|theat(re|er)|tarsulat|opera', norm(ch)):
+        return None, '', 'színházi csatorna'
     bad = has(REJECT_WORDS, t)
     allowed_in_title = set()
     for n in names:
