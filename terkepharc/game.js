@@ -653,7 +653,7 @@
       if (cur === me) {
         who.innerHTML = v.st === 'pick' ? `Még <b>${v.picks ? v.picks.n : 1}</b> terület` : 'Te támadsz';
         const t = v.st === 'pick' ? 'Válassz egy szabad területet!' : 'Válaszd ki, kit támadsz!';
-        const sm = v.st === 'pick' ? 'A világító területek közül választhatsz (a sajátoddal szomszédosak, ha van ilyen).' : 'Csak a saját területeddel szomszédos ellenséges terület támadható. A vár tornyait egyenként döntheted le.';
+        const sm = v.st === 'pick' ? 'A világító területek közül választhatsz (a sajátoddal szomszédosak, ha van ilyen).' : 'Csak a saját területeddel szomszédos ellenséges terület támadható. Várnál minden ledöntött torony után folytatódik az ostrom, amíg a védő meg nem véd.';
         body.innerHTML = `<div class="info"><div class="big1">${t}</div><p class="small">${sm}</p><div class="rname" id="rname">&nbsp;</div><button class="btn-go" id="go-btn" disabled>${v.st === 'pick' ? 'Elfoglalom' : 'Megtámadom'}</button></div>`;
         $('go-btn').addEventListener('click', () => { if (selR >= 0) sendPick(selR); });
       } else {
@@ -664,11 +664,11 @@
       }
     } else if (v.st === 'phase') {
       phChip('Csata'); who.innerHTML = '';
-      body.innerHTML = `<div class="info"><div class="res-ico">⚔️</div><div class="big1">Betelt a térkép — kezdődik a csata!</div><p class="small">${v.bRounds} körön át mindenki sorra támad egy szomszédos ellenséges területet. A támadó és a védő ugyanarra a kérdésre felel.</p></div>`;
+      body.innerHTML = `<div class="info"><div class="res-ico">⚔️</div><div class="big1">Betelt a térkép — kezdődik a csata!</div><p class="small">${v.bRounds} körön át mindenki sorra támad egy szomszédos ellenséges területet. A támadó és a védő ugyanarra a kérdésre felel. Várostromnál minden ledöntött torony után jön a következő kérdés, amíg a védő meg nem véd.</p></div>`;
     } else if (v.st === 'cq' || v.st === 'crev') {
       catChip(v.q);
       const d = v.duel;
-      who.innerHTML = `${rn(d.r)}${d.castle ? ' (vár)' : ''}`;
+      who.innerHTML = `${rn(d.r)}${d.castle ? (d.n > 1 ? ` (vár, ${d.n}. roham)` : ' (vár)') : ''}`;
       const rev = v.st === 'crev';
       let h = duelLine(v) + `<div class="qtext">${esc(v.q.text)}</div>`;
       if (!inQ && !rev) h += `<div class="spect">Nézőként követed a párbajt</div>`;
@@ -685,7 +685,7 @@
       let ico = '🤝', t = '', sm = '';
       const marks = d ? `<p class="small">${pn(d.a)} ${mark(d.aOk)} &nbsp;·&nbsp; ${pn(d.d)} ${mark(d.dOk)}${d.tb != null && d.aOk && d.dOk ? ' &nbsp;·&nbsp; döntő tipp: ' + (d.tb >= 0 ? pn(d.tb) : 'senki') : ''}</p>` : '';
       if (r.kind === 'take') { ico = '🚩'; t = r.a === me ? `Elfoglaltad: ${rn(r.r)}` : `${pn(r.a)} elfoglalta: ${rn(r.r)}`; sm = 'A terület értéke +100 pont.'; }
-      else if (r.kind === 'tower') { ico = '🏰'; t = `Ledőlt egy torony!`; sm = r.d === me ? `A váradnak ${v.ps[r.d].tw} tornya maradt.` : `${pn(r.d)} várának ${v.ps[r.d].tw} tornya maradt.`; }
+      else if (r.kind === 'tower') { ico = '🏰'; t = `Ledőlt egy torony!`; sm = (r.d === me ? `A váradnak ${v.ps[r.d].tw} tornya maradt.` : `${pn(r.d)} várának ${v.ps[r.d].tw} tornya maradt.`) + (r.cont ? ' <b>Az ostrom folytatódik – jön a következő kérdés!</b>' : ''); }
       else if (r.kind === 'castle') { ico = '👑'; t = r.a === me ? `Bevetted ${pn(r.d)} várát!` : r.d === me ? `${pn(r.a)} bevette a váradat!` : `${pn(r.a)} bevette ${pn(r.d)} várát!`; sm = 'A vesztes összes területe a hódítóé, ő kiesett.'; }
       else if (r.kind === 'defend') { ico = '🛡️'; t = r.d === me ? `Megvédted: ${rn(r.r)}` : `${pn(r.d)} megvédte: ${rn(r.r)}`; sm = '+100 védekezési pont.'; }
       else { ico = '🤷'; t = 'Egyikük sem talált'; sm = 'A terület gazdája nem változik.'; }
@@ -891,13 +891,29 @@
   // =====================================================================
   //  Egyjátékos mód
   // =====================================================================
-  const opts = Object.assign({ map: 'hu', lvl: 1 }, store.get('opts', {}));
+  const opts = Object.assign({ map: 'hu', lvl: 1, br: 4 }, store.get('opts', {}));
   function syncOpts() {
     document.querySelectorAll('[data-opt]').forEach((s) => s.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === String(opts[s.dataset.opt]))));
     const st = store.get('stats', { g: 0, w: 0 });
     $('best').textContent = st.g ? `Győzelmek: ${st.w} / ${st.g} játék` : '';
     $('continue-btn').hidden = !store.get('solo', null);
+    syncSteps();
   }
+  // körszám-léptető (3–10)
+  function syncSteps() {
+    document.querySelectorAll('.step').forEach((el) => {
+      const o = el.dataset.step === 'o' ? oopts : opts;
+      el.querySelector('b').textContent = o.br;
+      el.querySelector('[data-d="-1"]').disabled = o.br <= 3;
+      el.querySelector('[data-d="1"]').disabled = o.br >= 10;
+    });
+  }
+  document.querySelectorAll('.step').forEach((el) => el.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const on = el.dataset.step === 'o', o = on ? oopts : opts;
+    o.br = Math.max(3, Math.min(10, (o.br | 0) + (+b.dataset.d)));
+    store.set(on ? 'oopts' : 'opts', o); syncSteps();
+  }));
   document.querySelectorAll('[data-opt]').forEach((s) => s.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     opts[s.dataset.opt] = s.dataset.opt === 'lvl' ? +b.dataset.v : b.dataset.v;
@@ -911,7 +927,7 @@
     let G = saved;
     if (!G) {
       const names = E.shuffle(BOTN.slice(), Math.random);
-      G = E.newGame({ map: mapOf(opts.map), players: [{ name: 'Te', kind: 'human' }, { name: names[0], kind: 'bot', lvl: opts.lvl }, { name: names[1], kind: 'bot', lvl: opts.lvl }] });
+      G = E.newGame({ map: mapOf(opts.map), bRounds: opts.br, players: [{ name: 'Te', kind: 'human' }, { name: names[0], kind: 'bot', lvl: opts.lvl }, { name: names[1], kind: 'bot', lvl: opts.lvl }] });
       G.gid = newGid();
       G.qs = opts.map === 'pol' ? 'pol' : '';
       G.t0 = Date.now();
@@ -950,7 +966,7 @@
   // =====================================================================
   //  Online mód (házigazda-hiteles)
   // =====================================================================
-  const oopts = Object.assign({ map: 'hu', fill: true, lvl: 1 }, store.get('oopts', {}));
+  const oopts = Object.assign({ map: 'hu', fill: true, lvl: 1, br: 4 }, store.get('oopts', {}));
   let lastCfg = null;
   let offSince = {};
   function hostSave(G) { if (R) store.set('onl:' + R.code, G); }
@@ -976,7 +992,7 @@
     }
     H0seats = seats;
     const bank = await bankFor(cfg.map === 'pol' ? 'pol' : '');
-    const G = E.newGame({ map: mapOf(cfg.map), players: seats });
+    const G = E.newGame({ map: mapOf(cfg.map), bRounds: cfg.br, players: seats });
     G.gid = newGid(); G.t0 = Date.now(); G.cfg = cfg; G.seats = seats; G.qs = cfg.map === 'pol' ? 'pol' : '';
     offSince = {};
     H = new Host(G, { Q: E.makeQ(bank), pub: hostPub(G), save: hostSave });
@@ -1077,6 +1093,7 @@
   }
   function renderLobbyOpts() {
     if (!R || !R.isHost || mode === 'online') return;
+    syncSteps();
     document.querySelectorAll('[data-oopt]').forEach((el2) => {
       const k = el2.dataset.oopt;
       if (el2.classList.contains('seg')) el2.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === String(oopts[k])));

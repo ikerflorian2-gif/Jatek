@@ -263,9 +263,16 @@ button { font: inherit; color: inherit; }
 @media (max-width: 370px) {
   .opt { flex-direction: column; align-items: stretch; gap: 6px; }
   .opt .seg { width: 100%; }
-  .opt .seg button { flex: 1; padding: 7px 4px; }
+  .opt .seg button { flex: 1 1 auto; padding: 7px 4px; min-width: 0; font-size: 12.5px; }
+  .opt .step { width: 100%; justify-content: space-between; }
   .opt .tgl { align-self: flex-start; }
   .pc-nm { font-size: 12px; }
   .pc-sc { font-size: 15px; }
   .pc-tw i { width: 5px; }
 }
+
+.step { display: flex; align-items: center; background: #25252E; border-radius: 14px; padding: 3px; flex: none; }
+.step button { border: 0; background: none; color: #F4F4F5; font-weight: 800; font-size: 18px; width: 38px; height: 32px; border-radius: 11px; cursor: pointer; }
+.step button:active:not(:disabled) { background: #3A3A45; }
+.step button:disabled { color: #52525B; }
+.step b { min-width: 30px; text-align: center; font-size: 16px; }

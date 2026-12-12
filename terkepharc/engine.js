@@ -73,7 +73,7 @@
       own: new Array(n).fill(-1), val: new Array(n).fill(0), cap: new Array(n).fill(0),
       phase: 'expand', st: 'intro', t0: 0, dur: DUR.intro,
       round: 0, rounds: 0, final: false,
-      bRound: 0, bRounds: rules.battleRounds, order: [], bi: 0,
+      bRound: 0, bRounds: Math.max(3, Math.min(10, (opts.bRounds | 0) || rules.battleRounds)), order: [], bi: 0,
       q: null, qn: 0, who: [], ans: {}, rank: null, pq: [], cur: -1, tgt: -1, duel: null, res: null,
       used: { tip: [], ch: [] }, ev: [], eseq: 0, seq: 0, ended: false,
     };
@@ -225,7 +225,8 @@
       emit(G, { t: 'defend', p: D.d, r: D.r, pts: R.defBonus });
       kind = 'defend';
     } else emit(G, { t: 'none', r: D.r });
-    G.res = { kind, a: D.a, d: D.d, r: D.r, win };
+    // várostrom: ha ledőlt egy torony, a támadás folytatódik, amíg a védő meg nem védi magát
+    G.res = { kind, a: D.a, d: D.d, r: D.r, win, cont: kind === 'tower', sn: D.n || 1 };
     setSt(G, 'res', now);
   }
   function endGame(G, now) {
@@ -327,10 +328,19 @@
         else resolveDuel(G, now);
         break;
       }
-      case 'res':
+      case 'res': {
+        const D = G.duel;
+        if (G.res && G.res.cont && D && !G.players[D.d].out && !G.players[D.a].out && G.own[D.r] === D.d) {
+          G.duel = { a: D.a, d: D.d, r: D.r, aOk: null, dOk: null, tb: null, auto: D.auto, castle: true, n: (D.n || 1) + 1 };
+          G.res = null;
+          emit(G, { t: 'siege', p: D.a, d: D.d, r: D.r, n: G.duel.n });
+          startChoice(G, [D.a, D.d], now, Q);
+          break;
+        }
         G.bi++;
         beginTurn(G, now);
         break;
+      }
       default: return false;
     }
     return true;
@@ -361,7 +371,7 @@
     }
     if (G.st === 'pick') { V.picks = G.pq.length ? { n: G.pq[0].n, done: G.pq[0].done } : null; V.pq = G.pq.map((x) => ({ p: x.p, n: x.n })); V.legal = legalPicks(G, G.cur); }
     if (G.st === 'atk') V.legal = legalTargets(G, G.cur);
-    if (G.duel) V.duel = { a: G.duel.a, d: G.duel.d, r: G.duel.r, castle: G.duel.castle, aOk: G.st === 'cq' ? null : G.duel.aOk, dOk: G.st === 'cq' ? null : G.duel.dOk, tb: G.st === 'trev' || G.st === 'res' ? G.duel.tb : null };
+    if (G.duel) V.duel = { a: G.duel.a, d: G.duel.d, r: G.duel.r, castle: G.duel.castle, n: G.duel.n || 1, aOk: G.st === 'cq' ? null : G.duel.aOk, dOk: G.st === 'cq' ? null : G.duel.dOk, tb: G.st === 'trev' || G.st === 'res' ? G.duel.tb : null };
     if (G.res) V.res = G.res;
     if (G.st === 'end') V.final = finalStats(G);
     return V;
@@ -511,7 +521,7 @@
   function simulate(opts) {
     const rng = mulberry(opts.seed || 1);
     const lv = opts.lvls || [0, 1, 2];
-    const G = newGame({ map: opts.map, players: lv.map((l, i) => ({ name: 'Gép ' + (i + 1), kind: 'bot', lvl: l })) }, rng);
+    const G = newGame({ map: opts.map, bRounds: opts.bRounds, players: lv.map((l, i) => ({ name: 'Gép ' + (i + 1), kind: 'bot', lvl: l })) }, rng);
     const Q = makeQ(opts.bank, rng);
     let now = 0, steps = 0;
     const errors = [];

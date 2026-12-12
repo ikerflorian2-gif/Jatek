@@ -12,7 +12,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/icon-180.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div id="app">
@@ -78,6 +78,10 @@
         <div class="seg" data-opt="map"><button data-v="hu">Magyarország</button><button data-v="us">USA</button><button data-v="pol">Közélet</button></div>
       </div>
       <div class="opt">
+        <label>Csatakörök</label>
+        <div class="step" data-step="s"><button data-d="-1" aria-label="Kevesebb">−</button><b>4</b><button data-d="1" aria-label="Több">+</button></div>
+      </div>
+      <div class="opt">
         <label>Gépi ellenfelek</label>
         <div class="seg" data-opt="lvl"><button data-v="0">Könnyű</button><button data-v="1">Közepes</button><button data-v="2">Nehéz</button></div>
       </div>
@@ -97,14 +101,14 @@
       <div class="rules-body">
         <p>Hárman játszotok (<b class="c0">piros</b>, <b class="c1">kék</b>, <b class="c2">zöld</b>). Mindenki egy <b>várral</b> indul, aminek <b>3 tornya</b> van. A cél: a játék végén a legtöbb pont — ez a birtokolt területek értéke plusz a védekezésért kapott pontok.</p>
         <p><b>1. Terjeszkedés.</b> Minden körben mindenki ugyanarra a <b>tippkérdésre</b> válaszol egy számmal (15 mp). Aki a legközelebb jár (egyenlőségnél a gyorsabb), <b>2</b> szabad területet választ, a második <b>1</b>-et, a harmadik semmit. (Az USA-térképen ez 4 és 2.) Csak a saját területeddel szomszédos szabad területet választhatsz, ha van ilyen. Egy szabad terület 200 pontot ér. Az utolsó szabad területekről az utolsó tippkör dönt.</p>
-        <p><b>2. Csata.</b> Néhány körön át mindenki sorra támad egy szomszédos ellenséges területet (10 mp a választásra). A támadó és a védő ugyanarra a <b>négyválaszos</b> kérdésre felel (12 mp):</p>
+        <p><b>2. Csata.</b> A beállított számú körön át (3–10) mindenki sorra támad egy szomszédos ellenséges területet (10 mp a választásra). A támadó és a védő ugyanarra a <b>négyválaszos</b> kérdésre felel (12 mp):</p>
         <ul>
           <li>csak a támadó jó → elfoglalja a területet (értéke +100),</li>
           <li>csak a védő jó → megtartja, és +100 védekezési pontot kap,</li>
           <li>mindketten jók → egy tippkérdés dönt: a közelebbi nyer,</li>
           <li>egyik sem jó → nem történik semmi.</li>
         </ul>
-        <p><b>Vár ostroma:</b> minden sikeres támadás ledönt egy tornyot. Az utolsó torony után a vár elesik: a hódító megkapja a vesztes összes területét, a vesztes kiesik.</p>
+        <p><b>Vár ostroma:</b> minden sikeres támadás ledönt egy tornyot, és az ostrom ugyanabban a támadásban folytatódik egy újabb kérdéssel — egészen addig, amíg a védő meg nem védi magát (vagy senki sem talál). Így egyetlen támadással akár az egész vár is elfoglalható! Az utolsó torony után a vár elesik: a hódító megkapja a vesztes összes területét, a vesztes kiesik.</p>
         <p><b>Közélet mód:</b> a magyar térképen, de csak magyar közéleti kérdésekkel 2021-től 2026 decemberéig: választások, botrányok, nevek, elhíresült mondások.</p>
         <p><b>Térkép:</b> két ujjal nagyíthatod és mozgathatod. Amikor te választasz, a választható területek világítanak — koppints rá, majd erősítsd meg.</p>
       </div>
@@ -147,6 +151,7 @@
       <div id="onl-opts" class="onl-opts" hidden>
         <p class="opts-title">Beállítások (házigazda)</p>
         <div class="opt"><label>Térkép</label><div class="seg" data-oopt="map"><button data-v="hu">Magyarország</button><button data-v="us">USA</button><button data-v="pol">Közélet</button></div></div>
+        <div class="opt"><label>Csatakörök</label><div class="step" data-step="o"><button data-d="-1" aria-label="Kevesebb">−</button><b>4</b><button data-d="1" aria-label="Több">+</button></div></div>
         <div class="opt"><label>Gépi játékos a szabad helyre</label><button class="tgl" data-oopt="fill" aria-label="Gépi játékos"><i></i></button></div>
         <div class="opt"><label>Gép erőssége</label><div class="seg" data-oopt="lvl"><button data-v="0">Könnyű</button><button data-v="1">Közepes</button><button data-v="2">Nehéz</button></div></div>
       </div>
@@ -160,8 +165,8 @@
   <script src="../shared/online.js?v=3"></script>
   <script src="maps.js?v=1"></script>
   <script src="questions.js?v=1" onerror="window.TH_QMISS=1"></script>
-  <script src="engine.js?v=2"></script>
-  <script src="game.js?v=4"></script>
+  <script src="engine.js?v=3"></script>
+  <script src="game.js?v=5"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
   </script>
