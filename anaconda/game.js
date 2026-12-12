@@ -13,10 +13,22 @@
 (() => {
   const TAU = Math.PI * 2;
   const R = 2300;               // aréna sugara
-  const FOOD_N = 760;           // természetes étel (mindig ennyi van)
+  const FOOD_N = 760;           // természetes étel alapmennyisége (1×) — a beállítás ennek a szorzója
+  const FOOD_MIN = 0.1, FOOD_MAX = 10;
+  const BOTS_MAX = 40;
   const DROP_MAX = 1400;        // elhullott étel felső korlátja
   const DROP_TTL = 90000;       // ennyi idő után eltűnik az elhullott étel
   const BOT_SOLO = 14;
+  const BOT_ONLINE_DEF = 10;    // a közös játék automatikus képletének értéke 1 játékosnál
+  const foodCount = (fm) => Math.max(1, Math.round(FOOD_N * fm));
+  // Gépek erőssége: 0 Könnyű, 1 Normál (a régi viselkedés), 2 Nehéz, 3 Profi
+  const LEVEL_NAMES = ['Könnyű', 'Normál', 'Nehéz', 'Profi'];
+  const LEVELS = [
+    { think: [0.24, 0.38], turn: 0.75, aggro: 0, preyK: 9, preyR: 0, lead: 0, huntBoost: 0, look: 0.65, dirs: [-1.6, -0.8, 0.8, 1.6], blind: 0.3, margin: 8, mass: 0.55, food: 0.6, noise: 0.35, circle: false },
+    { think: [0.08, 0.16], turn: 1, aggro: 0.3, preyK: 1.1, preyR: 420, lead: 90, huntBoost: 260, look: 1, dirs: [-2.2, -1.5, -0.9, -0.45, 0.45, 0.9, 1.5, 2.2], blind: 0, margin: 14, mass: 1, food: 1, noise: 0, circle: false },
+    { think: [0.06, 0.11], turn: 1.1, aggro: 0.65, preyK: 0.8, preyR: 600, lead: 110, huntBoost: 340, look: 1.15, dirs: [-2.4, -1.8, -1.2, -0.7, -0.35, 0.35, 0.7, 1.2, 1.8, 2.4], blind: 0, mass: 1.35, margin: 16, food: 1.2, noise: 0, circle: false },
+    { think: [0.035, 0.07], turn: 1.22, aggro: 1, preyK: 0.45, preyR: 850, lead: 130, huntBoost: 460, look: 1.3, dirs: [-2.6, -2.1, -1.6, -1.15, -0.75, -0.4, -0.18, 0.18, 0.4, 0.75, 1.15, 1.6, 2.1, 2.6], blind: 0, mass: 1.8, margin: 18, food: 1.4, noise: 0, circle: true },
+  ];
   const SPEED = 165;
   const BOOST = 330;
   const MIN_BOOST_MASS = 14;
@@ -98,7 +110,8 @@
       this.dropAcc = 0;
       this.dropN = 0;
       this.think = 0;
-      this.aggro = Math.random() < 0.3;
+      this.L = o.L || LEVELS[botLvl];     // a gépi kígyó erőssége
+      this.aggro = Math.random() < this.L.aggro;
       this.wander = o.ang;
       this.err = { x: 0, y: 0 };
       this.netT = now();
@@ -170,7 +183,7 @@
     }
 
     update(dt) {
-      const turnRate = 5.4 / (1 + (this.r - 9) / 28);
+      const turnRate = 5.4 / (1 + (this.r - 9) / 28) * (this.human ? 1 : this.L.turn);
       const diff = wrap(this.target - this.ang);
       const mx = turnRate * dt;
       this.ang = wrap(this.ang + clamp(diff, -mx, mx));
@@ -236,6 +249,11 @@
   let best = +localStorage.getItem('ana:best') || 0;
   let life = 0;
   let botN = 0;
+  // az aktuális világ beállításai (egyedül: a saját menüből; közösen: a házigazdától, a meta üzenetben)
+  let foodMul = 1;
+  let foodN = FOOD_N;
+  let botSet = BOT_SOLO;        // null = automatikus (közös játék régi képlete)
+  let botLvl = 1;
 
   function addSnake(s) { snakes.push(s); byId.set(s.id, s); return s; }
   function removeSnake(s) { s.alive = false; byId.delete(s.id); snakes = snakes.filter((x) => x !== s); }
@@ -243,12 +261,51 @@
   /* ───── Étel ───── */
 
   let seed = (Math.random() * 2 ** 31) | 0;
-  const nat = {
-    x: new Float32Array(FOOD_N), y: new Float32Array(FOOD_N), ox: new Float32Array(FOOD_N), oy: new Float32Array(FOOD_N),
-    r: new Float32Array(FOOD_N), v: new Float32Array(FOOD_N), g: new Int32Array(FOOD_N), c: new Array(FOOD_N), ph: new Float32Array(FOOD_N),
-  };
+  const allocNat = (n) => ({
+    x: new Float32Array(n), y: new Float32Array(n), ox: new Float32Array(n), oy: new Float32Array(n),
+    r: new Float32Array(n), v: new Float32Array(n), g: new Int32Array(n), c: new Array(n), ph: new Float32Array(n),
+    cell: new Int32Array(n), items: new Int32Array(n),
+  });
+  let nat = allocNat(FOOD_N);
   const drops = new Map();
   const deadIds = new Set();
+
+  // Térbeli rács: az evés, a gépi ételkeresés és a rajzolás csak a közeli cellákat nézi végig,
+  // nem az összes ételt (10× ételnél és 40 gépnél ez a különbség a sima és a szaggatott játék között).
+  const CS = 128, GOFF = R + 256, GN = Math.ceil(2 * GOFF / CS), GCELLS = GN * GN;
+  const gStart = new Int32Array(GCELLS + 1), gFill = new Int32Array(GCELLS);
+  const dGrid = Array.from({ length: GCELLS }, () => []);
+  const dUsed = [];
+  const gc = (v) => { const c = ((v + GOFF) / CS) | 0; return c < 0 ? 0 : c >= GN ? GN - 1 : c; };
+  function buildGrids() {
+    const n = foodN, cell = nat.cell, items = nat.items;
+    gStart.fill(0);
+    for (let i = 0; i < n; i++) {
+      const c = gc(nat.y[i] + nat.oy[i]) * GN + gc(nat.x[i] + nat.ox[i]);
+      cell[i] = c; gStart[c + 1]++;
+    }
+    for (let c = 0; c < GCELLS; c++) { gStart[c + 1] += gStart[c]; gFill[c] = gStart[c]; }
+    for (let i = 0; i < n; i++) items[gFill[cell[i]]++] = i;
+    for (const c of dUsed) dGrid[c].length = 0;
+    dUsed.length = 0;
+    for (const [id, f] of drops) {
+      f.id = id;
+      const c = gc(f.y) * GN + gc(f.x);
+      if (!dGrid[c].length) dUsed.push(c);
+      dGrid[c].push(f);
+    }
+  }
+  // fn(i) minden természetes ételre, fd(f) minden elhullottra a [x0,x1]×[y0,y1] téglalap celláiban
+  function forFood(x0, y0, x1, y1, fn, fd) {
+    const cx0 = gc(x0), cx1 = gc(x1), cy0 = gc(y0), cy1 = gc(y1), items = nat.items;
+    for (let cy = cy0; cy <= cy1; cy++) {
+      for (let cx = cx0; cx <= cx1; cx++) {
+        const c = cy * GN + cx;
+        for (let k = gStart[c], e = gStart[c + 1]; k < e; k++) fn(items[k]);
+        if (fd) { const l = dGrid[c]; for (let k = 0; k < l.length; k++) if (!l[k].gone) fd(l[k]); }
+      }
+    }
+  }
 
   function natPos(i) {
     const g = nat.g[i];
@@ -260,22 +317,26 @@
     nat.ph[i] = hr(seed, i, g, 6) * TAU;
     nat.ox[i] = 0; nat.oy[i] = 0;
   }
-  function initFood(s) {
+  function initFood(s, fm) {
     seed = s | 0;
+    foodMul = clamp(+fm || 1, FOOD_MIN, FOOD_MAX);
+    const n = foodCount(foodMul);
+    if (n !== foodN || nat.g.length !== n) { foodN = n; nat = allocNat(n); }
     nat.g.fill(0);
-    for (let i = 0; i < FOOD_N; i++) natPos(i);
+    for (let i = 0; i < foodN; i++) natPos(i);
     drops.clear();
+    buildGrids();
   }
   function natEaten(i, g) {
     // valaki megette az i. ételt a g. "generációban" → máshol újranő
-    if (i < 0 || i >= FOOD_N || nat.g[i] > g) return false;
+    if (!(i >= 0 && i < foodN) || nat.g[i] > g) return false;
     nat.g[i] = g + 1;
     natPos(i);
     return true;
   }
   function addDrop(id, x, y, v, c) {
     if (drops.has(id) || drops.size >= DROP_MAX) return;
-    drops.set(id, { x, y, v, r: Math.min(13, 3.6 + Math.sqrt(v) * 2.1), c, ph: Math.random() * TAU, born: now() });
+    drops.set(id, { id, gone: false, x, y, v, r: Math.min(13, 3.6 + Math.sqrt(v) * 2.1), c, ph: Math.random() * TAU, born: now() });
   }
 
   // a nálunk futó kígyók evései — ezeket küldjük el
@@ -287,9 +348,13 @@
     while (list.length && list[0][list[0].length - 1] < t) list.shift();
     return list.map((x) => x.slice(0, -1));
   }
+  function delDrop(id) {
+    const f = drops.get(id);
+    if (f) { f.gone = true; drops.delete(id); }
+  }
   function applyItems(o) {
     if (Array.isArray(o.e)) for (const [i, g] of o.e) natEaten(i, g);
-    if (Array.isArray(o.d)) for (const [id] of o.d) drops.delete(id);
+    if (Array.isArray(o.d)) for (const [id] of o.d) delDrop(id);
     if (Array.isArray(o.nd)) for (const [id, x, y, v, c] of o.nd) addDrop(id, x, y, v, c);
   }
 
@@ -301,6 +366,9 @@
       let near = Infinity;
       for (const s of snakes) {
         if (!s.alive) continue;
+        const b = s.box;
+        const bx = x < b.x0 ? b.x0 - x : x > b.x1 ? x - b.x1 : 0, by = y < b.y0 ? b.y0 - y : y > b.y1 ? y - b.y1 : 0;
+        if (Math.hypot(bx, by) >= near) continue;   // ez a kígyó biztosan messzebb van a legközelebbinél
         for (let k = 0; k < s.segs.length; k += 3) {
           const q = s.segs[k];
           const dd = Math.hypot(q.x - x, q.y - y) - s.r;
@@ -314,29 +382,33 @@
     return bestP;
   }
 
-  function spawnBot() {
+  function spawnBot(lvl) {
+    const L = LEVELS[lvl == null ? botLvl : lvl];
     const p = safeSpot(700);
     const roll = Math.random();
-    const mass = roll < 0.55 ? rand(10, 40) : roll < 0.88 ? rand(40, 120) : rand(120, 320);
+    const mass = (roll < 0.55 ? rand(10, 40) : roll < 0.88 ? rand(40, 120) : rand(120, 320)) * L.mass;
     const used = new Set(snakes.filter((s) => s.alive).map((s) => s.name));
     let name = pick(NAMES);
     for (let t = 0; t < 10 && used.has(name); t++) name = pick(NAMES);
     const id = `B${PID.slice(1, 5)}.${botN++}`;
-    return addSnake(new Snake({ id, kind: 'bot', x: p.x, y: p.y, ang: Math.atan2(-p.y, -p.x) + rand(-1.2, 1.2), mass, ci: (Math.random() * PALETTE.length) | 0, name }));
+    return addSnake(new Snake({ id, kind: 'bot', x: p.x, y: p.y, ang: Math.atan2(-p.y, -p.x) + rand(-1.2, 1.2), mass, ci: (Math.random() * PALETTE.length) | 0, name, L }));
   }
 
   function botTarget() {
+    if (botSet != null) return botSet;      // a beállított szám: pontosan ennyi gép, a játékosok számától függetlenül
     if (mode === 'solo') return BOT_SOLO;
     const humans = snakes.filter((s) => s.human).length + (me && me.alive ? 0 : 1);
     return clamp(12 - humans * 2, 4, 10);
   }
 
-  function resetWorld(s) {
+  function resetWorld(s, fm, bots, lvl) {
+    botSet = bots === undefined ? BOT_SOLO : bots;
+    botLvl = lvl == null ? 1 : lvl;
     snakes = []; byId.clear(); respawnQueue = []; deadIds.clear();
     myRec.e = []; myRec.d = []; myRec.nd = [];
     botRec.e = []; botRec.d = []; botRec.nd = [];
     me = null;
-    initFood(s);
+    initFood(s, fm);
   }
 
   // A kígyó testéből étel lesz. Visszaadja a darabokat (hogy el lehessen küldeni).
@@ -379,9 +451,10 @@
 
   /* ───── Gépi kígyók ───── */
 
-  function dangerAt(x, y, self, margin) {
+  function dangerAt(x, y, self, margin, wallOnly) {
     const dc = Math.hypot(x, y);
     if (dc > R - 70) return 2 + (dc - (R - 70)) / 50;
+    if (wallOnly) return 0;
     let worst = 0;
     for (const o of snakes) {
       if (!o.alive || o === self) continue;
@@ -401,20 +474,24 @@
   function botThink(b, dt) {
     b.think -= dt;
     if (b.think > 0) return;
-    b.think = rand(0.08, 0.16);
+    const L = b.L;
+    b.think = rand(L.think[0], L.think[1]);
     const h = b.head;
-    const look = 70 + b.r * 4;
-    const margin = b.r + 14;
+    const look = (70 + b.r * 4) * L.look;
+    const margin = b.r + L.margin;
 
     // 1) Veszély előttünk? Akkor a legbiztonságosabb irány felé fordulunk.
-    const ahead = Math.max(dangerAt(h.x + Math.cos(b.ang) * look, h.y + Math.sin(b.ang) * look, b, margin),
-      dangerAt(h.x + Math.cos(b.ang) * look * 0.5, h.y + Math.sin(b.ang) * look * 0.5, b, margin));
+    //    (A könnyű gép néha "nem figyel" — ilyenkor csak a falat veszi észre.)
+    const blind = L.blind && Math.random() < L.blind;
+    const dz = (x, y) => (blind ? dangerAt(x, y, null, margin, true) : dangerAt(x, y, b, margin));
+    const ahead = Math.max(dz(h.x + Math.cos(b.ang) * look, h.y + Math.sin(b.ang) * look),
+      dz(h.x + Math.cos(b.ang) * look * 0.5, h.y + Math.sin(b.ang) * look * 0.5));
     if (ahead > 0) {
       let bestA = b.ang, bestD = Infinity;
-      for (const off of [-2.2, -1.5, -0.9, -0.45, 0.45, 0.9, 1.5, 2.2]) {
+      for (const off of L.dirs) {
         const a = b.ang + off;
-        const d = dangerAt(h.x + Math.cos(a) * look, h.y + Math.sin(a) * look, b, margin) +
-          dangerAt(h.x + Math.cos(a) * look * 0.5, h.y + Math.sin(a) * look * 0.5, b, margin) + Math.abs(off) * 0.05;
+        const d = dz(h.x + Math.cos(a) * look, h.y + Math.sin(a) * look) +
+          dz(h.x + Math.cos(a) * look * 0.5, h.y + Math.sin(a) * look * 0.5) + Math.abs(off) * 0.05;
         if (d < bestD) { bestD = d; bestA = a; }
       }
       b.target = bestA;
@@ -422,26 +499,41 @@
       return;
     }
 
-    // 2) Támadás: a nagyobb, "agresszív" kígyó egy játékos feje elé vág.
+    // 2) Támadás: az "agresszív" kígyó egy játékos feje elé vág; a profi körbe is teker.
     if (b.aggro) {
-      let prey = null, pd = 420;
+      let prey = null, pd = L.preyR;
       for (const s of snakes) {
-        if (!s.alive || !s.human || b.mass < s.mass * 1.1) continue;
+        if (!s.alive || !s.human || b.mass < s.mass * L.preyK) continue;
         const d = Math.hypot(s.head.x - h.x, s.head.y - h.y);
         if (d < pd) { pd = d; prey = s; }
       }
       if (prey) {
-        const tx = prey.head.x + Math.cos(prey.ang) * (90 + prey.r * 3);
-        const ty = prey.head.y + Math.sin(prey.ang) * (90 + prey.r * 3);
+        const ph = prey.head;
+        const orbit = prey.r * 3 + 75;
+        // körbetekerés: ha elég hosszú vagyunk, a zsákmány feje körül körözünk, a testünk gyűrűt zár
+        if (L.circle && pd < orbit * 2.2 && b.segs.length * b.spacing() > orbit * TAU * 1.15) {
+          if (!b.circDir) b.circDir = Math.random() < 0.5 ? 1 : -1;
+          const a0 = Math.atan2(h.y - ph.y, h.x - ph.x) + b.circDir * 0.85;
+          const rr = Math.max(prey.r * 2 + b.r + 18, orbit * (pd < orbit * 1.2 ? 0.8 : 1));
+          b.target = Math.atan2(ph.y + Math.sin(a0) * rr - h.y, ph.x + Math.cos(a0) * rr - h.x);
+          b.boost = b.mass > 25;
+          return;
+        }
+        b.circDir = 0;
+        // elévágás: a zsákmány várható útjának egy pontja felé (a profi messzebbre számol előre)
+        const lead = L.lead + prey.r * 3 + (L.circle ? pd * 0.3 : 0);
+        const pa = prey.target != null && L.circle ? prey.ang + wrap(prey.target - prey.ang) * 0.5 : prey.ang;
+        const tx = ph.x + Math.cos(pa) * lead;
+        const ty = ph.y + Math.sin(pa) * lead;
         b.target = Math.atan2(ty - h.y, tx - h.x);
-        b.boost = pd < 260 && b.mass > 30;
+        b.boost = pd < L.huntBoost && b.mass > 30;
         return;
       }
     }
 
-    // 3) Étel keresése (érték / távolság)
+    // 3) Étel keresése (érték / távolság) — csak a közeli rácscellákban
     let bx = 0, by = 0, bv = 0, bestS = 0;
-    const range = 380 + b.r * 3;
+    const range = (380 + b.r * 3) * L.food;
     const consider = (fx, fy, v) => {
       const dx = fx - h.x, dy = fy - h.y;
       if (dx > range || dx < -range || dy > range || dy < -range) return;
@@ -451,10 +543,11 @@
       const s = v / (d * (1 + turn * 0.8));
       if (s > bestS) { bestS = s; bx = fx; by = fy; bv = v; }
     };
-    for (let i = 0; i < FOOD_N; i++) consider(nat.x[i], nat.y[i], nat.v[i]);
-    for (const f of drops.values()) consider(f.x, f.y, f.v);
+    forFood(h.x - range, h.y - range, h.x + range, h.y + range,
+      (i) => consider(nat.x[i] + nat.ox[i], nat.y[i] + nat.oy[i], nat.v[i]),
+      (f) => consider(f.x, f.y, f.v));
     if (bestS > 0) {
-      b.target = Math.atan2(by - h.y, bx - h.x);
+      b.target = Math.atan2(by - h.y, bx - h.x) + (L.noise ? rand(-L.noise, L.noise) : 0);
       b.boost = bv > 3 && b.mass > 30 && Math.random() < 0.25;
     } else {
       b.wander += rand(-0.6, 0.6);
@@ -504,35 +597,46 @@
 
   function eat(dt) {
     const t = now();
+    const pull = Math.min(1, dt * 7);
+    const items = nat.items;
     for (const s of snakes) {
       if (!s.alive || !s.local) continue;
       const rec = recFor(s);
       const h = s.head;
       const mag = s.r * 2.6 + 26;
       const mag2 = mag * mag;
-      const pull = Math.min(1, dt * 7);
-      for (let i = 0; i < FOOD_N; i++) {
-        const fx = nat.x[i] + nat.ox[i], fy = nat.y[i] + nat.oy[i];
-        const dx = h.x - fx, dy = h.y - fy;
-        if (dx > mag || dx < -mag || dy > mag || dy < -mag) continue;
-        const d2 = dx * dx + dy * dy;
-        if (d2 > mag2) continue;
-        if (Math.sqrt(d2) < s.r + nat.r[i] * 0.5) {
-          s.mass += nat.v[i];
-          rec.e.push([i, nat.g[i], t]);
-          natEaten(i, nat.g[i]);
-        } else { nat.ox[i] += dx * pull; nat.oy[i] += dy * pull; }   // mágnes
-      }
-      for (const [id, f] of drops) {
-        const dx = h.x - f.x, dy = h.y - f.y;
-        if (dx > mag || dx < -mag || dy > mag || dy < -mag) continue;
-        const d2 = dx * dx + dy * dy;
-        if (d2 > mag2) continue;
-        if (Math.sqrt(d2) < s.r + f.r * 0.5) {
-          s.mass += f.v;
-          rec.d.push([id, t]);
-          drops.delete(id);
-        } else { f.x += dx * pull; f.y += dy * pull; }
+      const cx0 = gc(h.x - mag), cx1 = gc(h.x + mag), cy0 = gc(h.y - mag), cy1 = gc(h.y + mag);
+      for (let cy = cy0; cy <= cy1; cy++) {
+        for (let cx = cx0; cx <= cx1; cx++) {
+          const c = cy * GN + cx;
+          for (let k = gStart[c], e = gStart[c + 1]; k < e; k++) {
+            const i = items[k];
+            const fx = nat.x[i] + nat.ox[i], fy = nat.y[i] + nat.oy[i];
+            const dx = h.x - fx, dy = h.y - fy;
+            if (dx > mag || dx < -mag || dy > mag || dy < -mag) continue;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > mag2) continue;
+            if (Math.sqrt(d2) < s.r + nat.r[i] * 0.5) {
+              s.mass += nat.v[i];
+              rec.e.push([i, nat.g[i], t]);
+              natEaten(i, nat.g[i]);
+            } else { nat.ox[i] += dx * pull; nat.oy[i] += dy * pull; }   // mágnes
+          }
+          const l = dGrid[c];
+          for (let k = 0; k < l.length; k++) {
+            const f = l[k];
+            if (f.gone) continue;
+            const dx = h.x - f.x, dy = h.y - f.y;
+            if (dx > mag || dx < -mag || dy > mag || dy < -mag) continue;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > mag2) continue;
+            if (Math.sqrt(d2) < s.r + f.r * 0.5) {
+              s.mass += f.v;
+              rec.d.push([f.id, t]);
+              delDrop(f.id);
+            } else { f.x += dx * pull; f.y += dy * pull; }
+          }
+        }
       }
     }
   }
@@ -554,6 +658,10 @@
   let joinReady = false;
 
   const hosting = () => mode === 'solo' || isHost;
+  // a megtartott (retained) meta üzenet: a mag mellett a házigazda beállításai is ebben mennek mindenkihez
+  const metaMsg = () => ({ host: PID, seed, ts: room.hostTs, fm: foodMul, bn: botSet, bl: botLvl });
+  const readBots = (v) => (v == null ? null : clamp(Math.round(+v) || 0, 0, BOTS_MAX));
+  const readLvl = (v) => clamp(Math.round(+v) || 0, 0, LEVELS.length - 1);
 
   function startNet(code, asHost) {
     stopNet();
@@ -566,7 +674,7 @@
       onStatus: (n) => { netOnline = n; updateCode(); },
       onConnect: (e) => {
         if (isHost) {
-          net.pubTo(e, 'm', { host: PID, seed, ts: room.hostTs }, { retain: true, qos: 1 });
+          net.pubTo(e, 'm', metaMsg(), { retain: true, qos: 1 });
           net.pubTo(e, 'f', { s: seed, g: Array.from(nat.g) }, { retain: true, qos: 1 });
         }
       },
@@ -584,8 +692,8 @@
     room.host = PID;
     room.hostTs = Date.now();
     lastBotMsg = now();
-    for (const s of snakes) if (s.kind === 'rbot') { s.kind = 'bot'; s.err.x = s.err.y = 0; }
-    net.pub('m', { host: PID, seed, ts: room.hostTs }, { retain: true, qos: 1 });
+    for (const s of snakes) if (s.kind === 'rbot') { s.kind = 'bot'; s.L = LEVELS[botLvl]; s.err.x = s.err.y = 0; }
+    net.pub('m', metaMsg(), { retain: true, qos: 1 });
     net.pub('f', { s: seed, g: Array.from(nat.g) }, { retain: true, qos: 1 });
   }
   function resignHost() {
@@ -602,23 +710,29 @@
       if (state === 'joining') {
         if (joinReady) return;
         clearTimeout(metaWait);
-        initFood(o.seed);
+        botSet = readBots(o.bn);
+        botLvl = o.bl == null ? 1 : readLvl(o.bl);
+        initFood(o.seed, o.fm == null ? 1 : o.fm);
         if (pendingFood && pendingFood.s === o.seed) mergeFood(pendingFood);
         room.host = o.host; room.hostTs = o.ts || 0;
         lastBotMsg = t;
         joinReady = true;
         // egy pillanatig csak figyelünk, hogy lássuk a többi kígyót, és szabad helyen szülessünk
+        $('wait-txt').innerHTML = `Csatlakozva!<br><small class="info">${esc(settingsLine())}</small>`;
         setTimeout(() => { if (state === 'joining' && room) enterPlay(); }, 1300);
         return;
       }
       if (o.seed !== seed) return;
       if (o.host !== PID && isHost && (o.ts || 0) > room.hostTs) resignHost();
-      if ((o.ts || 0) >= room.hostTs) { room.host = o.host; room.hostTs = o.ts || 0; }
+      if ((o.ts || 0) >= room.hostTs) {
+        room.host = o.host; room.hostTs = o.ts || 0;
+        if (o.host !== PID && 'bn' in o) { botSet = readBots(o.bn); botLvl = readLvl(o.bl); }
+      }
       return;
     }
     if (topic === 'f') {
       if (typeof o.s !== 'number' || !Array.isArray(o.g)) return;
-      if (state === 'joining') { pendingFood = o; return; }
+      if (state === 'joining') { if (joinReady && o.s === seed) mergeFood(o); else pendingFood = o; return; }
       if (o.s === seed && !isHost) mergeFood(o);
       return;
     }
@@ -672,7 +786,9 @@
   }
 
   function mergeFood(o) {
-    const n = Math.min(FOOD_N, o.g.length);
+    // csak azonos méretű (azonos szorzójú) táblát fogadunk el — eltérő darabszámmal nem futhatunk
+    if (o.g.length !== foodN) return;
+    const n = foodN;
     for (let i = 0; i < n; i++) if (o.g[i] > nat.g[i]) { nat.g[i] = o.g[i]; natPos(i); }
   }
 
@@ -910,15 +1026,15 @@
     ctx.lineWidth = 3; ctx.strokeStyle = '#F87171'; ctx.stroke();
 
     const t = tm / 1000;
-    for (let i = 0; i < FOOD_N; i++) {
+    // csak a képernyőre eső rácscellák ételét nézzük
+    forFood(vx0 - 30, vy0 - 30, vx1 + 30, vy1 + 30, (i) => {
       const x = nat.x[i] + nat.ox[i], y = nat.y[i] + nat.oy[i];
-      if (x < vx0 - 20 || x > vx1 + 20 || y < vy0 - 20 || y > vy1 + 20) continue;
+      if (x < vx0 - 30 || x > vx1 + 30 || y < vy0 - 30 || y > vy1 + 30) return;
       drawFood(x, y, nat.r[i], nat.c[i], nat.ph[i], t);
-    }
-    for (const f of drops.values()) {
-      if (f.x < vx0 - 20 || f.x > vx1 + 20 || f.y < vy0 - 20 || f.y > vy1 + 20) continue;
+    }, (f) => {
+      if (f.x < vx0 - 30 || f.x > vx1 + 30 || f.y < vy0 - 30 || f.y > vy1 + 30) return;
       drawFood(f.x, f.y, f.r, f.c, f.ph, t);
-    }
+    });
 
     for (const s of snakes) if (s.alive && s !== me) drawSnake(s, vx0, vy0, vx1, vy1);
     if (me && me.alive) drawSnake(me, vx0, vy0, vx1, vy1);
@@ -1010,8 +1126,173 @@
   /* ───── Képernyők ───── */
 
   const show = (id, on) => { $(id).hidden = !on; };
-  const OVERLAYS = ['ov-start', 'ov-join', 'ov-wait', 'ov-dead', 'ov-pause', 'ov-share'];
+  const OVERLAYS = ['ov-start', 'ov-join', 'ov-host', 'ov-wait', 'ov-dead', 'ov-pause', 'ov-share'];
   const only = (id) => { for (const o of OVERLAYS) show(o, o === id); };
+
+  /* ───── Beállítások: bogyók szorzója, gépi ellenfelek száma, gépek erőssége ───── */
+
+  const FOOD_STEPS = [0.1, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  const fmtMul = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
+  const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  // solo: az egyéni játék; host: a közös játék házigazdája (null gépszám = automatikus, a régi képlet)
+  const OPT = {
+    solo: { kf: 'ana:food', kb: 'ana:bots', kl: 'ana:lvl', botsDef: BOT_SOLO },
+    host: { kf: 'ana:hfood', kb: 'ana:hbots', kl: 'ana:hlvl', botsDef: null },
+  };
+  const opts = {};
+  function loadOpts(k) {
+    const c = OPT[k];
+    const f = parseFloat(localStorage.getItem(c.kf));
+    const braw = localStorage.getItem(c.kb);
+    const b = braw === null || braw === '' ? NaN : parseInt(braw, 10);
+    const l = parseInt(localStorage.getItem(c.kl), 10);
+    opts[k] = {
+      food: Number.isFinite(f) ? clamp(f, FOOD_MIN, FOOD_MAX) : 1,
+      bots: Number.isFinite(b) ? clamp(b, 0, BOTS_MAX) : c.botsDef,
+      lvl: Number.isFinite(l) ? clamp(l, 0, LEVELS.length - 1) : 1,
+    };
+  }
+  function saveOpts(k) {
+    const c = OPT[k], o = opts[k];
+    localStorage.setItem(c.kf, String(o.food));
+    if (o.bots == null) localStorage.removeItem(c.kb); else localStorage.setItem(c.kb, String(o.bots));
+    localStorage.setItem(c.kl, String(o.lvl));
+  }
+  const parseNum = (el) => {
+    const v = el.valueAsNumber;
+    if (Number.isFinite(v)) return v;
+    const t = String(el.value || '').trim().replace(',', '.');
+    return t === '' ? NaN : Number(t);
+  };
+
+  function optsHtml(k) {
+    const lv = LEVEL_NAMES.map((n, i) => `<button type="button" data-l="${i}" aria-pressed="false">${n}</button>`).join('');
+    return `
+      <div class="opt">
+        <label class="opt-l" for="${k}-food">Bogyók</label>
+        <div class="stp"><button type="button" class="stp-b" data-d="-1" aria-label="Kevesebb bogyó">−</button><span class="stp-w mul"><input id="${k}-food" type="number" inputmode="decimal" min="${FOOD_MIN}" max="${FOOD_MAX}" step="any" enterkeyhint="done" aria-describedby="${k}-food-n"></span><button type="button" class="stp-b" data-d="1" aria-label="Több bogyó">+</button></div>
+        <div class="opt-n" id="${k}-food-n" aria-live="polite"></div>
+      </div>
+      <div class="opt">
+        <label class="opt-l" for="${k}-bots">Gépi ellenfelek</label>
+        <div class="stp"><button type="button" class="stp-b" data-d="-1" aria-label="Kevesebb gép">−</button><span class="stp-w"><input id="${k}-bots" type="number" inputmode="numeric" min="0" max="${BOTS_MAX}" step="1" enterkeyhint="done" aria-describedby="${k}-bots-n"></span><button type="button" class="stp-b" data-d="1" aria-label="Több gép">+</button></div>
+        <div class="opt-n" id="${k}-bots-n" aria-live="polite"></div>
+      </div>
+      <div class="opt opt-wide">
+        <span class="opt-l" id="${k}-lvl-l">Gépek erőssége</span>
+        <div class="seg" id="${k}-lvl" role="group" aria-labelledby="${k}-lvl-l">${lv}</div>
+      </div>`;
+  }
+
+  function bindOpts(k) {
+    $(`${k}-opts`).innerHTML = optsHtml(k);
+    const fIn = $(`${k}-food`), bIn = $(`${k}-bots`), fN = $(`${k}-food-n`), bN = $(`${k}-bots-n`);
+    const timers = {};
+    const note = (el, html, warn) => {
+      el.innerHTML = html; el.classList.toggle('warn', !!warn);
+      clearTimeout(timers[el.id]);
+      if (warn) timers[el.id] = setTimeout(() => render(), 3500);
+    };
+    const foodNote = (v) => `≈ ${fmtN(foodCount(v))} bogyó`;
+    const botsNote = () => {
+      const b = opts[k].bots;
+      if (b == null) return 'automatikus <span style="opacity:.75">(többen: kevesebb)</span>';
+      const base = b === 0 ? 'egyedül a pályán' : k === 'host' ? 'pontosan ennyi' : 'gépi kígyó';
+      return k === 'host' ? `${base}<button type="button" data-auto>auto</button>` : base;
+    };
+    const render = () => {
+      const o = opts[k];
+      if (document.activeElement !== fIn) fIn.value = String(o.food);
+      if (document.activeElement !== bIn) bIn.value = String(o.bots == null ? BOT_ONLINE_DEF : o.bots);
+      note(fN, foodNote(o.food)); note(bN, botsNote());
+      for (const b of $(`${k}-lvl`).children) b.setAttribute('aria-pressed', String(+b.dataset.l === o.lvl));
+    };
+    // élő előnézet gépelés közben (a mezőt nem írjuk át)
+    fIn.addEventListener('input', () => {
+      const v = parseNum(fIn);
+      if (!Number.isFinite(v)) note(fN, `Írj be egy számot (${fmtMul(FOOD_MIN)}–${FOOD_MAX})`, true);
+      else if (v < FOOD_MIN || v > FOOD_MAX) note(fN, `${fmtMul(FOOD_MIN)} és ${FOOD_MAX} között lehet`, true);
+      else note(fN, foodNote(v));
+    });
+    bIn.addEventListener('input', () => {
+      const v = parseNum(bIn);
+      if (!Number.isFinite(v)) note(bN, `Írj be egy számot (0–${BOTS_MAX})`, true);
+      else if (v < 0 || v > BOTS_MAX) note(bN, `0 és ${BOTS_MAX} között lehet`, true);
+      else note(bN, Math.round(v) === 0 ? 'egyedül a pályán' : `${Math.round(v)} gép`);
+    });
+    // véglegesítés (Enter, kilépés a mezőből, vagy indításkor): ha kell, a határra igazítjuk, és szólunk
+    const commitFood = () => {
+      const o = opts[k], v = parseNum(fIn);
+      let msg = null;
+      if (!Number.isFinite(v)) msg = `Érvénytelen szám — maradt ${fmtMul(o.food)}×`;
+      else {
+        const c = clamp(Math.round(v * 100) / 100, FOOD_MIN, FOOD_MAX);
+        if (v < FOOD_MIN) msg = `Legalább ${fmtMul(FOOD_MIN)}× — ${foodNote(c)}`;
+        else if (v > FOOD_MAX) msg = `Legfeljebb ${FOOD_MAX}× — ${foodNote(c)}`;
+        o.food = c;
+      }
+      fIn.value = String(o.food);
+      saveOpts(k);
+      if (msg) note(fN, msg, true); else note(fN, foodNote(o.food));
+    };
+    const commitBots = () => {
+      const o = opts[k], v = parseNum(bIn);
+      let msg = null;
+      if (!Number.isFinite(v)) {
+        if (String(bIn.value).trim() === '' && k === 'host') o.bots = null;
+        else msg = `Érvénytelen szám — maradt ${o.bots == null ? 'auto' : o.bots}`;
+      } else {
+        const c = clamp(Math.round(v), 0, BOTS_MAX);
+        if (v < 0) msg = 'Legalább 0 (0 = egyedül a pályán)';
+        else if (v > BOTS_MAX) msg = `Legfeljebb ${BOTS_MAX} gép`;
+        else if (c !== v) msg = `Csak egész szám: ${c}`;
+        // a házigazdánál: ha nem nyúlt hozzá (az automatikus értéket hagyta), automatikus marad
+        if (!(k === 'host' && o.bots == null && c === BOT_ONLINE_DEF && !msg)) o.bots = c;
+      }
+      bIn.value = String(o.bots == null ? BOT_ONLINE_DEF : o.bots);
+      saveOpts(k);
+      if (msg) note(bN, msg, true); else note(bN, botsNote());
+    };
+    fIn.addEventListener('change', commitFood);
+    bIn.addEventListener('change', commitBots);
+    for (const el of [fIn, bIn]) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+    // −/+ gombok
+    fIn.closest('.stp').addEventListener('click', (e) => {
+      const d = e.target.closest('.stp-b'); if (!d) return;
+      const o = opts[k], up = +d.dataset.d > 0;
+      o.food = up ? FOOD_STEPS.find((x) => x > o.food + 1e-9) || FOOD_MAX : [...FOOD_STEPS].reverse().find((x) => x < o.food - 1e-9) || FOOD_MIN;
+      fIn.value = String(o.food); saveOpts(k); note(fN, foodNote(o.food));
+    });
+    bIn.closest('.stp').addEventListener('click', (e) => {
+      const d = e.target.closest('.stp-b'); if (!d) return;
+      const o = opts[k];
+      o.bots = clamp((o.bots == null ? BOT_ONLINE_DEF : o.bots) + +d.dataset.d, 0, BOTS_MAX);
+      bIn.value = String(o.bots); saveOpts(k); note(bN, botsNote());
+    });
+    bN.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-auto]')) return;
+      opts[k].bots = null; saveOpts(k); bIn.value = String(BOT_ONLINE_DEF); render();
+    });
+    $(`${k}-lvl`).addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      opts[k].lvl = +b.dataset.l; saveOpts(k); render();
+    });
+    opts[k].commit = () => { commitFood(); commitBots(); };
+    opts[k].render = render;
+    render();
+  }
+  loadOpts('solo'); loadOpts('host');
+  bindOpts('solo'); bindOpts('host');
+
+  // a futó (közös) játék beállításai egy sorban — a csatlakozók csak ezt látják, nem állíthatják
+  function settingsLine() {
+    const b = botSet == null ? `auto (${botTarget()})` : String(botSet);
+    return `Bogyók: ${fmtMul(foodMul)}× · Gépi ellenfelek: ${b}` + (botSet === 0 ? '' : ` · ${LEVEL_NAMES[botLvl]}`);
+  }
+  function settingsHtml() {
+    const b = botSet == null ? `auto (${botTarget()})` : String(botSet);
+    return `Bogyók: <b>${fmtMul(foodMul)}×</b> (${fmtN(foodN)}) · Gépi ellenfelek: <b>${b}</b>` + (botSet === 0 ? '' : ` · <b>${LEVEL_NAMES[botLvl]}</b>`);
+  }
 
   function myName() {
     const el = $('ov-join').hidden ? $('name') : $('join-name');
@@ -1039,12 +1320,20 @@
     updateCode();
   }
 
+  function menuWorld() {
+    // a menü hátterében futó bemutató világ (alapbeállításokkal)
+    resetWorld((Math.random() * 2 ** 31) | 0);
+    for (let i = 0; i < BOT_SOLO; i++) spawnBot();
+  }
+
   function playSolo() {
     stopNet();
     mode = 'solo';
     history.replaceState(null, '', location.pathname + brokerQuery(''));
-    resetWorld((Math.random() * 2 ** 31) | 0);
-    for (let i = 0; i < BOT_SOLO; i++) spawnBot();
+    const o = opts.solo;
+    o.commit();
+    resetWorld((Math.random() * 2 ** 31) | 0, o.food, o.bots, o.lvl);
+    for (let i = 0; i < botTarget(); i++) spawnBot();
     spawnMe();
   }
 
@@ -1060,10 +1349,12 @@
 
   function hostGame() {
     myName();
+    const o = opts.host;
+    o.commit();
     let code = '';
     for (let i = 0; i < 5; i++) code += CODE_CHARS[(Math.random() * CODE_CHARS.length) | 0];
     mode = 'multi';
-    resetWorld((Math.random() * 2 ** 31) | 0);
+    resetWorld((Math.random() * 2 ** 31) | 0, o.food, o.bots, o.lvl);
     startNet(code, true);
     isHost = true;
     room.host = PID;
@@ -1094,8 +1385,7 @@
       mode = 'solo';
       state = 'menu';
       history.replaceState(null, '', location.pathname + brokerQuery(''));
-      resetWorld((Math.random() * 2 ** 31) | 0);
-      for (let i = 0; i < BOT_SOLO; i++) spawnBot();
+      menuWorld();
       $('join-code').value = code;
       $('join-err').textContent = netOnline ? 'Nem találtunk játékot ezzel a kóddal.' : 'Nem sikerült kapcsolódni. Ellenőrizd az internetet.';
       only('ov-join');
@@ -1114,8 +1404,7 @@
     state = 'menu';
     me = null;
     history.replaceState(null, '', location.pathname + brokerQuery(''));
-    resetWorld((Math.random() * 2 ** 31) | 0);
-    for (let i = 0; i < BOT_SOLO; i++) spawnBot();
+    menuWorld();
     show('hud', false);
     only('ov-start');
     updateCode();
@@ -1126,6 +1415,8 @@
     if (mode === 'solo') { state = 'pause'; $('pause-title').textContent = 'Szünet'; $('pause-sub').textContent = 'A többi kígyó is megállt.'; }
     else { $('pause-title').textContent = 'Menü'; $('pause-sub').textContent = 'Közös játékban nincs szünet — a kígyód közben is megy!'; }
     $('share-btn').hidden = mode !== 'multi';
+    $('pause-info').hidden = mode !== 'multi';
+    if (mode === 'multi') $('pause-info').innerHTML = settingsHtml();
     $('restart').textContent = mode === 'multi' ? 'Kilépés a közös játékból' : 'Új kígyó';
     only('ov-pause');
   }
@@ -1139,6 +1430,7 @@
     if (!room) return;
     const url = roomUrl(room.code);
     $('share-code').textContent = room.code;
+    $('share-info').innerHTML = settingsHtml();
     $('share-url').textContent = url.replace(/^https?:\/\//, '');
     let svg = '';
     try { const q = qrcode(0, 'M'); q.addData(url); q.make(); svg = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
@@ -1165,7 +1457,9 @@
   }
 
   $('solo').addEventListener('click', playSolo);
-  $('host').addEventListener('click', hostGame);
+  $('host').addEventListener('click', () => { opts.host.render(); only('ov-host'); });
+  $('host-go').addEventListener('click', hostGame);
+  $('host-back').addEventListener('click', () => only('ov-start'));
   $('join').addEventListener('click', () => { only('ov-join'); setTimeout(() => $('join-code').focus(), 50); });
   $('join-go').addEventListener('click', () => joinGame($('join-code').value));
   $('join-back').addEventListener('click', () => { history.replaceState(null, '', location.pathname + brokerQuery('')); only('ov-start'); });
@@ -1216,7 +1510,7 @@
       if (bots + respawnQueue.length < botTarget()) respawnQueue.push(t + rand(1500, 4000));
       if (bots > botTarget() + 1) { const extra = snakes.find((s) => s.kind === 'bot' && s.alive); if (extra) kill(extra, 'trim'); }
     }
-    for (const [id, f] of drops) if (t - f.born > DROP_TTL) drops.delete(id);
+    for (const [id, f] of drops) if (t - f.born > DROP_TTL) delDrop(id);
     if (!net) { myRec.e.length = myRec.d.length = myRec.nd.length = 0; botRec.e.length = botRec.d.length = botRec.nd.length = 0; }
     netTick();
   }
@@ -1225,6 +1519,7 @@
     const t = now();
     const dt = Math.min(0.05, (t - lastT) / 1000);
     lastT = t;
+    buildGrids();
     if (state !== 'pause' && (state !== 'joining' || joinReady)) step(dt);
 
     let target = null;
@@ -1254,6 +1549,6 @@
   const startRoom = (new URLSearchParams(location.search).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (startRoom.length === 5) { $('join-code').value = startRoom; only('ov-join'); }
   // hibakereséshez / tesztekhez
-  window.__ana = { get state() { return state; }, get mode() { return mode; }, get me() { return me; }, get snakes() { return snakes; }, get isHost() { return isHost; }, get seed() { return seed; }, nat, drops, get room() { return room; }, get deadInfo() { return deadInfo; } };
+  window.__ana = { get state() { return state; }, get mode() { return mode; }, get me() { return me; }, get snakes() { return snakes; }, get isHost() { return isHost; }, get seed() { return seed; }, get nat() { return nat; }, get foodN() { return foodN; }, get foodMul() { return foodMul; }, get botSet() { return botSet; }, get botLvl() { return botLvl; }, botTarget, spawnBot, LEVELS, drops, get room() { return room; }, get deadInfo() { return deadInfo; } };
   requestAnimationFrame(frame);
 })();
