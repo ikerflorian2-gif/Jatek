@@ -45,8 +45,8 @@
   {
    "q": "Mit ígért Magyar Péter a 2026. április 11-i kampányzáróján az új alkotmányról?",
    "a": [
-    "Nem egyedül fogadják el, és népszavazás erősíti meg",
-    "Egyetlen éjszaka alatt elfogadják",
+    "Közösen írják, és népszavazás erősíti meg",
+    "A Tisza-frakció egymaga fogadja el",
     "Visszaállítják az 1949-es alkotmányt",
     "Az Európai Bizottság írja meg"
    ],
@@ -368,9 +368,9 @@
    "q": "Hogyan folytatódott Orbán Viktor mondata 2026. április 12-én: „A választási eredmény számunkra fájdalmas, de egyértelmű: …”?",
    "a": [
     "a kormányzás felelősségét és lehetőségét nem nekünk adták",
-    "a választók most büntetni akartak minket",
-    "a hibát nem a választókban kell keresni",
-    "a csatát elvesztettük, de a háborút nem"
+    "a magyar emberek most büntetni akartak minket, ezt megértjük",
+    "a hibát nem a választókban, hanem magunkban kell keresni",
+    "ezt a csatát elvesztettük, de a háborút még nem"
    ],
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260412_orban-viktor-valasztas-ketharmad-tisza-part-magyar-peter",
@@ -423,7 +423,7 @@
   {
    "q": "Ki mondta Orbán veresége után: „Magyarország meghozta a döntését, és mi tiszteletben tartjuk”, „nagyon pragmatikus kapcsolatokat” várva az új vezetéstől?",
    "a": [
-    "Dmitrij Peszkov, a Kreml szóvivője",
+    "Dmitrij Peszkov",
     "Szergej Lavrov",
     "Recep Tayyip Erdoğan",
     "Alekszandr Lukasenka"
@@ -432,7 +432,7 @@
    "s": "https://www.aljazeera.com/news/2026/4/12/world-reacts-to-election-defeat-for-viktor-orban-hungarys-longtime-pm",
    "n": "Al Jazeera és The Local összefoglalója a világ reakcióiról.",
    "v2": "ok",
-   "v3": "ok"
+   "v3": "fixed"
   },
   {
    "q": "Melyik kormányfő mondta Orbán veresége után, hogy a világ „már nincs autoriter és korrupt kormányokra ítélve”?",

@@ -410,15 +410,15 @@
    "q": "Milyen eszközökkel kényszeríthetik ki a tanúk megjelenését a 2026 májusában felállított parlamenti vizsgálóbizottságok?",
    "a": [
     "Pénzbírsággal és elővezetéssel",
-    "Letartóztatással",
-    "Útlevél bevonásával",
-    "Vagyonzárolással"
+    "Letartóztatással és őrizetbe vétellel",
+    "Útlevelük bevonásával",
+    "Vagyonuk zárolásával"
    ],
    "y": 2026,
    "s": "https://444.hu/2026/05/21/az-uj-parlamenti-vizsgalobizottsagok-nem-birosagok-de-a-tasz-szerint-megis-aranytalanul-szigoru-eszkozoket-kapnanak",
    "n": "444 és Kuruc.info.",
    "v2": "ok",
-   "v3": "unverified-kept"
+   "v3": "fixed"
   },
   {
    "q": "Melyik ügyet is vizsgálja a 2026 májusában felállított öt parlamenti vizsgálóbizottság egyike?",
@@ -465,9 +465,9 @@
   {
    "q": "Mi volt feltűnő a kegyelmi ügy 2026. május 19-én nyilvánosságra hozott irataiban?",
    "a": [
-    "A személyes adatokat kitakarták bennük",
-    "Kézzel írták őket",
-    "Angol nyelvűek voltak",
+    "Kitakarták bennük a személyes adatokat",
+    "Kézzel írott jegyzetek voltak",
+    "Angol nyelven készültek",
     "Mindet Orbán Viktor írta alá"
    ],
    "y": 2026,
@@ -661,7 +661,7 @@
   {
    "q": "Melyik intézmény válik ki a közmédia egységes rendszeréből a 2026. június 23-án elfogadott médiatörvény szerint?",
    "a": [
-    "A Magyar Távirati Iroda (MTI)",
+    "Az MTI",
     "Az NMHH",
     "A Médiatanács",
     "A Kossuth Rádió"
@@ -670,7 +670,7 @@
    "s": "https://infostart.hu/belfold/2026/06/23/megszavazta-az-orszaggyules-igy-alakul-at-a-kozmedia-kivalik-peldaul-a-tavirati-iroda",
    "n": "Infostart és Telex.",
    "v2": "ok",
-   "v3": "ok"
+   "v3": "fixed"
   },
   {
    "q": "Melyik két cég váltja fel az MTVA-t és a Duna Médiaszolgáltatót a 2026 júniusi médiatörvény szerint?",
@@ -765,8 +765,8 @@
     "2026. július 10-én"
    ],
    "y": 2026,
-   "s": "https://hu.wikipedia.org/wiki/Eur%C3%B3pai_%C3%9Cgy%C3%A9szs%C3%A9g",
-   "n": "hu.wikipedia és kormany.hu; a Bizottság július 10-én hagyta jóvá.",
+   "s": "https://www.euronews.com/my-europe/2026/05/29/hungary-unlocks-164bn-in-eu-funds-after-magyar-secures-deal-with-brussels",
+   "n": "A 2026. május 29-i brüsszeli tárgyalás elején adta át a hivatalos csatlakozási kérelmet; a Bizottság július 10-én hagyta jóvá.",
    "v2": "ok",
    "v3": "fixed"
   },
