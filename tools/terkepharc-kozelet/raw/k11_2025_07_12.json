@@ -1,82 +1,922 @@
 {
-  "choice": [
-    {"q":"Hol tárgyalt Orbán Viktor Donald Trump amerikai elnökkel 2025. november 7-én?","a":["A washingtoni Fehér Házban","Trump floridai Mar-a-Lago birtokán","A New York-i Trump Towerben","Camp Davidben"],"y":2025,"s":"https://telex.hu/gazdasag/2025/11/08/orban-trump-feher-haz-washington-targyalas-szankciok-mentesseg-nuklearis-megallapodas-szandeknyilatkozat","n":"A Telex, a 444 és a hvg is a november 7-i Fehér házi tárgyalásról és munkaebédről számolt be.","v2":"ok"},
-    {"q":"Mi alól kapott mentességet Magyarország Orbán Viktor 2025. novemberi washingtoni látogatásán?","a":["Az orosz olajra és gázra vonatkozó amerikai szankciók alól","Az amerikai importvámok alól","A NATO védelmi kiadási célja alól","Az amerikai vízumkötelezettség alól"],"y":2025,"s":"https://444.hu/2025/11/07/orban-magyarorszag-altalanos-szankciomentesseget-kapott-a-baratsag-koolajvezetekre-es-a-torok-aramlatra","n":"A 444 és a Telex szerint a Barátság kőolajvezetékre és a Török Áramlatra vonatkozó szankciómentességről volt szó.","v2":"ok"},
-    {"q":"Fehér házi források szerint mennyi időre szólt az orosz energiahordozókra vonatkozó amerikai szankciómentesség, amelyet Orbán Viktor 2025 novemberében „időkorlát nélkülinek” nevezett?","a":["Egy évre","Hat hónapra","Három évre","A 2026-os választás napjáig"],"y":2025,"s":"https://444.hu/2025/11/08/feher-hazi-forrasok-szerint-magyarorszag-egy-evre-kapott-mentesseget-az-orosz-energiahordozokra-kivetett-amerikai-szankciok-alol-es-466-milliard-forint-elkolteset-vallalta","n":"A 444 a Reutersre hivatkozva, az AP/AOL is egyéves mentességről írt, miközben Orbán időkorlát nélküliről beszélt.","v2":"ok"},
-    {"q":"Melyik magyar beruházást érintő amerikai szankciók eltörléséről beszélt Orbán Viktor a 2025. novemberi Trump-találkozó után?","a":["Paks II","A Budapest–Belgrád vasútvonal","A debreceni BMW-gyár","A Fudan Egyetem budapesti kampusza"],"y":2025,"s":"https://444.hu/2025/11/07/orban-magyarorszag-altalanos-szankciomentesseget-kapott-a-baratsag-koolajvezetekre-es-a-torok-aramlatra","n":"A 444 és a Telex szerint Orbán azt mondta, a Paks II-t érintő szankciókat teljesen eltörölték.","v2":"ok"},
-    {"q":"Milyen amerikai termékből vállalt Magyarország mintegy 600 millió dollárnyi vásárlást a 2025. novemberi washingtoni megállapodások szerint?","a":["Cseppfolyósított földgázból (LNG)","F-35-ös vadászgépekből","Amerikai szójababból","Boeing utasszállító repülőkből"],"y":2025,"s":"https://hvg.hu/gazdasag/20251107_Orban-Viktor-466-milliard-forint-Trump-deal-lng-paks-fegyver-ebx","n":"A hvg és a 444 szerint az LNG-vásárlás 600 millió, a fűtőelem 114 millió, a védelmi beszerzés 700 millió dollár volt.","v2":"ok"},
-    {"q":"Melyik napon jelentette be Donald Trump egy Putyinnal folytatott telefonbeszélgetés után, hogy Budapesten találkoznak?","a":["2025. október 16-án","2025. augusztus 15-én","2025. szeptember 25-én","2025. november 7-én"],"y":2025,"s":"https://telex.hu/kulfold/2025/10/22/rubio-lavrov-talalkozo-halasztas-egyesult-allamok-oroszorszag","n":"A Telex és az Economx szerint Trump október 16-án, a Putyinnal folytatott telefonhívás után jelentette be a budapesti csúcsot.","v2":"ok"},
-    {"q":"Melyik két külügyminiszter egyeztetésének elmaradása után került le a napirendről 2025 októberében a budapesti Trump–Putyin-csúcs?","a":["Marco Rubio és Szergej Lavrov","Szijjártó Péter és Szergej Lavrov","Antony Blinken és Szergej Lavrov","Marco Rubio és Andrij Szibiha"],"y":2025,"s":"https://telex.hu/kulfold/2025/10/22/rubio-lavrov-talalkozo-halasztas-egyesult-allamok-oroszorszag","n":"A Telex és a 444 szerint a Rubio–Lavrov-találkozó elhalasztása után a Fehér Ház közölte, hogy Trump a közeljövőben nem találkozik Putyinnal.","v2":"ok"},
-    {"q":"Melyik két orosz olajóriás ellen vezetett be szankciókat az Egyesült Államok 2025 októberében, a budapesti csúcs elmaradása után?","a":["Rosznyefty és Lukoil","Gazprom és Novatek","Tatnyefty és Rosatom","Gazprom és Rosatom"],"y":2025,"s":"https://444.hu/2025/10/31/moszkva-kovetelesei-miatt-kaszaltak-el-trump-es-putyin-budapestre-tervezett-csucstalalkozojat","n":"A 444 és a hvg szerint a csúcs elmaradása után Trump a két legnagyobb orosz olajvállalatot, a Rosznyeftyet és a Lukoilt szankcionálta.","v2":"ok"},
-    {"q":"Melyik ukrán drónparancsnokot tiltotta ki Szijjártó Péter 2025 augusztusában Magyarországról és a schengeni övezetből a Barátság kőolajvezeték elleni csapások miatt?","a":["Robert Brovdit","Valerij Zaluzsnijt","Kirilo Budanovot","Olekszandr Szirszkijt"],"y":2025,"s":"https://telex.hu/kulfold/2025/08/28/dugjatok-fel-a-seggetekbe-a-szankcioitokat-ezt-uzente-szijjartonak-a-magyarorszagrol-kitiltott-robert-brovdi","n":"A Telex és a 444 augusztus 28-án számolt be Robert Brovdi kitiltásáról.","v2":"ok"},
-    {"q":"Milyen hívójelet használ Robert Brovdi, a 2025-ben Magyarországról kitiltott, kárpátaljai magyar származású ukrán parancsnok?","a":["„Magyar”","„Turul”","„Kárpát”","„Huszár”"],"y":2025,"s":"https://444.hu/2025/08/28/a-magyarorszagrol-kitiltott-robert-magyar-brovdi-uzent-szijjartonak-dugjatok-fel-a-seggetekbe-a-szankcioitokat","n":"A 444 és a Telex is „Magyar” hívójelű parancsnokként írt róla.","v2":"ok"},
-    {"q":"Mely lapok közös oknyomozása számolt be 2025 októberében arról, hogy diplomatának álcázott magyar hírszerzők próbáltak beépülni az uniós intézményekbe?","a":["A Direkt36, a Der Spiegel és a De Tijd","Az Átlátszó, a Politico és a Le Monde","A 444, a The Guardian és a Die Zeit","A Telex, a Financial Times és a Le Soir"],"y":2025,"s":"https://telex.hu/kulfold/2025/10/09/eu-kemkedes-allando-kepviselet-europai-bizottsag-europai-parlament","n":"A Telex és az Euronews is a Direkt36, a Spiegel és a De Tijd közös cikkére hivatkozott.","v2":"ok"},
-    {"q":"Melyik magyar uniós biztos volt Magyarország brüsszeli EU-nagykövete abban az időszakban, amelyre a 2025 októberében kirobbant brüsszeli kémügy vonatkozott?","a":["Várhelyi Olivér","Navracsics Tibor","Trócsányi László","Győri Enikő"],"y":2025,"s":"https://444.hu/2025/10/10/ursula-von-der-leyen-egyelore-nem-fuggeszti-fel-a-kemkedesi-botrany-miatt-varhelyi-olivert-de-beszelni-akar-vele-az-ugyrol","n":"A 444 és az Euronews szerint Várhelyi volt akkor az állandó képviselet vezetője; ő tagadta, hogy tudott volna a hálózatról.","v2":"ok"},
-    {"q":"Hogyan reagált Ursula von der Leyen 2025 októberében a Várhelyi Olivért érintő brüsszeli kémügyre?","a":["Nem függesztette fel, de beszélni akart vele az ügyről","Azonnal felfüggesztette biztosi megbízatását","Lemondásra szólította fel","Elvette tőle a bővítési portfóliót"],"y":2025,"s":"https://444.hu/2025/10/10/ursula-von-der-leyen-egyelore-nem-fuggeszti-fel-a-kemkedesi-botrany-miatt-varhelyi-olivert-de-beszelni-akar-vele-az-ugyrol","n":"A 444 és az Economx szerint a Bizottság belső munkacsoportot állított fel, Várhelyit nem függesztették fel.","v2":"ok"},
-    {"q":"Melyik mondat nyerte a Telex 2025-ös Szájkarate-szavazását az év legikonikusabb közéleti mondatáról?","a":["„Átteleltek a poloskák”","„Nem mi szültük őket”","„Gondolom, nem gyalog”","„Egy szatyor fing”"],"y":2025,"s":"https://telex.hu/belfold/2025/12/31/szajkarate-eredmeny-atteleltek-a-poloskak-nem-mi-szultuk-oket-orban-viktor-pinter-sandor-idezet","n":"A Telex december 31-i eredményközlése és a korábbi elődöntős cikkei szerint Orbán Viktor mondata nyert.","v2":"ok"},
-    {"q":"Kinek a mondatát győzte le a 2025-ös Szájkarate döntőjében Orbán Viktor „poloskás” mondata?","a":["Pintér Sándorét","Mészáros Lőrincét","Sulyok Tamásét","Gulyás Gergelyét"],"y":2025,"s":"https://telex.hu/belfold/2025/12/31/szajkarate-eredmeny-atteleltek-a-poloskak-nem-mi-szultuk-oket-orban-viktor-pinter-sandor-idezet","n":"A Telex szerint a döntőben az „Átteleltek a poloskák” a „Nem mi szültük őket” ellen nyert.","v2":"ok"},
-    {"q":"Melyik rockzenész mondta 2025. október 23-án, a Békemeneten a Szőlő utcai ügyről: „mindenki jól járt, nem?”","a":["Nagy Feró","Ákos","Pataky Attila","Varga Miklós"],"y":2025,"s":"https://telex.hu/belfold/2025/12/21/szajkarate-pinter-sandor-nagy-fero","n":"A Telex és az Economx is Nagy Feró Békemeneten tett kijelentéséről írt.","v2":"ok"},
-    {"q":"Melyik állami díja visszavonását követelték sokan Nagy Ferótól a 2025. októberi, Szőlő utcai ügyről tett kijelentése után?","a":["A Kossuth-díjáét","A Prima Primissima díjáét","A Magyar Corvin-láncáét","A Liszt Ferenc-díjáét"],"y":2025,"s":"https://www.economx.hu/belfold/2025/10/24/nagy-fero-szolo-utca-bekemenet-818246/","n":"Az Index és az Economx szerint a Kossuth-díja visszavonását is követelték; Lázár János szerint nem vonják vissza.","v2":"ok"},
-    {"q":"Melyik budapesti térről indult a 2025. október 23-i Békemenet?","a":["Az Elvis Presley térről","A Deák Ferenc térről","A Batthyány térről","A Széll Kálmán térről"],"y":2025,"s":"https://telex.hu/belfold/2025/10/23/oktober-23-bekemenet-nemzeti-menet-orban-viktor-magyar-peter-megemlekezes","n":"A Telex és az Economx szerint a Békemenet az Elvis Presley térről indult, Orbán a Kossuth téren beszélt.","v2":"ok"},
-    {"q":"Minek az utolsó állomása volt a Tisza 2025. október 23-i Nemzeti Menete?","a":["Magyar Péter 80 napos országjárásának","A Tisza jelöltállításának","A Nemzet Hangja szavazásnak","Az első Tisza-kongresszusnak"],"y":2025,"s":"https://telex.hu/belfold/2025/10/24/magyar-peter-orszagjaras-terkep-tisza-part-fidesz","n":"A Telex szerint a Nemzeti Menettel ért véget a 80 napos országjárás; a 444 aznap számolt be az újabb országjárás bejelentéséről.","v2":"ok"},
-    {"q":"Hogyan folytatta Magyar Péter 2025. október 23-i beszédében: „Ezt a választást a Tisza meg fogja nyerni, …”?","a":["„nem kicsit, nagyon”","„ha törik, ha szakad”","„kétharmaddal”","„mint 2010-ben a Fidesz”"],"y":2025,"s":"https://telex.hu/belfold/2025/10/23/oktober-23-bekemenet-nemzeti-menet-orban-viktor-magyar-peter-megemlekezes","n":"A Telex tudósításának címe idézi a mondatot; a 444 is beszámolt a Hősök terén elmondott beszédről.","v2":"ok"},
-    {"q":"Mi volt a neve Magyar Péter 2025 júliusától október 23-ig tartó országjárásának?","a":["„80 nap alatt Magyarország körül”","„Nyergelj, fordulj!”","„Most vagy soha”","„Mindenkié Magyarország”"],"y":2025,"s":"https://telex.hu/belfold/2025/06/23/magyar-peter-tisza-part-magyarinfo-orban-viktor-kormany-fidesz","n":"A Telex és a 444 június 23-án írt az októberig tartó országjárás bejelentéséről.","v2":"ok"},
-    {"q":"Melyik városnál kezdte Magyar Péter 2025 júliusában a 80 napos országjárását, kenuzással a Tiszán?","a":["Tokajnál","Tiszafürednél","Szolnoknál","Szegednél"],"y":2025,"s":"https://telex.hu/belfold/2025/07/16/magyar-peter-tisza-part-tokaj-rakamaz-kemping-kenuzas-orszagjaras","n":"A Telex és a hvg szerint az első állomás Tokaj volt, ahol kenuba szállt.","v2":"ok"},
-    {"q":"Hol tartotta a Tisza Párt kongresszusát 2025. július 12-én?","a":["Nagykanizsán","Zalaegerszegen","Kaposváron","Szombathelyen"],"y":2025,"s":"https://telex.hu/belfold/2025/07/16/magyar-peter-tisza-part-karman-andras-kormanyprogram","n":"A Telex júniusi és júliusi cikkei, valamint a Ground News összesítése szerint a kongresszus Nagykanizsán volt.","v2":"ok"},
-    {"q":"Mi volt a neve Magyar Péter 2025. november 5-én indult újabb országjárásának?","a":["„Út a győzelembe”","„80 nap alatt Magyarország körül”","„Most vagy soha”","„Tisza-túra 2026”"],"y":2025,"s":"https://telex.hu/belfold/2025/11/05/magyar-peter-megkezdte-az-ut-a-gyozelembe-nevre-keresztelt-orszagjarasat","n":"A Telex és az Infostart november 5–6-án írt az „Út a győzelembe” országjárásról.","v2":"ok"},
-    {"q":"Melyik városban tartott nagyrendezvényt a Tisza 2025. július 26-án, Orbán Viktor tusványosi beszédével egy időben?","a":["Székesfehérváron","Győrben","Pécsen","Debrecenben"],"y":2025,"s":"https://telex.hu/belfold/2025/07/26/magyar-peter-es-a-tisza-tusvanyossal-parhuzamosan-tart-rendezvenyt-szekesfehervaron?oldal=2","n":"A Telex július 14-i és 26-i cikke szerint a párhuzamos rendezvény Székesfehérváron volt.","v2":"ok"},
-    {"q":"Milyen minőségben hallgatták ki Karácsony Gergely főpolgármestert 2025. augusztus 1-jén a betiltott budapesti Pride megszervezése miatt?","a":["Gyanúsítottként","Tanúként","Sértettként","Szakértőként"],"y":2025,"s":"https://telex.hu/belfold/2025/08/01/karacsony-gergely-gyanusitott-kihallgatas-pride","n":"A Telex és a hvg szerint gyanúsítottként hallgatták ki és rabosították.","v2":"ok"},
-    {"q":"Mivel zárta le a rendőrség 2025 decemberében a Pride miatt Karácsony Gergely ellen folytatott nyomozást?","a":["Vádemelési javaslattal","A nyomozás megszüntetésével","Figyelmeztetéssel","Az ügy áttételével az Alkotmánybírósághoz"],"y":2025,"s":"https://telex.hu/belfold/2025/12/11/vademelesi-javaslattal-zarta-le-a-rendorseg-a-pride-miatt-inditott-nyomozasat-karacsony-gergely-ellen","n":"A Telex december 11-én, a 444 2026 januárjában (HRW-reakció) írt a vádemelési szakaszról.","v2":"ok"},
-    {"q":"Mi lett Karácsony Gergely gyanúsítás elleni panaszának sorsa 2025 augusztusában?","a":["Az ügyészség elutasította","Az ügyészség helyt adott neki","A Kúria megsemmisítette a gyanúsítást","Az Alkotmánybíróság elé került"],"y":2025,"s":"https://telex.hu/belfold/2025/08/14/az-ugyeszseg-elutasitotta-karacsony-gergely-gyanusitas-elleni-panaszat-pride-felvonulas","n":"A Telex és a 444 augusztus 14-én számolt be az elutasításról.","v2":"ok"},
-    {"q":"Ki tette közzé 2025 decemberében a YouTube-csatornáján a Szőlő utcai javítóintézetben készült, gyerekek bántalmazását mutató videókat?","a":["Juhász Péter","Hadházy Ákos","Gulyás Márton","Puzsér Róbert"],"y":2025,"s":"https://telex.hu/belfold/2025/12/09/szolo-utcai-ugy-bantalmazas-veres-juhasz-peter-pal-video-youtube-gyerekvedelem","n":"A Telex és a 444 szerint a volt politikus, youtuber Juhász Péter hozta nyilvánosságra a felvételeket.","v2":"ok"},
-    {"q":"Kinek a felügyelete alá helyezte a kormány 2025 decemberében azonnali hatállyal a javító- és nevelőintézeteket a Szőlő utcai videók után?","a":["A rendőrségé","A Magyar Honvédségé","Az egyházaké","Az Oktatási Hivatalé"],"y":2025,"s":"https://444.hu/2025/12/10/a-rendorseg-felugyelete-ala-kerulnek-a-nevelointezetek","n":"A 444 december 10-én írt a rendőrségi felügyeletről; a Telex és a hvg a Szőlő utcai rendőrségi akcióról és Pintér kivizsgálásáról.","v2":"ok"},
-    {"q":"Melyik miniszter rendelt el 2025 decemberében teljes kivizsgálást a Szőlő utcai ügyben, arra is kiterjedően, hogy hibázott-e a rendőrség?","a":["Pintér Sándor","Gulyás Gergely","Rétvári Bence","Tuzson Bence"],"y":2025,"s":"https://hvg.hu/itthon/20251209_szolo-utcai-javitointezet-belugyminiszterium-pinter-sandor-teljes-kivizsgalas","n":"A hvg és a 444 szerint Pintér Sándor belügyminiszter rendelt el teljes kivizsgálást.","v2":"ok"},
-    {"q":"Melyik közvélemény-kutató mérte 2025 decemberében 17 százalékpontra a Tisza előnyét a biztosan szavazó pártválasztók körében?","a":["21 Kutatóközpont","Nézőpont Intézet","Századvég","Medián"],"y":2025,"s":"https://telex.hu/belfold/2025/12/17/21-kutatokozpont-partpreferencia-december","n":"A Telex a 21 Kutatóközpont december 12–16-i felméréséről írt; az Infostart is beszámolt a decemberi, egymásnak ellentmondó mérésekről.","v2":"ok"},
-    {"q":"Melyik intézet mért 47–39 százalékos Tisza-előnyt a biztos szavazók körében 2025 decemberében?","a":["IDEA Intézet","Nézőpont Intézet","Századvég","Republikon"],"y":2025,"s":"https://telex.hu/belfold/2025/12/15/idea-intezet-partpreferencia-kozvelemeny-kutatas-fidesz-tisza-part-dk-mi-hazank-mkkp","n":"A Telex és az Economx is az IDEA decemberi 47–39-es mérését közölte.","v2":"ok"},
-    {"q":"Melyik adó emelését jelentette be Nagy Márton 2025. november 11-én, a hiánycél megemelésével egy időben?","a":["A bankadóét","Az áfáét","A személyi jövedelemadóét","A katáét"],"y":2025,"s":"https://telex.hu/gazdasag/2025/11/11/nagy-marton-hiany-novekedes-bankado-koltsegvetes-osztogatas","n":"A Telex, a hvg és a VG szerint a bankadó emelését jelentette be.","v2":"ok"},
-    {"q":"Ki jelentette be 2025. november 11-én a 14. havi nyugdíj ütemezését és a megemelt hiánycélokat?","a":["Nagy Márton","Varga Mihály","Gulyás Gergely","Takács Péter"],"y":2025,"s":"https://infostart.hu/gazdasag/2025/11/11/nagy-marton-bejelentette-a-14-havi-nyugdij-utemezeset-es-a-megemelt-hianycelokat","n":"Az Infostart és az Economx szerint Nagy Márton nemzetgazdasági miniszter jelentette be.","v2":"ok"},
-    {"q":"A 2025 végén kihirdetett ütemezés szerint melyik évre érné el a 14. havi nyugdíj a teljes havi összeget?","a":["2030-ra","2027-re","2028-ra","2035-re"],"y":2025,"s":"https://www.penzcentrum.hu/nyugdij/20260117/nyugdij-utalas-2026-februar-itt-a-kalkulator-ennyi-penzt-kapnak-a-13-havi-es-14-havi-nyugdijjal-egyutt-az-idosek-1191874","n":"A Pénzcentrum és az Infostart szerint évente egyheti nyugdíjjal nő, így 2030-ra lesz teljes havi.","v2":"ok"},
-    {"q":"Mekkora volt a 2025 decemberében kihirdetett rendelet szerint a 14. havi nyugdíj első, 2026 elején kifizetett részlete?","a":["Egyheti nyugdíj (a havi összeg negyede)","Félhavi nyugdíj","Egy teljes havi nyugdíj","Egységesen 50 ezer forint"],"y":2025,"s":"https://infostart.hu/belfold/2026/02/05/korabban-erkezik-a-februari-nyugdij-es-a-14-havi-elso-negyede","n":"Az Infostart és a Pénzcentrum szerint az első részlet a havi nyugdíj negyede volt; a rendelet 2025. december 22-én jelent meg.","v2":"ok"},
-    {"q":"Mi a neve a 2025. szeptember 1-jén indult, legfeljebb 3 százalékos fix kamatú, államilag támogatott lakáshitelnek?","a":["Otthon Start","CSOK Plusz","Babaváró","Első Otthon Hitel"],"y":2025,"s":"https://hvg.hu/gazdasag/20250801_otthon-start-3-szazalekos-lakashitel-kormanyrendelet-reszleteit-vannak-ujdonsagok-ebx","n":"A hvg és az Index augusztus 1-jén írt a kormányrendeletről.","v2":"ok"},
-    {"q":"Mire vehető fel az Otthon Start hitel a 2025-ös kormányrendelet szerint?","a":["Első lakás vásárlására vagy építésére","Bármilyen ingatlan felújítására","Kizárólag új építésű lakás vásárlására","Üdülő vásárlására"],"y":2025,"s":"https://infostart.hu/belfold/2025/08/01/ime-szarazon-minden-adat-az-uj-otthonteremtesi-hitelprogramrol/amp","n":"Az Infostart és a VG szerint első lakás megvásárlására vagy építésére használható.","v2":"ok"},
-    {"q":"Melyik napon indult az Otthon Start lakáshitel-program?","a":["2025. szeptember 1-jén","2025. július 1-jén","2025. október 23-án","2026. január 1-jén"],"y":2025,"s":"https://www.economx.hu/magyar-gazdasag/2025/09/01/otthon-start-bankok-3-szazalekos-kamat-lakashitel-ajanlatok-815336/","n":"Az Economx és a VG szerint szeptember 1-jén indult.","v2":"ok"},
-    {"q":"Melyik magyar író kapta a 2025-ös irodalmi Nobel-díjat?","a":["Krasznahorkai László","Nádas Péter","Spiró György","Bodor Ádám"],"y":2025,"s":"https://444.hu/2025/10/09/orban-karacsony-es-magyar-peter-is-gratulalt-krasznahorkai-laszlonak","n":"A 444 és a Telex október 9-én számolt be a díjról és a gratulációkról.","v2":"ok"},
-    {"q":"Melyik városra utalva köszöntötte Orbán Viktor Krasznahorkai Lászlót „az első … Nobel-díjasként” 2025 októberében?","a":["Gyula","Békéscsaba","Szeged","Debrecen"],"y":2025,"s":"https://www.vg.hu/kozelet/2025/10/krasznahorkai-laszlo-orban-viktor-uzenet","n":"A VG és a Telex szerint Orbán „az első gyulai Nobel-díjasnak” nevezte a Gyulán született írót.","v2":"ok"},
-    {"q":"Hogyan reagált Krasznahorkai László Orbán Viktor gratulációjára 2025 októberében?","a":["Megköszönte, de jelezte, hogy továbbra is ellenzi a politikáját, és szabad író marad","Visszautasította a gratulációt és a díjat is","Meghívta Orbánt a stockholmi díjátadóra","Egyáltalán nem reagált"],"y":2025,"s":"https://eduline.hu/campus-life/20251010_Krasznahorkai-Laszlo-Nobel-dij-Orban-Viktor-Fidesz-reakciok","n":"Az Eduline és a hvg is beszámolt az író X-en közzétett válaszáról.","v2":"ok"},
-    {"q":"Melyik fideszes politikus írta Krasznahorkainak gratulálva, hogy reméli, Wass Albert, Nyirő József és Tormay Cécile is méltó elismerést kap?","a":["Németh Szilárd","Kocsis Máté","Hankó Balázs","Menczer Tamás"],"y":2025,"s":"https://eduline.hu/campus-life/20251010_Krasznahorkai-Laszlo-Nobel-dij-Orban-Viktor-Fidesz-reakciok","n":"Az Eduline és a hvg „NER most büszke” cikke szerint Németh Szilárd Fidesz-alelnök írta ezt.","v2":"ok"},
-    {"q":"Melyik három ország nem vett részt a 2025. decemberi EU-csúcson elfogadott, közös hitelfelvételből finanszírozott 90 milliárd eurós ukrajnai kölcsönben?","a":["Magyarország, Szlovákia és Csehország","Magyarország, Szlovákia és Ausztria","Magyarország, Lengyelország és Csehország","Magyarország, Olaszország és Szlovákia"],"y":2025,"s":"https://www.rferl.org/a/ukraine-eu-hungary-slovakia-loan-druzhba/33711395.html","n":"Az RFE/RL és az Ukrajinszka Pravda szerint Magyarország, Szlovákia és Csehország kimaradt a konstrukcióból.","v2":"ok"},
-    {"q":"Főként melyik ország ellenállása miatt nem a befagyasztott orosz állami vagyonból finanszírozták 2025 decemberében Ukrajna uniós kölcsönét?","a":["Belgiumé","Németországé","Franciaországé","Hollandiáé"],"y":2025,"s":"https://www.npr.org/2025/12/19/g-s1-102967/eu-leaders-agree-on-ukraine-loan","n":"Az NPR és az Al Jazeera szerint Belgium tartott az orosz megtorlástól.","v2":"ok"},
-    {"q":"A 2025. decemberi uniós döntés szerint mikor kell Ukrajnának visszafizetnie a 90 milliárd eurós kölcsönt?","a":["Csak ha Oroszország háborús jóvátételt fizet neki","2030-ig","Az uniós csatlakozásakor","Húsz év alatt, kamatmentesen"],"y":2025,"s":"https://www.euronews.com/2025/12/19/eu-leaders-agree-on-90-billion-support-package-for-ukraine-at-brussels-summit","n":"Az Euronews és a Novaja Gazeta Europe szerint Kijev csak orosz jóvátétel esetén fizet vissza.","v2":"ok"},
-    {"q":"Ki jelentette be az Európai Tanács elnökeként 2025 decemberében, hogy jóváhagyták Ukrajna 90 milliárd eurós támogatását 2026–27-re?","a":["António Costa","Charles Michel","Ursula von der Leyen","Kaja Kallas"],"y":2025,"s":"https://www.eeas.europa.eu/delegations/ukraine/european-council-18-december-2025-ukraine_en","n":"Az EEAS és az Ukrajinszka Pravda szerint Costa jelentette be a döntést.","v2":"ok"},
-    {"q":"Melyik DK-s EP-képviselő mentelmi jogát sem függesztette fel az Európai Parlament 2025. október 7-én, Magyar Péterével együtt?","a":["Dobrev Kláráét","Molnár Csabáét","Rónai Sándorét","Gyurcsány Ferencét"],"y":2025,"s":"https://444.hu/2025/10/07/magyar-peter-dobrev-klara-es-ilaria-salis-mentelmi-jogat-sem-fuggesztette-fel-az-europai-parlament","n":"A 444 és az Infostart szerint Magyar Péter, Dobrev Klára és Ilaria Salis mentelmi joga is megmaradt.","v2":"ok"},
-    {"q":"Mit foglaltak le a rendőrök 2025 szeptemberében Ruszin-Szendi Romulusz otthonában?","a":["A lőfegyverét","A számítógépét","A katonai kitüntetéseit","Az útlevelét"],"y":2025,"s":"https://hvg.hu/itthon/20250918_Rendorok-jelentek-meg-Ruszin-Szendi-Romulus-hazaban","n":"A hvg, a Telex és a 444 szeptember 18-án írt a fegyver lefoglalásáról és a szabálysértési eljárásról.","v2":"ok"},
-    {"q":"Mit szigorított a 2025 őszén „lex Ruszin-Szendi” néven emlegetett törvénymódosítás?","a":["A fegyvertartás szabályait","A volt katonatisztek nyugdíját","A kampányrendezvények bejelentését","A honvédségi titoktartást"],"y":2025,"s":"https://telex.hu/belfold/2025/10/28/lex-ruszin-szendi-fegyvertartas-szigoritasa-torvenymodositas","n":"A Telex és az Economx szerint a fegyvertartási engedélyek szabályait szigorította.","v2":"ok"},
-    {"q":"Ki lett a Fidesz–KDNP csepeli (Budapest 09.) jelöltje 2025 decemberében Németh Szilárd helyett?","a":["Király Nóra","Szentkirályi Alexandra","Rétvári Bence","Takács Péter"],"y":2025,"s":"https://444.hu/2025/12/09/biztossa-valt-hogy-a-fidesz-nem-nemeth-szilardot-inditja-csepelen","n":"A 444 és a Telex december 9-én írt a cseréről.","v2":"ok"},
-    {"q":"Kit nevezett meg miniszterelnök-jelöltjének a Mi Hazánk 2025. október 17-én?","a":["Toroczkai Lászlót","Dúró Dórát","Novák Elődöt","Apáti Istvánt"],"y":2025,"s":"https://444.hu/2025/10/17/toroczkai-laszlo-lesz-a-mi-hazank-miniszterelnok-jeloltje","n":"A 444 és a hvg szerint a Vértanúk terén Toroczkai Lászlót mutatták be.","v2":"ok"},
-    {"q":"Melyik napon mutatta be a Mi Hazánk mind a 106 egyéni képviselőjelöltjét?","a":["2025. augusztus 20-án","2025. október 23-án","2025. március 15-én","2025. december 6-án"],"y":2025,"s":"https://telex.hu/belfold/2025/08/20/mi-hazank-mozgalom-orszaggyulesi-valasztas-2026-jeloltek","n":"A Telex és az Economx augusztus 20-án számolt be róla.","v2":"ok"},
-    {"q":"Ki mutatta be a Tisza Párt részletes adóprogramját 2025. szeptember 7-én Kötcsén?","a":["Kármán András","Tarr Zoltán","Kapitány István","Ruszin-Szendi Romulusz"],"y":2025,"s":"https://www.portfolio.hu/en/economy/20250910/tisza-party-presents-its-detailed-tax-plans-785152","n":"A Portfolio és a Telex szerint Kötcsén vált hivatalossá Kármán András csatlakozása, ő ismertette az adóterveket.","v2":"ok"},
-    {"q":"Melyik kormány államtitkára volt korábban Kármán András, aki 2025 nyarától a Tisza kormányprogramján dolgozott?","a":["A második Orbán-kormányé","A Gyurcsány-kormányé","A Bajnai-kormányé","A Medgyessy-kormányé"],"y":2025,"s":"https://telex.hu/belfold/2025/07/16/magyar-peter-tisza-part-karman-andras-kormanyprogram","n":"A Telex júliusi cikke és a Ground News összesítése szerint a második Orbán-kormány államtitkára volt.","v2":"ok"},
-    {"q":"Milyen új adót javasolt Magyar Péter 2025. augusztus 29-én a legnagyobb vagyonokra?","a":["Évi 1 százalékos vagyonadót","Különadót a bankokra","Luxusautó-adót","Örökösödési adót"],"y":2025,"s":"https://444.hu/2025/08/30/magyar-peter-vagyonadot-vezetne-be-az-otmilliard-forint-feletti-vagyonokra","n":"A 444 és a Telex szerint évi 1 százalékos vagyonadót javasolt a milliárdos vagyonokra.","v2":"ok"},
-    {"q":"Melyik hivatal elnöke csatlakozott 2025 szeptemberében egy Digitális Polgári Körhöz, amire Magyar Péter azt írta neki: „Itt a vége a havi 5,5 milliós fizunak”?","a":["A Szuverenitásvédelmi Hivatalé","A Nemzeti Választási Irodáé","A Médiatanácsé","Az Állami Számvevőszéké"],"y":2025,"s":"https://444.hu/2025/09/21/magyar-peter-lanczi-tamasnak-itt-a-vege-a-havi-55-millios-fizunak-sofornek-kozpenzen-dozsolesnek","n":"A 444 és a Telex szeptember 21-én írt Lánczi Tamás DPK-csatlakozásáról.","v2":"ok"},
-    {"q":"Melyik városban tartották a Digitális Polgári Körök első őszi háborúellenes gyűlését Orbán Viktorral 2025. november 15-én?","a":["Győrben","Szegeden","Debrecenben","Pécsett"],"y":2025,"s":"https://telex.hu/belfold/2025/11/15/orban-viktor-digitalis-polgari-kor-gyor-gyules-haboru-beke","n":"A Telex, a 444 és az Infostart is a győri gyűlésről tudósított.","v2":"ok"},
-    {"q":"Melyik városban tartott Orbán Viktor háborúellenes gyűlést 2025. november 29-én?","a":["Nyíregyházán","Miskolcon","Kecskeméten","Szolnokon"],"y":2025,"s":"https://hvg.hu/itthon/20251129_dpk-nyiregyhaza-orban-viktor-elo-kozvetites","n":"A hvg és a 444 november 29-én a nyíregyházi gyűlésről írt.","v2":"ok"},
-    {"q":"Melyik város volt Orbán Viktor őszi háborúellenes országjárásának negyedik állomása 2025. december 13-án?","a":["Mohács","Esztergom","Szigetvár","Eger"],"y":2025,"s":"https://telex.hu/belfold/2025/12/13/orban-viktor-digitalis-polgari-kor-mohacs-haboruellenes-gyules-fidesz-kocsis-mate","n":"A Telex, a VG és az Economx is a mohácsi DPK-gyűlésről számolt be.","v2":"ok"},
-    {"q":"Melyik városban tartották 2025 decemberében az év utolsó háborúellenes DPK-gyűlését?","a":["Szegeden","Kecskeméten","Debrecenben","Székesfehérváron"],"y":2025,"s":"https://444.hu/2025/12/20/jon-az-orban-magyar-roadshow-utolso-allomasa-a-kormanyoldal-beveti-lazart-magyar-egesz-napra-tervez","n":"A 444 és az Origo szerint az év utolsó gyűlése Szegeden, a Pick Arénában volt.","v2":"ok"},
-    {"q":"Mit állított Orbán Viktor 2025. júliusi tusványosi beszédében arról, mi lenne, ha akkor tartanák a választást?","a":["Hogy a kormánypártok fölényes győzelmet aratnának","Hogy szoros eredmény születne","Hogy a Tisza nyerne, de kétharmad nélkül","Hogy hárompárti parlament jönne létre"],"y":2025,"s":"https://telex.hu/belfold/2025/07/26/tusvanyos-2025-orban-viktor","n":"A Telex és a Magyar Nemzet angol kiadása is idézte, hogy szerinte most fölényesen nyernének.","v2":"ok"},
-    {"q":"Milyen gúnynevet adott Magyar Péter 2025 őszén Lázár Jánosnak, a miniszter vidéki kastélyára utalva?","a":["„Batidai közpénzszívó Drakula”","„Hódmezővásárhelyi Napóleon”","„A MÁV Rákóczija”","„Csongrádi kiskirály”"],"y":2025,"s":"https://telex.hu/belfold/2025/12/03/szajkarate-elso-fordulo-lazar-janos-magyar-peter","n":"A Telex Szájkarate-cikke és az Economx is idézte Magyar Péter „Drakulázását”.","v2":"ok"}
-  ],
-  "tip": [
-    {"q":"A hvg számítása szerint nagyjából hány milliárd forint értékű amerikai beszerzést (LNG, nukleáris fűtőelem, fegyver) vállalt Magyarország a 2025. novemberi Orbán–Trump-találkozón?","v":466,"u":"milliárd Ft","y":2025,"s":"https://hvg.hu/gazdasag/20251107_Orban-Viktor-466-milliard-forint-Trump-deal-lng-paks-fegyver-ebx","n":"A hvg és a 444 is 466 milliárd forintról írt.","v2":"ok"},
-    {"q":"Hány évre szólt a Robert Brovdi ukrán parancsnokkal szemben 2025 augusztusában elrendelt magyarországi beutazási tilalom?","v":3,"u":"év","y":2025,"s":"https://444.hu/2026/11/27/nincs-tobbe-kitiltva-a-magyar-hivojelu-ukran-dronparancsnok-magyarorszagrol-akit-szijjarto-peter-rakott-feketelistara","n":"A 444 és az UNN szerint háromévesre szabták a tilalmat.","v2":"ok"},
-    {"q":"Legfeljebb hány százalékos lehet a 2025. szeptember 1-jén indult Otthon Start hitel fix kamata?","v":3,"u":"%","y":2025,"s":"https://hvg.hu/gazdasag/20250801_otthon-start-3-szazalekos-lakashitel-kormanyrendelet-reszleteit-vannak-ujdonsagok-ebx","n":"A hvg és az Index szerint legfeljebb 3 százalék.","v2":"ok"},
-    {"q":"Legfeljebb hány millió forint lehet az Otthon Start hitel összege?","v":50,"u":"millió Ft","y":2025,"s":"https://infostart.hu/belfold/2025/08/01/ime-szarazon-minden-adat-az-uj-otthonteremtesi-hitelprogramrol/amp","n":"Az Infostart és a VG szerint 50 millió forint a felső határ.","v2":"ok"},
-    {"q":"Legalább hány százalék önerő kell az Otthon Start hitelhez?","v":10,"u":"%","y":2025,"s":"https://www.vg.hu/vilaggazdasag-magyar-gazdasag/2025/08/fix-3-lakashitel-program-kerdesek-es-valaszok","n":"A VG és a Pénzcentrum szerint legalább 10 százalék.","v2":"ok"},
-    {"q":"Legfeljebb hány év lehet az Otthon Start hitel futamideje?","v":25,"u":"év","y":2025,"s":"https://www.penzcentrum.hu/otthon/20250802/3-os-otthon-start-reszletek-a-magyar-kozlonyben-33-kerdes-es-valasz-az-uj-lakhatasi-tamogatasrol-1183190/amp","n":"A Pénzcentrum és az Infostart szerint legfeljebb 25 év.","v2":"ok"},
-    {"q":"Hány százalék volt az éves átlagos infláció Magyarországon 2025-ben?","v":4.4,"u":"%","y":2025,"s":"https://www.mnb.hu/letoltes/gyorselemzes-az-inflacio-alakulasarol-hu-2025-december.pdf","n":"Az MNB KSH-adatokon alapuló gyorselemzése 4,4 százalékot közölt; a hvg is a decemberi adatról írt.","v2":"ok"},
-    {"q":"Hány százalékos volt a jegybanki alapkamat egész 2025-ben?","v":6.5,"u":"%","y":2025,"s":"https://hvg.hu/gazdasag/20251216_alapkamat-kamatdontes-december-65-inflacio-jegybank-mnb-ebx","n":"A hvg és az MNB éves jelentése szerint egész évben 6,5 százalék maradt.","v2":"ok"},
-    {"q":"Hány százalékkal nőtt a KSH nyers adatai szerint a magyar GDP 2025-ben?","v":0.4,"u":"%","y":2025,"s":"https://www.ksh.hu/en/first-releases/gdp/egdp2512.html","n":"A KSH és a Telex szerint a nyers adatok alapján 0,4 százalékos volt a növekedés.","v2":"ok"},
-    {"q":"Hány százalékos GDP-növekedéssel tervezett eredetileg a 2025-ös költségvetés?","v":3.5,"u":"%","y":2025,"s":"https://telex.hu/gazdasag/2026/01/30/gdp-2025-gazdasag-teljesitmeny-brutto-hazai-termek-termeles","n":"A Telex és az Economx szerint 3,5 százalékkal számoltak, a végeredmény 0,5 százalék alatti lett.","v2":"ok"},
-    {"q":"Hány százalékra emelte Nagy Márton 2025. november 11-én a 2025-ös és a 2026-os költségvetési hiánycélt?","v":5,"u":"%","y":2025,"s":"https://444.hu/2025/11/11/a-kormany-akkora-osztogatasba-kezd-hogy-50-nappal-az-ev-vege-elott-ujra-kellett-tervezni-2025-ot","n":"A 444, a Telex és a hvg is az 5 százalékos hiánycélról írt.","v2":"ok"},
-    {"q":"Hány milliárd eurós kölcsönt hagytak jóvá az uniós vezetők Ukrajnának 2025. december 18–19-én a 2026–27-es évekre?","v":90,"u":"milliárd euró","y":2025,"s":"https://www.npr.org/2025/12/19/g-s1-102967/eu-leaders-agree-on-ukraine-loan","n":"Az NPR és az Euronews is 90 milliárd euróról írt.","v2":"ok"}
-  ]
+ "choice": [
+  {
+   "q": "Hol tárgyalt Orbán Viktor Donald Trump amerikai elnökkel 2025. november 7-én?",
+   "a": [
+    "A washingtoni Fehér Házban",
+    "Trump floridai Mar-a-Lago birtokán",
+    "A New York-i Trump Towerben",
+    "Camp Davidben"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2025/11/08/orban-trump-feher-haz-washington-targyalas-szankciok-mentesseg-nuklearis-megallapodas-szandeknyilatkozat",
+   "n": "A Telex, a 444 és a hvg is a november 7-i Fehér házi tárgyalásról és munkaebédről számolt be.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Mi alól kapott mentességet Magyarország Orbán Viktor 2025. novemberi washingtoni látogatásán?",
+   "a": [
+    "Az orosz olaj- és gázvásárlást sújtó amerikai szankciók alól",
+    "A magyar árukra kivetett amerikai importvámok alól",
+    "A NATO 5 százalékos védelmi kiadási célja alól",
+    "Az Egyesült Államokba utazók vízumkötelezettsége alól"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/11/07/orban-magyarorszag-altalanos-szankciomentesseget-kapott-a-baratsag-koolajvezetekre-es-a-torok-aramlatra",
+   "n": "A 444 és a Telex szerint a Barátság kőolajvezetékre és a Török Áramlatra vonatkozó szankciómentességről volt szó.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Fehér házi források szerint mennyi időre szólt az orosz energiahordozókra vonatkozó amerikai szankciómentesség, amelyet Orbán Viktor 2025 novemberében „időkorlát nélkülinek” nevezett?",
+   "a": [
+    "Egy évre",
+    "Hat hónapra",
+    "Három évre",
+    "A 2026-os választás napjáig"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/11/08/feher-hazi-forrasok-szerint-magyarorszag-egy-evre-kapott-mentesseget-az-orosz-energiahordozokra-kivetett-amerikai-szankciok-alol-es-466-milliard-forint-elkolteset-vallalta",
+   "n": "A 444 a Reutersre hivatkozva, az AP/AOL is egyéves mentességről írt, miközben Orbán időkorlát nélküliről beszélt.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik magyar beruházást érintő amerikai szankciók eltörléséről beszélt Orbán Viktor a 2025. novemberi Trump-találkozó után?",
+   "a": [
+    "Paks II",
+    "A Budapest–Belgrád vasútvonal",
+    "A debreceni BMW-gyár",
+    "A Fudan Egyetem budapesti kampusza"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/11/07/orban-magyarorszag-altalanos-szankciomentesseget-kapott-a-baratsag-koolajvezetekre-es-a-torok-aramlatra",
+   "n": "A 444 és a Telex szerint Orbán azt mondta, a Paks II-t érintő szankciókat teljesen eltörölték.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Milyen amerikai termékből vállalt Magyarország mintegy 600 millió dollárnyi vásárlást a 2025. novemberi washingtoni megállapodások szerint?",
+   "a": [
+    "Cseppfolyósított földgázból (LNG)",
+    "F-35-ös vadászgépekből",
+    "Amerikai szójababból",
+    "Boeing utasszállító repülőkből"
+   ],
+   "y": 2025,
+   "s": "https://hvg.hu/gazdasag/20251107_Orban-Viktor-466-milliard-forint-Trump-deal-lng-paks-fegyver-ebx",
+   "n": "A hvg és a 444 szerint az LNG-vásárlás 600 millió, a fűtőelem 114 millió, a védelmi beszerzés 700 millió dollár volt.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik napon jelentette be Donald Trump egy Putyinnal folytatott telefonbeszélgetés után, hogy Budapesten találkoznak?",
+   "a": [
+    "2025. október 16-án",
+    "2025. augusztus 15-én",
+    "2025. szeptember 25-én",
+    "2025. november 7-én"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/kulfold/2025/10/22/rubio-lavrov-talalkozo-halasztas-egyesult-allamok-oroszorszag",
+   "n": "A Telex és az Economx szerint Trump október 16-án, a Putyinnal folytatott telefonhívás után jelentette be a budapesti csúcsot.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik két külügyminiszter egyeztetésének elmaradása után került le a napirendről 2025 októberében a budapesti Trump–Putyin-csúcs?",
+   "a": [
+    "Marco Rubio és Szergej Lavrov",
+    "Szijjártó Péter és Szergej Lavrov",
+    "Antony Blinken és Szergej Lavrov",
+    "Marco Rubio és Andrij Szibiha"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/kulfold/2025/10/22/rubio-lavrov-talalkozo-halasztas-egyesult-allamok-oroszorszag",
+   "n": "A Telex és a 444 szerint a Rubio–Lavrov-találkozó elhalasztása után a Fehér Ház közölte, hogy Trump a közeljövőben nem találkozik Putyinnal.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik két orosz olajóriás ellen vezetett be szankciókat az Egyesült Államok 2025 októberében, a budapesti csúcs elmaradása után?",
+   "a": [
+    "Rosznyefty és Lukoil",
+    "Gazprom és Novatek",
+    "Tatnyefty és Roszatom",
+    "Gazprom és Roszatom"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/10/31/moszkva-kovetelesei-miatt-kaszaltak-el-trump-es-putyin-budapestre-tervezett-csucstalalkozojat",
+   "n": "A 444 és a hvg szerint a csúcs elmaradása után Trump a két legnagyobb orosz olajvállalatot, a Rosznyeftyet és a Lukoilt szankcionálta.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Melyik ukrán drónparancsnokot tiltotta ki Szijjártó Péter 2025 augusztusában Magyarországról és a schengeni övezetből a Barátság kőolajvezeték elleni csapások miatt?",
+   "a": [
+    "Robert Brovdit",
+    "Valerij Zaluzsnijt",
+    "Kirilo Budanovot",
+    "Olekszandr Szirszkijt"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/kulfold/2025/08/28/dugjatok-fel-a-seggetekbe-a-szankcioitokat-ezt-uzente-szijjartonak-a-magyarorszagrol-kitiltott-robert-brovdi",
+   "n": "A Telex és a 444 augusztus 28-án számolt be Robert Brovdi kitiltásáról. A tilalmat 2026 novemberében törölték (444, 2026.11.27.).",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Milyen hívójelet használ Robert Brovdi, az ukrán drónerők parancsnoka, akit 2025-ben kitiltottak Magyarországról?",
+   "a": [
+    "„Magyar”",
+    "„Turul”",
+    "„Kárpát”",
+    "„Huszár”"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/08/28/a-magyarorszagrol-kitiltott-robert-magyar-brovdi-uzent-szijjartonak-dugjatok-fel-a-seggetekbe-a-szankcioitokat",
+   "n": "A 444 és a Telex is „Magyar” hívójelű parancsnokként írt róla.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Mely lapok közös oknyomozása számolt be 2025 októberében arról, hogy diplomatának álcázott magyar hírszerzők próbáltak beépülni az uniós intézményekbe?",
+   "a": [
+    "A Direkt36, a Der Spiegel és a De Tijd",
+    "Az Átlátszó, a Politico és a Le Monde",
+    "A 444, a The Guardian és a Die Zeit",
+    "A Telex, a Financial Times és a Le Soir"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/kulfold/2025/10/09/eu-kemkedes-allando-kepviselet-europai-bizottsag-europai-parlament",
+   "n": "A Telex és az Euronews is a Direkt36, a Spiegel és a De Tijd közös cikkére hivatkozott.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik magyar uniós biztos volt Magyarország brüsszeli EU-nagykövete abban az időszakban, amelyre a 2025 októberében kirobbant brüsszeli kémügy vonatkozott?",
+   "a": [
+    "Várhelyi Olivér",
+    "Navracsics Tibor",
+    "Trócsányi László",
+    "Győri Enikő"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/10/10/ursula-von-der-leyen-egyelore-nem-fuggeszti-fel-a-kemkedesi-botrany-miatt-varhelyi-olivert-de-beszelni-akar-vele-az-ugyrol",
+   "n": "A 444 és az Euronews szerint Várhelyi volt akkor az állandó képviselet vezetője; ő tagadta, hogy tudott volna a hálózatról.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Hogyan reagált Ursula von der Leyen 2025 októberében a Várhelyi Olivért érintő brüsszeli kémügyre?",
+   "a": [
+    "Nem függesztette fel, de személyesen kikérdezte",
+    "Azonnal felfüggesztette a biztosi megbízatását",
+    "Lemondásra szólította fel az Európai Parlamentben",
+    "Elvette tőle az egészségügyi portfólióját"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/10/10/ursula-von-der-leyen-egyelore-nem-fuggeszti-fel-a-kemkedesi-botrany-miatt-varhelyi-olivert-de-beszelni-akar-vele-az-ugyrol",
+   "n": "444 (2025.10.10. és 10.13.): von der Leyen nem függesztette fel Várhelyit, október 12-én személyesen beszélt vele. A Bizottság belső vizsgálata 2026 májusában nem talált súlyos biztonsági rést (444, 2026.05.08.).",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Melyik mondat nyerte a Telex 2025-ös Szájkarate-szavazását az év legikonikusabb közéleti mondatáról?",
+   "a": [
+    "„Átteleltek a poloskák”",
+    "„Nem mi szültük őket”",
+    "„Gondolom, nem gyalog”",
+    "„Egy szatyor fing”"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/31/szajkarate-eredmeny-atteleltek-a-poloskak-nem-mi-szultuk-oket-orban-viktor-pinter-sandor-idezet",
+   "n": "A Telex december 31-i eredményközlése és a korábbi elődöntős cikkei szerint Orbán Viktor mondata nyert.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Kinek a mondatát győzte le a 2025-ös Szájkarate döntőjében Orbán Viktor „poloskás” mondata?",
+   "a": [
+    "Pintér Sándorét",
+    "Mészáros Lőrincét",
+    "Sulyok Tamásét",
+    "Gulyás Gergelyét"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/31/szajkarate-eredmeny-atteleltek-a-poloskak-nem-mi-szultuk-oket-orban-viktor-pinter-sandor-idezet",
+   "n": "A Telex szerint a döntőben az „Átteleltek a poloskák” a „Nem mi szültük őket” ellen nyert.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik rockzenész mondta 2025. október 23-án, a Békemeneten a Szőlő utcai ügyről: „mindenki jól járt, nem?”",
+   "a": [
+    "Nagy Feró",
+    "Ákos",
+    "Pataky Attila",
+    "Varga Miklós"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/21/szajkarate-pinter-sandor-nagy-fero",
+   "n": "A Telex és az Economx is Nagy Feró Békemeneten tett kijelentéséről írt.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik állami díja visszavonását követelték sokan Nagy Ferótól a 2025. októberi, Szőlő utcai ügyről tett kijelentése után?",
+   "a": [
+    "A Kossuth-díjáét",
+    "A Prima Primissima díjáét",
+    "A Magyar Corvin-láncáét",
+    "A Liszt Ferenc-díjáét"
+   ],
+   "y": 2025,
+   "s": "https://www.economx.hu/belfold/2025/10/24/nagy-fero-szolo-utca-bekemenet-818246/",
+   "n": "Az Index és az Economx szerint a Kossuth-díja visszavonását is követelték; Lázár János szerint nem vonják vissza.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik budapesti térről indult a 2025. október 23-i Békemenet?",
+   "a": [
+    "Az Elvis Presley térről",
+    "A Deák Ferenc térről",
+    "A Batthyány térről",
+    "A Széll Kálmán térről"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/10/23/oktober-23-bekemenet-nemzeti-menet-orban-viktor-magyar-peter-megemlekezes",
+   "n": "A Telex és az Economx szerint a Békemenet az Elvis Presley térről indult, Orbán a Kossuth téren beszélt.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Minek az utolsó állomása volt a Tisza 2025. október 23-i Nemzeti Menete?",
+   "a": [
+    "Magyar Péter 80 napos országjárásának",
+    "A Tisza jelöltállításának",
+    "A Nemzet Hangja szavazásnak",
+    "Az első Tisza-kongresszusnak"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/10/24/magyar-peter-orszagjaras-terkep-tisza-part-fidesz",
+   "n": "A Telex szerint a Nemzeti Menettel ért véget a 80 napos országjárás; a 444 aznap számolt be az újabb országjárás bejelentéséről.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Hogyan folytatta Magyar Péter 2025. október 23-i beszédében: „Ezt a választást a Tisza meg fogja nyerni, …”?",
+   "a": [
+    "„nem kicsit, nagyon”",
+    "„ha törik, ha szakad”",
+    "„kétharmaddal”",
+    "„mint 2010-ben a Fidesz”"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/10/23/oktober-23-bekemenet-nemzeti-menet-orban-viktor-magyar-peter-megemlekezes",
+   "n": "A Telex tudósításának címe idézi a mondatot; a 444 is beszámolt a Hősök terén elmondott beszédről.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Mi volt a neve Magyar Péter 2025 júliusától október 23-ig tartó országjárásának?",
+   "a": [
+    "„80 nap alatt Magyarország körül”",
+    "„Nyergelj, fordulj!”",
+    "„Most vagy soha”",
+    "„Mindenkié Magyarország”"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/06/23/magyar-peter-tisza-part-magyarinfo-orban-viktor-kormany-fidesz",
+   "n": "A Telex és a 444 június 23-án írt az októberig tartó országjárás bejelentéséről.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik városnál kezdte Magyar Péter 2025 júliusában a 80 napos országjárását, kenuzással a Tiszán?",
+   "a": [
+    "Tokajnál",
+    "Tiszafürednél",
+    "Szolnoknál",
+    "Szegednél"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/07/16/magyar-peter-tisza-part-tokaj-rakamaz-kemping-kenuzas-orszagjaras",
+   "n": "A Telex és a hvg szerint az első állomás Tokaj volt, ahol kenuba szállt.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Hol tartotta a Tisza Párt kongresszusát 2025. július 12-én?",
+   "a": [
+    "Nagykanizsán",
+    "Zalaegerszegen",
+    "Kaposváron",
+    "Szombathelyen"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/07/16/magyar-peter-tisza-part-karman-andras-kormanyprogram",
+   "n": "A Telex júniusi és júliusi cikkei, valamint a Ground News összesítése szerint a kongresszus Nagykanizsán volt.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Mi volt a neve Magyar Péter 2025. november 5-én indult újabb országjárásának?",
+   "a": [
+    "„Út a győzelembe”",
+    "„80 nap alatt Magyarország körül”",
+    "„Most vagy soha”",
+    "„Tisza-túra 2026”"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/11/05/magyar-peter-megkezdte-az-ut-a-gyozelembe-nevre-keresztelt-orszagjarasat",
+   "n": "A Telex és az Infostart november 5–6-án írt az „Út a győzelembe” országjárásról.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik városban tartott nagyrendezvényt a Tisza 2025. július 26-án, Orbán Viktor tusványosi beszédével egy időben?",
+   "a": [
+    "Székesfehérváron",
+    "Győrben",
+    "Pécsen",
+    "Debrecenben"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/07/26/magyar-peter-es-a-tisza-tusvanyossal-parhuzamosan-tart-rendezvenyt-szekesfehervaron?oldal=2",
+   "n": "A Telex július 14-i és 26-i cikke szerint a párhuzamos rendezvény Székesfehérváron volt.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Milyen minőségben hallgatták ki Karácsony Gergely főpolgármestert 2025. augusztus 1-jén a betiltott budapesti Pride megszervezése miatt? (Az ellene indult eljárás 2026-ban megszűnt.)",
+   "a": [
+    "Gyanúsítottként",
+    "Tanúként",
+    "Sértettként",
+    "Szakértőként"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/08/01/karacsony-gergely-gyanusitott-kihallgatas-pride",
+   "n": "A Telex és a hvg szerint gyanúsítottként hallgatták ki és rabosították. Későbbi fejlemények: 2026. januárban vádat emeltek, a bíróság márciusban felfüggesztette az eljárást, júniusban az ügyészség ejtette a vádat, és az eljárás megszűnt (444 2026.06.04., Telex 2026.06.27.).",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Mivel zárta le a rendőrség 2025 decemberében a Pride miatt Karácsony Gergely ellen folytatott nyomozást? (Az ügyészség 2026 júniusában ejtette a vádat.)",
+   "a": [
+    "Vádemelési javaslattal",
+    "A nyomozás megszüntetésével",
+    "Figyelmeztetéssel",
+    "Az ügy áttételével az Alkotmánybírósághoz"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/11/vademelesi-javaslattal-zarta-le-a-rendorseg-a-pride-miatt-inditott-nyomozasat-karacsony-gergely-ellen",
+   "n": "A Telex december 11-én, a 444 2026 januárjában (HRW-reakció) írt a vádemelési szakaszról. Későbbi fejlemények: 2026. januárban vádat emeltek, a bíróság márciusban felfüggesztette az eljárást, júniusban az ügyészség ejtette a vádat, és az eljárás megszűnt (444 2026.06.04., Telex 2026.06.27.).",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Ki tette közzé 2025 decemberében a YouTube-csatornáján a Szőlő utcai javítóintézetben készült, gyerekek bántalmazását mutató videókat?",
+   "a": [
+    "Juhász Péter",
+    "Hadházy Ákos",
+    "Gulyás Márton",
+    "Puzsér Róbert"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/09/szolo-utcai-ugy-bantalmazas-veres-juhasz-peter-pal-video-youtube-gyerekvedelem",
+   "n": "A Telex és a 444 szerint a volt politikus, youtuber Juhász Péter hozta nyilvánosságra a felvételeket.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Kinek a felügyelete alá helyezte a kormány 2025 decemberében azonnali hatállyal a javító- és nevelőintézeteket a Szőlő utcai videók után?",
+   "a": [
+    "A rendőrségé",
+    "A Magyar Honvédségé",
+    "Az egyházaké",
+    "Az Oktatási Hivatalé"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/12/10/a-rendorseg-felugyelete-ala-kerulnek-a-nevelointezetek",
+   "n": "A 444 december 10-én írt a rendőrségi felügyeletről; a Telex és a hvg a Szőlő utcai rendőrségi akcióról és Pintér kivizsgálásáról.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik miniszter rendelt el 2025 decemberében teljes kivizsgálást a Szőlő utcai ügyben, arra is kiterjedően, hogy hibázott-e a rendőrség?",
+   "a": [
+    "Pintér Sándor",
+    "Gulyás Gergely",
+    "Rétvári Bence",
+    "Tuzson Bence"
+   ],
+   "y": 2025,
+   "s": "https://hvg.hu/itthon/20251209_szolo-utcai-javitointezet-belugyminiszterium-pinter-sandor-teljes-kivizsgalas",
+   "n": "A hvg és a 444 szerint Pintér Sándor belügyminiszter rendelt el teljes kivizsgálást.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik közvélemény-kutató mérte 2025 decemberében 17 százalékpontra a Tisza előnyét a biztosan szavazó pártválasztók körében?",
+   "a": [
+    "21 Kutatóközpont",
+    "Nézőpont Intézet",
+    "Századvég",
+    "Medián"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/17/21-kutatokozpont-partpreferencia-december",
+   "n": "A Telex a 21 Kutatóközpont december 12–16-i felméréséről írt; az Infostart is beszámolt a decemberi, egymásnak ellentmondó mérésekről.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik intézet mért 47–39 százalékos Tisza-előnyt a biztos szavazók körében 2025 decemberében?",
+   "a": [
+    "IDEA Intézet",
+    "Nézőpont Intézet",
+    "Századvég",
+    "Republikon"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/15/idea-intezet-partpreferencia-kozvelemeny-kutatas-fidesz-tisza-part-dk-mi-hazank-mkkp",
+   "n": "A Telex és az Economx is az IDEA decemberi 47–39-es mérését közölte.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik adó emelését jelentette be Nagy Márton 2025. november 11-én, a hiánycél megemelésével egy időben?",
+   "a": [
+    "A bankadóét",
+    "Az áfáét",
+    "A személyi jövedelemadóét",
+    "A katáét"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2025/11/11/nagy-marton-hiany-novekedes-bankado-koltsegvetes-osztogatas",
+   "n": "A Telex, a hvg és a VG szerint a bankadó emelését jelentette be.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "A 2025 végén kihirdetett eredeti ütemezés szerint melyik évre érte volna el a 14. havi nyugdíj a teljes havi összeget?",
+   "a": [
+    "2030-ra",
+    "2027-re",
+    "2028-ra",
+    "2035-re"
+   ],
+   "y": 2025,
+   "s": "https://www.penzcentrum.hu/nyugdij/20260117/nyugdij-utalas-2026-februar-itt-a-kalkulator-ennyi-penzt-kapnak-a-13-havi-es-14-havi-nyugdijjal-egyutt-az-idosek-1191874",
+   "n": "A Pénzcentrum és az Infostart szerint évente egyheti nyugdíjjal nő, így 2030-ra lesz teljes havi. A Tisza-kormány 2027-es költségvetése nem folytatja az emelési ütemet (2027-ben is egy hét jár, Bankmonitor).",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Mekkora volt a 2025 decemberében kihirdetett rendelet szerint a 14. havi nyugdíj első, 2026 elején kifizetett részlete?",
+   "a": [
+    "Egyheti nyugdíj, a havi összeg negyede",
+    "Félhavi nyugdíj, a havi összeg fele",
+    "Egy teljes havi nyugdíj összege",
+    "Egységesen 50 ezer forint fejenként"
+   ],
+   "y": 2025,
+   "s": "https://infostart.hu/belfold/2026/02/05/korabban-erkezik-a-februari-nyugdij-es-a-14-havi-elso-negyede",
+   "n": "Az Infostart és a Pénzcentrum szerint az első részlet a havi nyugdíj negyede volt; a rendelet 2025. december 22-én jelent meg.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Mi a neve a 2025. szeptember 1-jén indult, fix kamatú, államilag támogatott lakáshitelnek?",
+   "a": [
+    "Otthon Start",
+    "CSOK Plusz",
+    "Babaváró",
+    "Első Otthon Hitel"
+   ],
+   "y": 2025,
+   "s": "https://hvg.hu/gazdasag/20250801_otthon-start-3-szazalekos-lakashitel-kormanyrendelet-reszleteit-vannak-ujdonsagok-ebx",
+   "n": "A hvg és az Index augusztus 1-jén írt a kormányrendeletről.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Mire vehető fel az Otthon Start hitel a 2025-ös kormányrendelet szerint?",
+   "a": [
+    "Első lakás vásárlására vagy építésére",
+    "Bármilyen ingatlan felújítására",
+    "Kizárólag új építésű lakás vásárlására",
+    "Üdülő vásárlására"
+   ],
+   "y": 2025,
+   "s": "https://infostart.hu/belfold/2025/08/01/ime-szarazon-minden-adat-az-uj-otthonteremtesi-hitelprogramrol/amp",
+   "n": "Az Infostart és a VG szerint első lakás megvásárlására vagy építésére használható.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik magyar író kapta a 2025-ös irodalmi Nobel-díjat?",
+   "a": [
+    "Krasznahorkai László",
+    "Nádas Péter",
+    "Spiró György",
+    "Bodor Ádám"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/10/09/orban-karacsony-es-magyar-peter-is-gratulalt-krasznahorkai-laszlonak",
+   "n": "A 444 és a Telex október 9-én számolt be a díjról és a gratulációkról.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik városra utalva köszöntötte Orbán Viktor Krasznahorkai Lászlót „az első … Nobel-díjasként” 2025 októberében?",
+   "a": [
+    "Gyula",
+    "Békéscsaba",
+    "Szeged",
+    "Debrecen"
+   ],
+   "y": 2025,
+   "s": "https://www.vg.hu/kozelet/2025/10/krasznahorkai-laszlo-orban-viktor-uzenet",
+   "n": "A VG és a Telex szerint Orbán „az első gyulai Nobel-díjasnak” nevezte a Gyulán született írót.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Hogyan reagált Krasznahorkai László Orbán Viktor gratulációjára 2025 októberében?",
+   "a": [
+    "Megköszönte, de jelezte: továbbra is ellenzi a politikáját",
+    "Visszautasította a gratulációt és a díjat is",
+    "Meghívta Orbán Viktort a stockholmi díjátadóra",
+    "Nyilvánosan nem reagált a gratulációra"
+   ],
+   "y": 2025,
+   "s": "https://eduline.hu/campus-life/20251010_Krasznahorkai-Laszlo-Nobel-dij-Orban-Viktor-Fidesz-reakciok",
+   "n": "Az Eduline és a hvg is beszámolt az író X-en közzétett válaszáról.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Melyik fideszes politikus írta Krasznahorkainak gratulálva, hogy reméli, Wass Albert, Nyirő József és Tormay Cécile is méltó elismerést kap?",
+   "a": [
+    "Németh Szilárd",
+    "Kocsis Máté",
+    "Hankó Balázs",
+    "Menczer Tamás"
+   ],
+   "y": 2025,
+   "s": "https://eduline.hu/campus-life/20251010_Krasznahorkai-Laszlo-Nobel-dij-Orban-Viktor-Fidesz-reakciok",
+   "n": "Az Eduline és a hvg „NER most büszke” cikke szerint Németh Szilárd Fidesz-alelnök írta ezt.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik három ország nem vett részt a 2025. decemberi EU-csúcson elfogadott, közös hitelfelvételből finanszírozott 90 milliárd eurós ukrajnai kölcsönben?",
+   "a": [
+    "Magyarország, Szlovákia és Csehország",
+    "Magyarország, Szlovákia és Ausztria",
+    "Magyarország, Lengyelország és Csehország",
+    "Magyarország, Olaszország és Szlovákia"
+   ],
+   "y": 2025,
+   "s": "https://www.rferl.org/a/ukraine-eu-hungary-slovakia-loan-druzhba/33711395.html",
+   "n": "Az RFE/RL és az Ukrajinszka Pravda szerint Magyarország, Szlovákia és Csehország kimaradt a konstrukcióból.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Főként melyik ország ellenállása miatt nem a befagyasztott orosz állami vagyonból finanszírozták 2025 decemberében Ukrajna uniós kölcsönét?",
+   "a": [
+    "Belgiumé",
+    "Németországé",
+    "Franciaországé",
+    "Hollandiáé"
+   ],
+   "y": 2025,
+   "s": "https://www.npr.org/2025/12/19/g-s1-102967/eu-leaders-agree-on-ukraine-loan",
+   "n": "Az NPR és az Al Jazeera szerint Belgium tartott az orosz megtorlástól.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "A 2025. decemberi uniós döntés szerint mikor kell Ukrajnának visszafizetnie a 90 milliárd eurós kölcsönt?",
+   "a": [
+    "Csak ha Oroszország jóvátételt fizet neki",
+    "2030-ig, egyetlen összegben",
+    "Az uniós csatlakozása napjáig",
+    "Húsz év alatt, kamatmentesen"
+   ],
+   "y": 2025,
+   "s": "https://www.euronews.com/2025/12/19/eu-leaders-agree-on-90-billion-support-package-for-ukraine-at-brussels-summit",
+   "n": "Az Euronews és a Novaja Gazeta Europe szerint Kijev csak orosz jóvátétel esetén fizet vissza.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Ki jelentette be az Európai Tanács elnökeként 2025 decemberében, hogy jóváhagyták Ukrajna 90 milliárd eurós támogatását 2026–27-re?",
+   "a": [
+    "António Costa",
+    "Charles Michel",
+    "Ursula von der Leyen",
+    "Kaja Kallas"
+   ],
+   "y": 2025,
+   "s": "https://www.eeas.europa.eu/delegations/ukraine/european-council-18-december-2025-ukraine_en",
+   "n": "Az EEAS és az Ukrajinszka Pravda szerint Costa jelentette be a döntést.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Magyar Péter mellett melyik magyar EP-képviselő mentelmi jogának felfüggesztését utasította el az Európai Parlament 2025. október 7-én?",
+   "a": [
+    "Dobrev Kláráét",
+    "Molnár Csabáét",
+    "Tarr Zoltánét",
+    "Dömötör Csabáét"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/10/07/magyar-peter-dobrev-klara-es-ilaria-salis-mentelmi-jogat-sem-fuggesztette-fel-az-europai-parlament",
+   "n": "A 444 és az Infostart szerint Magyar Péter, Dobrev Klára és Ilaria Salis mentelmi joga is megmaradt.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Mit foglaltak le a rendőrök 2025 szeptemberében Ruszin-Szendi Romulusz otthonában? (Az ellene indult eljárásokat 2026 januárjában megszüntették.)",
+   "a": [
+    "A lőfegyverét",
+    "A számítógépét",
+    "A katonai kitüntetéseit",
+    "Az útlevelét"
+   ],
+   "y": 2025,
+   "s": "https://hvg.hu/itthon/20250918_Rendorok-jelentek-meg-Ruszin-Szendi-Romulus-hazaban",
+   "n": "A hvg, a Telex és a 444 szeptember 18-án írt a fegyver lefoglalásáról és a szabálysértési eljárásról. 2026. január 9-én minden eljárást megszüntettek ellene, visszakapta a fegyverét (444).",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Mit szigorított a 2025 őszén „lex Ruszin-Szendi” néven emlegetett törvénymódosítás?",
+   "a": [
+    "A fegyvertartás szabályait",
+    "A volt katonatisztek nyugdíját",
+    "A kampányrendezvények bejelentését",
+    "A honvédségi titoktartást"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/10/28/lex-ruszin-szendi-fegyvertartas-szigoritasa-torvenymodositas",
+   "n": "A Telex és az Economx szerint a fegyvertartási engedélyek szabályait szigorította.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Ki lett a Fidesz–KDNP csepeli (Budapest 09.) jelöltje 2025 decemberében Németh Szilárd helyett?",
+   "a": [
+    "Király Nóra",
+    "Szentkirályi Alexandra",
+    "Rétvári Bence",
+    "Takács Péter"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/12/09/biztossa-valt-hogy-a-fidesz-nem-nemeth-szilardot-inditja-csepelen",
+   "n": "A 444 és a Telex december 9-én írt a cseréről.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Kit nevezett meg miniszterelnök-jelöltjének a Mi Hazánk 2025. október 17-én?",
+   "a": [
+    "Toroczkai Lászlót",
+    "Dúró Dórát",
+    "Novák Elődöt",
+    "Apáti Istvánt"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/10/17/toroczkai-laszlo-lesz-a-mi-hazank-miniszterelnok-jeloltje",
+   "n": "A 444 és a hvg szerint a Vértanúk terén Toroczkai Lászlót mutatták be.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik napon mutatta be a Mi Hazánk mind a 106 egyéni képviselőjelöltjét?",
+   "a": [
+    "2025. augusztus 20-án",
+    "2025. október 23-án",
+    "2025. március 15-én",
+    "2025. december 6-án"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/08/20/mi-hazank-mozgalom-orszaggyulesi-valasztas-2026-jeloltek",
+   "n": "A Telex és az Economx augusztus 20-án számolt be róla.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Ki mutatta be a Tisza Párt részletes adóprogramját 2025. szeptember 7-én?",
+   "a": [
+    "Kármán András",
+    "Tarr Zoltán",
+    "Kapitány István",
+    "Ruszin-Szendi Romulusz"
+   ],
+   "y": 2025,
+   "s": "https://www.portfolio.hu/en/economy/20250910/tisza-party-presents-its-detailed-tax-plans-785152",
+   "n": "A Portfolio és a Telex szerint Kötcsén vált hivatalossá Kármán András csatlakozása, ő ismertette az adóterveket.",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Melyik kormány államtitkára volt korábban Kármán András, aki 2025 nyarától a Tisza kormányprogramján dolgozott?",
+   "a": [
+    "A második Orbán-kormányé",
+    "A Gyurcsány-kormányé",
+    "A Bajnai-kormányé",
+    "A Medgyessy-kormányé"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/07/16/magyar-peter-tisza-part-karman-andras-kormanyprogram",
+   "n": "A Telex júliusi cikke és a Ground News összesítése szerint a második Orbán-kormány államtitkára volt.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Milyen új adót javasolt Magyar Péter 2025. augusztus 29-én a legnagyobb vagyonokra?",
+   "a": [
+    "Évi 1 százalékos vagyonadót",
+    "Különadót a bankokra",
+    "Luxusautó-adót",
+    "Örökösödési adót"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/08/30/magyar-peter-vagyonadot-vezetne-be-az-otmilliard-forint-feletti-vagyonokra",
+   "n": "A 444 és a Telex szerint évi 1 százalékos vagyonadót javasolt a milliárdos vagyonokra.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik hivatal elnöke csatlakozott 2025 szeptemberében egy Digitális Polgári Körhöz, amire Magyar Péter azt írta neki: „Itt a vége a havi 5,5 milliós fizunak”?",
+   "a": [
+    "A Szuverenitásvédelmi Hivatalé",
+    "A Nemzeti Választási Irodáé",
+    "A Médiatanácsé",
+    "Az Állami Számvevőszéké"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/09/21/magyar-peter-lanczi-tamasnak-itt-a-vege-a-havi-55-millios-fizunak-sofornek-kozpenzen-dozsolesnek",
+   "n": "A 444 és a Telex szeptember 21-én írt Lánczi Tamás DPK-csatlakozásáról.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Melyik városban tartották a Digitális Polgári Körök első őszi háborúellenes gyűlését Orbán Viktorral 2025. november 15-én?",
+   "a": [
+    "Győrben",
+    "Szegeden",
+    "Debrecenben",
+    "Pécsett"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/11/15/orban-viktor-digitalis-polgari-kor-gyor-gyules-haboru-beke",
+   "n": "A Telex, a 444 és az Infostart is a győri gyűlésről tudósított.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Melyik városban tartották 2025 decemberében az év utolsó háborúellenes DPK-gyűlését?",
+   "a": [
+    "Szegeden",
+    "Kecskeméten",
+    "Debrecenben",
+    "Székesfehérváron"
+   ],
+   "y": 2025,
+   "s": "https://444.hu/2025/12/20/jon-az-orban-magyar-roadshow-utolso-allomasa-a-kormanyoldal-beveti-lazart-magyar-egesz-napra-tervez",
+   "n": "A 444 és az Origo szerint az év utolsó gyűlése Szegeden, a Pick Arénában volt.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Mit állított Orbán Viktor 2025. júliusi tusványosi beszédében arról, mi lenne, ha akkor tartanák a választást?",
+   "a": [
+    "Hogy a kormánypártok fölényes győzelmet aratnának",
+    "Hogy szoros eredmény születne",
+    "Hogy a Tisza nyerne, de kétharmad nélkül",
+    "Hogy hárompárti parlament jönne létre"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/07/26/tusvanyos-2025-orban-viktor",
+   "n": "A Telex és a Magyar Nemzet angol kiadása is idézte, hogy szerinte most fölényesen nyernének.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Milyen gúnynevet adott Magyar Péter 2025 őszén Lázár Jánosnak, a miniszter vidéki kastélyára utalva?",
+   "a": [
+    "„Batidai közpénzszívó Drakula”",
+    "„Hódmezővásárhelyi Napóleon”",
+    "„A MÁV Rákóczija”",
+    "„Csongrádi kiskirály”"
+   ],
+   "y": 2025,
+   "s": "https://telex.hu/belfold/2025/12/03/szajkarate-elso-fordulo-lazar-janos-magyar-peter",
+   "n": "A Telex Szájkarate-cikke és az Economx is idézte Magyar Péter „Drakulázását”.",
+   "v2": "ok",
+   "v3": "ok"
+  }
+ ],
+ "tip": [
+  {
+   "q": "A hvg számítása szerint nagyjából hány milliárd forint értékű amerikai beszerzést (LNG, nukleáris fűtőelem, fegyver) vállalt Magyarország a 2025. novemberi Orbán–Trump-találkozón?",
+   "v": 466,
+   "u": "milliárd Ft",
+   "y": 2025,
+   "s": "https://hvg.hu/gazdasag/20251107_Orban-Viktor-466-milliard-forint-Trump-deal-lng-paks-fegyver-ebx",
+   "n": "A hvg és a 444 is 466 milliárd forintról írt.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Hány évre szólt a Robert Brovdi ukrán parancsnokkal szemben 2025 augusztusában elrendelt (2026 novemberében törölt) beutazási tilalom?",
+   "v": 3,
+   "u": "év",
+   "y": 2025,
+   "s": "https://444.hu/2026/11/27/nincs-tobbe-kitiltva-a-magyar-hivojelu-ukran-dronparancsnok-magyarorszagrol-akit-szijjarto-peter-rakott-feketelistara",
+   "n": "Az OIF szerint hároméves beutazási és tartózkodási tilalom; 2026 novemberében törölték (444, 2026.11.27.).",
+   "v2": "ok",
+   "v3": "fixed"
+  },
+  {
+   "q": "Legfeljebb hány százalékos lehet a 2025. szeptember 1-jén indult Otthon Start hitel fix kamata?",
+   "v": 3,
+   "u": "%",
+   "y": 2025,
+   "s": "https://hvg.hu/gazdasag/20250801_otthon-start-3-szazalekos-lakashitel-kormanyrendelet-reszleteit-vannak-ujdonsagok-ebx",
+   "n": "A hvg és az Index szerint legfeljebb 3 százalék.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Legfeljebb hány millió forint lehet az Otthon Start hitel összege?",
+   "v": 50,
+   "u": "millió Ft",
+   "y": 2025,
+   "s": "https://infostart.hu/belfold/2025/08/01/ime-szarazon-minden-adat-az-uj-otthonteremtesi-hitelprogramrol/amp",
+   "n": "Az Infostart és a VG szerint 50 millió forint a felső határ.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Hány százalék volt az éves átlagos infláció Magyarországon 2025-ben?",
+   "v": 4.4,
+   "u": "%",
+   "y": 2025,
+   "s": "https://www.mnb.hu/letoltes/gyorselemzes-az-inflacio-alakulasarol-hu-2025-december.pdf",
+   "n": "Az MNB KSH-adatokon alapuló gyorselemzése 4,4 százalékot közölt; a hvg is a decemberi adatról írt.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Hány százalékos volt a jegybanki alapkamat egész 2025-ben?",
+   "v": 6.5,
+   "u": "%",
+   "y": 2025,
+   "s": "https://hvg.hu/gazdasag/20251216_alapkamat-kamatdontes-december-65-inflacio-jegybank-mnb-ebx",
+   "n": "A hvg és az MNB éves jelentése szerint egész évben 6,5 százalék maradt.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  },
+  {
+   "q": "Hány százalékkal nőtt a KSH nyers adatai szerint a magyar GDP 2025-ben?",
+   "v": 0.4,
+   "u": "%",
+   "y": 2025,
+   "s": "https://www.ksh.hu/en/first-releases/gdp/egdp2512.html",
+   "n": "A KSH és a Telex szerint a nyers adatok alapján 0,4 százalékos volt a növekedés.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Hány százalékos GDP-növekedéssel tervezett eredetileg a 2025-ös költségvetés?",
+   "v": 3.5,
+   "u": "%",
+   "y": 2025,
+   "s": "https://telex.hu/gazdasag/2026/01/30/gdp-2025-gazdasag-teljesitmeny-brutto-hazai-termek-termeles",
+   "n": "A Telex és az Economx szerint 3,5 százalékkal számoltak, a végeredmény 0,5 százalék alatti lett.",
+   "v2": "ok",
+   "v3": "ok"
+  },
+  {
+   "q": "Hány százalékra emelte Nagy Márton 2025. november 11-én a 2025-ös és a 2026-os költségvetési hiánycélt?",
+   "v": 5,
+   "u": "%",
+   "y": 2025,
+   "s": "https://444.hu/2025/11/11/a-kormany-akkora-osztogatasba-kezd-hogy-50-nappal-az-ev-vege-elott-ujra-kellett-tervezni-2025-ot",
+   "n": "A 444, a Telex és a hvg is az 5 százalékos hiánycélról írt.",
+   "v2": "ok",
+   "v3": "unverified-kept"
+  }
+ ]
 }
