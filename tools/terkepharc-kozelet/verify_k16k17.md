@@ -1,0 +1,85 @@
+# Ellenőrzés: k16_2022_01_06.json, k17_2022_07_12.json (v3)
+
+Ellenőrző: v3-as tényellenőrzés, 2026-12-12. Kb. 39 WebSearch. A sorszámok (C/T) az eredeti, szűrés előtti fájl indexei. Minden megtartott tétel `v3` mezőt kapott (ok / fixed / unverified-kept); a `v2` érintetlen.
+
+## Javított és törölt kérdések
+- **k16_2022_01_06.json C9 DROPPED** — „Mi volt a neve Márki-Zay Péter mozgalmának, amely 2022 februárjában óriásplakát-kampányt indított?” — duplikátum: k18 C4 már kérdezi Márki-Zay mozgalmának nevét (MMM)
+- **k16_2022_01_06.json C12 FIXED** — „Egy 2022. januári 444-cikk szerint melyik kommunista vezető mondott a Fidesz 2022-es szlogenjéhez („előre megy, nem hátra”) hasonló mondatot?” — forrás-hozzárendelés: a Rákosi-párhuzamot a 444 2022. januári cikke írta meg, nem a Telex tényellenőrzése; kérdés és forrás pontosítva. 444 2022.01.06.
+- **k16_2022_01_06.json C19 FIXED** — „A Telex címe szerint mit mondott Márki-Zay Péter Orbán Viktorról egy 2022. március 29-i kampányrendezvényen?” — a helyes válasz feltűnően hosszabb volt; disztraktorok kiegyenlítve
+- **k16_2022_01_06.json C24 FIXED** — „Mi volt feltűnő a Telex szerint Márki-Zay Péter 2022. április 3-i esti beszédénél?” — a helyes válasz feltűnően hosszabb volt; rövidítve, disztraktorok kiegyenlítve
+- **k16_2022_01_06.json C25 FIXED** — „Kiről mondta Márki-Zay Péter a 2022-es választás éjszakáján – a propaganda erejét szemléltetve –, hogy „valószínűleg ő is kétharmaddal nyert volna 1945 áprilisában”?” — idézet ellenőrizve (444 2022.04.03., Telex 2022.04.04.); a méltányosság kedvéért a kérdésbe került a kontextus (a propaganda erejéről beszélt)
+- **k16_2022_01_06.json C30 FIXED** — „Melyik mondattal értékelte Lázár János a 2022-es választást az Infostart április 4-i címe szerint?” — idézet megerősítve (Infostart 2022.04.04.); a helyes válasz hossza elárulta magát, disztraktorok kiegyenlítve, a Holdas Orbán-idézet (C31 válasza) kivéve a disztraktorok közül
+- **k16_2022_01_06.json C31 FIXED** — „Mekkora győzelemről beszélt Orbán Viktor a 2022. április 3-i esti beszédében (folytatva: „…de Brüsszelből egészen biztosan”)?” — a helyes válasz feltűnően hosszabb volt (egyedül tartalmazta a Brüsszel-fordulatot); a fordulat a kérdésbe került
+- **k16_2022_01_06.json C33 FIXED** — „Kinek a „legrosszabb befektetésének” nevezte Orbán a magyar baloldalt a 2022-es győzelmi beszédében?” — a helyes válasz formátuma (idézőjeles becenév + zárójel) elárulta magát; négy egyszerű névre cserélve
+- **k16_2022_01_06.json C43 DROPPED** — „Kiről mondta Márki-Zay Péter a választás után, hogy baloldali jelöltként ő sem nyerhetett volna 2022-ben?” — gyenge forrás: a 444-cím nem ezt mondja, a Dobrev-példa csak „a beszámolók szerint”; ráadásul ütközik C42-vel
+- **k16_2022_01_06.json C48 DROPPED** — „A Telex szerint melyik párt alakíthatta 2022-ben a DK után a második legnagyobb ellenzéki frakciót?” — kétértelmű: a 2022-es ciklusban a Momentum, a Jobbik és az MSZP frakciója is 10 fős lett, nincs egyértelmű „második legnagyobb”
+- **k16_2022_01_06.json C72 FIXED** — „Mit tett a magyar kormány Zelenszkij 2022. március 24-i uniós csúcson elhangzott két fő kérésével (fegyverszállítás, az orosz energia tilalma)?” — a helyes válasz feltűnően hosszabb volt; a kérések a kérdésbe kerültek, válaszok kiegyenlítve
+- **k16_2022_01_06.json C76 FIXED** — „Mit döntött az Európai Unió Bírósága 2022. február 16-án a magyar és lengyel keresetekről?” — a helyes válasz feltűnően hosszabb volt; rövidítve, disztraktor („Alkotmánybírósághoz utalta” – értelmetlen) cserélve
+- **k16_2022_01_06.json C81 FIXED** — „Mit tett lehetővé az Alaptörvény 2022. május 24-én elfogadott tizedik módosítása?” — a helyes válasz feltűnően hosszabb volt; rövidítve, az értelmetlen disztraktor (a nem létező közvetlen elnökválasztás „megszüntetése”) cserélve
+- **k16_2022_01_06.json C103 FIXED** — „Mit kaptak vissza 2022 februárjában a gyermeket nevelő szülők?” — a helyes válasz (zárójeles pontosítással) feltűnően hosszabb volt; rövidítve, a pontosítás az n-be került
+- **k16_2022_01_06.json C105 DROPPED** — „Melyik korosztály lett személyijövedelemadó-mentes 2022. január 1-jétől?” — duplikátum: k18 C68 ugyanezt kérdezi (25 év alattiak szja-mentessége 2022-től)
+- **k16_2022_01_06.json C107 FIXED** — „Melyik lélektani határt lépte át először az euró árfolyama 2022. június 13-án?” — „június 27-én közel 405” pontatlan: aznap 404 fölé ment (444), a 405 feletti mélypont július 5-én volt (Pénzcentrum); stabil tényre (400-as határ, június 13.) cserélve. Telex 2022.06.13., 444 2022.06.27.
+- **k16_2022_01_06.json C112 FIXED** — „Milyen tiltakozási formát választottak 2022. február 24-én több tucat iskola tanárai?” — a helyes válasz feltűnően hosszabb volt; kiegyenlítve
+- **k16_2022_01_06.json C117 DROPPED** — „Miért nem kapott kampánytámogatást 2022-ben a Kétfarkú Kutya Párt a Telex szerint?” — nem megerősíthető és félrevezető: az MKKP 2022-ben országos listát állított (3,3%), a „nem jött össze a 71 jelölt” indoklás ellentmondásos
+- **k16_2022_01_06.json T0 DROPPED** — „Hány óriásplakáttal indított kampányt a Mindenki Magyarországa Mozgalom 2022 februárjában, hogy Orbánt vitára sürgesse?” — nehézségi szabály: plakátszám kitalálhatatlan apróság
+- **k16_2022_01_06.json T1 DROPPED** — „A 444 szerint a 106 egyéni választókerületből hányban kampányolt Márki-Zay Péter legalább egyszer 2022-ben?” — nehézségi szabály: kampányolt körzetek száma apróság
+- **k16_2022_01_06.json T2 DROPPED** — „Hány budapesti egyéni választókerületet nyert az ellenzéki összefogás 2022-ben (a 18-ból)?” — fájlon belüli duplikátum: C35 ugyanezt kérdezi (csak a XVII. kerületi körzet lett fideszes)
+- **k16_2022_01_06.json T3 DROPPED** — „Hány egyéni választókerületet nyert országosan a hatpárti ellenzéki összefogás 2022-ben?” — fájlon belüli duplikátum: T4 (87) és C35–C36 alapján levezethető (106−87)
+- **k16_2022_01_06.json T7 DROPPED** — „Hányadik módosításaként fogadta el az Országgyűlés 2022. május 24-én az Alaptörvénybe a háborús veszélyhelyzetet?” — fájlon belüli duplikátum: C81 kérdésszövege már kimondja, hogy a tizedik módosításról van szó
+- **k16_2022_01_06.json T10 DROPPED** — „Hány milliárd forintot bukott az állam a Telex szerint 2022 első öt hónapjában azon, hogy hatósági árassá tette az üzemanyagot?” — nehézségi szabály: 5 havi bevételkiesés milliárdban apróság
+- **k16_2022_01_06.json T11 DROPPED** — „Hány tonna feletti járműveket csak a piaci áron tankolhattak a 2022. május végi üzemanyag-szabályok szerint (a nagynyomású kutaknál)?” — nehézségi szabály: tonnahatár apróság
+- **k16_2022_01_06.json T14 DROPPED** — „Hány órás figyelmeztető sztrájkot tartottak a pedagógusok 2022. január 31-én?” — fájlon belüli duplikátum: C108 kérdésszövege kimondja a „kétórás” sztrájkot
+- **k16_2022_01_06.json T16 DROPPED** — „Hány millió forintot költött Facebook-hirdetésre a Megafon és köre (Aktuális, Budapest beszél) a 2022-es kampány első 30 napjában a Telex szerint?” — nehézségi szabály + átfedés C56-tal (Megafon 30 napos költése)
+- **k16_2022_01_06.json T17 DROPPED** — „Nagyjából hány millió forint Facebook-költéssel a háta mögött kezdte a 2022-es évet a Megafon a Telex szerint?” — nehézségi szabály: Facebook-költés forintra apróság
+- **k16_2022_01_06.json T18 DROPPED** — „Hány milliárd forintot ért el 2022 februárjára a magyar politikai szereplők összesített Facebook-hirdetési költése (az adatszolgáltatás 2019-es kezdete óta)?” — nehézségi szabály: összesített hirdetési költés apróság
+- **k16_2022_01_06.json T23 DROPPED** — „Hány bázisponttal emelte az MNB az alapkamatot 2022. június 28-án?” — fájlon belüli duplikátum/apróság: C106 a 7,75%-ot kérdezi, a bázispont ebből adódik
+- **k16_2022_01_06.json T27 DROPPED** — „Nagyjából hány ezren léptek be Magyarországra az ukrán és a román határszakaszon 2022. március 21-én a háború elől menekülve?” — nehézségi szabály: egynapi határátlépők száma apróság
+- **k16_2022_01_06.json T28 DROPPED** — „Hány képviselő szavazott igennel Kövér László házelnökké választására 2022. május 2-án?” — nehézségi szabály: szavazatszám (170 igen) kitalálhatatlan
+- **k16_2022_01_06.json T29 DROPPED** — „Hány milliárd forint került volna összesen a rezsivédelmi és a honvédelmi alapba Nagy Márton 2022. május 26-i közlése szerint?” — zavaró: T8 (800 milliárd különadó-bevétel) mellett egy másik, 900 milliárdos alapösszeg; apróság
+- **k17_2022_07_12.json C0 DROPPED** — „Melyik napon nyújtotta be a kormány 2022-ben az új katatörvényt, amelyet az Országgyűlés már másnap elfogadott?” — átfedés: p5 C2 már kérdezi, hogy a katatörvényt a benyújtás utáni napon fogadták el; ez a kérdés ugyanazt a tényt kérdezi dátumként
+- **k17_2022_07_12.json C6 FIXED** — „Melyik pártelnököt állították elő a rendőrök 2022. július 14-én hajnalban az Erzsébet hídon, a katatüntetés végén?” — időpont és megfogalmazás: az előállítás július 14-én éjfél után történt, nem 13-án; a kérdés („kétfarkú kutyapárti társelnököt”) elárulta a választ, mert a disztraktorok nem MKKP-sok; „bilincsben vitték el” → „előállították”. 444 2022.07.14.
+- **k17_2022_07_12.json C20 DROPPED** — „Miről szólt a kormány 2022 őszén indított nemzeti konzultációja?” — duplikátum: k14 C83 már kérdezi, miről szólt a szankciós nemzeti konzultáció
+- **k17_2022_07_12.json C25 FIXED** — „Mit állapított meg a rendőrség 2022 decemberében a kormány bombás plakátjai miatt tett feljelentésről?” — a helyes válasz feltűnően hosszabb volt; rövidítve
+- **k17_2022_07_12.json C26 FIXED** — „Hogyan reagált az Európai Bizottság a magyar kormány bombás szankciós plakátjaira 2022 októberében a 444 szerint?” — a helyes válasz feltűnően hosszabb volt; kiegyenlítve
+- **k17_2022_07_12.json C57 FIXED** — „Ki lett 2022 novemberében az újonnan létrehozott Integritás Hatóság első elnöke?” — az n mező ellenőrizetlen állítást tartalmazott egy Biró Ferenc elleni „eljárásról”; eltávolítva (a kérdés maga helyes)
+- **k17_2022_07_12.json C62 FIXED** — „Milyen magyar szabály miatt indított új kötelezettségszegési eljárást az Európai Bizottság 2022. július 15-én?” — a helyes válasz feltűnően hosszabb volt; rövidítve, az Erasmus-disztraktor cserélve (2022 végén valódi Erasmus-ügy is volt, zavaró lett volna)
+- **k17_2022_07_12.json C64 DROPPED** — „Ki lett a Jobbik elnöke a párt 2022. július 2-i kongresszusán?” — duplikátum: p9 C27 és k13 T18 már kérdezi, hogy 2022-től Gyöngyösi Márton volt a Jobbik elnöke
+- **k17_2022_07_12.json C68 DROPPED** — „Mikor lépett ki Jakab Péter, a Jobbik volt elnöke a pártból?” — duplikátum: k15 T3 már kérdezi, melyik évben lépett ki Jakab Péter a Jobbikból
+- **k17_2022_07_12.json C71 DROPPED** — „Ki lett 2022 októberében Kunhalmi Ágnes mellett az MSZP társelnöke?” — duplikátum: k14 C50 már kérdezi az MSZP társelnökeit (Kunhalmi és Komjáthi)
+- **k17_2022_07_12.json C104 DROPPED** — „Melyik testület elnöke volt Schadl György, aki ellen 2022 októberében egy volt igazságügyi államtitkárral együtt vádat emeltek?” — duplikátum: p4 C86 már kérdezi, hogy Schadl György a végrehajtói kar elnöke volt
+- **k17_2022_07_12.json C107 DROPPED** — „Melyik napon mutatta be Dobrev Klára a DK árnyékkormányának tagjait?” — nehézségi/redundancia: a DK-árnyékkormányról 8 kérdés volt; a bemutatás pontos napja apróság
+- **k17_2022_07_12.json C114 FIXED** — „Melyik napon jelentette be az ügyészség, hogy vádat emelt Schadl György és társai, köztük Völner Pál volt igazságügyi államtitkár ellen? (Az ügyben 2026 végéig nem született elsőfokú ítélet.)” — jogi státusz frissítve: a per 2026 novemberében is folyik, elsőfokú ítélet nincs (Index 2026.11.30.); ez a kérdésbe került; a dátum megerősítve (Telex 2022.10.24.)
+- **k17_2022_07_12.json C115 FIXED** — „Mi volt a 2022. szeptemberi tanári polgári engedetlenség kimondott célja a tiltakozók szerint?” — a helyes válasz feltűnően hosszabb volt; rövidítve
+- **k17_2022_07_12.json C121 FIXED** — „Mit mondott Karácsony Gergely 2022 szeptemberében a fővárosi közszolgáltatásokról az energiaválság közepén?” — a helyes válasz feltűnően hosszabb volt; disztraktorok kiegyenlítve
+- **k17_2022_07_12.json T6 DROPPED** — „Hány százalékra emelte az MNB az alapkamatot 2022 szeptemberében?” — duplikátum: k14 C34 a 13%-os alapkamatot kérdezi, és C30 kérdésszövege is kimondja
+- **k17_2022_07_12.json T7 DROPPED** — „Hány százalék volt az éves infláció Magyarországon 2022 decemberében a KSH szerint?” — fájlon belüli duplikátum: C31 kérdésszövege kimondja a 24,5%-ot
+- **k17_2022_07_12.json T11 DROPPED** — „Hány százalékkal haladta meg a MOL szerint 2022 decemberében a benzinkutak üzemanyag-kereslete a napi logisztikai kapacitást?” — nehézségi szabály: MOL logisztikai túlkereslet százaléka apróság
+- **k17_2022_07_12.json T13 DROPPED** — „Hány százalékának felfüggesztését javasolta az Európai Bizottság 2022. szeptember 18-án három magyar kohéziós program kötelezettségvállalásaiból?” — zavaró közel-duplikátum: p5 T9 a végül felfüggesztett 55%-ot kérdezi; a javasolt 65% mellette összetéveszthető
+- **k17_2022_07_12.json T19 DROPPED** — „Hány fővel indult az Integritás Hatóság 2022. november 3-án?” — nehézségi szabály: induló létszám (3 fő) apróság
+- **k17_2022_07_12.json T20 DROPPED** — „Hány százalékkal választották a Jobbik elnökévé Gyöngyösi Mártont 2022 júliusában?” — nehézségi szabály: belső pártszavazás aránya apróság
+- **k17_2022_07_12.json T21 DROPPED** — „Hány forintot ajánlott fel fejenként Márki-Zay Péter 2022 októberében az elbocsátott kölcseys tanároknak?” — fájlon belüli duplikátum: C54 kérdésszövege kimondja az egymillió forintot
+- **k17_2022_07_12.json T22 DROPPED** — „Hány milliárd forinttal ugrott meg Karácsony Gergely szerint 2022 októberében „egy éjszaka alatt” a fővárosi iskolák, óvodák távhőköltsége?” — nehézségi szabály: távhőköltség-ugrás milliárdban apróság
+- **k17_2022_07_12.json T24 DROPPED** — „Hány vádlottja volt a Schadl–Völner-ügynek a 2022. októberi vádirat szerint?” — nehézségi szabály: vádlottak száma apróság
+- **k17_2022_07_12.json T25 DROPPED** — „Hány év börtönt indítványozott az ügyészség 2022 októberében Schadl Györgyre beismerés esetére?” — nehézségi szabály + jogi árnyalat: a beismerés esetére tett ügyészi indítványt könnyű ítéletnek érteni (az ügyben 2026 végéig nincs elsőfokú ítélet)
+- **k17_2022_07_12.json T26 DROPPED** — „Hány milliárd forintba kerül a 444 2022. októberi cikke szerint a kormány szankciós propagandája?” — nehézségi szabály + közel-duplikátum k14 T2-vel (konzultáció költsége)
+- **k17_2022_07_12.json T27 DROPPED** — „Hány ezren küldték vissza a szankciós nemzeti konzultációt 2022. november közepéig a Telex szerint?” — nehézségi szabály: részleges visszaküldési szám apróság
+
+## Megerősítve keresésből (változtatás nélkül, v3 = ok)
+- Völner–Schadl: vádemelés 2022.10.24. (Telex); 2026.11.30-án még nincs elsőfokú ítélet (Index) – a k17 C114 ezt ki is mondja.
+- Márki-Zay „Hitler” mondata pontosan így szerepel a 444 2022.04.03-i címében.
+- Jakab Péter 2022.05.07-én újraválasztva (71,4%), 06.08-án lemondott; Potocskáné Kőrösi Anita ügyvezető elnök vette át (Telex 2022.06.09.).
+- „Diákok a Tanárokért” 2022. február végén jelent meg (eduline 2022.12.21.).
+- Minimálbér 2022: bruttó 200 000 Ft; hathavi fegyverpénz 2022 elején (Telex, Bank360).
+- Szankciós konzultáció: 7 kérdés (Infostart 2022.10.03.); 17 korrekciós intézkedés (Tanács ST-15192-2022).
+- Uber Files: Direkt36/Telex 2022.07.10.
+- Árstop vége: 641 Ft benzin, 699 Ft gázolaj, kedd 23 órától (Telex 2022.12.06.).
+- Hegedüs Zsuzsa: „Goebbelshez méltó, tiszta náci szöveg” (Telex 2022.07.26.); Kölcsey: 5 tanár szept. 30-án (Telex), 6. (Törley Katalin) október 4-én.
+- Hollik „Ez nem olyan nagy tiltakozás” (Telex/444 2022.07.13.); Karácsony „Túlélünk, ha beledöglünk is” (444 2022.09.10.); Orbán „A világnak elment az esze” (444/Telex 2022.04.01.); „A szankciós politika egy lépés a háború felé” (444 2022.11.18.); „Ennél tisztább keresztény történet aligha létezik” (Telex 2022.12.19.); „Szeretem, amikor kultúrák találkoznak…” (444 2022.12.14.); „Ember, most jövök ki a templomból” (444/Mandiner); CPAC „idióták” (CBS); „Ha van orosz gáz, van rezsicsökkentés” (Telex 2022.02.01.); Korányi „gyíklények”, Márki-Zay „börtönben ülne” (Telex 2022.11.22.); Kölcsey-tanárok 1 millió + amerikai pénz (Telex 2022.10.25.); „Kampányhazugságokkal nem foglalkozunk” (444); „Még, még, még” (hvg 2022.05.22.); Hadházy Kisvaszar (444); kormány: a háztartások háromnegyedét nem érinti (Economx 2022.07.13.); Megafon 10 millió (Telex 2022.12.01.); „Az apa férfi, a tanárhiány nő” (444 2022.10.27.).
+
+## Megjegyzés más fájlokhoz (nem módosítottam)
+- p5 C17 / p5 T3: „Karinthy Frigyes Gimnáziumból hat tanárt bocsátottak el 2022-ben” – a keresés a 2022-es polgári engedetlenség miatti elbocsátásokat a Kölcsey Ferenc Gimnáziumhoz köti (5 tanár szept. 30., +1 okt. 4. = 6). A Karinthy-állítást nem találtam; érdemes újraellenőrizni.
+
+## Számok
+- k16: 148 tételből 128 megtartva (113 choice, 15 tip), ebből 13 javítva, 36 unverified-kept; 20 törölve (5 choice, 15 tip).
+- k17: 158 tételből 139 megtartva (122 choice, 17 tip), ebből 8 javítva, 47 unverified-kept; 19 törölve (7 choice, 12 tip).
+- Összesen: 267 megtartva (ebből 21 javítva), 39 törölve.
