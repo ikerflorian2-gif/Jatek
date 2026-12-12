@@ -11,7 +11,7 @@
 (() => {
   const TAU = Math.PI * 2;
   const R = 3000;               // a csésze sugara
-  const PEL_N = 950;            // pöttyök száma
+  const PEL_N = 950;            // pöttyök alapszáma (1×); a tényleges szám a beállított szorzóból jön
   const VIR_N = 22;             // tüskés gömbök száma
   const VIR_M = 100;
   const MAX_CELLS = 16;
@@ -22,6 +22,20 @@
   const EJECT_M = 12;
   const EAT_RATIO = 1.25;
   const BOT_SOLO = 16;
+  const BOT_MULTI_DEF = 12;     // a közös játék alapértéke = az automatikus képlet 1 játékosnál
+  const FOOD_MIN = 0.1, FOOD_MAX = 10, BOTS_MAX = 40;
+  // A gépi amőbák erőssége. Normál = az eredeti viselkedés.
+  // think: gondolkodási idő (s), daze: ennyi eséllyel "elbambul", gas: sebesség, mass: kezdő tömeg szorzója,
+  // sense/splitAware: milyen messziről (és osztódással elérhető távolságból) veszi észre a veszélyt,
+  // hunt/preyK: milyen messze és mekkora zsákmányt üldöz, human: mennyire szereti az embereket üldözni,
+  // split: osztódásos támadás esélye, lead: előre célzás,
+  // food: ételkeresés sugara, hide: tüskés gömb mögé bújik, avoidVir: nagyként kerüli a tüskés gömböt.
+  const LEVELS = [
+    { name: 'Könnyű', think: [0.4, 0.65], daze: 0.3, gas: 0.8, mass: 0.6, sense: 90, splitAware: false, fleeAt: 0.004, hunt: 300, preyK: 1.6, human: 0.6, split: [0.03, 0.04], splitMax: 2, splitSafe: false, lead: 0, food: 0.6, hide: false, avoidVir: 0.4 },
+    { name: 'Normál', think: [0.12, 0.22], daze: 0, gas: 1, mass: 1, sense: 240, splitAware: false, fleeAt: 0.0015, hunt: 520, preyK: 1.3, human: 1, split: [0.25, 0.3], splitMax: 4, splitSafe: false, lead: 0, food: 1, hide: false, avoidVir: 1 },
+    { name: 'Nehéz', think: [0.08, 0.13], daze: 0, gas: 1, mass: 1.25, sense: 280, splitAware: true, fleeAt: 0.0015, hunt: 700, preyK: 1.27, human: 1.6, split: [0.55, 0.25], splitMax: 6, splitSafe: true, lead: 0.4, food: 1.3, hide: true, avoidVir: 1 },
+    { name: 'Profi', think: [0.05, 0.08], daze: 0, gas: 1, mass: 1.5, sense: 300, splitAware: true, fleeAt: 0.0015, hunt: 900, preyK: 1.26, human: 2.5, split: [0.85, 0.15], splitMax: 8, splitSafe: true, lead: 0.4, aimSplit: true, food: 1.5, hide: true, avoidVir: 1 },
+  ];
   const SEND_MS = 80;
   const BOT_SEND_MS = 100;
   const REC_KEEP = 1500;
@@ -139,6 +153,8 @@
   let respawnQueue = [];
   let best = +localStorage.getItem('amo:best') || 0;
   let life = 0, botN = 0;
+  // az aktuális pálya beállításai (közös játékban a házigazdáé); bots: null = automatikus
+  const world = { food: 1, bots: BOT_SOLO, lv: 1 };
 
   function addOwner(o) { owners.push(o); ownerById.set(o.id, o); return o; }
   function removeOwner(o) {
@@ -152,16 +168,46 @@
   /* ───── Étel, kilőtt darabok, tüskés gömbök ───── */
 
   let seed = (Math.random() * 2 ** 31) | 0;
-  const pel = { x: new Float32Array(PEL_N), y: new Float32Array(PEL_N), g: new Int32Array(PEL_N), c: new Array(PEL_N), r: new Float32Array(PEL_N) };
+  const foodCount = (f) => Math.max(1, Math.round(PEL_N * f));
+  let pelN = 0;
+  const pel = { x: null, y: null, g: null, c: null, r: null };
+  // Rács a pöttyökhöz: az evés, a gépek ételkeresése és a rajzolás csak a közeli cellákat nézi.
+  const GS = 120, GN = Math.ceil((2 * R) / GS) + 1;
+  const gHead = new Int32Array(GN * GN);
+  let gNext = null, gPrev = null, gBk = null;
+  const gi = (v) => clamp(((v + R) / GS) | 0, 0, GN - 1);
+  function gDel(i) {
+    const b = gBk[i]; if (b < 0) return;
+    const p = gPrev[i], n = gNext[i];
+    if (p >= 0) gNext[p] = n; else gHead[b] = n;
+    if (n >= 0) gPrev[n] = p;
+    gBk[i] = -1;
+  }
+  function gIns(i) {
+    const b = gi(pel.y[i]) * GN + gi(pel.x[i]);
+    gBk[i] = b; gPrev[i] = -1; gNext[i] = gHead[b];
+    if (gHead[b] >= 0) gPrev[gHead[b]] = i;
+    gHead[b] = i;
+  }
+  function allocFood(n) {
+    pelN = n;
+    if (!pel.x || pel.x.length !== n) {
+      pel.x = new Float32Array(n); pel.y = new Float32Array(n); pel.g = new Int32Array(n); pel.c = new Uint8Array(n); pel.r = new Float32Array(n);
+      gNext = new Int32Array(n); gPrev = new Int32Array(n); gBk = new Int32Array(n);
+    }
+    gHead.fill(-1); gBk.fill(-1);
+  }
   const vir = { x: new Float32Array(VIR_N), y: new Float32Array(VIR_N), g: new Int32Array(VIR_N), rot: new Float32Array(VIR_N) };
   const blobs = new Map();
 
   function pelPos(i) {
     const g = pel.g[i];
     const a = hr(seed, i, g, 1) * TAU, d = Math.sqrt(hr(seed, i, g, 2)) * (R - 20);
+    gDel(i);
     pel.x[i] = Math.cos(a) * d; pel.y[i] = Math.sin(a) * d;
-    pel.c[i] = PEL_COLORS[(hr(seed, i, g, 3) * PEL_COLORS.length) | 0];
+    pel.c[i] = (hr(seed, i, g, 3) * PEL_COLORS.length) | 0;
     pel.r[i] = 4.5 + hr(seed, i, g, 4) * 2;
+    gIns(i);
   }
   function virPos(i) {
     const g = vir.g[i];
@@ -171,12 +217,13 @@
   }
   function initFood(s) {
     seed = s | 0;
+    allocFood(foodCount(world.food));
     pel.g.fill(0); vir.g.fill(0);
-    for (let i = 0; i < PEL_N; i++) pelPos(i);
+    for (let i = 0; i < pelN; i++) pelPos(i);
     for (let i = 0; i < VIR_N; i++) virPos(i);
     blobs.clear();
   }
-  function pelEaten(i, g) { if (i < 0 || i >= PEL_N || pel.g[i] > g) return false; pel.g[i] = g + 1; pelPos(i); return true; }
+  function pelEaten(i, g) { if (!(i >= 0 && i < pelN) || pel.g[i] > g) return false; pel.g[i] = g + 1; pelPos(i); return true; }
   function virEaten(i, g) { if (i < 0 || i >= VIR_N || vir.g[i] > g) return false; vir.g[i] = g + 1; virPos(i); return true; }
   function addBlob(id, x, y, m, ci, sx, sy) {
     if (blobs.has(id) || blobs.size >= BLOB_MAX) return;
@@ -222,21 +269,24 @@
     return bestP;
   }
 
-  function spawnBot() {
+  function spawnBot(lv) {
     const p = safeSpot();
+    if (lv == null) lv = world.lv;
     const roll = Math.random();
-    const m = roll < 0.5 ? rand(20, 60) : roll < 0.85 ? rand(60, 200) : rand(200, 600);
+    const m = (roll < 0.5 ? rand(20, 60) : roll < 0.85 ? rand(60, 200) : rand(200, 600)) * LEVELS[lv].mass;
     const used = new Set(owners.map((o) => o.name));
     let name = pick(NAMES);
     for (let t = 0; t < 10 && used.has(name); t++) name = pick(NAMES);
     const o = addOwner(new Owner({ id: `B${PID.slice(1, 5)}.${botN++}`, kind: 'bot', name, ci: (Math.random() * PALETTE.length) | 0 }));
     o.newCell(p.x, p.y, m);
     o.style = Math.random();      // 0..1: félénk ↔ merész
+    o.lv = lv;
     return o;
   }
 
   function botTarget() {
-    if (mode === 'solo') return BOT_SOLO;
+    if (mode === 'solo') return world.bots == null ? BOT_SOLO : world.bots;
+    if (world.bots != null) return world.bots;     // a házigazda fix számot állított be
     const humans = owners.filter((o) => o.human).length + (me && me.alive ? 0 : 1);
     return clamp(14 - humans * 2, 5, 12);
   }
@@ -398,11 +448,17 @@
       for (const c of o.cells.slice()) {
         if (!o.cells.includes(c)) continue;
         const r = c.r, rr = r * r;
-        // pöttyök
-        for (let i = 0; i < PEL_N; i++) {
-          const dx = pel.x[i] - c.x; if (dx > r || dx < -r) continue;
-          const dy = pel.y[i] - c.y; if (dy > r || dy < -r) continue;
-          if (dx * dx + dy * dy < rr) { c.m += 1; rec.e.push([i, pel.g[i], t]); pelEaten(i, pel.g[i]); }
+        // pöttyök (csak a sejt körüli rácscellák)
+        const gx0 = gi(c.x - r), gx1 = gi(c.x + r), gy1 = gi(c.y + r);
+        for (let gy = gi(c.y - r); gy <= gy1; gy++) {
+          for (let gx = gx0; gx <= gx1; gx++) {
+            for (let i = gHead[gy * GN + gx], nx; i >= 0; i = nx) {
+              nx = gNext[i];
+              const dx = pel.x[i] - c.x; if (dx > r || dx < -r) continue;
+              const dy = pel.y[i] - c.y; if (dy > r || dy < -r) continue;
+              if (dx * dx + dy * dy < rr) { c.m += 1; rec.e.push([i, pel.g[i], t]); pelEaten(i, pel.g[i]); }
+            }
+          }
         }
         // kilőtt darabok
         for (const [id, b] of blobs) {
@@ -459,8 +515,7 @@
       deadInfo = { killer: killerName, peak: Math.floor(o.peak), rank: rankOf(o), at: now() };
       if (navigator.vibrate) try { navigator.vibrate(160); } catch (e) {}
     } else if (o.kind === 'bot') {
-      removeOwner(o);
-      respawnQueue.push(now() + rand(1500, 5000));
+      removeOwner(o);      // pótlás a step()-ben, csak ha kevesebb a gép a beállítottnál
     }
   }
 
@@ -471,30 +526,47 @@
 
   /* ───── Gépi amőbák ───── */
 
+  // egy sejt becsült sebessége (az előre célzáshoz)
+  function cellVel(d) {
+    const o = d.owner;
+    if (o.local) { const sp = speed(d.m) * clamp(o.aim.m, 0, 1); return { x: o.dir.x * sp + d.vx, y: o.dir.y * sp + d.vy }; }
+    return { x: d.evx, y: d.evy };
+  }
+
   function botThink(o, dt) {
     o.think -= dt;
     if (o.think > 0) return;
-    o.think = rand(0.12, 0.22);
+    const L = LEVELS[o.lv] || LEVELS[1];
+    o.think = rand(L.think[0], L.think[1]);
     const c0 = o.biggest();
     if (!c0) return;
+    if (L.daze && Math.random() < L.daze) { o.aim.m = L.gas; return; }   // elbambul: megy tovább, amerre eddig
     const ctr = o.center();
     let fx = 0, fy = 0, threat = 0;
     let prey = null, preyScore = 0;
+    let halfRisk = false;     // van-e a közelben, aki a kilőtt felünket megenné
     for (const p of owners) {
       if (p === o || !p.alive) continue;
+      const canSplit = L.splitAware && p.cells.length < MAX_CELLS;
       for (const d of p.cells) {
         const dx = d.x - ctr.x, dy = d.y - ctr.y;
         const dist = Math.hypot(dx, dy) || 1;
-        // veszély: aki minket meg tud enni
+        if (L.splitSafe && d.m >= c0.m * 0.5 * EAT_RATIO && dist < d.r + c0.r + 650) halfRisk = true;
+        // veszély: aki minket meg tud enni (az okosabbak az osztódással elérhető távolságot is számolják)
+        const sr = canSplit && d.m >= MIN_SPLIT ? radius(d.m / 2) * 3.2 + 140 : 0;
         let danger = false;
-        for (const c of o.cells) if (d.m >= c.m * EAT_RATIO && Math.hypot(d.x - c.x, d.y - c.y) < d.r + c.r + 240 + d.r * 1.5) { danger = true; break; }
+        for (const c of o.cells) {
+          const dd = Math.hypot(d.x - c.x, d.y - c.y);
+          if (d.m >= c.m * EAT_RATIO && dd < d.r + c.r + L.sense + d.r * 1.5) { danger = true; break; }
+          if (sr && d.m / 2 >= c.m * EAT_RATIO && dd < d.r + c.r + sr + 80) { danger = true; break; }
+        }
         if (danger) {
           const w = (d.m / c0.m) / dist;
           fx -= dx / dist * w; fy -= dy / dist * w; threat += w;
           continue;
         }
-        if (c0.m >= d.m * 1.3 && dist < 520 + c0.r) {
-          const s = d.m / dist;
+        if (c0.m >= d.m * L.preyK && dist < L.hunt + c0.r) {
+          const s = d.m / dist * (p.human ? L.human : 1);
           if (s > preyScore) { preyScore = s; prey = d; }
         }
       }
@@ -502,25 +574,51 @@
     // a szélétől is távol tartjuk
     const dc = Math.hypot(ctr.x, ctr.y);
     if (dc > R - 250) { fx -= ctr.x / dc * 0.02; fy -= ctr.y / dc * 0.02; threat += 0.01; }
-    if (threat > 0.0015 && (o.style < 0.7 || !prey)) {
-      o.aim.x = fx; o.aim.y = fy; o.aim.m = 1;
+    if (threat > L.fleeAt && (o.style < 0.7 || !prey)) {
+      // kicsiként a tüskés gömb mögé bújik (a nagy üldöző abba nem mer belemenni)
+      if (L.hide && c0.m < VIR_M * 1.2) {
+        const fl = Math.hypot(fx, fy) || 1;
+        let vb = -1, vd = 520;
+        for (let i = 0; i < VIR_N; i++) {
+          const vx = vir.x[i] - c0.x, vy = vir.y[i] - c0.y, d = Math.hypot(vx, vy) || 1;
+          if (d < vd && (vx * fx + vy * fy) / (d * fl) > -0.2) { vd = d; vb = i; }
+        }
+        if (vb >= 0) { fx = fx / fl + (vir.x[vb] - c0.x) / vd * 0.9; fy = fy / fl + (vir.y[vb] - c0.y) / vd * 0.9; }
+      }
+      o.aim.x = fx; o.aim.y = fy; o.aim.m = L.gas;
       return;
     }
     if (prey) {
-      o.aim.x = prey.x - c0.x; o.aim.y = prey.y - c0.y; o.aim.m = 1;
+      let px = prey.x, py = prey.y;
+      const v = L.lead || L.aimSplit ? cellVel(prey) : null;
+      if (L.lead) {
+        const tl = Math.min(0.7, Math.hypot(px - c0.x, py - c0.y) / speed(c0.m)) * L.lead;
+        px += v.x * tl; py += v.y * tl;
+      }
+      o.aim.x = px - c0.x; o.aim.y = py - c0.y; o.aim.m = L.gas;
       const dist = Math.hypot(o.aim.x, o.aim.y);
       const reach = radius(c0.m / 2) * 3.2 + 140 + c0.r;
-      if (c0.m / 2 >= prey.m * EAT_RATIO * 1.05 && dist < reach && o.cells.length < 4 && Math.random() < 0.25 + o.style * 0.3) split(o);
+      if (c0.m / 2 >= prey.m * EAT_RATIO * 1.05 && dist < reach && o.cells.length < L.splitMax &&
+          (!L.splitSafe || (threat < L.fleeAt * 0.5 && !halfRisk)) && Math.random() < L.split[0] + o.style * L.split[1]) {
+        // a profi oda lő, ahol a zsákmány a kilőtt fél érkezésekor lesz (~0,3 s)
+        if (L.aimSplit) { o.aim.x = prey.x + v.x * 0.3 - c0.x; o.aim.y = prey.y + v.y * 0.3 - c0.y; }
+        split(o);
+      }
       return;
     }
     // étel: a legjobb pötty a közelben (tüskés gömböt nagyként kerüljük)
     let bx = 0, by = 0, bs = 0;
-    const range = 360 + c0.r * 2;
-    for (let i = 0; i < PEL_N; i++) {
-      const dx = pel.x[i] - c0.x, dy = pel.y[i] - c0.y;
-      if (dx > range || dx < -range || dy > range || dy < -range) continue;
-      const s = 1 / (Math.hypot(dx, dy) + 30);
-      if (s > bs) { bs = s; bx = dx; by = dy; }
+    const range = (360 + c0.r * 2) * L.food;
+    const gx0 = gi(c0.x - range), gx1 = gi(c0.x + range), gy1 = gi(c0.y + range);
+    for (let gy = gi(c0.y - range); gy <= gy1; gy++) {
+      for (let gx = gx0; gx <= gx1; gx++) {
+        for (let i = gHead[gy * GN + gx]; i >= 0; i = gNext[i]) {
+          const dx = pel.x[i] - c0.x, dy = pel.y[i] - c0.y;
+          if (dx > range || dx < -range || dy > range || dy < -range) continue;
+          const s = 1 / (Math.hypot(dx, dy) + 30);
+          if (s > bs) { bs = s; bx = dx; by = dy; }
+        }
+      }
     }
     for (const b of blobs.values()) {
       const dx = b.x - c0.x, dy = b.y - c0.y;
@@ -529,13 +627,13 @@
       if (s > bs) { bs = s; bx = dx; by = dy; }
     }
     if (bs > 0) { o.aim.x = bx; o.aim.y = by; } else { o.aim.x = -ctr.x + rand(-300, 300); o.aim.y = -ctr.y + rand(-300, 300); }
-    if (c0.m >= VIR_M * 1.33 && o.cells.length < MAX_CELLS) {
+    if (c0.m >= VIR_M * 1.33 && o.cells.length < MAX_CELLS && o.style < L.avoidVir) {
       for (let i = 0; i < VIR_N; i++) {
         const dx = vir.x[i] - c0.x, dy = vir.y[i] - c0.y, d = Math.hypot(dx, dy);
         if (d < c0.r + VIR_R + 90) { o.aim.x -= dx / d * 400; o.aim.y -= dy / d * 400; }
       }
     }
-    o.aim.m = 1;
+    o.aim.m = L.gas;
   }
 
   /* ───── Hálózat ───── */
@@ -555,7 +653,9 @@
   let joinReady = false;
 
   const hosting = () => mode === 'solo' || isHost;
-  const foodSnap = () => ({ s: seed, g: Array.from(pel.g), vg: Array.from(vir.g) });
+  const foodSnap = () => ({ s: seed, n: pelN, g: Array.from(pel.g), vg: Array.from(vir.g) });
+  // a megtartott meta-üzenet: mag + a házigazda beállításai (bogyószorzó, gépek száma, erőssége)
+  const metaMsg = () => ({ host: PID, seed, ts: room.hostTs, fm: world.food, bn: world.bots, lv: world.lv });
 
   function startNet(code, asHost) {
     stopNet();
@@ -569,7 +669,7 @@
       onStatus: (n) => { netOnline = n; updateCode(); },
       onConnect: (e) => {
         if (isHost) {
-          net.pubTo(e, 'm', { host: PID, seed, ts: room.hostTs }, { retain: true, qos: 1 });
+          net.pubTo(e, 'm', metaMsg(), { retain: true, qos: 1 });
           net.pubTo(e, 'f', foodSnap(), { retain: true, qos: 1 });
         }
       },
@@ -586,8 +686,8 @@
     room.host = PID;
     room.hostTs = Date.now();
     lastBotMsg = now();
-    for (const o of owners) if (o.kind === 'rbot') { o.kind = 'bot'; o.style = Math.random(); for (const c of o.cells) { c.vx = c.vy = 0; } }
-    net.pub('m', { host: PID, seed, ts: room.hostTs }, { retain: true, qos: 1 });
+    for (const o of owners) if (o.kind === 'rbot') { o.kind = 'bot'; o.style = Math.random(); o.lv = world.lv; for (const c of o.cells) { c.vx = c.vy = 0; } }
+    net.pub('m', metaMsg(), { retain: true, qos: 1 });
     net.pub('f', foodSnap(), { retain: true, qos: 1 });
   }
   function resignHost() {
@@ -597,8 +697,8 @@
     respawnQueue = [];
   }
   function mergeFood(o) {
-    const n = Math.min(PEL_N, o.g.length);
-    for (let i = 0; i < n; i++) if (o.g[i] > pel.g[i]) { pel.g[i] = o.g[i]; pelPos(i); }
+    if (o.g.length !== pelN) return;      // más méretű pálya (nem ehhez a beállításhoz tartozik)
+    for (let i = 0; i < pelN; i++) if (o.g[i] > pel.g[i]) { pel.g[i] = o.g[i]; pelPos(i); }
     if (Array.isArray(o.vg)) for (let i = 0; i < Math.min(VIR_N, o.vg.length); i++) if (o.vg[i] > vir.g[i]) { vir.g[i] = o.vg[i]; virPos(i); }
   }
 
@@ -609,7 +709,9 @@
       if (state === 'joining') {
         if (joinReady) return;
         clearTimeout(metaWait);
+        applyWorldMeta(o);
         initFood(o.seed);
+        $('wait-cfg').textContent = cfgText();
         if (pendingFood && pendingFood.s === o.seed) mergeFood(pendingFood);
         room.host = o.host; room.hostTs = o.ts || 0;
         lastBotMsg = t;
@@ -853,6 +955,7 @@
     ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, TAU); ctx.fill();
   }
 
+  const pelBuf = PEL_COLORS.map(() => []);
   function draw(tm) {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.fillStyle = '#05060F';
@@ -882,12 +985,27 @@
     ctx.lineWidth = 18; ctx.strokeStyle = 'rgba(56,189,248,.18)'; ctx.stroke();
     ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(125,211,252,.7)'; ctx.stroke();
 
-    // pöttyök
-    for (let i = 0; i < PEL_N; i++) {
-      const x = pel.x[i], y = pel.y[i];
-      if (x < vx0 - 10 || x > vx1 + 10 || y < vy0 - 10 || y > vy1 + 10) continue;
-      ctx.fillStyle = pel.c[i];
-      ctx.beginPath(); ctx.arc(x, y, pel.r[i], 0, TAU); ctx.fill();
+    // pöttyök: csak a látható rácscellák, színenként egyetlen útvonalban
+    for (const b of pelBuf) b.length = 0;
+    const px0 = vx0 - 10, px1 = vx1 + 10, py0 = vy0 - 10, py1 = vy1 + 10;
+    const gx0 = gi(px0), gx1 = gi(px1), gy1 = gi(py1);
+    for (let gy = gi(py0); gy <= gy1; gy++) {
+      for (let gx = gx0; gx <= gx1; gx++) {
+        for (let i = gHead[gy * GN + gx]; i >= 0; i = gNext[i]) {
+          const x = pel.x[i], y = pel.y[i];
+          if (x < px0 || x > px1 || y < py0 || y > py1) continue;
+          pelBuf[pel.c[i]].push(i);
+        }
+      }
+    }
+    for (let k = 0; k < PEL_COLORS.length; k++) {
+      const b = pelBuf[k];
+      if (!b.length) continue;
+      ctx.fillStyle = PEL_COLORS[k];
+      ctx.beginPath();
+      if (z < 0.36) for (const i of b) { const r = pel.r[i]; ctx.rect(pel.x[i] - r, pel.y[i] - r, r * 2, r * 2); }   // kicsinyítve (≤ 2 px) elég egy négyzet
+      else for (const i of b) { const x = pel.x[i], y = pel.y[i], r = pel.r[i]; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); }
+      ctx.fill();
     }
     // kilőtt darabok
     for (const b of blobs.values()) {
@@ -1009,8 +1127,121 @@
   }
 
   const show = (id, on) => { $(id).hidden = !on; };
-  const OVERLAYS = ['ov-start', 'ov-join', 'ov-wait', 'ov-dead', 'ov-pause', 'ov-share'];
+  const OVERLAYS = ['ov-start', 'ov-host', 'ov-join', 'ov-wait', 'ov-dead', 'ov-pause', 'ov-share'];
   const only = (id) => { for (const o of OVERLAYS) show(o, o === id); };
+
+  /* ───── Beállítások (bogyók, gépi ellenfelek, erősség) ───── */
+
+  const LS = { food: 'amo:food', bots: 'amo:bots', mbots: 'amo:mbots', lv: 'amo:lv' };
+  const normFood = (v) => Math.round(clamp(v, FOOD_MIN, FOOD_MAX) * 100) / 100;
+  const normBots = (v) => clamp(Math.round(v), 0, BOTS_MAX);
+  const fmtFood = (f) => String(f).replace('.', ',');
+  const FOOD_STEPS = [0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  function lsNum(k) { const v = localStorage.getItem(k); if (v == null || v === '') return null; const n = +v; return Number.isFinite(n) ? n : null; }
+  const prefs = {
+    food: lsNum(LS.food) != null ? normFood(lsNum(LS.food)) : 1,
+    bots: lsNum(LS.bots) != null ? normBots(lsNum(LS.bots)) : BOT_SOLO,
+    mbots: lsNum(LS.mbots) != null ? normBots(lsNum(LS.mbots)) : null,     // null: automatikus
+    lv: lsNum(LS.lv) != null ? clamp(Math.round(lsNum(LS.lv)), 0, LEVELS.length - 1) : 1,
+  };
+  function savePrefs() {
+    try {
+      localStorage.setItem(LS.food, String(prefs.food));
+      localStorage.setItem(LS.bots, String(prefs.bots));
+      localStorage.setItem(LS.mbots, prefs.mbots == null ? '' : String(prefs.mbots));
+      localStorage.setItem(LS.lv, String(prefs.lv));
+    } catch (e) {}
+  }
+  function applyWorldMeta(o) {
+    world.food = typeof o.fm === 'number' && Number.isFinite(o.fm) ? normFood(o.fm) : 1;
+    world.bots = Number.isInteger(o.bn) ? normBots(o.bn) : null;
+    world.lv = Number.isInteger(o.lv) ? clamp(o.lv, 0, LEVELS.length - 1) : 1;
+  }
+  function cfgText() {
+    const b = world.bots == null ? 'automatikus' : world.bots;
+    return `Bogyók: ${fmtFood(world.food)}× · Gépi ellenfelek: ${b}` + (world.bots === 0 ? '' : ` · ${LEVELS[world.lv].name}`);
+  }
+  function readNum(el) {
+    let v = el.valueAsNumber;
+    if (!Number.isFinite(v)) v = parseFloat(String(el.value).replace(',', '.'));
+    return v;
+  }
+  const noteT = {};
+  function setNote(id, html, warn) {
+    const el = $(id);
+    el.innerHTML = html;
+    el.classList.toggle('warn', !!warn);
+    clearTimeout(noteT[id]);
+    if (warn) noteT[id] = setTimeout(() => refreshNotes(), 2600);
+  }
+  function refreshNotes() {
+    for (const p of ['s', 'h']) setNote(p + '-food-n', `≈ ${foodCount(prefs.food)} bogyó`);
+    setNote('s-bots-n', prefs.bots === 0 ? 'egyedül leszel' : 'rajtad kívül');
+    setNote('h-bots-n', prefs.mbots == null ? 'automatikus'
+      : (prefs.mbots === 0 ? 'csak ti' : 'fix szám') + ' · <button type="button" class="set-auto" id="h-bots-auto">auto</button>');
+  }
+  function fillSettings() {
+    for (const p of ['s', 'h']) {
+      $(p + '-food').value = prefs.food;
+      for (const b of $(p + '-lv').children) { const on = +b.dataset.lv === prefs.lv; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); }
+    }
+    $('s-bots').value = prefs.bots;
+    $('h-bots').value = prefs.mbots == null ? BOT_MULTI_DEF : prefs.mbots;
+    refreshNotes();
+  }
+  // live: gépelés közben (a mezőt nem írjuk át), különben véglegesítés
+  function setFood(p, v, live) {
+    const el = $(p + '-food');
+    if (!Number.isFinite(v)) {
+      if (!live) { el.value = prefs.food; setNote(p + '-food-n', 'Írj be egy számot 0,1 és 10 között', true); }
+      return;
+    }
+    const n = normFood(v);
+    prefs.food = n; savePrefs();
+    const other = p === 's' ? 'h' : 's';
+    $(other + '-food').value = n;
+    const warn = v < FOOD_MIN ? `Legalább 0,1× lehet — ≈ ${foodCount(n)} bogyó` : v > FOOD_MAX ? `Legfeljebb 10× lehet — ≈ ${foodCount(n)} bogyó` : '';
+    if (!live && String(el.value) !== String(n)) el.value = n;
+    if (warn) setNote(p + '-food-n', warn, true);
+    else for (const q of ['s', 'h']) setNote(q + '-food-n', `≈ ${foodCount(n)} bogyó`);
+  }
+  function setBots(p, v, live) {
+    const el = $(p + '-bots');
+    const cur = p === 's' ? prefs.bots : prefs.mbots == null ? BOT_MULTI_DEF : prefs.mbots;
+    if (!Number.isFinite(v)) {
+      if (!live) { el.value = cur; setNote(p + '-bots-n', 'Írj be egy egész számot 0 és 40 között', true); }
+      return;
+    }
+    const n = normBots(v);
+    if (p === 's') prefs.bots = n; else prefs.mbots = n;
+    savePrefs();
+    if (!live && String(el.value) !== String(n)) el.value = n;
+    const warn = v < 0 ? 'Legalább 0 lehet' : v > BOTS_MAX ? `Legfeljebb ${BOTS_MAX} lehet` : Math.round(v) !== v ? `Csak egész szám lehet — ${n} lett` : '';
+    if (warn && (!live || v < 0 || v > BOTS_MAX)) setNote(p + '-bots-n', warn, true);
+    else refreshNotes();
+  }
+  function setLevel(lv) { prefs.lv = clamp(lv | 0, 0, LEVELS.length - 1); savePrefs(); fillSettings(); }
+  for (const p of ['s', 'h']) {
+    const food = $(p + '-food'), bots = $(p + '-bots');
+    const curBots = () => (p === 's' ? prefs.bots : prefs.mbots == null ? BOT_MULTI_DEF : prefs.mbots);
+    food.addEventListener('input', () => setFood(p, readNum(food), true));
+    food.addEventListener('change', () => setFood(p, readNum(food), false));
+    food.addEventListener('blur', () => { if (String(food.value) !== String(prefs.food)) setFood(p, readNum(food), false); });
+    bots.addEventListener('input', () => setBots(p, readNum(bots), true));
+    bots.addEventListener('change', () => setBots(p, readNum(bots), false));
+    bots.addEventListener('blur', () => { if (String(bots.value) !== String(curBots())) setBots(p, readNum(bots), false); });
+    for (const el of [food, bots]) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+    $(p + '-food-m').addEventListener('click', () => { const v = prefs.food; let n = FOOD_MIN; for (const x of FOOD_STEPS) if (x < v - 1e-9) n = x; setFood(p, n, false); });
+    $(p + '-food-p').addEventListener('click', () => { const v = prefs.food; let n = FOOD_MAX; for (let k = FOOD_STEPS.length - 1; k >= 0; k--) if (FOOD_STEPS[k] > v + 1e-9) n = FOOD_STEPS[k]; setFood(p, n, false); });
+    $(p + '-bots-m').addEventListener('click', () => setBots(p, curBots() - 1, false));
+    $(p + '-bots-p').addEventListener('click', () => setBots(p, curBots() + 1, false));
+    $(p + '-lv').addEventListener('click', (e) => { const b = e.target.closest('button[data-lv]'); if (b) setLevel(+b.dataset.lv); });
+  }
+  $('h-bots-n').addEventListener('click', (e) => {
+    if (!e.target.closest('#h-bots-auto')) return;
+    prefs.mbots = null; savePrefs(); fillSettings();
+  });
+  fillSettings();
 
   function myName() {
     const el = $('ov-join').hidden ? $('name') : $('join-name');
@@ -1049,6 +1280,7 @@
   const roomUrl = (code) => location.origin + location.pathname + brokerQuery(code);
 
   function menuWorld() {
+    world.food = 1; world.bots = BOT_SOLO; world.lv = 1;     // a menü háttere mindig az alap pálya
     resetWorld((Math.random() * 2 ** 31) | 0);
     for (let i = 0; i < BOT_SOLO; i++) spawnBot();
   }
@@ -1057,14 +1289,22 @@
     stopNet();
     mode = 'solo';
     history.replaceState(null, '', location.pathname + brokerQuery(''));
-    menuWorld();
+    world.food = prefs.food; world.bots = prefs.bots; world.lv = prefs.lv;
+    resetWorld((Math.random() * 2 ** 31) | 0);
+    for (let i = 0; i < world.bots; i++) spawnBot();
     spawnMe();
   }
   function hostGame() {
     myName();
+    fillSettings();
+    only('ov-host');
+  }
+  function startHost() {
+    myName();
     let code = '';
     for (let i = 0; i < 5; i++) code += CODE_CHARS[(Math.random() * CODE_CHARS.length) | 0];
     mode = 'multi';
+    world.food = prefs.food; world.bots = prefs.mbots; world.lv = prefs.lv;
     resetWorld((Math.random() * 2 ** 31) | 0);
     startNet(code, true);
     isHost = true;
@@ -1084,6 +1324,7 @@
     resetWorld(0);
     pendingFood = null;
     joinReady = false;
+    $('wait-cfg').textContent = '';
     startNet(code, false);
     state = 'joining';
     history.replaceState(null, '', location.pathname + brokerQuery(code));
@@ -1114,6 +1355,7 @@
     if (state !== 'play') return;
     if (mode === 'solo') { state = 'pause'; $('pause-title').textContent = 'Szünet'; $('pause-sub').textContent = 'A többiek is megálltak.'; }
     else { $('pause-title').textContent = 'Menü'; $('pause-sub').textContent = 'Közös játékban nincs szünet — az amőbád közben is megy!'; }
+    $('pause-cfg').textContent = cfgText();
     $('share-btn').hidden = mode !== 'multi';
     $('restart').textContent = mode === 'multi' ? 'Kilépés a közös játékból' : 'Újrakezdés';
     only('ov-pause');
@@ -1128,6 +1370,7 @@
     try { const q = qrcode(0, 'M'); q.addData(url); q.make(); svg = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
     $('share-qr').innerHTML = svg;
     $('share-native').hidden = !navigator.share;
+    $('share-cfg').textContent = cfgText();
     only('ov-share');
   }
   function showDead() {
@@ -1146,6 +1389,8 @@
 
   $('solo').addEventListener('click', playSolo);
   $('host').addEventListener('click', hostGame);
+  $('host-go').addEventListener('click', startHost);
+  $('host-back').addEventListener('click', () => { fillSettings(); only('ov-start'); });
   $('join').addEventListener('click', () => { only('ov-join'); setTimeout(() => $('join-code').focus(), 50); });
   $('join-go').addEventListener('click', () => joinGame($('join-code').value));
   $('join-back').addEventListener('click', () => { history.replaceState(null, '', location.pathname + brokerQuery('')); only('ov-start'); });
@@ -1196,10 +1441,17 @@
     eat(dt, t);
     if (me && me.alive) me.peak = Math.max(me.peak, me.mass);
     if (hosting()) {
-      for (let i = respawnQueue.length - 1; i >= 0; i--) if (t >= respawnQueue[i]) { respawnQueue.splice(i, 1); spawnBot(); }
-      const bots = owners.filter((o) => o.alive && o.kind === 'bot').length;
-      if (bots + respawnQueue.length < botTarget()) respawnQueue.push(t + rand(1500, 4000));
-      if (bots > botTarget() + 1) { const extra = owners.find((o) => o.kind === 'bot'); if (extra) removeOwner(extra); }
+      const want = botTarget();
+      let bots = owners.filter((o) => o.alive && o.kind === 'bot').length;
+      for (let i = respawnQueue.length - 1; i >= 0; i--) {
+        if (t < respawnQueue[i]) continue;
+        respawnQueue.splice(i, 1);
+        if (bots < want) { spawnBot(); bots++; }
+      }
+      if (respawnQueue.length > Math.max(0, want - bots)) respawnQueue.length = Math.max(0, want - bots);
+      if (bots + respawnQueue.length < want) respawnQueue.push(t + rand(1500, 4000));
+      // fix számnál pontosan annyi; automatikusnál (közös játék) 1 ráhagyással
+      if (bots > want + (mode === 'multi' && world.bots == null ? 1 : 0)) { const extra = owners.find((o) => o.kind === 'bot'); if (extra) removeOwner(extra); }
     }
     for (const [id, b] of blobs) if (t - b.born > BLOB_TTL) blobs.delete(id);
     if (!net) for (const r of [myRec, botRec]) { r.e.length = r.d.length = r.nd.length = r.v.length = 0; }
@@ -1240,6 +1492,6 @@
   menuWorld();
   const startRoom = (new URLSearchParams(location.search).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (startRoom.length === 5) { $('join-code').value = startRoom; only('ov-join'); }
-  window.__amo = { get state() { return state; }, get me() { return me; }, get owners() { return owners; }, get isHost() { return isHost; }, get seed() { return seed; }, pel, vir, blobs, split: () => split(me), eject: () => eject(me), get deadInfo() { return deadInfo; } };
+  window.__amo = { get pelN() { return pelN; }, world, prefs, LEVELS, botTarget: () => botTarget(), spawnBot: (lv) => spawnBot(lv), get state() { return state; }, get me() { return me; }, get owners() { return owners; }, get isHost() { return isHost; }, get seed() { return seed; }, pel, vir, blobs, split: () => split(me), eject: () => eject(me), get deadInfo() { return deadInfo; } };
   requestAnimationFrame(frame);
 })();
