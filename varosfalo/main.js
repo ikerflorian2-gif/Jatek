@@ -157,7 +157,7 @@ function showMenu() {
   show('ov-menu');
   $('m-name').value = localStorage.getItem(NAME_KEY) || '';
   renderSettings($('m-settings'), settings, { online: false, onChange: () => save('settings', settings) });
-  $('best').innerHTML = records.games ? `Rekord: <b>${fmtInt(records.best)}</b> pont · ${records.wins} győzelem · ${records.games} játék` + (records.bestPct ? ` · a város <b>${Math.round(records.bestPct)}%</b>-a egyszerre` : '') : '';
+  $('best').innerHTML = records.games ? `Rekord: <b>${fmtInt(records.best)}</b> pont · ${records.wins} győzelem · ${records.games} játék` + (records.bestPct ? ` · a város <b>${fmtPct(records.bestPct)}</b>-a egyszerre` : '') : '';
   syncSoundToggles();
   Online.banner('');
 }
@@ -173,6 +173,7 @@ $('m-online').onclick = () => { Snd.init(); openOnline(); };
 $('btn-pause').onclick = () => openPause();
 $('p-resume').onclick = () => closePause();
 $('p-menu').onclick = () => quitToMenu();
+$('p-finish').onclick = () => { paused = false; show(null); finish(); };
 $('p-share').onclick = () => openShare();
 $('share-close').onclick = () => show(state === 'play' ? 'ov-pause' : 'ov-online');
 $('e-menu').onclick = () => quitToMenu();
@@ -185,6 +186,7 @@ function openPause() {
   if (!net) paused = true;
   $('pause-sub').textContent = net ? 'Közös játékban nincs szünet – a lyukad addig egy helyben áll.' : 'A játék megállt.';
   $('p-share').hidden = !room;
+  $('p-finish').hidden = !(!net && cfg && cfg.mode === 'endless');
   show('ov-pause');
 }
 function closePause() { paused = false; show(null); }
@@ -221,7 +223,7 @@ function buildGameNow(c, myPid) {
   const t0 = nowMs();
   city = generateCity(c.seed, c.mapScale, c.density);
   const auth = !net || net.isHost;
-  world = new World(city, { auth, mode: c.mode, seed: c.seed });
+  world = new World(city, { auth, mode: c.mode, seed: c.seed }); lastEatToast = -9;
   const H = c.humans.length;
   myIdx = Math.max(-1, c.humans.findIndex((h) => h.pid === myPid));
   c.humans.forEach((hm, i) => world.addHole({ name: hm.name, color: COLORS[i % COLORS.length], kind: 'human', pid: hm.pid, local: i === myIdx }));
@@ -252,6 +254,7 @@ function buildGameNow(c, myPid) {
 }
 let buildMs = 0;
 
+let lastEatToast = -9;
 function onEat(g, idx, fromNet) {
   const h = world.holes[idx];
   const shown = view.eat(g, h);
@@ -259,7 +262,8 @@ function onEat(g, idx, fromNet) {
   if (idx === myIdx && me) {
     Snd.pop(world.rad[g]);
     view.gulp(idx, Math.min(0.1, 0.015 + world.rad[g] / Math.max(1, me.r) * 0.05));
-    if (world.rad[g] > 6) toast(`+ ${TYPE_NAME[g < world.nS ? city.st.t[g] : city.mv.t[g - world.nS]]}`, 'good', 1);
+    // csak a saját méretünkhöz képest nagy falatokat írjuk ki, és nem túl sűrűn
+    if (world.rad[g] > 6 && world.rad[g] > me.r * 0.5 && world.T - lastEatToast > 0.8) { lastEatToast = world.T; toast(`+ ${TYPE_NAME[g < world.nS ? city.st.t[g] : city.mv.t[g - world.nS]]}`, 'good', 1); }
   } else if (shown && h && world.rad[g] > 4) {
     view.gulp(idx, 0.04);
   }
@@ -380,7 +384,7 @@ function hud(t) {
   else if (cfg.mode === 'last') { $('time-lbl').textContent = 'Életben'; $('time').textContent = world.aliveCount() + '/' + world.holes.length; ch.classList.remove('low'); }
   else { $('time-lbl').textContent = 'Eltelt'; $('time').textContent = mmss(T0); ch.classList.remove('low'); }
   $('score').textContent = me ? fmtInt(scoreOf(me)) : '–';
-  if (!$('chip-pct').hidden) $('pct').textContent = (Math.floor(1000 * world.eatenPts / city.totalPts) / 10).toString().replace('.', ',') + '%';
+  if (!$('chip-pct').hidden) $('pct').textContent = fmtPct(100 * world.eatenPts / city.totalPts);
   // ranglista
   const st = standings();
   const rows = [];
@@ -398,14 +402,15 @@ function hud(t) {
     $('boost-ring').style.strokeDashoffset = String(182.2 * (on ? 0 : cd / BOOST.cd));
   }
   // középső üzenet
-  const cm = $('center-msg');
+  const cm = $('center-msg'); let cmHtml = '';
   if (me && !me.alive) {
     if (world.mode === 'last' || me.respawnAt === Infinity) {
       const sp = world.holes[spectate];
-      cm.innerHTML = `Kiestél<small>${sp && sp.alive ? 'Nézőként követed: ' + esc(sp.name) : 'Nézőként figyeled a játékot'}</small>`;
-    } else cm.innerHTML = `Elnyeltek!<small>Újraéledés: ${Math.max(1, Math.ceil(me.respawnAt - T0))}</small>`;
-  } else if (me && T0 < 2.2 && state === 'play') cm.innerHTML = `Rajta!<small>${cfg.mode === 'time' ? mmss(cfg.minutes * 60) + ' a kör' : cfg.mode === 'last' ? 'Az utolsó lyuk nyer' : 'Óra nélkül – nyeld el a várost!'}</small>`;
-  else cm.innerHTML = '';
+      cmHtml = `Kiestél<small>${sp && sp.alive ? 'Nézőként követed: ' + esc(sp.name) : 'Nézőként figyeled a játékot'}</small>`;
+    } else cmHtml = `Elnyeltek!<small>Újraéledés: ${Math.max(1, Math.ceil(me.respawnAt - T0))}</small>`;
+  } else if (me && T0 < 2.2 && state === 'play') cmHtml = `Rajta!<small>${cfg.mode === 'time' ? mmss(cfg.minutes * 60) + ' a kör' : cfg.mode === 'last' ? 'Az utolsó lyuk nyer' : 'Óra nélkül – nyeld el a várost!'}</small>`;
+  else cmHtml = '';
+  if (cm._h !== cmHtml) { cm._h = cmHtml; cm.innerHTML = cmHtml; }
   if (room) $('net-dot').className = 'net-dot' + (room.online ? ' on' : '');
   if (t - lastMini > 220) { lastMini = t; drawMinimap(); }
 }
@@ -466,7 +471,7 @@ function checkEnd() {
   if (cfg.mode === 'time') over = world.T >= cfg.minutes * 60;
   else if (cfg.mode === 'last') {
     const alive = world.aliveCount();
-    over = alive <= 1 || (!net && me && !me.alive);
+    over = alive <= 1 || (!net && me && !me.alive && world.T - me.outAt > 1.6);
   }
   if (over) finish();
 }
@@ -478,6 +483,12 @@ function finish() {
   if (net) { net.results = res; net.ended = true; sendHost(nowMs(), true); room.setState(snapshot()); }
   showEnd(res);
 }
+// kis értéknél is látszódjon a haladás (0,04% → 0,04%, 12,345 → 12,3%)
+function fmtPct(p) {
+  if (p > 0 && p < 0.01) return '<0,01%';
+  const v = p < 1 ? Math.floor(p * 100) / 100 : p < 99.95 ? Math.floor(p * 10) / 10 : Math.min(100, Math.round(p * 10) / 10);
+  return String(v).replace('.', ',') + '%';
+}
 function showEnd(res) {
   if (state === 'end') return;
   state = 'end'; paused = false;
@@ -485,16 +496,17 @@ function showEnd(res) {
   const pos = res.findIndex((r) => r.i === myIdx);
   const mine = res[pos];
   const solo0 = cfg.bots === 0 && cfg.humans.length === 1;
-  const pct = Math.floor(1000 * world.eatenPts / city.totalPts) / 10;
+  const pct = 100 * world.eatenPts / city.totalPts;
   let title, sub;
   if (!mine) { title = 'Vége!'; sub = res[0] ? `Nyertes: ${res[0].n}` : ''; }
-  else if (solo0) { title = 'Lejárt az idő!'; sub = `A város ${String(pct).replace('.', ',')}%-át nyelted el.`; }
+  else if (solo0) { title = cfg.mode === 'endless' ? 'Szép falatozás!' : 'Lejárt az idő!'; sub = `A város ${fmtPct(pct)}-át nyelted el.`; }
   else if (pos === 0) { title = 'Győzelem!'; sub = cfg.mode === 'last' ? 'Te maradtál az utolsó lyuk!' : 'Te nyelted el a legtöbbet.'; }
   else { title = `${pos + 1}. hely`; sub = `Nyertes: ${res[0].n}`; }
   $('end-title').textContent = title; $('end-sub').textContent = sub;
-  const stats = [['Pont', mine ? fmtInt(mine.s) : '–'], ['Méret', mine ? fmtNum(me ? me.r : mine.r) + ' m' : '–'], solo0 ? ['Város', String(pct).replace('.', ',') + '%'] : ['Elnyelt lyuk', mine ? mine.k : '–']];
+  const stats = [['Pont', mine ? fmtInt(mine.s) : '–'], ['Méret', mine ? fmtNum(Math.round((me ? me.r : mine.r) * 10) / 10) + ' m' : '–'], solo0 ? ['Város', fmtPct(pct)] : ['Elnyelt lyuk', mine ? mine.k : '–']];
   $('end-stats').innerHTML = stats.map(([a, b]) => `<div class="stat"><small>${a}</small><b>${b}</b></div>`).join('');
   $('end-body').innerHTML = res.slice(0, 12).map((r, i) => `<tr class="${r.i === myIdx ? 'me' : ''}"><td>${i + 1}</td><td class="l"><span class="dot" style="background:#${r.c.toString(16).padStart(6, '0')}"></span>${esc(r.n)}</td><td>${fmtInt(r.s)}</td><td>${r.k}</td></tr>`).join('') + (res.length > 12 && pos >= 12 ? `<tr class="me"><td>${pos + 1}</td><td class="l">${esc(mine.n)}</td><td>${fmtInt(mine.s)}</td><td>${mine.k}</td></tr>` : '');
+  document.querySelector('#ov-end .end-table').hidden = solo0;
   const canAgain = !net || net.isHost;
   $('e-again').disabled = !canAgain;
   $('e-again').textContent = canAgain ? 'Visszavágó' : 'Visszavágó (a házigazda indítja)';
@@ -560,7 +572,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sta
 // ================= Közös játék =================
 function openOnline() {
   show('ov-online');
-  $('lobby-set').innerHTML = '';
+  const ls = document.getElementById('lobby-set'); if (ls) ls.remove();
   Online.menu($('online-box'), {
     ns: NS, title: 'Városfaló – barátokkal', max: 8, accent: '#7C5CFF', nameKey: NAME_KEY,
     onRoom: (r) => attachRoom(r), onBack: () => showMenu(),
@@ -587,9 +599,14 @@ function showLobby() {
   Online.lobby($('online-box'), room, {
     min: 2, max: 8, title: 'Szoba – Városfaló', accent: '#7C5CFF', startLabel: 'Indítás',
     onStart: () => hostStart(),
-    onLeave: () => { room = null; net = null; $('lobby-set').innerHTML = ''; openOnline(); },
+    onLeave: () => { room = null; net = null; openOnline(); },
   });
-  const el = $('lobby-set');
+  // a beállítások a játékoslista alá, az Indítás gomb fölé kerülnek
+  let el = document.getElementById('lobby-set');
+  if (!el) { el = document.createElement('div'); el.id = 'lobby-set'; }
+  const box = $('online-box');
+  const anchor = box.querySelector('.start') || box.querySelector('.wait');
+  if (anchor) anchor.parentNode.insertBefore(el, anchor); else box.appendChild(el);
   if (room.isHost) {
     const v = Object.assign({}, settings);
     if (v.mode === 'endless') v.mode = 'time';
@@ -630,7 +647,8 @@ function startOnlineRound(c) {
 function onState(st) {
   if (st.ph === 'lobby') {
     if (room.isHost) return;
-    if (state === 'menu' && !$('ov-online').hidden) renderSettings($('lobby-set'), Object.assign({}, st.set), { online: true, ro: true });
+    const ls = document.getElementById('lobby-set');
+    if (ls && state === 'menu' && !$('ov-online').hidden) renderSettings(ls, Object.assign({}, st.set), { online: true, ro: true });
     return;
   }
   if (st.ph !== 'game' || room.isHost) return;
@@ -713,7 +731,8 @@ function sendHost(t, force) {
 }
 function onFast(pid, d) {
   if (d.t === 'set') {
-    if (room && !room.isHost && !net && !$('ov-online').hidden && d.set) renderSettings($('lobby-set'), Object.assign({}, d.set), { online: true, ro: true });
+    const ls = document.getElementById('lobby-set');
+    if (ls && room && !room.isHost && !net && !$('ov-online').hidden && d.set) renderSettings(ls, Object.assign({}, d.set), { online: true, ro: true });
     return;
   }
   if (!net || !world) return;

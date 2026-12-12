@@ -58,7 +58,7 @@ export class View {
 
   makeMaterials() {
     const self = this;
-    const objPatch = (anim) => (sh) => {
+    const objPatch = (anim, focus) => (sh) => {
       sh.uniforms.uAlive = { get value() { return self.aliveTex; } };
       sh.uniforms.uFocus = self.uFocus;
       sh.vertexShader = sh.vertexShader
@@ -81,7 +81,7 @@ float winMask(vec2 c, vec4 r, vec2 e) {
   return a.x * a.y;
 }`)
         .replace('#include <color_fragment>', `#include <color_fragment>
-${anim ? '' : `if (uFocus.z > 0.0 && vWp.y > 2.5) {
+${!focus ? '' : `if (uFocus.z > 0.0 && vWp.y > 2.5) {
   vec2 dp = gl_FragCoord.xy - uFocus.xy;
   if (dot(dp, dp) < uFocus.z * uFocus.z && distance(vWp, cameraPosition) < uFocus.w) {
     vec2 q = mod(floor(gl_FragCoord.xy), 2.0);
@@ -105,11 +105,15 @@ if (vAw > 0.5) {
 }`);
     };
     this.objMat = new THREE.MeshLambertMaterial({ vertexColors: true });
-    this.objMat.onBeforeCompile = objPatch(false);
+    this.objMat.onBeforeCompile = objPatch(false, true);
     this.objMat.customProgramCacheKey = () => 'vf-obj';
     this.animMat = new THREE.MeshLambertMaterial({ vertexColors: true });
-    this.animMat.onBeforeCompile = objPatch(true);
+    this.animMat.onBeforeCompile = objPatch(true, false);
     this.animMat.customProgramCacheKey = () => 'vf-anim';
+    // a lyuk fölött billegő (túl nagy) épület is legyen átlátszó, hogy a saját lyuk látszódjon
+    this.wobMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    this.wobMat.onBeforeCompile = objPatch(true, true);
+    this.wobMat.customProgramCacheKey = () => 'vf-wob';
     this.moverMat = new THREE.MeshLambertMaterial({ vertexColors: true });
     this.moverMat.onBeforeCompile = (sh) => {
       sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', `vColor = vec4(color.rgb, 1.0);
@@ -392,6 +396,17 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     this.holeObjs = [];
     this.fallers = [];
     this.wobblers = new Map();
+    this.warmup();
+  }
+  // a később először használt shaderek előfordítása, hogy az első falatnál ne akadjon meg a kép
+  warmup() {
+    try {
+      const n = this.chunks.length ? this.objVs.length : 0;
+      if (!n) return;
+      const tmp = [this.sliceStatic(0), this.sliceStatic(0, this.wobMat)];
+      this.renderer.compile(this.scene, this.camera);
+      for (const m of tmp) { this.root.remove(m); m.geometry.dispose(); }
+    } catch (e) { console.warn('warmup', e); }
   }
   clear() {
     if (this.root) {
@@ -441,7 +456,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     im.instanceMatrix.needsUpdate = true;
   }
   // a statikus tárgy geometriájának kivágása egy önálló meshbe (világkoordinátában)
-  sliceStatic(i) {
+  sliceStatic(i, mat) {
     const ch = this.chunks[this.objChunk[i]], g = ch.g;
     const vs = this.objVs[i], vc = this.objVc[i], is = this.objIs[i], ic = this.objIc[i];
     const bg = new THREE.BufferGeometry();
@@ -453,7 +468,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     const idx = new Uint16Array(ic);
     for (let k = 0; k < ic; k++) idx[k] = g.idx[is + k] - vs;
     bg.setIndex(new THREE.BufferAttribute(idx, 1));
-    const m = new THREE.Mesh(bg, this.animMat);
+    const m = new THREE.Mesh(bg, mat || this.animMat);
     m.matrixAutoUpdate = false;
     m.frustumCulled = false;
     this.root.add(m);
@@ -555,7 +570,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
         let wb = this.wobblers.get(g);
         if (!wb) {
           budget--;
-          wb = { mesh: this.sliceStatic(g), ph: (g * 1.37) % 6.28, amt: 0 };
+          wb = { mesh: this.sliceStatic(g, this.wobMat), ph: (g * 1.37) % 6.28, amt: 0 };
           this.wobblers.set(g, wb);
           this.setAlive(g, 128);
         }

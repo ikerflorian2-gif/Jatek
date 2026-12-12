@@ -141,8 +141,13 @@ export class World {
         const d = Math.hypot(h.x - x, h.z - z) - h.r * 2.5;
         if (d < md) md = d;
       }
-      if (md > bd) { bd = md; best = [x, z]; }
-      if (md > 60) break;
+      // legyen a közelben apró falnivaló (ember, tűzcsap, pad…), hogy rögtön legyen mit enni
+      let food = 0;
+      const st = this.city.st, mv = this.city.mv, nS = this.nS;
+      this.query(x, z, 13, (g) => { const rad = g < nS ? st.rad[g] : mv.rad[g - nS]; if (rad <= 1.25) food++; });
+      const sc = Math.min(md, 55) + Math.min(food, 10) * 3;
+      if (sc > bd) { bd = sc; best = [x, z]; }
+      if (md > 55 && food >= 10) break;
     }
     return best;
   }
