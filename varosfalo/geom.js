@@ -222,7 +222,7 @@ export function buildStatic(g, t, w, d, h, v) {
     case T.LAMP: {
       const m = L(0x3A3F47);
       g.box(-0.13, 0, -0.13, 0.13, 0.4, 0.13, m);
-      g.cyl(0, 0, 0.07, 0.4, 5.3, 5, m);
+      g.box(-0.07, 0.4, -0.07, 0.07, 5.3, 0.07, m);
       g.box(-0.05, 5.2, -0.05, 0.05, 5.3, 1.0, m);
       g.box(-0.18, 5.05, 0.75, 0.18, 5.32, 1.25, L(0xFFF3C4), L(0x3A3F47));
       break;
@@ -454,6 +454,9 @@ export function buildStatic(g, t, w, d, h, v) {
       }
       break;
     }
+    case T.CAR: case T.TAXI: case T.VAN: case T.BUS:
+      buildMover(g, t, L(t === T.TAXI ? 0xF7C400 : pk(r, P.car)));
+      break;
     default:
       g.box(-hw, 0, -hd, hw, h, hd, L(0xFF00FF));
   }
@@ -461,11 +464,11 @@ export function buildStatic(g, t, w, d, h, v) {
 
 // ---------- Mozgók (instancolt sablonok, egységnyi méretben) ----------
 // color.a: 255 = a példány színe szerint színezett, 0 = saját szín
-export function buildMover(g, t) {
+export function buildMover(g, t, tc) {
   const L = lin;
   const tint = (c) => { g.mask = 255; return c; };
   const own = (c) => { g.mask = 0; return c; };
-  const W = [255, 255, 255];
+  const W = tc || [255, 255, 255];
   switch (t) {
     case T.PERSON: {
       own();

@@ -81,7 +81,7 @@ float winMask(vec2 c, vec4 r, vec2 e) {
   return a.x * a.y;
 }`)
         .replace('#include <color_fragment>', `#include <color_fragment>
-${anim ? '' : `if (uFocus.z > 0.0 && vWp.y > 1.2) {
+${anim ? '' : `if (uFocus.z > 0.0 && vWp.y > 2.5) {
   vec2 dp = gl_FragCoord.xy - uFocus.xy;
   if (dot(dp, dp) < uFocus.z * uFocus.z && distance(vWp, cameraPosition) < uFocus.w) {
     vec2 q = mod(floor(gl_FragCoord.xy), 2.0);
@@ -311,13 +311,15 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
         buildShadow(sg, i * 8, st.t[i], st.x[i], st.z[i], st.a[i], st.w[i], st.d[i], st.h[i]);
       }
       totalV += g.nv;
+      // pontos méretű tömbök (a növekvő puffer fölöslegét eldobjuk)
+      const ga = { pos: g.pos.slice(0, g.nv * 3), nor: g.nor.slice(0, g.nv * 4), col: g.col.slice(0, g.nv * 4), uv: g.uv.slice(0, g.nv * 2), oid: g.oid.slice(0, g.nv), idx: g.nv < 65535 ? new Uint16Array(g.idx.subarray(0, g.ni)) : g.idx.slice(0, g.ni) };
       const bg = new THREE.BufferGeometry();
-      bg.setAttribute('position', new THREE.BufferAttribute(g.pos.subarray(0, g.nv * 3), 3));
-      bg.setAttribute('normal', new THREE.BufferAttribute(g.nor.subarray(0, g.nv * 4), 4, true));
-      bg.setAttribute('color', new THREE.BufferAttribute(g.col.subarray(0, g.nv * 4), 4, true));
-      bg.setAttribute('aUv', new THREE.BufferAttribute(g.uv.subarray(0, g.nv * 2), 2, false));
-      bg.setAttribute('aOid', new THREE.BufferAttribute(g.oid.subarray(0, g.nv), 1));
-      bg.setIndex(new THREE.BufferAttribute(g.nv < 65535 ? new Uint16Array(g.idx.subarray(0, g.ni)) : g.idx.subarray(0, g.ni), 1));
+      bg.setAttribute('position', new THREE.BufferAttribute(ga.pos, 3));
+      bg.setAttribute('normal', new THREE.BufferAttribute(ga.nor, 4, true));
+      bg.setAttribute('color', new THREE.BufferAttribute(ga.col, 4, true));
+      bg.setAttribute('aUv', new THREE.BufferAttribute(ga.uv, 2, false));
+      bg.setAttribute('aOid', new THREE.BufferAttribute(ga.oid, 1));
+      bg.setIndex(new THREE.BufferAttribute(ga.idx, 1));
       bg.computeBoundingSphere();
       const mesh = new THREE.Mesh(bg, this.objMat);
       root.add(mesh);
@@ -332,7 +334,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
         smesh.renderOrder = 2;
         root.add(smesh);
       }
-      this.chunks.push({ g, mesh, smesh });
+      this.chunks.push({ g: ga, mesh, smesh });
     }
     this.totalVerts = totalV;
     // élő/elrejtett állapot textúra
@@ -472,7 +474,6 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     const st = this.city.st, mv = this.city.mv;
     const f = { g, x, z, ox: x, oz: z, y: 0, vy: 0, tilt: 0, hole, t: 0, rad: w.rad[g] };
     if (g < nS) {
-      f.mesh = wb ? null : null;
       f.mesh = this.sliceStatic(g);
       f.h = st.h[g];
       f.a = 0;
@@ -633,7 +634,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     // kamera
     const r = me ? me.r : 6;
     const aspect = this.W / this.H;
-    const span = 26 + r * 7.2;
+    const span = 30 + r * 7.2;
     const tanH = Math.tan((cam.fov * Math.PI) / 360);
     const D = span / (2 * tanH * Math.min(1, aspect)) * (aspect < 1 ? 1 : 0.95);
     this.camD += (D - this.camD) * Math.min(1, dt * 2.2);
@@ -677,7 +678,7 @@ void main() { float ao = holeAO(vW.xz); gl_FragColor = vec4(vC * ao, 1.0);
     if (me && me.alive) {
       const v = this.tmpV.set(me.x, 0, me.z).project(cam);
       const sx = (v.x * 0.5 + 0.5) * this.W * this.dpr, sy = (v.y * 0.5 + 0.5) * this.H * this.dpr;
-      const v2 = this.tmpA.set(me.x + me.r * 1.6 + 3, 0, me.z).project(cam);
+      const v2 = this.tmpA.set(me.x + me.r * 1.2 + 1.5, 0, me.z).project(cam);
       const rad = Math.abs(v2.x - v.x) * 0.5 * this.W * this.dpr;
       const camDist = cam.position.distanceTo(this.tmpV.set(me.x, 0, me.z)) - me.r;
       this.uFocus.value.set(sx, sy, rad, camDist);

@@ -11,10 +11,10 @@ export function radiusFor(mass) { return Math.min(52, R0 + 0.17 * Math.sqrt(Math
 export function speedFor(r) { return 8.2 + 0.32 * Math.min(r, 32); }
 
 export const LEVELS = [
-  { name: 'Könnyű', react: 0.95, spd: 0.8, scan: 22, noise: 0.55, hunt: 0.15, huntRatio: 1.6, flee: 0.35, fleeDist: 5, boost: 0, topK: 5, lead: 0, cluster: 0 },
-  { name: 'Normál', react: 0.55, spd: 0.9, scan: 34, noise: 0.28, hunt: 0.55, huntRatio: 1.3, flee: 0.75, fleeDist: 11, boost: 0.3, topK: 3, lead: 0.25, cluster: 0 },
-  { name: 'Nehéz', react: 0.3, spd: 0.97, scan: 48, noise: 0.1, hunt: 0.85, huntRatio: 1.18, flee: 0.95, fleeDist: 18, boost: 0.7, topK: 1, lead: 0.6, cluster: 0.5 },
-  { name: 'Profi', react: 0.14, spd: 1.03, scan: 64, noise: 0.03, hunt: 1, huntRatio: 1.13, flee: 1, fleeDist: 26, boost: 1, topK: 1, lead: 1, cluster: 1 },
+  { name: 'Könnyű', react: 0.95, spd: 0.8, scan: 22, preyScan: 14, noise: 0.55, hunt: 0.15, huntRatio: 1.6, flee: 0.35, fleeDist: 5, boost: 0, topK: 5, lead: 0, cluster: 0 },
+  { name: 'Normál', react: 0.55, spd: 0.9, scan: 34, preyScan: 36, noise: 0.28, hunt: 0.55, huntRatio: 1.3, flee: 0.75, fleeDist: 11, boost: 0.3, topK: 3, lead: 0.25, cluster: 0 },
+  { name: 'Nehéz', react: 0.3, spd: 0.97, scan: 48, preyScan: 60, noise: 0.1, hunt: 0.85, huntRatio: 1.18, flee: 0.95, fleeDist: 18, boost: 0.7, topK: 1, lead: 0.6, cluster: 0.5 },
+  { name: 'Profi', react: 0.14, spd: 1.04, scan: 64, preyScan: 120, noise: 0.03, hunt: 1, huntRatio: 1.13, flee: 1, fleeDist: 26, boost: 1, topK: 1, lead: 1, cluster: 1 },
 ];
 
 export class World {
@@ -308,11 +308,14 @@ export class World {
       for (const o of this.holes) {
         if (o === h || !o.alive || this.T < o.prot || h.r < o.r * L.huntRatio) continue;
         const d = Math.hypot(o.x - h.x, o.z - h.z);
-        if (d < L.scan + h.r * 2 && d < pd) { pd = d; prey = o; }
+        // közelebbi és nagyobb préda többet ér
+        const sc = d - o.r * 3;
+        if (d < L.preyScan + h.r * 2 && sc < pd) { pd = sc; prey = o; }
       }
       if (prey) {
         ai.mode = 'hunt'; ai.prey = prey; ai.tg = -1;
-        if (L.boost && pd < h.r * 2 + 10 && rng() < L.boost) this.boost(h);
+        const pdd = Math.hypot(prey.x - h.x, prey.z - h.z);
+        if (L.boost && pdd < h.r * 2 + 10 && rng() < L.boost) this.boost(h);
         return;
       }
     }
