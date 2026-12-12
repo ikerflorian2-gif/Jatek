@@ -3,14 +3,14 @@ It's Now or Never;Elvis Presley;1960;2;;;;
 Can't Help Falling in Love;Elvis Presley;1961;2;;;;
 Stand by Me;Ben E. King;1961;2;;;;
 Hit the Road Jack;Ray Charles;1961;2;;;;
-Let's Twist Again;Chubby Checker;1961;2;;;;
+Let's Twist Again;Chubby Checker;1961;2;;;early;"1961-es kislemez; az iTunes 1953-as dátuma hibás metaadat"
 She Loves You;The Beatles;1963;2;;;;
 I Want to Hold Your Hand;The Beatles;1963;2;;;;
 Yesterday;The Beatles;1965;2;;;;
 Hey Jude;The Beatles;1968;2;;;;
 Here Comes the Sun;The Beatles;1969;2;;;;
 (I Can't Get No) Satisfaction;The Rolling Stones;1965;2;Satisfaction Rolling Stones;satisfaction;;
-Paint It Black;The Rolling Stones;1966;2;;paint it black;;
+Paint It Black;The Rolling Stones;1966;2;;paint it black;early;"1966-os kislemez/Aftermath; az iTunes 1964-es dátuma hibás"
 You Really Got Me;The Kinks;1964;2;;;;
 The House of the Rising Sun;The Animals;1964;2;;;;
 It's Not Unusual;Tom Jones;1965;2;;;;
@@ -22,16 +22,16 @@ A Whiter Shade of Pale;Procol Harum;1967;2;;;;
 Light My Fire;The Doors;1967;2;;;;
 Respect;Aretha Franklin;1967;2;;;;
 What a Wonderful World;Louis Armstrong;1967;2;;;;
-(Sittin' On) The Dock of the Bay;Otis Redding;1968;2;Dock of the Bay Otis Redding;dock of the bay;;
-Proud Mary;Creedence Clearwater Revival;1969;2;;;;
+(Sittin' On) The Dock of the Bay;Otis Redding;1968;2;Dock of the Bay Otis Redding;dock of the bay;early;"1968 januári kislemez (Redding halála után); az iTunes 1964/65-ös dátuma hibás"
+Proud Mary;Creedence Clearwater Revival;1969;2;;;early;"1969 januári kislemez (Bayou Country); az iTunes 1968-as dátuma év végi időzóna/előrendelési eltolás"
 Venus;Shocking Blue;1969;2;;;;
-Space Oddity;David Bowie;1969;2;;;;
+Space Oddity;David Bowie;1969;2;;;early;"1969 júliusi kislemez; az iTunes 1967-es dátuma Bowie első albumáé"
 Whole Lotta Love;Led Zeppelin;1969;2;;;;
 Bridge Over Troubled Water;Simon & Garfunkel;1970;2;;;;
-Let It Be;The Beatles;1970;2;;;;
+Let It Be;The Beatles;1970;2;;;early;"1970-es kislemez és album; az iTunes 1968-as dátuma hibás"
 ABC;The Jackson 5;1970;2;;;;
 Paranoid;Black Sabbath;1970;2;;;;
-Lady in Black;Uriah Heep;1971;2;;;;
+Lady in Black;Uriah Heep;1971;2;;;early;"a Salisbury album (1971 február) dala; az iTunes 1970-es dátuma egy későbbi válogatás hibás metaadata"
 Imagine;John Lennon;1971;2;;;;
 American Pie;Don McLean;1971;2;;;;
 Stairway to Heaven;Led Zeppelin;1971;2;;;;
@@ -44,22 +44,22 @@ Sweet Home Alabama;Lynyrd Skynyrd;1974;2;;;;
 Kung Fu Fighting;Carl Douglas;1974;2;;;;
 Bohemian Rhapsody;Queen;1975;2;;;;
 Mamma Mia;ABBA;1975;2;;;;
-Love Hurts;Nazareth;1975;2;;;;
+Love Hurts;Nazareth;1974;2;;;;az iTunes 1974-es kiadást mutat: a kislemez 1974 végén jelent meg (a sláger 1975–76-ban lett)
 Dancing Queen;ABBA;1976;2;;;;
 Daddy Cool;Boney M.;1976;2;;;;
 Living Next Door to Alice;Smokie;1976;2;;;;
 Hotel California;Eagles;1976;2;;;;
 We Will Rock You;Queen;1977;2;;;;
 I Feel Love;Donna Summer;1977;2;;;;
-Dreams;Fleetwood Mac;1977;2;;;;
-Mr. Blue Sky;Electric Light Orchestra;1977;2;;;;
+Dreams;Fleetwood Mac;1977;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+Mr. Blue Sky;Electric Light Orchestra;1977;2;;;early;"Out of the Blue (1977); az iTunes 1973-as dátuma hibás"
 Yes Sir, I Can Boogie;Baccara;1977;2;;;;
-Heroes;David Bowie;1977;2;Heroes David Bowie;heroes;;
+Heroes;David Bowie;1977;2;Heroes David Bowie;heroes;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 Don't Stop Me Now;Queen;1978;2;;;;
 Rivers of Babylon;Boney M.;1978;2;;;;
 Rasputin;Boney M.;1978;2;;;;
 Y.M.C.A.;Village People;1978;2;;;;
-I Will Survive;Gloria Gaynor;1978;2;;;;
+I Will Survive;Gloria Gaynor;1978;2;;;early;"1978 októberi kislemez (Love Tracks); az iTunes 1977-es dátuma hibás"
 September;Earth, Wind & Fire;1978;2;;;;
 Heart of Glass;Blondie;1978;2;;;;
 Roxanne;The Police;1978;2;;;;
@@ -69,23 +69,23 @@ Another Brick in the Wall, Pt. 2;Pink Floyd;1979;2;;another brick in the wall;;
 Highway to Hell;AC/DC;1979;2;;;;
 I Was Made for Lovin' You;KISS;1979;2;;;;
 Gimme! Gimme! Gimme! (A Man After Midnight);ABBA;1979;2;Gimme Gimme Gimme ABBA;gimme gimme gimme;;
-Moskau;Dschinghis Khan;1979;2;;;;
+Moskau;Dschinghis Khan|Genghis Khan;1979;2;;;;
 D.I.S.C.O.;Ottawan;1979;2;;;;
 Another One Bites the Dust;Queen;1980;2;;;;
-Celebration;Kool & The Gang;1980;2;;;;
+Celebration;Kool & The Gang;1980;2;;;early;"1980-as kislemez; az iTunes 1969-es dátuma hibás"
 Back in Black;AC/DC;1980;2;;;;
 Under Pressure;Queen & David Bowie;1981;2;;;;
 In the Air Tonight;Phil Collins;1981;2;;;;
 Tainted Love;Soft Cell;1981;2;;;;
-Don't You Want Me;The Human League;1981;2;;;;
-Kids in America;Kim Wilde;1981;2;;;;
-I Love Rock 'n' Roll;Joan Jett & The Blackhearts;1981;2;;;;
-Billie Jean;Michael Jackson;1982;2;;;;
+Don't You Want Me;The Human League;1981;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+Kids in America;Kim Wilde;1981;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+I Love Rock 'n' Roll;Joan Jett & The Blackhearts;1981;2;;;early;"a Blackhearts-felvétel 1981-es; Jett 1979-es, másik felvétele B-oldal volt"
+Billie Jean;Michael Jackson;1982;2;;;early;"Thriller (1982); az iTunes 1966-os dátuma hibás"
 Beat It;Michael Jackson;1982;2;;;;
 Africa;Toto;1982;2;;;;
-Sweet Dreams (Are Made of This);Eurythmics;1983;2;;sweet dreams;;
+Sweet Dreams (Are Made of This);Eurythmics;1983;2;;sweet dreams;early;"album és kislemez 1983 januárjában; az iTunes 1982-es dátuma előrendelési/hibás metaadat"
 Every Breath You Take;The Police;1983;2;;;;
-Total Eclipse of the Heart;Bonnie Tyler;1983;2;;;;
+Total Eclipse of the Heart;Bonnie Tyler;1983;2;;;early;"1983 februári kislemez (a választott felvétel dátuma is ez); az 1982-es dátum hibás"
 Girls Just Want to Have Fun;Cyndi Lauper;1983;2;;;;
 Karma Chameleon;Culture Club;1983;2;;;;
 99 Luftballons;Nena;1983;2;;;;
@@ -93,17 +93,17 @@ Like a Virgin;Madonna;1984;2;;;;
 Wake Me Up Before You Go-Go;Wham!;1984;2;;;;
 Last Christmas;Wham!;1984;2;;;;
 Careless Whisper;George Michael;1984;2;;;;
-Jump;Van Halen;1984;2;;;;
-Summer of '69;Bryan Adams;1984;2;;;;
+Jump;Van Halen;1983;2;;;;a kislemez 1983. december 21-én jelent meg (az 1984 album 1984 januárjában)
+Summer of '69;Bryan Adams;1984;2;;;early;"Reckless (1984 november); az iTunes 1983-as dátuma hibás"
 Forever Young;Alphaville;1984;2;;;;
 I Just Called to Say I Love You;Stevie Wonder;1984;2;;;;
 Still Loving You;Scorpions;1984;2;;;;
 Live Is Life;Opus;1984;2;;;;
-Self Control;Laura Branigan;1984;2;;;;
-It's My Life;Talk Talk;1984;2;;;;
-What's Love Got to Do with It;Tina Turner;1984;2;;;;
+Self Control;Laura Branigan;1984;2;;;early;"1984 áprilisi kislemez; az iTunes 1983-as dátuma hibás"
+It's My Life;Talk Talk;1984;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+What's Love Got to Do with It;Tina Turner;1984;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 You're My Heart, You're My Soul;Modern Talking;1984;2;;;;
-Take On Me;a-ha;1985;1;;;;a 1984-es első kiadás megbukott, a sláger az 1985-ös változat
+Take On Me;a-ha;1984;2;;;;"első kiadás 1984; a világsláger-változat 1985-ös"
 Cheri Cheri Lady;Modern Talking;1985;2;;;;
 Everybody Wants to Rule the World;Tears for Fears;1985;2;;;;
 Money for Nothing;Dire Straits;1985;2;;;;
@@ -112,41 +112,41 @@ Maria Magdalena;Sandra;1985;2;;;;
 Running Up That Hill (A Deal with God);Kate Bush;1985;2;;running up that hill;;
 The Final Countdown;Europe;1986;2;;;;
 Livin' on a Prayer;Bon Jovi;1986;2;;;;
-Walk Like an Egyptian;The Bangles;1986;2;;;;
-Voyage, voyage;Desireless;1986;2;;;;
+Walk Like an Egyptian;The Bangles;1986;2;;;early;"Different Light (1986 január); az iTunes 1985-ös dátuma hibás"
+Voyage, voyage;Desireless;1986;2;;;early;"1986-os kislemez; az iTunes 1980-as dátuma hibás"
 Never Gonna Give You Up;Rick Astley;1987;2;;;;
 I Wanna Dance with Somebody (Who Loves Me);Whitney Houston;1987;2;;i wanna dance with somebody;;
 Sweet Child O' Mine;Guns N' Roses;1987;2;;;;
 With or Without You;U2;1987;2;;;;
 Smooth Criminal;Michael Jackson;1987;2;;;;
 It's a Sin;Pet Shop Boys;1987;2;;;;
-Nothing's Gonna Stop Us Now;Starship;1987;2;;;;
+Nothing's Gonna Stop Us Now;Starship;1987;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 The Look;Roxette;1988;2;;;;
 Don't Worry, Be Happy;Bobby McFerrin;1988;2;;;;
-Like a Prayer;Madonna;1989;2;;;;
-Personal Jesus;Depeche Mode;1989;2;;;;
+Like a Prayer;Madonna;1989;2;;;early;"1989; az iTunes 1985-ös dátuma hibás"
+Personal Jesus;Depeche Mode;1989;2;;;early;"1989 augusztusi kislemez; az iTunes 1987-es dátuma hibás"
 Lambada;Kaoma;1989;2;;;;
 Vogue;Madonna;1990;2;;;;
 Nothing Compares 2 U;Sinéad O'Connor;1990;2;;;;
 U Can't Touch This;MC Hammer;1990;2;;;;
 Wind of Change;Scorpions;1990;2;;;;
-Enjoy the Silence;Depeche Mode;1990;2;;;;
+Enjoy the Silence;Depeche Mode;1990;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 Smells Like Teen Spirit;Nirvana;1991;2;;;;
 Losing My Religion;R.E.M.;1991;2;;;;
 Enter Sandman;Metallica;1991;2;;;;
 November Rain;Guns N' Roses;1991;2;;;;
-Black or White;Michael Jackson;1991;2;;;;
-Rhythm Is a Dancer;SNAP!;1992;2;;;;
-It's My Life;Dr. Alban;1992;2;;;;
+Black or White;Michael Jackson;1991;2;;;early;"1991 novemberi kislemez (Dangerous); az iTunes 1989-es dátuma hibás"
+Rhythm Is a Dancer;SNAP!;1992;2;;;early;"1992 márciusi kislemez; az iTunes 1991-es dátuma hibás"
+It's My Life;Dr. Alban;1992;2;;;early;"1992-es kislemez (One Love); az iTunes 1991-es dátuma hibás"
 All That She Wants;Ace of Base;1992;2;;;;
 Creep;Radiohead;1992;2;;;;
 What's Up?;4 Non Blondes;1992;2;;;;
-What Is Love;Haddaway;1993;2;;;;
-No Limit;2 Unlimited;1993;2;;;;
+What Is Love;Haddaway;1993;2;;7 mix;early;"1993-as kislemez; az iTunes 1992-es dátuma hibás ; az eredeti 7"" Mix változat, nem a 2003-as Reloaded"
+No Limit;2 Unlimited;1993;2;;;early;"1993 januári kislemez; az iTunes 1992-es dátuma hibás"
 Mr. Vain;Culture Beat;1993;2;;;;
-The Rhythm of the Night;Corona;1994;1;;;;
+The Rhythm of the Night;Corona;1993;2;;;;1993 novemberében jelent meg Olaszországban (iTunes: 1993-11-04)
 Zombie;The Cranberries;1994;2;;;;
-Basket Case;Green Day;1994;2;;;;
+Basket Case;Green Day;1994;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 All I Want for Christmas Is You;Mariah Carey;1994;2;;;;
 Scatman (Ski-Ba-Bop-Ba-Dop-Bop);Scatman John;1994;2;Scatman John;scatman;;
 Wonderwall;Oasis;1995;2;;;;
@@ -157,12 +157,12 @@ Don't Speak;No Doubt;1995;2;;;;
 Wannabe;Spice Girls;1996;2;;;;
 Killing Me Softly with His Song;Fugees;1996;2;;killing me softly;;
 Freed from Desire;Gala;1996;2;;;;
-Coco Jamboo;Mr. President;1996;2;;;;
+Coco Jamboo;Mr. President;1996;2;;;early;"1996 tavaszi kislemez; az iTunes 1995-ös albumdátuma hibás"
 Barbie Girl;Aqua;1997;2;;;;
 Song 2;Blur;1997;2;;;;
 Bitter Sweet Symphony;The Verve;1997;2;;;;
 Angels;Robbie Williams;1997;2;;;;
-Torn;Natalie Imbruglia;1997;2;;;;
+Torn;Natalie Imbruglia;1997;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 Save Tonight;Eagle-Eye Cherry;1997;2;;;;
 Everybody (Backstreet's Back);Backstreet Boys;1997;2;;everybody;;
 ...Baby One More Time;Britney Spears;1998;2;Baby One More Time Britney Spears;baby one more time;;
@@ -178,7 +178,7 @@ Freestyler;Bomfunk MC's;1999;2;;;;
 Sandstorm;Darude;1999;2;;;;
 One More Time;Daft Punk;2000;2;;;;
 Lady (Hear Me Tonight);Modjo;2000;2;;lady;;
-Bye Bye Bye;*NSYNC;2000;2;Bye Bye Bye NSYNC;;;
+Bye Bye Bye;*NSYNC;2000;2;Bye Bye Bye NSYNC;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 In the End;Linkin Park;2000;2;;;;
 Yellow;Coldplay;2000;2;;;;
 It's My Life;Bon Jovi;2000;2;;;;
@@ -186,50 +186,50 @@ Can't Get You Out of My Head;Kylie Minogue;2001;2;;;;
 Whenever, Wherever;Shakira;2001;2;;;;
 Without Me;Eminem;2002;2;;;;
 Complicated;Avril Lavigne;2002;2;;;;
-Asereje (The Ketchup Song);Las Ketchup;2002;1;Ketchup Song Las Ketchup;asereje|ketchup song;;
-Satisfaction;Benny Benassi;2002;2;;;;
+Asereje (The Ketchup Song);Las Ketchup;2002;1;Ketchup Song Las Ketchup;spanish version;early;"2002; az iTunes 1995-ös dátuma hibás ; az eredeti spanyol változat (Hijas del Tomate)"
+Satisfaction;Benny Benassi;2002;2;;;early;"2002-es kislemez; az iTunes 2000-es dátuma hibás"
 Hey Ya!;Outkast;2003;2;;;;
 Crazy in Love;Beyoncé;2003;2;;;;
 Where Is the Love?;The Black Eyed Peas;2003;2;;;;
 Seven Nation Army;The White Stripes;2003;2;;;;
 In da Club;50 Cent;2003;2;;;;
 Bring Me to Life;Evanescence;2003;2;;;;
-Toxic;Britney Spears;2003;2;;;;
-Dragostea din tei;O-Zone;2003;1;;;;
-Yeah!;Usher;2004;2;;;;
-Somebody Told Me;The Killers;2004;2;;;;
+Toxic;Britney Spears;2003;2;;;early;"In the Zone (2003 november); az iTunes 1991-es dátuma hibás"
+Dragostea din tei;O-Zone;2003;1;;;early;"2003 (Románia); az iTunes 1990-es dátuma hibás"
+Yeah!;Usher;2004;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+Somebody Told Me;The Killers;2004;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 Boulevard of Broken Dreams;Green Day;2004;2;;;;
 Call on Me;Eric Prydz;2004;2;;;;
 Feel Good Inc.;Gorillaz;2005;2;;;;
-Bad Day;Daniel Powter;2005;2;;;;
-Crazy;Gnarls Barkley;2006;2;;;;
+Bad Day;Daniel Powter;2005;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+Crazy;Gnarls Barkley;2006;2;;;early;"hivatalosan 2006 márciusában jelent meg (2005 végén csak rádiós premier); az iTunes 2005-ös dátuma ebből ered"
 Rehab;Amy Winehouse;2006;2;;;;
-Hips Don't Lie;Shakira;2006;2;;;;
-SexyBack;Justin Timberlake;2006;2;;;;
-Chasing Cars;Snow Patrol;2006;2;;;;
-Grace Kelly;MIKA;2007;2;;;;
+Hips Don't Lie;Shakira;2006;2;;;early;"2006 februári kislemez; az iTunes az Oral Fixation Vol. 2 eredeti (2005-ös) albumdátumát mutatja, a dal a 2006-os újrakiadásra került fel"
+SexyBack;Justin Timberlake;2006;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+Chasing Cars;Snow Patrol;2006;2;;;early;"Eyes Open (2006); az iTunes 2005-ös dátuma hibás"
+Grace Kelly;MIKA;2007;2;;;early;"2007 januári kislemez; a 2006-os dátum előrendelési metaadat"
 Umbrella;Rihanna;2007;2;;;;
-Bleeding Love;Leona Lewis;2007;2;;;;
-Valerie;Mark Ronson;2007;2;;;;
+Bleeding Love;Leona Lewis;2007;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+Valerie;Mark Ronson;2007;2;;;early;"Version (2007); az iTunes 2006-os dátuma hibás"
 Poker Face;Lady Gaga;2008;2;;;;
 I Kissed a Girl;Katy Perry;2008;2;;;;
 Viva La Vida;Coldplay;2008;2;;;;
-Sex on Fire;Kings of Leon;2008;2;;;;
+Sex on Fire;Kings of Leon;2008;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 Single Ladies (Put a Ring on It);Beyoncé;2008;2;;single ladies;;
 Hot;INNA;2008;2;;;;
 I Gotta Feeling;The Black Eyed Peas;2009;2;;;;
 Bad Romance;Lady Gaga;2009;2;;;;
 Stereo Love;Edward Maya;2009;2;;;;
 Alors on danse;Stromae;2009;2;;;;
-When Love Takes Over;David Guetta;2009;2;;;;
+When Love Takes Over;David Guetta;2009;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 Rolling in the Deep;Adele;2010;2;;;;
 Just the Way You Are;Bruno Mars;2010;2;;;;
 Waka Waka (This Time for Africa);Shakira;2010;2;;waka waka;;
-Mr. Saxobeat;Alexandra Stan;2010;2;;;;
+Mr. Saxobeat;Alexandra Stan;2010;2;;;early;"2010 (Románia); az iTunes 2005-ös dátuma hibás"
 Someone Like You;Adele;2011;2;;;;
 Somebody That I Used to Know;Gotye;2011;2;;;;
 Party Rock Anthem;LMFAO;2011;2;;;;
-Moves Like Jagger;Maroon 5;2011;2;;;;
+Moves Like Jagger;Maroon 5;2011;2;;;early;"2011 júniusi kislemez; az iTunes 2010-es dátuma hibás"
 We Found Love;Rihanna;2011;2;;;;
 Call Me Maybe;Carly Rae Jepsen;2011;2;;;;
 Gangnam Style;PSY;2012;2;;;;
@@ -244,19 +244,19 @@ Uptown Funk;Mark Ronson;2014;2;;;;
 Shake It Off;Taylor Swift;2014;2;;;;
 Thinking Out Loud;Ed Sheeran;2014;2;;;;
 Chandelier;Sia;2014;2;;;;
-Rather Be;Clean Bandit;2014;2;;;;
+Rather Be;Clean Bandit;2014;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 Lean On;Major Lazer;2015;2;;;;
-Hello;Adele;2015;2;;;;
-Can't Feel My Face;The Weeknd;2015;2;;;;
-Sorry;Justin Bieber;2015;2;;;;
-7 Years;Lukas Graham;2015;2;;;;
-Cheap Thrills;Sia;2016;2;;;;
-One Dance;Drake;2016;2;;;;
+Hello;Adele;2015;2;;;early;"2015 októberi kislemez; az iTunes 2012-es dátuma hibás"
+Can't Feel My Face;The Weeknd;2015;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+Sorry;Justin Bieber;2015;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+7 Years;Lukas Graham;2015;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
+Cheap Thrills;Sia;2015;2;;;;2015 decemberében jelent meg promóciós kislemezként (iTunes: 2015-12-17)
+One Dance;Drake;2016;2;;;reserve;tartalék – a pakliméret (kb. 450) miatt kimarad
 Human;Rag'n'Bone Man;2016;2;;;;
 Shape of You;Ed Sheeran;2017;2;;;;
 Despacito;Luis Fonsi;2017;2;;;;
 Believer;Imagine Dragons;2017;2;;;;
-New Rules;Dua Lipa;2017;2;;;;
+New Rules;Dua Lipa;2017;2;;;early;"2017 júliusi kislemez; az iTunes 2016-os dátuma hibás"
 Havana;Camila Cabello;2017;2;;;;
 Perfect;Ed Sheeran;2017;2;;;;
 Old Town Road;Lil Nas X;2018;2;;;;
@@ -271,7 +271,7 @@ Heat Waves;Glass Animals;2020;2;;;;
 Save Your Tears;The Weeknd;2020;2;;;;
 drivers license;Olivia Rodrigo;2021;2;;;;
 good 4 u;Olivia Rodrigo;2021;2;;;;
-Bad Habits;Ed Sheeran;2021;2;;;;
+Bad Habits;Ed Sheeran;2021;2;;;early;"2021 júniusi kislemez; az iTunes 2020-as dátuma hibás"
 STAY;The Kid LAROI & Justin Bieber;2021;2;;;;
 MONTERO (Call Me By Your Name);Lil Nas X;2021;2;;montero;;
 Cold Heart (PNAU Remix);Elton John & Dua Lipa;2021;2;;cold heart;;
@@ -284,13 +284,13 @@ Flowers;Miley Cyrus;2023;2;;;;
 Tattoo;Loreen;2023;2;;;;
 Daylight;David Kushner;2023;2;;;;
 Paint The Town Red;Doja Cat;2023;2;;;;
-Lose Control;Teddy Swims;2023;2;;;;
+Lose Control;Teddy Swims;2023;2;;;early;"2023 júniusi kislemez; az iTunes 2005-ös dátuma hibás"
 Espresso;Sabrina Carpenter;2024;2;;;;
 Beautiful Things;Benson Boone;2024;2;;;;
 Good Luck, Babe!;Chappell Roan;2024;2;;;;
 Die With A Smile;Lady Gaga & Bruno Mars;2024;2;;;;
 APT.;ROSÉ & Bruno Mars;2024;2;;;;
 BIRDS OF A FEATHER;Billie Eilish;2024;2;;;;
-Ordinary;Alex Warren;2025;2;;;;
+Ordinary;Alex Warren;2025;2;;;early;"2025 februári kislemez; az iTunes a 2024-es „Chapter 1” kiadás dátumát mutatja"
 Abracadabra;Lady Gaga;2025;2;;;;
 Manchild;Sabrina Carpenter;2025;2;;;;

@@ -1,0 +1,432 @@
+# Időszalag paklik – jelentés
+
+Generálta: `resolve.py`. Forrás: `zene_hu.csv`, `zene_intl.csv`, `film.csv`; iTunes Search API, `country=hu`.
+
+## Végső darabszámok
+
+- Zene: **460** dal (magyar: 190, külföldi: 270)
+- Film: **177** film
+
+| Évtized | Zene – magyar | Zene – külföldi | Film |
+|---|---:|---:|---:|
+| 1930s | 0 | 0 | 3 |
+| 1940s | 0 | 0 | 2 |
+| 1950s | 0 | 0 | 2 |
+| 1960s | 16 | 28 | 18 |
+| 1970s | 15 | 42 | 22 |
+| 1980s | 19 | 50 | 34 |
+| 1990s | 28 | 46 | 37 |
+| 2000s | 35 | 37 | 26 |
+| 2010s | 49 | 39 | 24 |
+| 2020s | 28 | 28 | 9 |
+
+## Kiesett tételek (52)
+
+- [HU] Aradszky László – Nem csak a húszéveseké a világ (1969) — bizonytalan év (1969), az iTunes nem erősíti meg (legkorábbi: 2007, Égek A Vágytól...)
+- [HU] Korda György – Reptér (1972) — csak élő/remix/feldolgozás változat: Reptér (B-Sensual Remix) [Reptér (B-Sensual Remix) - Single]
+- [HU] Kovács Kati – Add már, Uram, az esőt! (1971) — nincs biztos iTunes-találat
+- [HU] Cserháti Zsuzsa – Kicsi, gyere velem rózsát szedni (1975) — bizonytalan év (1975), az iTunes nem erősíti meg (legkorábbi: 1988, Úgy Szeretném Meghálálni (Hungaroton Classics))
+- [HU] Cserháti Zsuzsa – Édes kisfiam (1977) — bizonytalan év (1977), az iTunes nem erősíti meg (legkorábbi: 1986, Régi Dal a Zongorán (Hungaroton Classics))
+- [HU] Illés – Sárika, keresem a házadat (1968) — bizonytalan év (1968), az iTunes nem erősíti meg (legkorábbi: 1990, 1967-69)
+- [HU] Illés – Miért hagytuk, hogy így legyen (1969) — bizonytalan év (1969), az iTunes nem erősíti meg (legkorábbi: 1993, Az Illés együttes összes kislemeze (Hungaroton Classics))
+- [HU] Omega – Nem tudom a neved (1969) — bizonytalan év (1969), az iTunes nem erősíti meg (legkorábbi: 1977, Az Omega Összes Koncertfelvétele Ii. (Hungaroton Classics))
+- [HU] Omega – Léna (1968) — bizonytalan év (1968), az iTunes nem erősíti meg (legkorábbi: 1977, Csillagok útján - Skyrover)
+- [HU] Metro – Gyémánt és arany (1969) — bizonytalan év (1969), az iTunes nem erősíti meg (legkorábbi: 1990, 1967-69)
+- [HU] Metro – Mostanában (1968) — bizonytalan év (1968), az iTunes nem erősíti meg (legkorábbi: 1990, 1967-69)
+- [HU] Neoton Família – Holnap hajnalig (1981) — bizonytalan év (1981), az iTunes nem erősíti meg (legkorábbi: 1988, Aranyalbum - Santa Maria és a többiek)
+- [HU] Korál – Maradj velem (1991) — az iTunes korábbi évet mutat (1990, 1990-06-27: Utolsó szerelmes dal – Rockdalok szakításhoz), mint a listában (1991)
+- [HU] Edda Művek – Minden sarkon álltam már (1980) — bizonytalan év (1980), az iTunes nem erősíti meg (legkorábbi: 1990, Best of Edda '80-'90)
+- [HU] Edda Művek – Álmodtam egy világot (1994) — az iTunes korábbi évet mutat (1992, 1992-01-01: Az Edda két arca), mint a listában (1994)
+- [HU] Edda Művek – Elhagyom a várost (1983) — bizonytalan év (1983), az iTunes nem erősíti meg (legkorábbi: 1984, Útravaló 1. (Hungaroton Classics))
+- [HU] Bikini – Adj helyet (1985) — bizonytalan év (1985), az iTunes nem erősíti meg (legkorábbi: 1993, Válogatás)
+- [HU] Bikini – Közeli helyeken (1987) — bizonytalan év (1987), az iTunes nem erősíti meg (legkorábbi: 1996, A Bikini legnagyobb slágerei)
+- [HU] Bikini – Ki visz haza (1986) — bizonytalan év (1986), az iTunes nem erősíti meg (legkorábbi: 1991, A Sötétebbik Oldal)
+- [HU] Bikini – Fagyi (1994) — az iTunes korábbi évet mutat (1993, 1993-07-23: Válogatás), mint a listában (1994)
+- [HU] Hungária – Hotel Menthol (1981) — nincs biztos iTunes-találat
+- [HU] Beatrice – Azok a boldog, szép napok (1980) — nincs biztos iTunes-találat
+- [HU] Beatrice – Nyolc óra munka (1980) — bizonytalan év (1980), az iTunes nem erősíti meg (legkorábbi: 1996, 100% Magyar Retro Sláger)
+- [HU] Piramis – Szállj fel magasra (1977) — bizonytalan év (1977), az iTunes nem erősíti meg (legkorábbi: 1992, Exclusive)
+- [HU] Piramis – Ajándék (1979) — bizonytalan év (1979), az iTunes nem erősíti meg (legkorábbi: 1989, 4. - A Nagy Buli)
+- [HU] Piramis – Kóbor angyal (1978) — bizonytalan év (1978), az iTunes nem erősíti meg (legkorábbi: 1989, Ajándék)
+- [HU] P. Mobil – Kétforintos dal (1978) — bizonytalan év (1978), az iTunes nem erősíti meg (legkorábbi: 1998, Az "Első" Nagylemez '78 (Láng Művelődési Központ, 1978))
+- [HU] P. Mobil – Menj tovább (1979) — bizonytalan év (1979), az iTunes nem erősíti meg (legkorábbi: 1998, Az "Első" Nagylemez '78 (Láng Művelődési Központ, 1978))
+- [HU] Dolly Roll – Vakáció (1983) — bizonytalan év (1983), az iTunes nem erősíti meg (legkorábbi: 1987, Dolly Roll)
+- [HU] Kft – Bál az Operában (1983) — bizonytalan év (1983), az iTunes nem erősíti meg (legkorábbi: 1989, Balatoni nyár (Hungaroton Classics))
+- [HU] Kft – Afrika (1983) — bizonytalan év (1983), az iTunes nem erősíti meg (legkorábbi: 1985, Pop-Tari-Top: Sikerlista '85 (Hungaroton Classics))
+- [HU] Demjén Ferenc – Hogyan tudnék élni nélküled (1984) — bizonytalan év (1984), az iTunes nem erősíti meg (legkorábbi: 1993, Hat)
+- [HU] Zorán – Kell ott fenn egy ország (1985) — bizonytalan év (1985), az iTunes nem erősíti meg (legkorábbi: 1996, Zoran Koncert 1996 - Archivum)
+- [HU] Zorán – Majd egyszer (1977) — bizonytalan év (1977), az iTunes nem erősíti meg (legkorábbi: 1996, Zoran Koncert 1996 - Archivum)
+- [HU] Kispál és a Borz – Csillag vagy fecske (1998) — bizonytalan év (1998), az iTunes nem erősíti meg (legkorábbi: 2003, 20 Év)
+- [HU] Kispál és a Borz – De szeretnék (2000) — bizonytalan év (2000), az iTunes nem erősíti meg (legkorábbi: 2002, 20 Év)
+- [HU] Splash – Tedd fel a kezed (1999) — bizonytalan év (1999), az iTunes nem erősíti meg (legkorábbi: 2005, Újra)
+- [HU] Hooligans – Paradicsom (2004) — bizonytalan év (2004), az iTunes nem erősíti meg (legkorábbi: 2010, Best of 1996-2011 (Remastered))
+- [HU] Tankcsapda – Mennyország Tourist (2003) — csak élő/remix/feldolgozás változat: Mennyország Tourist (Live) [Elektromágnes (Live)]
+- [HU] Tankcsapda – Egyszerű dal (2007) — csak élő/remix/feldolgozás változat: Egyszerű Dal (Live) [Elektromágnes (Live)]
+- [HU] Tankcsapda – Azt mondom, állj! (2009) — bizonytalan év (2009), az iTunes nem erősíti meg (legkorábbi: 2013, Igazi Hiénák (Remastered))
+- [HU] Magna Cum Laude – Színezd újra (2007) — az iTunes korábbi évet mutat (2006, 2006-05-26: Jubileum), mint a listában (2007)
+- [HU] Majka – Mindenki táncol (2017) — csak élő/remix/feldolgozás változat: Mindenki Táncol (Suck My Disco Remix) [Mindenki Táncol /90'/ (Remixes) - EP]
+- Radiohead – Creep (1992) — csak élő/remix/feldolgozás változat: Creep (Acoustic) [Creep - EP]
+- Green Day – Boulevard of Broken Dreams (2004) — nincs biztos iTunes-találat
+- [film] A nagy szökés / Elmer Bernstein – The Great Escape March (1963) — nincs biztos iTunes-találat
+- [film] Mary Poppins / Julie Andrews – Supercalifragilisticexpialidocious (1964) — nincs biztos iTunes-találat
+- [film] Mechanikus narancs / Wendy Carlos – Title Music from A Clockwork Orange (1971) — nincs biztos iTunes-találat
+- [film] Hair / Ren Woods – Aquarius (1979) — nincs biztos iTunes-találat
+- [film] E.T. – A földönkívüli / John Williams – Flying Theme (1982) — nincs biztos iTunes-találat
+- [film] Az élet szép / Nicola Piovani – La vita è bella (1997) — nincs biztos iTunes-találat
+- [film] Gettómilliomos / A. R. Rahman – Jai Ho (2008) — nincs biztos iTunes-találat
+
+## Kézzel kihagyott tételek (21)
+
+- [HU] Máté Péter – Elmegyek (1978) — az év nem igazolható: az iTunes 1978-as dátuma egy egységes dátumú válogatásé (Rohan az idő)
+- [HU] Hungária – Csavard fel a szőnyeget (1981) — az év nem igazolható (az iTunes 1978-as dátuma egységes dátumú válogatásé)
+- [HU] Karthago – Requiem (1981) — az iTunes 1971-es dátuma hibás (az együttes 1979-ben alakult), az eredeti év nem igazolható
+- [HU] Karthago – Barátok nélkül (1981) — az iTunes 1971-es dátuma hibás (az együttes 1979-ben alakult), az eredeti év nem igazolható
+- [HU] Zorán – Az ünnep (1990) — az év nem igazolható: az 1990-es dátum a Zorán 1977–1990 válogatásé
+- [HU] Zorán – Ahogy volt, úgy volt (1990) — az év nem igazolható: az 1990-es dátum a Zorán 1977–1990 válogatásé
+- [HU] Republic – Szállj el, kismadár (1996) — az év nem igazolható: az iTunes legkorábbi változata egy 1996-os koncertlemez
+- [HU] R-GO – Szerelmes vagyok, mint egy nagyágyú (1985) — az év nem igazolható (iTunes csak 1991-es válogatást ismer)
+- [HU] Koncz Zsuzsa – Ha én rózsa volnék (1969) — az eredeti év nem igazolható (iTunes legkorábbi: 1983, koncertlemez)
+- [HU] Koncz Zsuzsa – Kertész leszek (1972) — az eredeti év nem igazolható (iTunes legkorábbi: 1989)
+- [HU] Koncz Zsuzsa – Valahol egy lány (1971) — az eredeti év nem igazolható (iTunes: Aranyalbum 1967–1973)
+- [HU] Máté Péter – Most élsz (1981) — az eredeti év nem igazolható (iTunes legkorábbi: 2004)
+- [HU] Locomotiv GT – Álomarcú lány (1974) — kevésbé ismert, kihagyva
+- [film] Halloween / John Carpenter – Halloween Theme (1978) — az iTunes csak John Carpenter későbbi (2016-os, 2018-as) újrafelvételeit ismeri, az 1978-as eredetit nem
+- [film] Mission: Impossible / Adam Clayton & Larry Mullen – Theme from Mission: Impossible (1996) — a magyar iTunes-ban nem elérhető
+- [film] A Da Vinci-kód / Hans Zimmer – Chevaliers de Sangreal (2006) — a magyar iTunes-ban csak koncertfelvétel érhető el
+- [film] Coco / Anthony Gonzalez – Remember Me (2017) — csak a spanyol nyelvű változat érhető el; Magyarországon kevésbé ismert
+- [film] Hófehérke és a hét törpe / The Dwarfs – Heigh-Ho (1937) — csak egyveleg (medley) érhető el
+- [film] Macskafogó / Deák Tamás – Macskafogó (főcímzene) (1986) — az iTunes-ban nincs eredeti filmzene-felvétel (csak feldolgozások vagy a folytatás zenéje)
+- [film] Üvegtigris / (filmzene) – Üvegtigris (filmzene) (2001) — az iTunes-ban nincs eredeti filmzene-felvétel (csak feldolgozások vagy a folytatás zenéje)
+- [film] Indul a bakterház / (filmzene) – Indul a bakterház (filmzene) (1980) — az iTunes-ban nincs eredeti filmzene-felvétel (csak feldolgozások vagy a folytatás zenéje)
+
+## Tartalék (a pakliméret miatt kihagyva, x=reserve) (23)
+
+- Fleetwood Mac – Dreams (1977) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- David Bowie – Heroes (1977) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- The Human League – Don't You Want Me (1981) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Kim Wilde – Kids in America (1981) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Talk Talk – It's My Life (1984) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Tina Turner – What's Love Got to Do with It (1984) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Starship – Nothing's Gonna Stop Us Now (1987) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Depeche Mode – Enjoy the Silence (1990) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Green Day – Basket Case (1994) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Natalie Imbruglia – Torn (1997) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- *NSYNC – Bye Bye Bye (2000) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Usher – Yeah! (2004) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- The Killers – Somebody Told Me (2004) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Daniel Powter – Bad Day (2005) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Justin Timberlake – SexyBack (2006) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Leona Lewis – Bleeding Love (2007) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Kings of Leon – Sex on Fire (2008) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- David Guetta – When Love Takes Over (2009) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Clean Bandit – Rather Be (2014) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- The Weeknd – Can't Feel My Face (2015) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Justin Bieber – Sorry (2015) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Lukas Graham – 7 Years (2015) — tartalék – a pakliméret (kb. 450) miatt kimarad
+- Drake – One Dance (2016) — tartalék – a pakliméret (kb. 450) miatt kimarad
+
+## Megjelölt, de megtartott tételek (284)
+
+Ezeknél az év nem „biztos” kategóriájú, vagy a felvétel/egyezés különleges. Mindegyiket átnéztem.
+
+- [HU] Szécsi Pál – Csak egy tánc volt (1967) — valószínű év; iTunes legkorábbi: 1967 (Táncdalfesztivál 1967: Csuda jó fej - Csak egy tánc volt (Hungaroton Classics) - Single)
+- [HU] Szécsi Pál – Egy szál harangvirág (1970) — bizonytalan év, az iTunes megerősíti (1970)
+- [HU] Zalatnay Sarolta – Nem várok holnapig (1967) — valószínű év; iTunes legkorábbi: 1967 (Slágerstaféta)
+- [HU] Toldy Mária – Rövid az élet (1967) — bizonytalan év, az iTunes megerősíti (1967)
+- [HU] Aradszky László – Isten véled, édes Piroskám (1968) — bizonytalan év, az iTunes megerősíti (1968)
+- [HU] Mary Zsuzsi – Mama (1968) — bizonytalan év, az iTunes megerősíti (1968)
+- [HU] Korda György – Lady Carneval (1969) — valószínű év; iTunes legkorábbi: 1969 (Lady Carneval / Dalmát elégia (Hungaroton Classics) - Single)
+- [HU] Kovács Kati – Nem leszek a játékszered (1966) — valószínű év; iTunes legkorábbi: 1991 (I. Táncdalfesztivál '66); az I. Táncdalfesztivál ('66) dala; a korábbi 1967-es tippem javítva
+- [HU] Kovács Kati – Most kéne abbahagyni (1970) — bizonytalan év, az iTunes megerősíti (1970)
+- [HU] Kovács Kati – Úgy szeretném meghálálni (1979) — bizonytalan év, az iTunes megerősíti (1979)
+- [HU] Koncz Zsuzsa – Rohan az idő (1966) — bizonytalan év, az iTunes megerősíti (1966)
+- [HU] Máté Péter – Azt súgta a szél (1970) — bizonytalan év, az iTunes megerősíti (1970)
+- [HU] Máté Péter – Egy darabot a szívemből (1979) — bizonytalan év, az iTunes megerősíti (1979)
+- [HU] Illés – Az utcán (1966) — valószínű év; iTunes legkorábbi: 1982 (Illés 1965 - 1969 (Hungaroton Classics))
+- [HU] Illés – Little Richard (1968) — valószínű év; iTunes legkorábbi: 1968 (Tánczene - Single); az iTunes eredeti kislemez-dátuma (Tánczene, 1968) alapján javítva
+- [HU] Illés – Amikor én még kissrác voltam (1968) — valószínű év; iTunes legkorábbi: 1968 (Tessék Választani!)
+- [HU] Omega – Petróleumlámpa (1969) — valószínű év; iTunes legkorábbi: 1969 (10000 lépés)
+- [HU] Omega – Ezüst eső (1979) — valószínű év; iTunes legkorábbi: 1979 (Gammapolisz - Gammapolis); a Gammapolis (1979) albumról; az 1977-es tippem téves volt
+- [HU] Locomotiv GT – Ringasd el magad (1972) — valószínű év; iTunes legkorábbi: 1973 („Képzelt riport egy amerikai popfesztiválról” (feat. Vígszínház együttese, Béla Ernyei, Eva Almasi, Peter Balazs, Ilona Beres, László Tóth Tahi, Anna Adamis, Gábor Presser, Erika Szegedi, Erzsebet Kutvolgyi, Marta Egri, Eva Szerencsi & Tibor Déry)); az LGT 1972-es Ringasd el magad albumának címadó dala (1973-ban a Képzelt riportba is bekerült)
+- [HU] Locomotiv GT – Ő még csak tizennégy (1974) — valószínű év; iTunes legkorábbi: 1974 (Adamis Anna legnagyobb slágerei)
+- [HU] Locomotiv GT – A kicsi, a nagy, az Artúr és az Indián (1974) — valószínű év; iTunes legkorábbi: 1974 (Locomotiv GT V.)
+- [HU] Locomotiv GT – Miénk itt a tér (1973) — valószínű év; iTunes legkorábbi: 1992 (Bummm!); a Bummm! (1973) albumról; az 1980-as tippem téves volt
+- [HU] Locomotiv GT – Neked írom a dalt (1974) — valószínű év; iTunes legkorábbi: 1974 (LGT - V. (Hungaroton Classics) (3.-4. lemezoldal)); az iTunes szerint a Locomotiv GT V. albumon jelent meg (1974); az 1983-as tippem téves volt
+- [HU] Locomotiv GT – Embertelen dal (1980) — bizonytalan év, az iTunes megerősíti (1980)
+- [HU] Neoton Família – Vándorének (1976) — bizonytalan év, az iTunes megerősíti (1976)
+- [HU] Neoton Família – Santa Maria (1979) — valószínű év; iTunes legkorábbi: 1979 (Disco Story... (Hungaroton Classics))
+- [HU] Neoton Família – Don Quijote (1981) — valószínű év; iTunes legkorábbi: 1981 (Disco Party 2. (Hungaroton Classics)); az iTunes eredeti dátuma (1981) alapján javítva
+- [HU] Neoton Família – Kétszázhúsz felett (1984) — bizonytalan év, az iTunes megerősíti (1984)
+- [HU] Neoton Família – Sandokan (1983) — bizonytalan év, az iTunes megerősíti (1983)
+- [HU] Kati és a Kerek Perec – Titanic (1979) — bizonytalan év, az iTunes megerősíti (1979)
+- [HU] Vikidál Gyula – Szállj fel, szabad madár! (1983) — laza címegyezés: „III. Koppány vezér: Szállj fel, szabad madár!”; István, a király (rockopera, 1983)
+- [HU] Korál – Homok a szélben (1981) — bizonytalan év, az iTunes megerősíti (1981)
+- [HU] Korál – Ne állj meg soha (1984) — bizonytalan év, az iTunes megerősíti (1984)
+- [HU] Korál – Kőfalak leomlanak (1985) — bizonytalan év, az iTunes megerősíti (1985)
+- [HU] Edda Művek – Kölyköd voltam (1980) — valószínű év; iTunes legkorábbi: 1990 (Best of Edda '80-'90)
+- [HU] Edda Művek – Éjjel érkezem (1986) — valószínű év; iTunes legkorábbi: 1986 (Pop-Tari-Top '86 sikerlista montázs (Hungaroton Classics)); az iTunes szerint már az 1986-os Pop-Tari-Top sikerlistán szerepelt; az 1987-es tippem javítva
+- [HU] Hungária – Csókkirály (1980) — bizonytalan év, az iTunes megerősíti (1980)
+- [HU] Hungária – Multimilliomos jazzdobos (1981) — bizonytalan év, az iTunes megerősíti (1981)
+- [HU] Dolly Roll – Gina (1986) — bizonytalan év, az iTunes megerősíti (1986)
+- [HU] R-GO – Rég várok valakire (1986) — bizonytalan év, az iTunes megerősíti (1986)
+- [HU] Demjén Ferenc – Szerelem első vérig (1986) — valószínű év; iTunes legkorábbi: 1986 (Pop-Tari-Top '86 sikerlista montázs (Hungaroton Classics)); a film (1986) címadó dala; az iTunes eredeti dátuma 1986
+- [HU] Demjén Ferenc – Jöjj vissza, vándor (1990) — bizonytalan év, az iTunes megerősíti (1990)
+- [HU] Delhusa Gjon – Rómeó és Júlia (1988) — bizonytalan év, az iTunes megerősíti (1988)
+- [HU] Zorán – Apám hitte (1978) — valószínű év; iTunes legkorábbi: 1978 (Azok a hetvenes évek... I.); az iTunes eredeti dátuma (1978, Zorán II. korszak) alapján javítva
+- [HU] Bonanza Banzai – Induljon a banzáj! (1989) — valószínű év; iTunes legkorábbi: 1989 (100% Magyar Retro Sláger)
+- [HU] Bonanza Banzai – Valami véget ért (1991) — valószínű év; iTunes legkorábbi: 1991 (Monumentum)
+- [HU] Bonanza Banzai – Kihalt minden (1990) — bizonytalan év, az iTunes megerősíti (1990)
+- [HU] Republic – Szeretni valakit valamiért (1991) — bizonytalan év, az iTunes megerősíti (1991)
+- [HU] Republic – Engedj közelebb (1992) — bizonytalan év, az iTunes megerősíti (1992)
+- [HU] Republic – A 67-es út (1994) — bizonytalan év, az iTunes megerősíti (1994)
+- [HU] Republic – Ha itt lennél velem (1994) — bizonytalan év, az iTunes megerősíti (1994)
+- [HU] Republic – Repül a bálna (1995) — bizonytalan év, az iTunes megerősíti (1995)
+- [HU] Republic – Kék és narancssárga (1998) — valószínű év; iTunes legkorábbi: 1998 (Levélváltás); a Levélváltás (1998, Cseh Tamással) albumról
+- [HU] Kispál és a Borz – Jönni fog egy lovas (1992) — bizonytalan év, az iTunes megerősíti (1992)
+- [HU] Kispál és a Borz – Zsákmányállat (1993) — bizonytalan év, az iTunes megerősíti (1993)
+- [HU] Kispál és a Borz – Emese (1997) — bizonytalan év, az iTunes megerősíti (1997)
+- [HU] Kispál és a Borz – Ha az életben (1998) — bizonytalan év, az iTunes megerősíti (1998)
+- [HU] Back II Black – Várj (1994) — bizonytalan év, az iTunes megerősíti (1994)
+- [HU] Back II Black – Szerelembomba (1998) — bizonytalan év, az iTunes megerősíti (1998)
+- [HU] Animal Cannibals – Hazafelé az út veszélyes (1994) — bizonytalan év, az iTunes megerősíti (1994)
+- [HU] Animal Cannibals – Takarítónő (1995) — bizonytalan év, az iTunes megerősíti (1995)
+- [HU] Ganxsta Zolee és a Kartel – Boom a fejbe! (1995) — bizonytalan év, az iTunes megerősíti (1995)
+- [HU] Emergency House – Dübörög a ház (1995) — bizonytalan év, az iTunes megerősíti (1995)
+- [HU] Soho Party – Gyere táncolj! (1994) — bizonytalan év, az iTunes megerősíti (1994)
+- [HU] Soho Party – Szállj! (1995) — bizonytalan év, az iTunes megerősíti (1995)
+- [HU] Soho Party – Az éjjel soha nem érhet véget (1998) — bizonytalan év, az iTunes megerősíti (1998)
+- [HU] Unique – Csillagtenger (1998) — bizonytalan év, az iTunes megerősíti (1998)
+- [HU] Unique – Mi van a nevedben (1998) — bizonytalan év, az iTunes megerősíti (1998)
+- [HU] Groovehouse – Hol vagy, nagy szerelem (1999) — bizonytalan év, az iTunes megerősíti (1999)
+- [HU] Groovehouse – Párizsi lány (1999) — bizonytalan év, az iTunes megerősíti (1999)
+- [HU] Groovehouse – Hajnal (2001) — bizonytalan év, az iTunes megerősíti (2001)
+- [HU] Groovehouse – Ébredj mellettem (2005) — bizonytalan év, az iTunes megerősíti (2005)
+- [HU] Kozmix – Kis világ (1999) — bizonytalan év, az iTunes megerősíti (1999)
+- [HU] Bon-Bon – Köszönöm, hogy vagy nekem (2000) — bizonytalan év, az iTunes megerősíti (2000)
+- [HU] Zanzibar – Szólj már (2001) — bizonytalan év, az iTunes megerősíti (2001)
+- [HU] Zanzibar – Szerelemről szó sem volt (2002) — bizonytalan év, az iTunes megerősíti (2002)
+- [HU] Hooligans – Tartson örökké (2000) — bizonytalan év, az iTunes megerősíti (2000)
+- [HU] Hooligans – A vér nem válik vízzé (2001) — bizonytalan év, az iTunes megerősíti (2001)
+- [HU] Hooligans – Félember (2006) — bizonytalan év, az iTunes megerősíti (2006)
+- [HU] Hooligans – Küzdj az álmodért (2010) — bizonytalan év, az iTunes megerősíti (2010)
+- [HU] Ákos – Ilyenek voltunk (1993) — bizonytalan év, az iTunes megerősíti (1993)
+- [HU] Ákos – Keresem az utam (2000) — bizonytalan év, az iTunes megerősíti (2000)
+- [HU] Quimby – Most múlik pontosan (2005) — bizonytalan év, az iTunes megerősíti (2005)
+- [HU] Quimby – Autó egy szerpentinen (2005) — bizonytalan év, az iTunes megerősíti (2005)
+- [HU] Quimby – Ajjajjaj (2009) — bizonytalan év, az iTunes megerősíti (2009)
+- [HU] Tankcsapda – Szevasz, öcsém (2019) — bizonytalan év, az iTunes megerősíti (2019)
+- [HU] NOX – Forogj, világ! (2005) — bizonytalan év, az iTunes megerősíti (2005)
+- [HU] Bëlga – Az a baj (2004) — bizonytalan év, az iTunes megerősíti (2004)
+- [HU] Rúzsa Magdi – Aprócska blues (2006) — bizonytalan év, az iTunes megerősíti (2006)
+- [HU] Magna Cum Laude – Vidéki sanzon (2006) — bizonytalan év, az iTunes megerősíti (2006)
+- [HU] Magna Cum Laude – Pálinka dal (2006) — bizonytalan év, az iTunes megerősíti (2006)
+- [HU] Caramel – Szállok a dallal (2005) — bizonytalan év, az iTunes megerősíti (2005)
+- [HU] Caramel – Lélekdonor (2010) — bizonytalan év, az iTunes megerősíti (2010)
+- [HU] Children of Distance – Emlékezz rám (2007) — bizonytalan év, az iTunes megerősíti (2007)
+- [HU] Children of Distance – Kedves naplóm (2010) — bizonytalan év, az iTunes megerősíti (2010)
+- [HU] Majka – Tündi bündi (2004) — bizonytalan év, az iTunes megerősíti (2004)
+- [HU] Majka – Belehalok (2012) — bizonytalan év, az iTunes megerősíti (2012)
+- [HU] Majka – Elvitted a szívemet (2013) — bizonytalan év, az iTunes megerősíti (2013)
+- [HU] Majka – Nekem ez jár (2013) — bizonytalan év, az iTunes megerősíti (2013)
+- [HU] Majka – Csak te létezel (2014) — bizonytalan év, az iTunes megerősíti (2014)
+- [HU] Majka – Füttyös (2018) — bizonytalan év, az iTunes megerősíti (2018)
+- [HU] Majka – A csúcson túl (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] ByeAlex – Kedvesem (2012) — bizonytalan év, az iTunes megerősíti (2012)
+- [HU] ByeAlex – Még mindig... (2015) — bizonytalan év, az iTunes megerősíti (2015)
+- [HU] Anna and the Barbies – Márti dala (2012) — bizonytalan év, az iTunes megerősíti (2012)
+- [HU] Punnany Massif – Élvezd (2011) — bizonytalan év, az iTunes megerősíti (2011)
+- [HU] Punnany Massif – Utolsó tánc (2015) — bizonytalan év, az iTunes megerősíti (2015)
+- [HU] Halott Pénz – Valami van a levegőben (2014) — bizonytalan év, az iTunes megerősíti (2014)
+- [HU] Halott Pénz – Darabokra törted a szívem (2015) — bizonytalan év, az iTunes megerősíti (2015)
+- [HU] Halott Pénz – Emlékszem, Sopronban (2016) — bizonytalan év, az iTunes megerősíti (2016)
+- [HU] Halott Pénz – Hol van az a lány (2018) — bizonytalan év, az iTunes megerősíti (2018)
+- [HU] Halott Pénz – Szétszeretlek (2022) — bizonytalan év, az iTunes megerősíti (2022)
+- [HU] Wellhello – Apuveddmeg (2014) — bizonytalan év, az iTunes megerősíti (2014)
+- [HU] Wellhello – Rakpart (2016) — bizonytalan év, az iTunes megerősíti (2016)
+- [HU] Wellhello – Nem olyan lány (2018) — bizonytalan év, az iTunes megerősíti (2018)
+- [HU] Kowalsky meg a Vega – Egy világon át (2014) — bizonytalan év, az iTunes megerősíti (2014)
+- [HU] Kowalsky meg a Vega – Mit mondjak még? (2016) — bizonytalan év, az iTunes megerősíti (2016)
+- [HU] Kowalsky meg a Vega – Tombold ki! (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] Kowalsky meg a Vega – Fehér holló (2023) — bizonytalan év, az iTunes megerősíti (2023)
+- [HU] Kis Grófo – Lej mamo lej (2014) — bizonytalan év, az iTunes megerősíti (2014)
+- [HU] Margaret Island – Eső (2015) — bizonytalan év, az iTunes megerősíti (2015)
+- [HU] Margaret Island – Veled minden (2016) — bizonytalan év, az iTunes megerősíti (2016)
+- [HU] Pápai Joci – Origo (2017) — bizonytalan év, az iTunes megerősíti (2017)
+- [HU] Péterfy Bori & Love Band – Ne keresd az igazit, az én voltam (2017) — bizonytalan év, az iTunes megerősíti (2017)
+- [HU] Follow The Flow – Maradok távol (2018) — bizonytalan év, az iTunes megerősíti (2018)
+- [HU] Follow The Flow – Nem tudja senki (2018) — bizonytalan év, az iTunes megerősíti (2018)
+- [HU] Follow The Flow – Anyám mondta (2018) — bizonytalan év, az iTunes megerősíti (2018)
+- [HU] Follow The Flow – Tavasz (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] AWS – Viszlát nyár (2017) — valószínű év; iTunes legkorábbi: 2017 (Fekete részem); a kislemez 2017 októberében jelent meg (A Dal 2018 győztese)
+- [HU] Bagossy Brothers Company – Olyan ő (2019) — bizonytalan év, az iTunes megerősíti (2019)
+- [HU] Bagossy Brothers Company – Van egy ház (2015) — bizonytalan év, az iTunes megerősíti (2015)
+- [HU] Carson Coma – Én még sohasem (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] Carson Coma – Kék Hullám Kemping (2021) — bizonytalan év, az iTunes megerősíti (2021)
+- [HU] Carson Coma – Immunissá válunk (2022) — bizonytalan év, az iTunes megerősíti (2022)
+- [HU] Valmar – Visz a vérem (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] Valmar – Álmatlan esték (2021) — bizonytalan év, az iTunes megerősíti (2021)
+- [HU] Valmar – Úristen (2022) — bizonytalan év, az iTunes megerősíti (2022)
+- [HU] Azahriah – Mind1 (2021) — bizonytalan év, az iTunes megerősíti (2021)
+- [HU] Azahriah – téveszmék (2022) — bizonytalan év, az iTunes megerősíti (2022)
+- [HU] Azahriah & Desh – Rét (2023) — bizonytalan év, az iTunes megerősíti (2023)
+- [HU] Azahriah & Desh – PANNONIA (2024) — bizonytalan év, az iTunes megerősíti (2024)
+- [HU] Azahriah – mariana.árok (2024) — bizonytalan év, az iTunes megerősíti (2024)
+- [HU] Desh – Apály (2023) — bizonytalan év, az iTunes megerősíti (2023)
+- [HU] Desh – MOKKA (2024) — bizonytalan év, az iTunes megerősíti (2024)
+- [HU] ByeAlex és a Slepp – Boldog leszek (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] Beton.Hofi – Bagira (2022) — bizonytalan év, az iTunes megerősíti (2022)
+- [HU] Dzsúdló – Spanom (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] Manuel – Tiara (2024) — bizonytalan év, az iTunes megerősíti (2024)
+- [HU] Krúbi – Schmuck (2018) — bizonytalan év, az iTunes megerősíti (2018)
+- [HU] Margaret Island – Boldogságtól (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] Aradszky László – Nem születtem grófnak (1968) — bizonytalan év, az iTunes megerősíti (1968)
+- [HU] Aradszky László – Szomszédasszony, fütyülök a lányára (1968) — bizonytalan év, az iTunes megerősíti (1968)
+- [HU] Korál – Évszakok (1986) — bizonytalan év, az iTunes megerősíti (1986)
+- [HU] Demjén Ferenc – Szabadság vándorai (1989) — bizonytalan év, az iTunes megerősíti (1989)
+- [HU] Zanzibar – Vágyom rád (2001) — bizonytalan év, az iTunes megerősíti (2001)
+- [HU] Zanzibar – Március végétől (2011) — bizonytalan év, az iTunes megerősíti (2011)
+- [HU] Groovehouse – Szavakon túl (2001) — bizonytalan év, az iTunes megerősíti (2001)
+- [HU] Unique – Mozaik (2003) — bizonytalan év, az iTunes megerősíti (2003)
+- [HU] Unique – Hiszed vagy sem (2010) — bizonytalan év, az iTunes megerősíti (2010)
+- [HU] Hooligans – Éltem, voltam... (2008) — bizonytalan év, az iTunes megerősíti (2008)
+- [HU] Hooligans – Eljátszott gyémánt (2008) — bizonytalan év, az iTunes megerősíti (2008)
+- [HU] Children of Distance – Nélküled annyira más (2013) — bizonytalan év, az iTunes megerősíti (2013)
+- [HU] Caramel – Mennem kell (2006) — bizonytalan év, az iTunes megerősíti (2006)
+- [HU] Animal Cannibals – Péntek (2002) — bizonytalan év, az iTunes megerősíti (2002)
+- [HU] Animal Cannibals – Budapest nyáron (2008) — bizonytalan év, az iTunes megerősíti (2008)
+- [HU] Back II Black – Úgy vártalak (2000) — bizonytalan év, az iTunes megerősíti (2000)
+- [HU] Kozmix – Angyal (2000) — bizonytalan év, az iTunes megerősíti (2000)
+- [HU] Ganxsta Zolee és a Kartel – Néhány jó dolog (2000) — bizonytalan év, az iTunes megerősíti (2000)
+- [HU] Quimby – Halleluja (2001) — bizonytalan év, az iTunes megerősíti (2001)
+- [HU] 30Y – Bogozd ki (2006) — bizonytalan év, az iTunes megerősíti (2006)
+- [HU] Intim Torna Illegál – Hipnotizőr király (2010) — bizonytalan év, az iTunes megerősíti (2010)
+- [HU] Vad Fruttik – Lehetek én is (2010) — bizonytalan év, az iTunes megerősíti (2010)
+- [HU] Péterfy Bori & Love Band – Hajolj bele a hajamba (2007) — bizonytalan év, az iTunes megerősíti (2007)
+- [HU] Kowalsky meg a Vega – Tágas vizeken (2019) — bizonytalan év, az iTunes megerősíti (2019)
+- [HU] Halott Pénz – Szívedből minden kell (2021) — bizonytalan év, az iTunes megerősíti (2021)
+- [HU] Wellhello – Sokszor volt már így (2016) — bizonytalan év, az iTunes megerősíti (2016)
+- [HU] Carson Coma – Pók (2021) — bizonytalan év, az iTunes megerősíti (2021)
+- [HU] Desh – Áthívhatsz (2022) — bizonytalan év, az iTunes megerősíti (2022)
+- [HU] Dzsúdló – Reggel (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] Valmar – Suzival Balatonon (2019) — bizonytalan év, az iTunes megerősíti (2019)
+- [HU] Manuel – Kicsi lány (2019) — bizonytalan év, az iTunes megerősíti (2019)
+- [HU] Tóth Andi – A parkban (2020) — bizonytalan év, az iTunes megerősíti (2020)
+- [HU] Rácz Gergő & Orsovai Reni – Mostantól (2019) — valószínű év; iTunes legkorábbi: 2019 (Mostantól (feat. Orsovai Reni) - Single); az iTunes kislemez-dátuma 2019
+- [HU] Freddie – Pioneer (2015) — valószínű év; iTunes legkorábbi: 2015 (Pioneer - Single); kislemez 2015 decemberében (iTunes 2015-12-30), az Eurovízió 2016-ban
+- [HU] Punnany Massif – Engedd el (2013) — bizonytalan év, az iTunes megerősíti (2013)
+- [HU] Margaret Island – Hóvirág (2018) — bizonytalan év, az iTunes megerősíti (2018)
+- [HU] Bëlga – Boros (2007) — bizonytalan év, az iTunes megerősíti (2007)
+- [HU] Kis Grófo – Bulibáró (2015) — bizonytalan év, az iTunes megerősíti (2015)
+- Chubby Checker – Let's Twist Again (1961) — az iTunes korábbi évet mutat (1953), de hibás: 1961-es kislemez; az iTunes 1953-as dátuma hibás metaadat
+- The Rolling Stones – Paint It Black (1966) — az iTunes korábbi évet mutat (1964), de hibás: 1966-os kislemez/Aftermath; az iTunes 1964-es dátuma hibás
+- Otis Redding – (Sittin' On) The Dock of the Bay (1968) — az iTunes korábbi évet mutat (1964), de hibás: 1968 januári kislemez (Redding halála után); az iTunes 1964/65-ös dátuma hibás
+- Creedence Clearwater Revival – Proud Mary (1969) — az iTunes korábbi évet mutat (1968), de hibás: 1969 januári kislemez (Bayou Country); az iTunes 1968-as dátuma év végi időzóna/előrendelési eltolás
+- David Bowie – Space Oddity (1969) — az iTunes korábbi évet mutat (1967), de hibás: 1969 júliusi kislemez; az iTunes 1967-es dátuma Bowie első albumáé
+- The Beatles – Let It Be (1970) — az iTunes korábbi évet mutat (1968), de hibás: 1970-es kislemez és album; az iTunes 1968-as dátuma hibás
+- Uriah Heep – Lady in Black (1971) — az iTunes korábbi évet mutat (1970), de hibás: a Salisbury album (1971 február) dala; az iTunes 1970-es dátuma egy későbbi válogatás hibás metaadata
+- Nazareth – Love Hurts (1974) — az iTunes 1974-es kiadást mutat: a kislemez 1974 végén jelent meg (a sláger 1975–76-ban lett)
+- Electric Light Orchestra – Mr. Blue Sky (1977) — az iTunes korábbi évet mutat (1973), de hibás: Out of the Blue (1977); az iTunes 1973-as dátuma hibás
+- Gloria Gaynor – I Will Survive (1978) — az iTunes korábbi évet mutat (1977), de hibás: 1978 októberi kislemez (Love Tracks); az iTunes 1977-es dátuma hibás
+- Kool & The Gang – Celebration (1980) — az iTunes korábbi évet mutat (1969), de hibás: 1980-as kislemez; az iTunes 1969-es dátuma hibás
+- Joan Jett & The Blackhearts – I Love Rock 'n' Roll (1981) — az iTunes korábbi évet mutat (1980), de hibás: a Blackhearts-felvétel 1981-es; Jett 1979-es, másik felvétele B-oldal volt
+- Michael Jackson – Billie Jean (1982) — az iTunes korábbi évet mutat (1966), de hibás: Thriller (1982); az iTunes 1966-os dátuma hibás
+- Eurythmics – Sweet Dreams (Are Made of This) (1983) — az iTunes korábbi évet mutat (1982), de hibás: album és kislemez 1983 januárjában; az iTunes 1982-es dátuma előrendelési/hibás metaadat
+- Bonnie Tyler – Total Eclipse of the Heart (1983) — az iTunes korábbi évet mutat (1982), de hibás: 1983 februári kislemez (a választott felvétel dátuma is ez); az 1982-es dátum hibás
+- Van Halen – Jump (1983) — a kislemez 1983. december 21-én jelent meg (az 1984 album 1984 januárjában)
+- Bryan Adams – Summer of '69 (1984) — az iTunes korábbi évet mutat (1983), de hibás: Reckless (1984 november); az iTunes 1983-as dátuma hibás
+- Laura Branigan – Self Control (1984) — az iTunes korábbi évet mutat (1983), de hibás: 1984 áprilisi kislemez; az iTunes 1983-as dátuma hibás
+- a-ha – Take On Me (1984) — első kiadás 1984; a világsláger-változat 1985-ös
+- The Bangles – Walk Like an Egyptian (1986) — az iTunes korábbi évet mutat (1985), de hibás: Different Light (1986 január); az iTunes 1985-ös dátuma hibás
+- Desireless – Voyage, voyage (1986) — az iTunes korábbi évet mutat (1980), de hibás: 1986-os kislemez; az iTunes 1980-as dátuma hibás
+- Madonna – Like a Prayer (1989) — az iTunes korábbi évet mutat (1985), de hibás: 1989; az iTunes 1985-ös dátuma hibás
+- Depeche Mode – Personal Jesus (1989) — az iTunes korábbi évet mutat (1987), de hibás: 1989 augusztusi kislemez; az iTunes 1987-es dátuma hibás
+- Michael Jackson – Black or White (1991) — az iTunes korábbi évet mutat (1989), de hibás: 1991 novemberi kislemez (Dangerous); az iTunes 1989-es dátuma hibás
+- SNAP! – Rhythm Is a Dancer (1992) — az iTunes korábbi évet mutat (1991), de hibás: 1992 márciusi kislemez; az iTunes 1991-es dátuma hibás
+- Dr. Alban – It's My Life (1992) — az iTunes korábbi évet mutat (1991), de hibás: 1992-es kislemez (One Love); az iTunes 1991-es dátuma hibás
+- Haddaway – What Is Love (1993) — az iTunes korábbi évet mutat (1992), de hibás: 1993-as kislemez; az iTunes 1992-es dátuma hibás ; az eredeti 7" Mix változat, nem a 2003-as Reloaded
+- 2 Unlimited – No Limit (1993) — az iTunes korábbi évet mutat (1992), de hibás: 1993 januári kislemez; az iTunes 1992-es dátuma hibás
+- Corona – The Rhythm of the Night (1993) — 1993 novemberében jelent meg Olaszországban (iTunes: 1993-11-04)
+- Mr. President – Coco Jamboo (1996) — az iTunes korábbi évet mutat (1995), de hibás: 1996 tavaszi kislemez; az iTunes 1995-ös albumdátuma hibás
+- Las Ketchup – Asereje (The Ketchup Song) (2002) — az iTunes korábbi évet mutat (2000), de hibás: 2002; az iTunes 1995-ös dátuma hibás ; az eredeti spanyol változat (Hijas del Tomate); valószínű év; iTunes legkorábbi: 2000 (Aserejé (The Ketchup Song) - Single)
+- Benny Benassi – Satisfaction (2002) — az iTunes korábbi évet mutat (2000), de hibás: 2002-es kislemez; az iTunes 2000-es dátuma hibás
+- Britney Spears – Toxic (2003) — az iTunes korábbi évet mutat (1991), de hibás: In the Zone (2003 november); az iTunes 1991-es dátuma hibás
+- O-Zone – Dragostea din tei (2003) — az iTunes korábbi évet mutat (1990), de hibás: 2003 (Románia); az iTunes 1990-es dátuma hibás; valószínű év; iTunes legkorábbi: 1990 (Best of What They Did Last Summer)
+- Eric Prydz – Call on Me (2004) — nem tiszta stúdióváltozat: „Call On Me (Radio Mix)” [The Dome, Vol. 32]
+- Gnarls Barkley – Crazy (2006) — az iTunes korábbi évet mutat (2005), de hibás: hivatalosan 2006 márciusában jelent meg (2005 végén csak rádiós premier); az iTunes 2005-ös dátuma ebből ered
+- Shakira – Hips Don't Lie (2006) — az iTunes korábbi évet mutat (2005), de hibás: 2006 februári kislemez; az iTunes az Oral Fixation Vol. 2 eredeti (2005-ös) albumdátumát mutatja, a dal a 2006-os újrakiadásra került fel
+- Snow Patrol – Chasing Cars (2006) — az iTunes korábbi évet mutat (2005), de hibás: Eyes Open (2006); az iTunes 2005-ös dátuma hibás
+- MIKA – Grace Kelly (2007) — az iTunes korábbi évet mutat (2006), de hibás: 2007 januári kislemez; a 2006-os dátum előrendelési metaadat
+- Mark Ronson – Valerie (2007) — az iTunes korábbi évet mutat (2006), de hibás: Version (2007); az iTunes 2006-os dátuma hibás
+- Alexandra Stan – Mr. Saxobeat (2010) — az iTunes korábbi évet mutat (2005), de hibás: 2010 (Románia); az iTunes 2005-ös dátuma hibás
+- Maroon 5 – Moves Like Jagger (2011) — az iTunes korábbi évet mutat (2010), de hibás: 2011 júniusi kislemez; az iTunes 2010-es dátuma hibás
+- Adele – Hello (2015) — az iTunes korábbi évet mutat (2012), de hibás: 2015 októberi kislemez; az iTunes 2012-es dátuma hibás
+- Sia – Cheap Thrills (2015) — 2015 decemberében jelent meg promóciós kislemezként (iTunes: 2015-12-17)
+- Dua Lipa – New Rules (2017) — az iTunes korábbi évet mutat (2016), de hibás: 2017 júliusi kislemez; az iTunes 2016-os dátuma hibás
+- Ed Sheeran – Bad Habits (2021) — az iTunes korábbi évet mutat (2020), de hibás: 2021 júniusi kislemez; az iTunes 2020-as dátuma hibás
+- Teddy Swims – Lose Control (2023) — az iTunes korábbi évet mutat (2005), de hibás: 2023 júniusi kislemez; az iTunes 2005-ös dátuma hibás
+- Alex Warren – Ordinary (2025) — az iTunes korábbi évet mutat (2024), de hibás: 2025 februári kislemez; az iTunes a 2024-es „Chapter 1” kiadás dátumát mutatja
+- [film] Ének az esőben / Gene Kelly – Singin' in the Rain (1952) — az iTunes korábbi évet mutat (1943), de hibás: Gene Kelly 1952-es filmfelvétele; az iTunes 1943-as dátuma hibás
+- [film] Hyppolit, a lakáj / Galambos Erzsi – Pá, kis aranyom, pá (1931) — valószínű év; iTunes legkorábbi: 1976 (Hyppolit és társai - Dalok a magyar hangosfilm hőskorából)
+- [film] Meseautó / Ágay Irén – Meseautóban (1934) — valószínű év; iTunes legkorábbi: 1938 (Köszönöm, hogy imádott (Hungaroton Classics))
+- [film] Psycho / Bernard Herrmann – Prelude (1960) — valószínű év; iTunes legkorábbi: 1961 (Prelude (Psycho Original Motion Picture Soundtrack) - Single)
+- [film] A hét mesterlövész / Elmer Bernstein – The Magnificent Seven (Main Title) (1960) — valószínű év; iTunes legkorábbi: 1960 (The Magnificent Seven (John Sturges's Original Motion Picture Soundtrack))
+- [film] Arábiai Lawrence / Maurice Jarre – Overture (1962) — valószínű év; iTunes legkorábbi: 1962 (Lawrence of Arabia)
+- [film] Egy maréknyi dollárért / Ennio Morricone – Titoli (1964) — valószínű év; iTunes legkorábbi: 1964 (100 Original Movie Themes); laza címegyezés: „Per un pugno di dollari (from "Per un pugno di dollari") [Titoli]”
+- [film] Egy férfi és egy nő / Francis Lai – Un homme et une femme (1966) — valószínű év; iTunes legkorábbi: 1966 (Collection Francis Lai: Made in France, Vol. 4 (Bandes originales de films))
+- [film] Love Story / Francis Lai – Love Story (Where Do I Begin) (1970) — laza címegyezés: „Theme from Love Story”
+- [film] Az ördögűző / Mike Oldfield – Tubular Bells (1973) — a dal régebbi a filmnél (1973): Oldfield 1973 májusi albumának nyitánya, a film 1973 decemberi; valószínű év; iTunes legkorábbi: 1973 (Tubular Bells)
+- [film] Superman / John Williams – Superman March (1978) — valószínű év; iTunes legkorábbi: 1978 (Superman The Movie (Original Motion Picture Score))
+- [film] Akit Bulldózernek hívtak / Oliver Onions – Bulldozer (1978) — valószínű év; iTunes legkorábbi: 1978 (Future Memorabilia)
+- [film] Kojak Budapesten / Somló Tamás – Mr. Kojak (1980) — valószínű év; iTunes legkorábbi: 1980 (Kojak Budapesten: Mr. Kojak & Ennyi kell... (Hungaroton Classics) - Single)
+- [film] Az elveszett frigyláda fosztogatói / John Williams – Raiders March (1981) — laza címegyezés: „Washington Ending / Raiders March”
+- [film] Rocky III / Survivor – Eye of the Tiger (1982) — az iTunes korábbi évet mutat (1981), de hibás: a dal 1982 májusában jelent meg; az iTunes 1981-es dátuma hibás
+- [film] Banana Joe / Oliver Onions – Banana Joe (1982) — valószínű év; iTunes legkorábbi: 1982 (Banana Joe (Original Motion Picture Soundtrack))
+- [film] Terminátor – A halálosztó / Brad Fiedel – The Terminator Theme (1984) — valószínű év; iTunes legkorábbi: 1984 (The Terminator (Original Soundtrack Album))
+- [film] 9 és ½ hét / Joe Cocker – You Can Leave Your Hat On (1986) — az iTunes korábbi évet mutat (1972), de hibás: Joe Cocker 1986-os felvétele (Cocker album); az iTunes 1972-es dátuma hibás (Randy Newman eredetije 1972-es)
+- [film] Cinema Paradiso / Ennio Morricone – Cinema Paradiso (1988) — valószínű év; iTunes legkorábbi: 1988 (Cinema Paradiso (Original Motion Picture Soundtrack) [The Complete Edition])
+- [film] Batman / Danny Elfman – The Batman Theme (1989) — valószínű év; iTunes legkorábbi: 1989 (Batman (Original Motion Picture Score))
+- [film] Az utolsó mohikán / Trevor Jones – Promentory (1992) — valószínű év; iTunes legkorábbi: 1992 (Last of the Mohicans (Original Motion Picture Soundtrack))
+- [film] Ponyvaregény / Dick Dale & His Del-Tones – Misirlou (1994) — a dal régebbi a filmnél (1962): Dick Dale 1962-es felvétele, a film tette újra híressé
+- [film] A remény rabjai / Thomas Newman – Shawshank Redemption (1994) — valószínű év; iTunes legkorábbi: 1994 (The Shawshank Redemption)
+- [film] Men in Black – Sötét zsaruk / Will Smith – Men in Black (1997) — az iTunes korábbi évet mutat (1988), de hibás: 1997-es kislemez (Big Willie Style); az iTunes 1988-as dátuma hibás
+- [film] Az ötödik elem / Éric Serra – The Diva Dance (1997) — valószínű év; iTunes legkorábbi: 1997 (Télé 80 et 90)
+- [film] Csinibaba / Vámosi János – Csinibaba (1997) — a dal régebbi a filmnél (1958): Vámosi János 1958-as dala, a film címadója; valószínű év; iTunes legkorábbi: 1958 (Táncdalok: Híd a Kwai folyón... (Hungaroton Classics) - EP)
+- [film] Armageddon / Aerosmith – I Don't Want to Miss a Thing (1998) — az iTunes korábbi évet mutat (1990), de hibás: 1998-as kislemez; az iTunes 1990-es dátuma hibás
+- [film] Amerikai szépség / Thomas Newman – Any Other Name (1999) — valószínű év; iTunes legkorábbi: 2000 (American Beauty (Original Motion Picture Score))
+- [film] Pókember / Chad Kroeger – Hero (2002) — az iTunes korábbi évet mutat (2001), de hibás: a Spider-Man filmzenealbum dala (2002); az iTunes 2001-es dátuma hibás
+- [film] Valami Amerika / Bon-Bon – Valami Amerika (2002) — valószínű év; iTunes legkorábbi: 2006 (Dupla Élvezet (Live))
+- [film] Chicago / Catherine Zeta-Jones – All That Jazz (2002) — laza címegyezés: „Overture / And All That Jazz”
+- [film] Igazából szerelem / Billy Mack – Christmas Is All Around (2003) — valószínű év; iTunes legkorábbi: 2003 (Love Actually (Original Motion Picture Score))
+- [film] Kontroll / Neo – Control (Kontroll) (2003) — valószínű év; iTunes legkorábbi: 2004 (Kontroll)
+- [film] Valami Amerika 2. / Tóth Gabi & Csipa – Valami Amerika még (2008) — a dal régebbi a filmnél (2007): a főcímdal 2007 novemberében, a film 2008-as bemutatója előtt jelent meg; valószínű év; iTunes legkorábbi: 2007 (Valami Amerika 2 (Original Soundtrack))
+- [film] A legnagyobb showman / Keala Settle – This Is Me (2017) — az iTunes korábbi évet mutat (1978), de hibás: a filmzene 2017-es; az iTunes 1978-as dátuma hibás
+- [film] Nincs idő meghalni / Billie Eilish – No Time To Die (2021) — a dal régebbi a filmnél (2020): a dal 2020 februárjában jelent meg, a film bemutatója a járvány miatt 2021-re csúszott
+- [film] Hamupipőke / Verna Felton – Bibbidi-Bobbidi-Boo (1950) — valószínű év; iTunes legkorábbi: 1950 (Cinderella (Original Motion Picture Soundtrack))
+- [film] Butch Cassidy és a Sundance kölyök / B.J. Thomas – Raindrops Keep Fallin' on My Head (1969) — az iTunes korábbi évet mutat (1968), de hibás: a dal 1969 októberében jelent meg; az iTunes 1968-as dátuma hibás
+- [film] Jézus Krisztus Szupersztár / Carl Anderson – Superstar (1973) — valószínű év; iTunes legkorábbi: 1973 (Jesus Christ Superstar (Original Motion Picture Soundtrack))
+- [film] Bomber / Oliver Onions – Bomber (1982) — valószínű év; iTunes legkorábbi: 1992 (Best of Bud Spencer and Terence Hill); laza címegyezés: „Fantasy (From "Bomber")”
+- [film] Ghost / The Righteous Brothers – Unchained Melody (1990) — a dal régebbi a filmnél (1955): a Righteous Brothers 1965-ös felvétele, a film tette újra slágerré
+- [film] Micsoda nő! / Roy Orbison – Oh, Pretty Woman (1990) — a dal régebbi a filmnél (1964): Roy Orbison 1964-es dala, a film címadója
+- [film] Négy esküvő és egy temetés / Wet Wet Wet – Love Is All Around (1994) — az iTunes korábbi évet mutat (1986), de hibás: a Wet Wet Wet 1994-es feldolgozása; az iTunes 1986-os dátuma hibás
+- [film] Rómeó + Júlia / Des'ree – Kissing You (1996) — laza címegyezés: „I'm Kissing You”
+- [film] Trainspotting / Underworld – Born Slippy .NUXX (1996) — a dal régebbi a filmnél (1995): az Underworld 1995-ös kislemeze, a filmmel lett világsláger
+- [film] Kill Bill / Tomoyasu Hotei – Battle Without Honor or Humanity (2003) — a dal régebbi a filmnél (2000): Hotei 2000-es szerzeménye, a film tette ismertté
+- [film] Az operaház fantomja / Gerard Butler & Emmy Rossum – The Phantom of the Opera (2004) — valószínű év; iTunes legkorábbi: 2004 (The Phantom of the Opera (Original Motion Picture Soundtrack))
+- [film] Életrevalók / Ludovico Einaudi – Fly (2011) — a dal régebbi a filmnél (2006): Einaudi 2006-os darabja, a film tette ismertté
+
+## Tájékoztató: az iTunes csak későbbi évet ismer (12)
+
+Ez általában válogatás vagy újrakiadás; az év a saját ismeretem szerinti eredeti megjelenés.
+
+- Kovács Kati – Nem leszek a játékszered (1966) — iTunes legkorábbi: 1991 (I. Táncdalfesztivál '66)
+- Illés – Az utcán (1966) — iTunes legkorábbi: 1982 (Illés 1965 - 1969 (Hungaroton Classics))
+- Locomotiv GT – Miénk itt a tér (1973) — iTunes legkorábbi: 1992 (Bummm!)
+- Edda Művek – Kölyköd voltam (1980) — iTunes legkorábbi: 1990 (Best of Edda '80-'90)
+- Hyppolit, a lakáj / Galambos Erzsi – Pá, kis aranyom, pá (1931) — iTunes legkorábbi: 1976 (Hyppolit és társai - Dalok a magyar hangosfilm hőskorából)
+- Meseautó / Ágay Irén – Meseautóban (1934) — iTunes legkorábbi: 1938 (Köszönöm, hogy imádott (Hungaroton Classics))
+- Brian élete / Monty Python – Always Look on the Bright Side of Life (1979) — iTunes legkorábbi: 1994 (The Ultimate Monty Python Rip Off)
+- Szárnyas fejvadász / Vangelis – Blade Runner (End Titles) (1982) — iTunes legkorábbi: 1992 (Blade Runner (Original Score from the Motion Picture))
+- Volt egyszer egy Amerika / Ennio Morricone – Deborah's Theme (1984) — iTunes legkorábbi: 2002 (Ennio Morricone - Itinerary of a Genius)
+- Forrest Gump / Alan Silvestri – Feather Theme (1994) — iTunes legkorábbi: 2001 (Forrest Gump (The Soundtrack))
+- Valami Amerika / Bon-Bon – Valami Amerika (2002) — iTunes legkorábbi: 2006 (Dupla Élvezet (Live))
+- Bomber / Oliver Onions – Bomber (1982) — iTunes legkorábbi: 1992 (Best of Bud Spencer and Terence Hill)

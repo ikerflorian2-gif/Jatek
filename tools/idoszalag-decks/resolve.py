@@ -15,6 +15,7 @@ Bemenet (pontosvesszővel tagolt CSV, UTF-8):
     x   pre    = filmnél a dal régebbi a filmnél (szándékos, pl. Ponyvaregény – Misirlou)
         early  = az iTunes korábbi évet mutat, de az ismerten hibás (indoklás a note-ban)
         skip   = kihagyva (indoklás a note-ban)
+        reserve = tartalék: működő tétel, de a pakliméret miatt most kimarad
     note megjegyzés / évjavítás indoklása
 
 Kimenet:
@@ -66,12 +67,14 @@ BAD = [  # (regex a cím+album normalizált szövegére, büntetés)
     (r'\bdolgozzatok fel\b|\bfeldolgozas\w*|\bcover\w*\b', 1000),
     (r'\bremake\b|\b(19|20)\d\d (eb )?(video )?(edit|version|verzio|mix)\b|\bvideo edit\b', 50),
     (r'\blive\b|\bunplugged\b|\bkoncert\b|\bconcert\b|\belo\b|\bmtv\b|\bon stage\b', 60),
-    (r'\bre recorded\b|\brerecorded\b|\btaylor s version\b|\bnew version\b|\b20\d\d version\b|\buj verzio\b', 50),
+    (r'\breloaded\b|\bre recorded\b|\brerecorded\b|\btaylor s version\b|\bnew version\b|\b20\d\d version\b|\buj verzio\b', 50),
     (r'\bremix\w*|\bmixes\b|\bre eq\b|\bre touch\b|\bedit 9\d\b|\batomix\b|\bdj tracks\b|\brmx\b|\bclub mix\b|\bextended mix\b|\bdub\b|\bsped up\b|\bslowed\b|\bnightcore\b', 40),
     (r'\bmedley\b|\bmegamix\b|\bmashup\b', 40),
     (r'\binstrumental\b|\bkaraoke version\b|\boff vocal\b|\bplayback\b', 30),
     (r'\bacoustic\b|\bakusztik\b|\bdemo\b|\bpiano version\b|\borchestral version\b|\bsymphonic\b|\bszimfonikus\b', 30),
     (r'\bmix\b', 15),
+    (r'\breprise\b|\bfinale\b|\bend credits\b|\balternat\w* take\b|\blong version\b', 12),
+    (r'\blibrary\b|\bmovie themes\b|\bfilm themes\b|\bplays\b|\bspanglish\b|\bthe voice\b|\bperformance\b', 30),
     (r'\b(swedish|svensk|german|deutsche|french|spanish|italian|japanese|english|hungarian|magyar) (version|versio|verzio)\b', 40),
     (r'\bdisco version\b|\bsingle edit\b', 8),
     (r'\bextended\b|\b12 inch\b', 5),
@@ -88,21 +91,37 @@ def penalty(r, row_text):
             p += v
     if r.get('collectionArtistName', '').lower() == 'various artists':
         p += 3
+    # a cél címében nem szereplő zárójeles kiegészítés (pl. "(Long Version)", "[Gabry Ponte ... Radio]")
+    for grp in re.findall(r'\(([^)]*)\)|\[([^\]]*)\]', r.get('trackName', '')):
+        g = norm(grp[0] or grp[1])
+        if g and not re.match(r'(feat|ft|with|from|remaster|theme from|love theme|original|single|radio edit|album version|soundtrack|stereo)', g) \
+                and g not in row_text and 'remaster' not in g:
+            p += 6
     return p
+
+
+def split_m(row):
+    """m mező: cím-töredékek; a '@'-tel kezdődők az album nevére vonatkoznak."""
+    parts = [x.strip() for x in (row.get('m') or '').split('|') if x.strip()]
+    return [norm(x) for x in parts if not x.startswith('@')], [norm(x[1:]) for x in parts if x.startswith('@')]
 
 
 def title_rank(row, r):
     tn = r.get('trackName', '')
     ct, full = clean_title(tn), norm(tn)
     target = clean_title(row['t'])
-    if ct == target:
-        return 0
-    frags = [norm(x) for x in (row.get('m') or '').split('|') if x.strip()]
+    frags, albums = split_m(row)
+    if albums:
+        alb = ' ' + norm(r.get('collectionName', '')) + ' '
+        if not any((' ' + a + ' ') in alb for a in albums):
+            return None
     if frags:
         for fr in frags:
             if fr and (' ' + fr + ' ') in (' ' + full + ' '):
-                return 1 if ct.startswith(fr) or fr.startswith(ct) else 2
+                return 0 if ct == target else (1 if ct.startswith(fr) or fr.startswith(ct) else 2)
         return None
+    if ct == target:
+        return 0
     if ct and (ct.startswith(target + ' ') or target.startswith(ct + ' ')) and len(ct) > 3:
         return 3
     return None
@@ -110,7 +129,7 @@ def title_rank(row, r):
 
 def candidates(row, alts, results):
     out = []
-    row_text = norm(row['t'] + ' ' + (row.get('m') or ''))
+    row_text = norm(row['t'] + ' ' + ' '.join(split_m(row)[0]))
     for r in results:
         if r.get('kind') != 'song':
             continue
@@ -175,8 +194,8 @@ def process(rows, kind, hu=None):
         label = (row['f'] + ' / ' if kind == 'film' else '') + '%s – %s (%d)' % (alts[0], row['t'], y)
         rec = {'kind': kind, 'label': label, 'row': row, 'hu': hu, 'status': None, 'why': ''}
         out.append(rec)
-        if x == 'skip':
-            rec['status'] = 'skip'; rec['why'] = row.get('note') or 'kihagyva'
+        if x in ('skip', 'reserve'):
+            rec['status'] = x; rec['why'] = row.get('note') or ('tartalék' if x == 'reserve' else 'kihagyva')
             continue
         cands, tried = resolve(row, alts)
         rec['queries'] = tried
@@ -214,7 +233,7 @@ def process(rows, kind, hu=None):
             flags = []
             if x == 'pre':
                 flags.append('a dal régebbi a filmnél (%d): %s' % (miny, row.get('note', '')))
-            if x == 'early':
+            if x == 'early' and miny < y:
                 flags.append('az iTunes korábbi évet mutat (%d), de hibás: %s' % (miny, row.get('note', '')))
             if c == 0:
                 flags.append('bizonytalan év, az iTunes megerősíti (%d)' % miny)
@@ -293,7 +312,8 @@ def main():
                                           sum(1 for d in zene if not d['hu'] and decade(d['y']) == dc),
                                           sum(1 for d in film if decade(d['y']) == dc)))
     L.append('')
-    groups = collections.OrderedDict([('drop', 'Kiesett tételek'), ('skip', 'Kézzel kihagyott tételek')])
+    groups = collections.OrderedDict([('drop', 'Kiesett tételek'), ('skip', 'Kézzel kihagyott tételek'),
+                                      ('reserve', 'Tartalék (a pakliméret miatt kihagyva, x=reserve)')])
     for st, title in groups.items():
         items = [r for r in recs if r['status'] == st]
         L.append('## %s (%d)\n' % (title, len(items)))

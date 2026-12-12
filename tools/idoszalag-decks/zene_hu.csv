@@ -14,7 +14,7 @@ Most kéne abbahagyni;Kovács Kati;1970;0;;;;
 Úgy szeretném meghálálni;Kovács Kati;1979;0;;;;
 Rohan az idő;Koncz Zsuzsa;1966;0;;;;
 Azt súgta a szél;Máté Péter;1970;0;;;;
-Elmegyek;Máté Péter;1978;0;;;;
+Elmegyek;Máté Péter;1978;0;;;skip;az év nem igazolható: az iTunes 1978-as dátuma egy egységes dátumú válogatásé (Rohan az idő)
 Egy darabot a szívemből;Máté Péter;1979;0;;;;
 Kicsi, gyere velem rózsát szedni;Cserháti Zsuzsa;1975;0;;;;
 Édes kisfiam;Cserháti Zsuzsa;1977;0;;;;
@@ -51,7 +51,7 @@ Kőfalak leomlanak;Korál;1985;0;;kofalak leomlanak;;
 Maradj velem;Korál;1991;0;;;;
 Kölyköd voltam;Edda Művek;1980;1;;;;
 Minden sarkon álltam már;Edda Művek;1980;0;;;;
-Éjjel érkezem;Edda Művek;1987;0;;;;
+Éjjel érkezem;Edda Művek;1986;1;;;;"az iTunes szerint már az 1986-os Pop-Tari-Top sikerlistán szerepelt; az 1987-es tippem javítva"
 Álmodtam egy világot;Edda Művek;1994;0;;;;
 Elhagyom a várost;Edda Művek;1983;0;;;;
 Adj helyet;Bikini;1985;0;;;;
@@ -61,7 +61,7 @@ Fagyi;Bikini;1994;0;;;;
 Csókkirály;Hungária;1980;0;;;;
 Multimilliomos jazzdobos;Hungária;1981;0;;multimilliomos jazz;;
 Hotel Menthol;Hungária;1981;1;;hotel ment;;Hotel Menthol / Istanbul kislemez, 1981
-Csavard fel a szőnyeget;Hungária;1981;0;;;;
+Csavard fel a szőnyeget;Hungária;1981;0;;;skip;az év nem igazolható (az iTunes 1978-as dátuma egységes dátumú válogatásé)
 Azok a boldog, szép napok;Beatrice;1980;0;;boldog sz;;
 Nyolc óra munka;Beatrice;1980;0;;;;
 Szállj fel magasra;Piramis;1977;0;;;;
@@ -69,8 +69,8 @@ Ajándék;Piramis;1979;0;;;;
 Kóbor angyal;Piramis;1978;0;;;;
 Kétforintos dal;P. Mobil;1978;0;;;;
 Menj tovább;P. Mobil;1979;0;;;;
-Requiem;Karthago;1981;0;;;;
-Barátok nélkül;Karthago;1981;0;;;;
+Requiem;Karthago;1981;0;;;skip;az iTunes 1971-es dátuma hibás (az együttes 1979-ben alakult), az eredeti év nem igazolható
+Barátok nélkül;Karthago;1981;0;;;skip;az iTunes 1971-es dátuma hibás (az együttes 1979-ben alakult), az eredeti év nem igazolható
 Gina;Dolly Roll;1986;0;;;;
 Vakáció;Dolly Roll;1983;0;;;;
 Bál az Operában;Kft;1983;0;;;;
@@ -82,9 +82,9 @@ Jöjj vissza, vándor;Demjén Ferenc;1990;0;;;;
 Rómeó és Júlia;Delhusa Gjon;1988;0;;;;
 Kell ott fenn egy ország;Zorán;1985;0;;;;
 Apám hitte;Zorán;1978;1;;;;az iTunes eredeti dátuma (1978, Zorán II. korszak) alapján javítva
-Az ünnep;Zorán;1990;0;;;;
+Az ünnep;Zorán;1990;0;;;skip;az év nem igazolható: az 1990-es dátum a Zorán 1977–1990 válogatásé
 Majd egyszer;Zorán;1977;0;;;;
-Ahogy volt, úgy volt;Zorán;1990;0;;;;
+Ahogy volt, úgy volt;Zorán;1990;0;;;skip;az év nem igazolható: az 1990-es dátum a Zorán 1977–1990 válogatásé
 Induljon a banzáj!;Bonanza Banzai;1989;1;;;;
 Valami véget ért;Bonanza Banzai;1991;1;;;;
 Kihalt minden;Bonanza Banzai;1990;0;;;;
@@ -93,7 +93,7 @@ Engedj közelebb;Republic;1992;0;;;;
 A 67-es út;Republic;1994;0;;67 es ut;;
 Ha itt lennél velem;Republic;1994;0;;;;
 Repül a bálna;Republic;1995;0;;;;
-Szállj el, kismadár;Republic;1996;0;;szallj el kismadar;;
+Szállj el, kismadár;Republic;1996;0;;szallj el kismadar;skip;az év nem igazolható: az iTunes legkorábbi változata egy 1996-os koncertlemez
 Kék és narancssárga;Republic;1998;1;;;;a Levélváltás (1998, Cseh Tamással) albumról
 Jönni fog egy lovas;Kispál és a Borz;1992;0;;;;
 Zsákmányállat;Kispál és a Borz;1993;0;;;;
@@ -238,8 +238,8 @@ Reggel;Dzsúdló;2020;0;;;;
 Suzival Balatonon;Valmar;2019;0;;;;
 Kicsi lány;Manuel;2019;0;;;;
 A parkban;Tóth Andi;2020;0;;;;
-Mostantól;Rácz Gergő & Orsovai Reni;2018;0;;;;
-Pioneer;Freddie;2016;0;;;;
+Mostantól;Rácz Gergő & Orsovai Reni;2019;1;;;;az iTunes kislemez-dátuma 2019
+Pioneer;Freddie;2015;1;;;;kislemez 2015 decemberében (iTunes 2015-12-30), az Eurovízió 2016-ban
 Mindenki táncol;Majka;2017;0;;;;
 Engedd el;Punnany Massif;2013;0;;;;
 Hóvirág;Margaret Island;2018;0;;;;
