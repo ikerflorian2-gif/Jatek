@@ -426,6 +426,7 @@
     if (rv) {
       $('rv-year').textContent = f.y;
       $('rv-t').textContent = f.f;
+      $('rv-t').classList.toggle('lg', f.f.length > 30);
       $('rv-o').textContent = E.showsOrig(f) ? f.fo : '';
       $('rv-bg').style.backgroundImage = 'url("https://i.ytimg.com/vi/' + f.id + '/mqdefault.jpg")';
       $('rv-link').href = 'https://www.youtube.com/watch?v=' + f.id;
@@ -460,15 +461,20 @@
     $('cval').innerHTML = v;
   }
   function optHtml(o, cls, dis) {
+    const len = o.f.length;
+    if (len > 50) cls = (cls ? cls + ' ' : '') + 'xl'; else if (len > 24) cls = (cls ? cls + ' ' : '') + 'lg';
     return '<button class="ob' + (cls ? ' ' + cls : '') + '" data-id="' + esc(o.id) + '"' + (dis ? ' disabled' : '') + '><b>' + esc(o.f) + '</b>' + (E.showsOrig(o) ? '<small>' + esc(o.fo) + '</small>' : '') + '</button>';
   }
-  function resultHtml() {
+  function resultHtml(chip) {
     const f = S.film;
+    const cls = chip ? 'res-chip' : 'res';
     if (S.ok) {
       const t = S.pts === 3 ? 'Telitalálat!' : S.pts === 2 ? 'Eltalálta!' : 'Meglett!';
-      return '<div class="res good">' + t + ' +' + S.pts + ' pont<small>' + S.clips + ' részletből</small></div>';
+      return chip ? '<div class="' + cls + ' good"><b>' + t + '</b><small>+' + S.pts + ' pont · ' + S.clips + ' részletből</small></div>'
+        : '<div class="' + cls + ' good">' + t + ' +' + S.pts + ' pont<small>' + S.clips + ' részletből</small></div>';
     }
-    return '<div class="res bad">Nem talált — 0 pont<small>A film: ' + esc(f.f) + ' (' + f.y + ')</small></div>';
+    return chip ? '<div class="' + cls + ' bad"><b>Nem talált</b><small>0 pont</small></div>'
+      : '<div class="' + cls + ' bad">Nem talált — 0 pont<small>A film: ' + esc(f.f) + ' (' + f.y + ')</small></div>';
   }
   function renderStage() {
     const st = $('stage'), c = YTV.clip;
@@ -485,9 +491,9 @@
         '<div class="judge"><button class="btn btn-good" id="j-yes">' + (S.mode === 'party' ? 'Eltalálta' : 'Eltaláltam') + '</button><button class="btn btn-bad" id="j-no">' + (S.mode === 'party' ? 'Nem találta' : 'Nem találtam') + '</button></div>';
     } else if (S.phase === 'reveal') {
       if (S.ans === 'choice') {
-        h = '<div class="opts done">' + S.opts.map((o) => optHtml(o, o.id === S.film.id ? 'right' : (o.id === S.pick ? 'wrong' : ''), true)).join('') + '</div>';
-      }
-      h += resultHtml();
+        // választós: a zöld/piros eredmény a gombok mellett, az alsó sávban (így kis kijelzőn is elfér)
+        h = '<p class="q">' + (S.ok ? 'Helyes válasz' : 'A helyes válasz zölddel') + '</p><div class="opts done">' + S.opts.map((o) => optHtml(o, o.id === S.film.id ? 'right' : (o.id === S.pick ? 'wrong' : ''), true)).join('') + '</div>';
+      } else h = resultHtml(false);
     }
     st.innerHTML = h;
   }
@@ -506,7 +512,7 @@
       if (S.ans === 'honor') h += '<button class="btn btn-primary" id="b-reveal"' + (c ? ' disabled' : '') + '>Felfedés</button>';
     } else if (S.phase === 'reveal') {
       const last = S.turn + 1 >= E.turnsTotal(S);
-      h = '<button class="btn btn-primary" id="b-next">' + (last ? 'Eredmény' : 'Tovább') + '</button>';
+      h = (S.ans === 'choice' ? resultHtml(true) : '') + '<button class="btn btn-primary" id="b-next">' + (last ? 'Eredmény' : 'Tovább') + '</button>';
     }
     b.innerHTML = h;
   }

@@ -165,6 +165,7 @@ button { font: inherit; color: inherit; }
 .rv-in { position: relative; min-width: 0; padding-right: 2px; }
 .rv-year { font-size: 30px; font-weight: 900; letter-spacing: -.04em; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
 .rv-t { font-size: 22px; font-weight: 900; letter-spacing: -.025em; line-height: 1.12; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.rv-t.lg { font-size: 17px; -webkit-line-clamp: 3; }
 .rv-o { font-size: 13px; color: #D4D4D8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rv-o:empty { display: none; }
 .rv-link { position: absolute; right: 10px; top: 10px; z-index: 1; font-size: 12.5px; font-weight: 700; color: #fff; text-decoration: none; padding: 7px 11px; border-radius: 11px; background: rgba(15,15,19,.72); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
@@ -193,6 +194,9 @@ button { font: inherit; color: inherit; }
 .ob { border: 0; border-radius: 16px; background: var(--s1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); min-height: 64px; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; line-height: 1.18; transition: transform .1s, background .2s, opacity .2s; min-width: 0; }
 .ob:active:not(:disabled) { transform: scale(.97); background: var(--s2); }
 .ob b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; max-width: 100%; }
+.ob.lg b { font-size: 13.5px; -webkit-line-clamp: 3; line-height: 1.13; }
+.ob.xl b { font-size: 12px; -webkit-line-clamp: 4; line-height: 1.1; }
+.ob.xl small { display: none; }
 .ob small { font-size: 11.5px; color: #8B8B96; font-weight: 600; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .ob:disabled { cursor: default; }
 .opts.wait .ob { opacity: .4; }
@@ -205,6 +209,12 @@ button { font: inherit; color: inherit; }
 .res small { display: block; font-size: 12.5px; font-weight: 600; opacity: .85; margin-top: 1px; }
 .res.good { background: rgba(74,222,128,.13); color: #86EFAC; box-shadow: inset 0 0 0 1px rgba(74,222,128,.3); }
 .res.bad { background: rgba(248,113,113,.12); color: #FCA5A5; box-shadow: inset 0 0 0 1px rgba(248,113,113,.3); }
+.res-chip { flex: 1.15; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-radius: 18px; padding: 6px 8px; line-height: 1.15; animation: pop .4s cubic-bezier(.2,1.4,.4,1); }
+.res-chip b { font-size: 16px; font-weight: 900; white-space: nowrap; }
+.res-chip small { font-size: 12px; font-weight: 700; opacity: .85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.res-chip.good { background: rgba(74,222,128,.13); color: #86EFAC; box-shadow: inset 0 0 0 1.5px rgba(74,222,128,.4); }
+.res-chip.bad { background: rgba(248,113,113,.12); color: #FCA5A5; box-shadow: inset 0 0 0 1.5px rgba(248,113,113,.4); }
+.res-chip + .btn { flex: 1; }
 .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .judge .btn { margin: 0 !important; padding: 16px 10px; }
 .btn-bad { background: linear-gradient(180deg, #F87171, #DC2626); color: #fff; }
@@ -224,6 +234,10 @@ button { font: inherit; color: inherit; }
 
 /* --- kis képernyők --- */
 @media (max-height: 700px) {
+  .pc { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 5px 10px 5px 12px; }
+  .pc-nm { max-width: 92px; }
+  .pc-row { margin-top: 0; }
+  .pc-c { font-size: 14px; }
   .stage { gap: 8px; padding-top: 6px; }
   .ob { min-height: 58px; }
 }
@@ -237,6 +251,8 @@ button { font: inherit; color: inherit; }
   .stage { padding: 6px 10px 2px; gap: 7px; }
   .ob { min-height: 54px; padding: 6px 8px; border-radius: 14px; }
   .ob b { font-size: 14px; }
+  .ob.lg b { font-size: 13px; }
+  .ob.xl b { font-size: 11.5px; }
   .ob small { font-size: 11px; }
   .hint { font-size: 14px; }
   .hint .ico { font-size: 24px; margin-bottom: 2px; }
@@ -245,6 +261,7 @@ button { font: inherit; color: inherit; }
   .bar .btn { padding: 12px; font-size: 16px; }
   .play-btn { width: 62px; height: 62px; }
   .rv-t { font-size: 19px; }
+  .rv-t.lg { font-size: 16px; }
   .rv-year { font-size: 26px; }
   .panel { padding: 16px 16px 12px; }
   .btn { padding: 12px; }
