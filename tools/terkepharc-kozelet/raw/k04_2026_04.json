@@ -11,59 +11,50 @@
    "y": 2026,
    "s": "https://dehir.hu/debrecen/debrecenben-zarta-kampanyat-a-tisza-part-fotokkal-videoval/2026/04/11/",
    "n": "A Dehír és az Infostart is az Egyetem térről tudósított.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Mit ígért Magyar Péter kifejezetten Debrecennek a 2026. április 11-i kampányzáróján?",
    "a": [
-    "A nagyállomás teljes újjáépítését az első ciklusban",
+    "A nagyállomás újjáépítését",
     "Metróvonal építését",
-    "Új Formula–1-es pálya építését",
-    "A repülőtér állami megvásárlását"
+    "Forma–1-es pálya építését",
+    "A repülőtér megvásárlását"
    ],
    "y": 2026,
    "s": "https://infostart.hu/belfold/2026/04/11/magyar-peter-a-tisza-kampanyzarojan",
    "n": "Infostart és MTI: a debreceni főpályaudvar teljes felújítását ígérte az első ciklusban.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
-   "q": "Mire figyelmeztetett Magyar Péter a 2026. április 11-i debreceni kampányzáró végén?",
+   "q": "Mire figyelmeztetett Magyar Péter a 2026. április 11-i debreceni kampányzáróján a választás napjára vonatkozóan?",
    "a": [
-    "Hogy a Fidesz hamis zászlós akciókra készül a választás napjára",
-    "Hogy áramszünet lesz a szavazókörökben",
-    "Hogy elhalasztják a választást",
-    "Hogy a postai szavazatokat megsemmisítik"
+    "Tiszás ruhát viselő provokátorokra",
+    "Áramszünetekre a szavazókörökben",
+    "A választás elhalasztására",
+    "A levélszavazatok megsemmisítésére"
    ],
    "y": 2026,
-   "s": "https://nepszava.hu/3318389_magyar-peter-kampanyzaro-debrecen-tisza-part-fidesz-valasztas-2026",
-   "n": "Népszava és MTI: hamis zászlós akcióktól tartott április 12-én.",
-   "v2": "ok"
+   "s": "https://444.hu/2026/04/11/magyar-a-tisza-eseten-sem-szavaz-meg-egymaga-alkotmanyt-megnyitjak-az-ugynokaktakat-szijjartot-vizsgalat-ala-vonjak-tiszas-ruhat-viselo-provokatorok-varhatok",
+   "n": "444, 2026. április 11.: a kampányzárón arra figyelmeztetett, hogy tiszás ruhát viselő provokátorok várhatók.",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Mit ígért Magyar Péter a 2026. április 11-i kampányzáróján az új alkotmányról?",
    "a": [
-    "Minden politikai erővel közösen írják meg, és népszavazás erősíti meg",
-    "Kizárólag a Tisza-frakció fogadja el egy éjszaka alatt",
+    "Nem egyedül fogadják el, és népszavazás erősíti meg",
+    "Egyetlen éjszaka alatt elfogadják",
     "Visszaállítják az 1949-es alkotmányt",
     "Az Európai Bizottság írja meg"
    ],
    "y": 2026,
-   "s": "https://mti.hu/hirek/2026/04/11/valasztas-2026-magyar-peter-tisza-part-megnyeri-valasztasokat",
-   "n": "MTI és Infostart összefoglalója a debreceni beszédről.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik kampányzáró kezdődött korábban 2026. április 11-én?",
-   "a": [
-    "A Tisza debreceni kampányzárója (18 órakor)",
-    "A Fidesz budavári kampányzárója (17 órakor)",
-    "Egyszerre kezdődtek, 19 órakor",
-    "A Fidesz kampányzárója (délben)"
-   ],
-   "y": 2026,
-   "s": "https://www.szeretlekmagyarorszag.hu/hirek/orban-viktor-magyar-peter-kampanyzaro-szentharomsag-ter/",
-   "n": "Szeretlek Magyarország: Orbán egy órával Magyar után beszélt; a hvg szerint a Fidesz-rendezvény 19 órakor kezdődött.",
-   "v2": "ok"
+   "s": "https://444.hu/2026/04/11/magyar-a-tisza-eseten-sem-szavaz-meg-egymaga-alkotmanyt-megnyitjak-az-ugynokaktakat-szijjartot-vizsgalat-ala-vonjak-tiszas-ruhat-viselo-provokatorok-varhatok",
+   "n": "444, 2026. április 11.: a Tisza egymaga akkor sem szavaz meg alkotmányt; MTI: népszavazás erősítené meg.",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik égitestre utalt Magyar Péter a győzelmi beszédében („győzelmünk nem a …, hanem minden magyar ablakból látszik”), visszavágva egy kormánypárti lap kampányzárós címére?",
@@ -76,33 +67,8 @@
    "y": 2026,
    "s": "https://www.klubradio.hu/adasok/magyar-peter-gyozelmunk-nem-a-holdrol-hanem-minden-magyar-ablakbol-latszik-160002",
    "n": "Klubrádió és Népszava idézi; az Origo korábban azt írta, Orbán kampányzárója „még a Holdról is látszani fog”.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik XII. kerületi iskolában adta le szavazatát Orbán Viktor 2026. április 12-én?",
-   "a": [
-    "A Zugligeti Általános Iskolában",
-    "A Városmajori Gimnáziumban",
-    "A Németh László Gimnáziumban",
-    "A Kodály Zoltán Ének-zenei Általános Iskolában"
-   ],
-   "y": 2026,
-   "s": "https://www.atv.hu/belfold/20260412/orban-viktor-szavazas-kampany/",
-   "n": "ATV és Népszava: a Zugligeti Általános Iskola szavazókörében szavazott.",
-   "v2": "ok"
-  },
-  {
-   "q": "Milyen intézményben kialakított szavazókörben szavazott Magyar Péter 2026. április 12-én?",
-   "a": [
-    "Egy óvodában (Hegyvidéki Mesevár Óvoda)",
-    "Egy egyetemi aulában",
-    "Egy templom közösségi termében",
-    "Egy sportcsarnokban"
-   ],
-   "y": 2026,
-   "s": "https://nepszava.hu/3318409_igy-kezdodott-az-egesz-orban-viktor-es-magyar-peter-szavazokoreben",
-   "n": "Népszava és Euronews: a Mesevár Óvoda épületében szavazott.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik budapesti kerületben szavazott 2026. április 12-én Orbán Viktor és Magyar Péter is (külön szavazókörben)?",
@@ -115,33 +81,8 @@
    "y": 2026,
    "s": "https://nepszava.hu/3318409_igy-kezdodott-az-egesz-orban-viktor-es-magyar-peter-szavazokoreben",
    "n": "Népszava és ATV: mindketten Hegyvidéken szavaztak.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik vármegyében volt a legmagasabb a részvétel 2026. április 12-én délelőtt 11 órakor?",
-   "a": [
-    "Békés",
-    "Borsod-Abaúj-Zemplén",
-    "Vas",
-    "Hajdú-Bihar"
-   ],
-   "y": 2026,
-   "s": "https://www.minap.hu/miskolc/2026/04/12/valasztas-2026-itt-vannak-harmadik-11-orasi-adatok",
-   "n": "Minap és Kárpáthír: Békés 40,69%-kal vezetett 11 órakor.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány órára dőlt meg a választás napján, 2026. április 12-én a 2002-es részvételi rekord?",
-   "a": [
-    "17 órára",
-    "13 órára",
-    "18.30-ra",
-    "Csak az urnazárás után derült ki"
-   ],
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/19/orszaggyulesi-valasztas-vegeredmeny-tisza-part-elsopro-gyozelem-fidesz",
-   "n": "Telex: már 17 órakor megdőlt a 73,51%-os rekord; Economx: 17 órakor 74,23%.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Ki a Nemzeti Választási Iroda elnöke, aki a 2026-os választás estéjén a valasztas.hu elérhetetlenségét a tűzfal finomhangolásával magyarázta?",
@@ -154,7 +95,8 @@
    "y": 2026,
    "s": "https://index.hu/belfold/2026/valasztas/2026/04/10/orszaggyulesi-valasztas_2026_szavazas_reszvetel_eredmeny_percrol_percre/nvi-elnok-a-tuzfal-vedelmi-beallitasanak-finomhangolasa-miatt-nem-volt-elerheto-az-uj-latogatoknak-a-honlap/",
    "n": "Index a magyarázatról; a Telex 2026. májusi cikke Nagy Attilát NVI-elnökként nevezi meg.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik választókerületben rendeltek el újraszámlálást 2026 áprilisában, mert a választás éjszakáján mindössze 59 szavazat volt a különbség?",
@@ -167,20 +109,8 @@
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260413_keszthely-zala-megye-kettes-valasztokerulet-ujraszamlalas-varga-balazs-nagy-balint-tisza-part-fidesz",
    "n": "hvg és Index: a keszthelyi körzetben 59 szavazat volt a különbség.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik fideszes jelölt kért újraszámlálást a keszthelyi körzetben 2026 áprilisában?",
-   "a": [
-    "Nagy Bálint",
-    "Ágh Péter",
-    "Süli János",
-    "Manninger Jenő"
-   ],
-   "y": 2026,
-   "s": "https://hvg.hu/itthon/20260413_keszthely-zala-megye-kettes-valasztokerulet-ujraszamlalas-varga-balazs-nagy-balint-tisza-part-fidesz",
-   "n": "hvg; Index és Zaol a végeredményről.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Ki nyerte a keszthelyi (Zala 2.) választókerületet 2026-ban az újraszámlálás után is?",
@@ -193,7 +123,8 @@
    "y": 2026,
    "s": "https://index.hu/belfold/csatater/2026/04/15/zala-varmegye-keszthely-2-es-valasztokerulet-varga-balazs-tisza-part-nagy-balint-fidesz-eredmeny-ujraszamolas/",
    "n": "Index és Zaol: az újraszámlálás után is a tiszás Varga Balázs nyert.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Ki nyerte 2026-ban a sárvári központú Vas 2. választókerületet?",
@@ -206,20 +137,8 @@
    "y": 2026,
    "s": "https://www.vaol.hu/helyi-kozelet/2026/04/valasztas-2026-agh-peter-egyeniben-nyert",
    "n": "Vaol és VG: Ágh Péter néhány száz szavazattal nyert.",
-   "v2": "ok"
-  },
-  {
-   "q": "Ki volt a Tisza jelöltje a sárvári körzetben, akit Ágh Péter néhány száz szavazattal előzött meg 2026-ban?",
-   "a": [
-    "Strompová Viktória",
-    "Miskolczi Orsolya",
-    "Barna-Szabó Tímea",
-    "Bujdosó Andrea"
-   ],
-   "y": 2026,
-   "s": "https://www.vg.hu/kozelet/2026/04/magyar-peter-agh-peter-valasztas-2026-vas-varmegye",
-   "n": "VG és Vaol: Strompová Viktória volt a tiszás jelölt.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik az egyetlen vármegye, ahol a 2026-os választáson a Fidesz–KDNP több egyéni körzetet nyert, mint a Tisza?",
@@ -232,20 +151,8 @@
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260418_valasztas-vegeredmeny-tisza-141-fidesz-kdnp-52-mi-hazank-6-mandatum",
    "n": "hvg és Savaria Fórum: Vasban 2–1 lett az egyéni állás a Fidesz javára.",
-   "v2": "ok"
-  },
-  {
-   "q": "Ki tartotta meg 2026-ban a Fidesznek a körmendi központú Vas 3. választókerületet?",
-   "a": [
-    "V. Németh Zsolt",
-    "Ágh Péter",
-    "Hende Csaba",
-    "Kontrát Károly"
-   ],
-   "y": 2026,
-   "s": "https://nepszava.hu/3318644_parlamenti-valasztas-fidesz-egyeni-valasztoleruletek-gyozelmek-bukasok-tavozok-gyoztesek",
-   "n": "Népszava és Index összesítése a fideszes egyéni győztesekről.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Melyik körzetben fordított a Tisza a teljes számlálás után 2026 áprilisában, ahol a választás éjjelén még a fideszes Süli János vezetett?",
@@ -258,23 +165,11 @@
    "y": 2026,
    "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2026/oevk/tolna-03",
    "n": "444 és Economx: a végeredmény szerint Cseh Tamás nyert Pakson.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
-   "q": "Ki nyerte 2026-ban a paksi (Tolna 3.) választókerületet?",
-   "a": [
-    "Cseh Tamás (Tisza)",
-    "Süli János (Fidesz–KDNP)",
-    "Szijjártó Gábor (Tisza)",
-    "Csibi Krisztina (Fidesz–KDNP)"
-   ],
-   "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/04/17/paks-gyozelem-valasztas-tisza-part-fidesz-jeloltek/",
-   "n": "Economx és 444: Cseh Tamás 20 880, Süli János 19 987 szavazatot kapott.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik volt Paks II-ért felelős miniszter maradt alul 2026-ban a paksi körzetben?",
+   "q": "Melyik korábbi, Paks II-ért felelős miniszter maradt alul 2026-ban a paksi (Tolna 3.) körzetben?",
    "a": [
     "Süli János",
     "Aradszki András",
@@ -284,111 +179,36 @@
    "y": 2026,
    "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2026/oevk/tolna-03",
    "n": "444 és Telex: a Fidesz jelöltje Süli János volt, aki 2018–2022 között a Paks II-ért felelős miniszter volt.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
-   "q": "Melyik körzet fordult át utolsóként a Tiszához 2026. április 18-án a külképviseleti és átjelentkezett szavazatok megszámlálása után, amivel 141-re nőtt a mandátumaik száma?",
+   "q": "Melyik körzetben fordult meg az eredmény a Tisza javára 2026 áprilisában a külképviseleti szavazatok megszámlálása után?",
    "a": [
     "Nyírbátor (Szabolcs-Szatmár-Bereg 6.)",
-    "Kisvárda",
-    "Mátészalka (Szabolcs-Szatmár-Bereg 5.)",
+    "Vásárosnamény (Szabolcs-Szatmár-Bereg 4.)",
+    "Berettyóújfalu (Hajdú-Bihar 4.)",
     "Karcag (Jász-Nagykun-Szolnok 3.)"
    ],
    "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/04/18/ujabb-korzetben-valtozott-az-eredmeny-ezzel-mar-140-mandatuma-van-a-tisza-partnak/",
-   "n": "Economx és 444: Barna-Szabó Tímea megelőzte Simon Miklóst.",
-   "v2": "ok"
-  },
-  {
-   "q": "Ki nyerte végül 2026-ban a nyírbátori (Szabolcs-Szatmár-Bereg 6.) választókerületet?",
-   "a": [
-    "Barna-Szabó Tímea (Tisza)",
-    "Simon Miklós (Fidesz–KDNP)",
-    "Tilki Attila (Fidesz–KDNP)",
-    "Kovács Sándor (Fidesz–KDNP)"
-   ],
-   "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/04/18/ujabb-korzetben-valtozott-az-eredmeny-ezzel-mar-140-mandatuma-van-a-tisza-partnak/",
-   "n": "Economx és 444, április 18.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik fideszes politikus tartotta meg 2026-ban a vásárosnaményi központú Szabolcs-Szatmár-Bereg 4. körzetet, ahol 2006 óta képviselő?",
-   "a": [
-    "Tilki Attila",
-    "Simon Miklós",
-    "Seszták Miklós",
-    "Vinnai Győző"
-   ],
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/13/bedontotte-a-tisza-a-fidesz-bastyait",
-   "n": "Telex és Népszava: Tilki Attila 52% fölött kapott.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik körzetet tartotta meg 2026-ban a fideszes Vitányi István?",
-   "a": [
-    "Berettyóújfalu (Hajdú-Bihar 4.)",
-    "Debrecen",
-    "Hajdúszoboszló",
-    "Püspökladány"
-   ],
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/13/bedontotte-a-tisza-a-fidesz-bastyait",
-   "n": "Telex és Népszava: Vitányi 49,13%-kal nyert.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik központú nógrádi körzetet tartotta meg 2026-ban a fideszes Balla Mihály?",
-   "a": [
-    "Balassagyarmat",
-    "Salgótarján",
-    "Gyöngyös",
-    "Vác"
-   ],
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/13/bedontotte-a-tisza-a-fidesz-bastyait",
-   "n": "Telex és Népszava: Nógrád 2. (Balassagyarmat), 45,8%.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik alföldi körzetet tartotta meg 2026-ban a Fidesznek F. Kovács Sándor?",
-   "a": [
-    "Karcag (Jász-Nagykun-Szolnok 3.)",
-    "Szolnok (Jász-Nagykun-Szolnok 1.)",
-    "Kecskemét (Bács-Kiskun 1.)",
-    "Békéscsaba (Békés 1.)"
-   ],
-   "y": 2026,
-   "s": "https://index.hu/belfold/2026/04/12/valasztas-2026-fidesz-kepviselo-szavazas-mandatum/",
-   "n": "Index és Népszava a fideszes győztesekről.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik körzetben volt a legalacsonyabb a részvétel a 2026-os választáson (64,56%), és itt ráadásul a fideszes Csuzda Gábor nyert?",
-   "a": [
-    "Ózd (Borsod-Abaúj-Zemplén 3.)",
-    "Miskolc (Borsod-Abaúj-Zemplén 1.)",
-    "Salgótarján (Nógrád 1.)",
-    "Kisvárda"
-   ],
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/13/valasztas-2026-reszveteli-legek-legszorosabb-eredmenyek-legnagyobb-nyertesek",
-   "n": "Telex „legek” cikke a részvételről; Index a fideszes győztesről.",
-   "v2": "ok"
+   "s": "https://444.hu/2026/04/17/mar-mandatumot-bukott-a-fidesz-a-kulkepviseleti-szavazatokkal-a-nyirbatori-simon-miklos-is-veszitett",
+   "n": "444, 2026. április 17.: a külképviseleti szavazatokkal a nyírbátori Simon Miklós is veszített, Barna-Szabó Tímea nyert.",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik választókerületben volt a legmagasabb a részvétel 2026-ban (85,64%)?",
    "a": [
-    "Magyar Péteré (Budapest 3.)",
-    "A budapesti belvárosi Budapest 1.-ben",
-    "A debreceni Hajdú-Bihar 1.-ben",
-    "A győri Győr-Moson-Sopron 1.-ben"
+    "Budapest 3. (XI–XII. kerület)",
+    "Budapest 1. (belváros)",
+    "Hajdú-Bihar 1. (Debrecen)",
+    "Győr-Moson-Sopron 1. (Győr)"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/13/valasztas-2026-reszveteli-legek-legszorosabb-eredmenyek-legnagyobb-nyertesek",
    "n": "Telex „legek”; a NVI adatai alapján Magyar Péter budai körzetében volt a csúcs.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Ki nyerte 2026-ban a hódmezővásárhelyi (Csongrád-Csanád 4.) körzetet, ahol Lázár János 24 év után már nem indult egyéniben?",
@@ -401,20 +221,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/02/10/evtizedek-ota-nem-latott-eselyt-kapott-a-tisza-lazar-janos-korzeteben",
    "n": "444, Index és a Wikipédia: Ferenczi Gábor győzött a fideszes Czirbus Gábor előtt.",
-   "v2": "ok"
-  },
-  {
-   "q": "Ki volt a Fidesz jelöltje 2026-ban Hódmezővásárhelyen, Lázár János helyett?",
-   "a": [
-    "Czirbus Gábor",
-    "Ferenczi Gábor",
-    "Nagy Bálint",
-    "Süli János"
-   ],
-   "y": 2026,
-   "s": "https://index.hu/belfold/2026/valasztas/2026/04/10/orszaggyulesi-valasztas_2026_szavazas_reszvetel_eredmeny_percrol_percre/csaknem-ketszer-annyi-szavazatot-kapott-a-tisza-part-jeloltje-lazar-janos-korzeteben/",
-   "n": "Index és 444: Czirbus Gábor ellen csaknem kétszer annyi szavazatot kapott a tiszás jelölt.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Ki nyerte 2026-ban a Budapest 1. választókerületet, amelyet korábban Rogán Antal is megnyert?",
@@ -427,46 +235,22 @@
    "y": 2026,
    "s": "https://en.wikipedia.org/wiki/Budapest_1st_constituency",
    "n": "Wikipédia (NVI-adatok) és Infostart: Tanács Zoltán 62,52%-kal nyert.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
-   "q": "Melyik fideszes miniszter ígérte meg, hogy ha nem nyer egyéniben, visszavonul, és a 2026-os vereség után bejelentette, hogy visszatér az egyetemre tanítani?",
+   "q": "Melyik fideszes miniszter kapott ki 2026-ban a Veszprém 3. körzetben a tiszás Balatincz Pétertől?",
    "a": [
     "Navracsics Tibor",
     "Tuzson Bence",
     "Hankó Balázs",
-    "Varga Judit"
+    "Bóka János"
    ],
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/14/fidesz-kdnp-kiesett-jeloltek-navracsics-tibor-hollik-istvan",
-   "n": "Telex és Index: Navracsics Veszprém 3-ban kapott ki.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik tiszás jelölt győzte le Navracsics Tibort a Veszprém 3. körzetben 2026-ban?",
-   "a": [
-    "Balatincz Péter",
-    "Miskolczi Orsolya",
-    "Ferenczi Gábor",
-    "Kapronczai Balázs"
-   ],
-   "y": 2026,
-   "s": "https://index.hu/belfold/2026/04/13/valasztas2026-orszaggyulesi-valasztasok-fidesz-kdnp-orszaggyules-parlament-navracsics-tibor-tuzson-bence-hanko-balazs/",
-   "n": "Index és Telex a bukott fideszes nagyágyúkról.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik tiszás jelölt győzte le Tuzson Bence volt igazságügyi minisztert a dunakeszi központú Pest 5. körzetben 2026-ban?",
-   "a": [
-    "Miskolczi Orsolya",
-    "Bujdosó Andrea",
-    "Forsthoffer Ágnes",
-    "Boda Nikoletta"
-   ],
-   "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/04/13/politikai-foldrenges-nagyagyuk-valasztas-2026/",
-   "n": "Economx és Telex: 61,49% a 31,18% ellen.",
-   "v2": "ok"
+   "n": "Telex, 2026. április 14.: Navracsics nem tudta legyőzni a tiszás Balatincz Pétert (40,95–52,61) a Veszprém 3-ban, valószínűleg a politikát is otthagyja.",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "A 444 szerint négy fideszes képviselő 1998 óta nyerte a körzetét, de 2026-ban mind elbuktak. Ki volt közülük az egyik?",
@@ -479,7 +263,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/04/13/negy-fideszes-kepviseli-1998-ota-a-korzetet-de-most-mindannyian-elbuktak",
    "n": "444 és Economx: Font Sándor, Lezsák Sándor, Tállai András és Zsigó Róbert.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Melyik KDNP-elnök nem ült be a 2026-ban megválasztott Országgyűlésbe, bár április 15-én még pártelnökként tárgyalt Sulyok Tamással?",
@@ -492,7 +277,8 @@
    "y": 2026,
    "s": "https://index.hu/belfold/2026/04/15/sulyok-tamas-sandor-palota-magyar-peter-orban-viktor-toroczkai-laszlo-egyeztetes-orszaggyules/",
    "n": "Index (április 15-i egyeztetés) és Telex/444 (nem ül be a parlamentbe).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik fideszes kommunikációs igazgató kapott ki egyéniben 2026-ban, és nem ült be az új Országgyűlésbe?",
@@ -505,7 +291,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/14/fidesz-kdnp-kiesett-jeloltek-navracsics-tibor-hollik-istvan",
    "n": "Telex és 444: Menczer Tamás nem ül be.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik fideszes államtitkár, kormányszóvivő veszítette el szentendrei körzetét majdnem 20 százalékponttal 2026-ban?",
@@ -518,12 +305,13 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/14/fidesz-kdnp-kiesett-jeloltek-navracsics-tibor-hollik-istvan",
    "n": "Telex és Economx a vesztes fideszesekről.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Török Gábor 2026. áprilisi becslése szerint a Fidesz annyi egyéni körzetet hoz, amennyit 2014-ben ki hozott?",
    "a": [
-    "A baloldali közös lista (Összefogás)",
+    "Az Összefogás",
     "A Jobbik",
     "Az LMP",
     "A Fidesz–KDNP"
@@ -531,7 +319,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/14/torok-gabor-szerint-a-fidesz-annyi-egyeni-korzetet-fog-hozni-amennyit-2014-ben-a-totalisan-leszerepelt-baloldali-kozos-lista",
    "n": "Telex; az Összefogás 2014-ben 10 egyéni körzetet nyert – ugyanannyit, mint a Fidesz 2026-ban (hvg).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Kinek a rekordját döntötte meg a Tisza 2026-ban a valaha kapott legtöbb listás szavazattal?",
@@ -544,7 +333,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/19/orszaggyulesi-valasztas-vegeredmeny-tisza-part-elsopro-gyozelem-fidesz",
    "n": "Telex: a korábbi rekord a Fidesz 2022-es 3 060 706 listás szavazata volt.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "Minek nevezte Magyar Péter a választás éjszakáján Orbán Viktor új szerepét, amíg az új kormány meg nem alakul?",
@@ -557,33 +347,8 @@
    "y": 2026,
    "s": "https://www.economx.hu/belfold/2026/04/13/magyar-peter-gyozelem-tisza-rendszervaltas-beszed/",
    "n": "Economx és HR Portal: arra szólította fel Orbánt, hogy ügyvezető kormányfőként járjon el.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hogyan fejezte be Magyar Péter a győzelmi beszédében a tömegnek szóló mondatát: „Ma ünnepeljetek derűsen és békésen, holnap …”?",
-   "a": [
-    "munkához látunk",
-    "elszámoltatunk",
-    "kormányt alakítunk Brüsszelben",
-    "pihenünk"
-   ],
-   "y": 2026,
-   "s": "https://www.klubradio.hu/adasok/magyar-peter-gyozelmunk-nem-a-holdrol-hanem-minden-magyar-ablakbol-latszik-160002",
-   "n": "Klubrádió és Népszava győzelmi beszéd-összefoglalója.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik történelmi miniszterelnök székére utalt Magyar Péter a választás estéjén, amikor a felelősségről beszélt?",
-   "a": [
-    "Batthyány Lajosé",
-    "Tisza Istváné",
-    "Antall Józsefé",
-    "Kossuth Lajosé"
-   ],
-   "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/04/13/magyar-peter-gyozelem-tisza-rendszervaltas-beszed/",
-   "n": "Economx; a Tisza eredményvárója is a Batthyány téren volt (Index, hvg).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Milyen felkiáltással zárta Orbán Viktor a vereséget elismerő beszédét 2026. április 12-én?",
@@ -596,20 +361,22 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/12/orban-viktor-tisza-part-gyozelem-beszed",
    "n": "Telex és Economx a Bálnában elmondott beszédről.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
-   "q": "Orbán Viktor 2026. április 12-i beszéde szerint mit „nem nekünk adták” a választópolgárok?",
+   "q": "Hogyan folytatódott Orbán Viktor mondata 2026. április 12-én: „A választási eredmény számunkra fájdalmas, de egyértelmű: …”?",
    "a": [
-    "A kormányzás felelősségét és lehetőségét",
-    "A kétharmadot",
-    "A Bálna bérleti jogát",
-    "Az utolsó szót"
+    "a kormányzás felelősségét és lehetőségét nem nekünk adták",
+    "a választók most büntetni akartak minket",
+    "a hibát nem a választókban kell keresni",
+    "a csatát elvesztettük, de a háborút nem"
    ],
    "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/04/12/orszaggyulesi-valasztasok-elo-kozvetites-reszveteli-eredmenyek-szavazas-magyar-peter-orban-viktor/orban-viktor-beszedet-mondott-elismerte-a-vereseget/",
-   "n": "Economx és Telex idézi a vereséget elismerő beszédet.",
-   "v2": "ok"
+   "s": "https://hvg.hu/itthon/20260412_orban-viktor-valasztas-ketharmad-tisza-part-magyar-peter",
+   "n": "hvg és Economx, 2026. április 12.: „a kormányzás felelősségét és lehetőségét nem nekünk adták.”",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Kik mondtak le Dobrev Klárával együtt 2026. április 12-én éjjel?",
@@ -622,20 +389,22 @@
    "y": 2026,
    "s": "https://debreceninap.hu/orszag/2026/04/12/dobrev-klara-es-a-teljes-elnokseg-lemondott-megsemmisult-a-dk/",
    "n": "Debreceni Nap, Nyugati Fény és Székelyhon: a teljes elnökség is lemondott.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Mit állított Toroczkai László a Mi Hazánk eredményváróján 2026. április 12-én?",
    "a": [
-    "Hogy ők az egyetlen politikai erő, amelyet nem söpört el a Tisza",
-    "Hogy a Mi Hazánk lett a második legerősebb párt",
+    "Hogy egyedül ők maradtak talpon",
+    "Hogy ők lettek a második legerősebb párt",
     "Hogy koalícióra lépnek a Tiszával",
     "Hogy visszavonul a politikától"
    ],
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260412_toroczkai-laszlo-mi-hazank-mozgalom-valasztas-2026-ertekelo-beszed",
    "n": "hvg és Napi Téma („Egyedül maradtunk talpon”).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Végső soron hova vinné a Mi Hazánk 2026 áprilisában a választási eredmény elleni jogorvoslatot, ha itthon elutasítják?",
@@ -648,33 +417,8 @@
    "y": 2026,
    "s": "https://kecskemet365.hu/2026/04/14/megovja-a-valasztas-eredmenyet-a-mi-hazank-ha-kell-strasbourgig-is-elmennek/",
    "n": "Kecskemét365 és Economx, 2026. április 14.",
-   "v2": "ok"
-  },
-  {
-   "q": "Kik lettek a Mi Hazánk frakcióvezető-helyettesei a 2026-os választás után?",
-   "a": [
-    "Novák Előd és Apáti István",
-    "Dúró Dóra és Novák Előd",
-    "Apáti István és Dócs Dávid",
-    "Dúró Dóra és Szabadi István"
-   ],
-   "y": 2026,
-   "s": "https://nepszava.hu/3319620_mi-hazank-mozgalom-frakcio",
-   "n": "Népszava, Kecskemét365 és a Wikipédia: Toroczkai a frakcióvezető, Novák és Apáti a helyettesek.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hogyan próbálta előteremteni a Kétfarkú Kutya Párt 2026 áprilisában a visszafizetendő kampánytámogatást?",
-   "a": [
-    "Adománygyűjtéssel a szimpatizánsoktól",
-    "Pártszékháza eladásával",
-    "Bankhitellel",
-    "Egy NFT-gyűjtemény árverésével"
-   ],
-   "y": 2026,
-   "s": "https://magyarnemzet.hu/belfold/2026/04/szimpatizansaival-fizettetne-meg-a-sikertelenseget-a-kutyapart",
-   "n": "Magyar Nemzet, Vadhajtások és hvg: gyűjtést indítottak; Kovács Gergely szerint „nincsenek magánvagyonaink”.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Ki mondta Orbán veresége után: „Magyarország meghozta a döntését, és mi tiszteletben tartjuk”, „nagyon pragmatikus kapcsolatokat” várva az új vezetéstől?",
@@ -687,7 +431,8 @@
    "y": 2026,
    "s": "https://www.aljazeera.com/news/2026/4/12/world-reacts-to-election-defeat-for-viktor-orban-hungarys-longtime-pm",
    "n": "Al Jazeera és The Local összefoglalója a világ reakcióiról.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik kormányfő mondta Orbán veresége után, hogy a világ „már nincs autoriter és korrupt kormányokra ítélve”?",
@@ -700,7 +445,8 @@
    "y": 2026,
    "s": "https://www.thelocal.com/20260413/historic-moment-european-leaders-react-to-orbans-defeat-in-hungary",
    "n": "The Local és Al Jazeera.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik német kancellár nevezte Orbán vereségét a jobboldali populizmus súlyos vereségének?",
@@ -713,7 +459,8 @@
    "y": 2026,
    "s": "https://www.aljazeera.com/news/2026/4/12/world-reacts-to-election-defeat-for-viktor-orban-hungarys-longtime-pm",
    "n": "Al Jazeera és Kyiv Post.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik kormányfő gratulált Magyar Péternek, de közben meg is köszönte Orbán Viktornak az „intenzív együttműködést”?",
@@ -726,33 +473,36 @@
    "y": 2026,
    "s": "https://www.aljazeera.com/news/2026/4/12/world-reacts-to-election-defeat-for-viktor-orban-hungarys-longtime-pm",
    "n": "Al Jazeera és The Local.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Ki mondta a 2026-os magyar választás után, hogy „Magyarország Európát választotta”?",
    "a": [
     "Ursula von der Leyen",
-    "Viktor Orbán",
+    "Orbán Viktor",
     "Marco Rubio",
     "Dmitrij Peszkov"
    ],
    "y": 2026,
    "s": "https://www.thelocal.com/20260413/historic-moment-european-leaders-react-to-orbans-defeat-in-hungary",
    "n": "The Local és Al Jazeera.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Melyik szomszédos ország Orbánnal szövetséges kormányfője is gratulált Magyar Péternek 2026 áprilisában?",
    "a": [
     "Robert Fico",
-    "Aleksandar Vučić",
+    "Christian Stocker",
     "Nicușor Dan",
     "Andrej Plenković"
    ],
    "y": 2026,
    "s": "https://www.aljazeera.com/news/2026/4/12/world-reacts-to-election-defeat-for-viktor-orban-hungarys-longtime-pm",
    "n": "Al Jazeera és Kyiv Post: Fico és Babiš is gratulált.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Hogyan jellemezte Donald Trump Magyar Pétert 2026. április közepén, amikor Orbán vereségéről kérdezték?",
@@ -765,7 +515,8 @@
    "y": 2026,
    "s": "https://kyivindependent.com/trump-says-hes-not-concerned-about-orbans-defeat-calls-magyar-good-man/",
    "n": "Kyiv Independent és Kyiv Post: Trump nem aggódott, Magyart jó embernek nevezte.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik két magyar blue chip részvény ért történelmi csúcsra a választás utáni hétfőn, 2026. április 13-án?",
@@ -778,10 +529,11 @@
    "y": 2026,
    "s": "https://444.hu/2026/04/13/hatalmas-zuhanassal-kezdtek-a-tozsdei-ner-cegek-a-napot-tortenelmi-csucson-az-otp-es-a-mol-arfolyama",
    "n": "444 és VG: az OTP és a Mol rekordon, a NER-cégek zuhantak.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
-   "q": "Melyik Mészáros Lőrinchez köthető tőzsdei cég részvényei zuhantak a legnagyobbat (délben mintegy 32%-os mínusz) a választás utáni hétfőn?",
+   "q": "Melyik tőzsdei cég részvényei zuhantak napközben mintegy 30 százalékot a választás utáni hétfőn, 2026. április 13-án?",
    "a": [
     "Opus Global",
     "Richter Gedeon",
@@ -791,59 +543,36 @@
    "y": 2026,
    "s": "https://444.hu/2026/04/13/hatalmas-zuhanassal-kezdtek-a-tozsdei-ner-cegek-a-napot-tortenelmi-csucson-az-otp-es-a-mol-arfolyama",
    "n": "444 (NER-cégek zuhanása) és Portfolio (Opus –32% délben).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
-   "q": "Hol tartotta Magyar Péter a választás másnapján, 2026. április 13-án a nemzetközi sajtótájékoztatóját?",
+   "q": "Melyik nemzetközi intézményből való kilépés leállítását jelentette be Magyar Péter a 2026-os választás után?",
    "a": [
-    "A Hungexpo Kongresszusi Központban",
-    "A Karmelita kolostorban",
-    "A Parlament Kupolatermében",
-    "A Bálnában"
+    "A Nemzetközi Büntetőbíróságból",
+    "Az Európa Tanácsból",
+    "Az Egészségügyi Világszervezetből",
+    "Az ENSZ Emberi Jogi Tanácsából"
    ],
    "y": 2026,
-   "s": "https://www.atv.hu/belfold/20260413/magyar-peter-sajtotajekoztato-elo/",
-   "n": "ATV és Economx.",
-   "v2": "ok"
+   "s": "https://telex.hu/belfold/2026/05/22/nemzetkozi-buntetobirosag-icc-kilepes-visszavonasa",
+   "n": "Magyar Péter a választás után bejelentette a kilépés leállítását; a kormány 2026. május 22-én visszavonta a kilépési szándékot, a parlament május 27-én megszavazta (Telex, Euronews).",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
-   "q": "Melyik nemzetközi intézménybe kezdeményezi újra Magyarország felvételét Magyar Péter 2026. április 13-i bejelentése szerint, mert a kilépést nem lehet visszacsinálni?",
+   "q": "Melyik vezetőt nem szólította fel távozásra Magyar Péter a 2026-os választás után, mert szerinte a törvénynek megfelelően végzi a munkáját?",
    "a": [
-    "A Nemzetközi Büntetőbíróságba",
-    "Az Európai Szabadkereskedelmi Társulásba",
-    "Az OPEC-be",
-    "A Varsói Szerződésbe"
+    "Varga Mihály jegybankelnököt",
+    "A legfőbb ügyészt",
+    "Az Alkotmánybíróság elnökét",
+    "A Kúria elnökét"
    ],
    "y": 2026,
-   "s": "https://szeged365.hu/2026/04/13/nemcsak-kormanyvaltasra-hanem-rendszervaltasra-is-szukseg-van-magyar-peter-megtartja-elso-nemzetkozi-sajtotajekoztatojat/",
-   "n": "Szeged365 és Economx a sajtótájékoztatóról.",
-   "v2": "ok"
-  },
-  {
-   "q": "Kinek a távozását nem követelte Magyar Péter a 2026. április 13-i nemzetközi sajtótájékoztatón, miközben Sulyok Tamásnak szerinte mennie kell?",
-   "a": [
-    "Varga Mihály jegybankelnökét",
-    "A legfőbb ügyészét",
-    "Az Alkotmánybíróság elnökéét",
-    "A Kúria elnökéét"
-   ],
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/13/magyar-peter-nemzetkozi-sajtotajekoztato-legfontosabb-temak",
-   "n": "Telex és MTI: elmondta, miért nem követeli Varga Mihály távozását.",
-   "v2": "ok"
-  },
-  {
-   "q": "Ki érkezett elsőként, délelőtt 10 órakor Sulyok Tamás 2026. április 15-i pártvezetői egyeztetésére a Sándor-palotába?",
-   "a": [
-    "Magyar Péter",
-    "Orbán Viktor",
-    "Toroczkai László",
-    "Semjén Zsolt"
-   ],
-   "y": 2026,
-   "s": "https://index.hu/belfold/2026/04/15/sulyok-tamas-sandor-palota-magyar-peter-orban-viktor-toroczkai-laszlo-egyeztetes-orszaggyules/",
-   "n": "Index és Haon.",
-   "v2": "ok"
+   "s": "https://telex.hu/gazdasag/2026/04/15/varga-mihaly-magyar-peter-tisza-magyar-nemzeti-bank",
+   "n": "Telex: április 13-án elmondta, miért nem szerepelt Varga Mihály a győzelmi beszédében távozásra felszólított vezetők (Kúria, legfőbb ügyész, AB elnöke) között.",
+   "v2": "ok",
+   "v3": "fixed"
   },
   {
    "q": "Mit jelentett be Sulyok Tamás 2026. április 15-én a pártvezetőkkel folytatott egyeztetés után?",
@@ -856,7 +585,8 @@
    "y": 2026,
    "s": "https://kecskemet365.hu/2026/04/15/megvolt-az-egyeztetes-a-sandor-palotaban-sulyok-tamas-magyar-petert-javasolja-miniszterelnoknek/",
    "n": "Kecskemét365, Index és Haon.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Mire szólította fel Magyar Péter Sulyok Tamást a 2026. április 15-i Sándor-palotai találkozón?",
@@ -869,7 +599,8 @@
    "y": 2026,
    "s": "https://kontroll.hu/cikk/belfold/2026/04/15/magyar-peter-a-sandor-palotanal-sulyok-tamasnak-tavoznia-kell",
    "n": "Kontroll és Index: lemondásra szólította fel, különben az új kormány megalakulása után menesztik.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Meddig adott határidőt Magyar Péter 2026. április 20-án a NER által kinevezett közjogi tisztségviselőknek, hogy önként távozzanak?",
@@ -882,7 +613,8 @@
    "y": 2026,
    "s": "https://infostart.hu/belfold/2026/04/20/magyar-peter-bejelenti-het-miniszter-nevet-az-uj-tisza-kormanyban",
    "n": "Infostart és Telex, 2026. április 20.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik miniszterjelöltet jelentette be Magyar Péter 2026. április 24-én, az első hét név után?",
@@ -895,7 +627,8 @@
    "y": 2026,
    "s": "https://www.portfolio.hu/gazdasag/20260424/valasztas-2026-ujabb-minisztereket-jelentett-be-magyar-peter-832588",
    "n": "Portfolio és VG; Kármán, Orbán Anita és Hegedűs már április 20-án szerepelt.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Melyik két tárca miniszterjelöltjét nevezte meg Magyar Péter utoljára, 2026. április 30-án?",
@@ -908,7 +641,8 @@
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260430_megvan-magyar-peter-kormanyanak-utolso-ket-miniszterjeloltje",
    "n": "hvg, Telex és 444: Pósfai Gábor (BM) és Melléthei-Barna Márton (IM).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Ki után lett ismét nő az Országgyűlés elnöke, amikor a Tisza 2026 áprilisában Forsthoffer Ágnest jelölte házelnöknek?",
@@ -921,46 +655,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/20/forsthoffer-agnes-hazelnok-tisza-part-kover-laszlo",
    "n": "Telex és 444: Szili Katalin (2002–2009) volt az első női házelnök.",
-   "v2": "ok"
-  },
-  {
-   "q": "Milyen arányban támogatta a Tisza-frakció 2026. április 20-án Bujdosó Andrea frakcióvezetői és Forsthoffer Ágnes házelnöki jelölését?",
-   "a": [
-    "Egyhangúlag",
-    "Egy ellenszavazattal",
-    "Kétharmados többséggel",
-    "Titkos szavazáson, szoros többséggel"
-   ],
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/20/tisza-part-magyar-peter-bujdoso-andrea-frakciovezeto-forsthoffer-agnes-orszaggyules-elnoke-egyhangu-tamogatas",
-   "n": "Telex és 444, 2026. április 20.",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik napon fogadta Sulyok Tamás a Sándor-palotában a parlamentbe jutott pártok vezetőit 2026-ban?",
-   "a": [
-    "Április 15-én",
-    "Április 13-án",
-    "Április 20-án",
-    "Május 9-én"
-   ],
-   "y": 2026,
-   "s": "https://index.hu/belfold/2026/04/15/sulyok-tamas-sandor-palota-magyar-peter-orban-viktor-toroczkai-laszlo-egyeztetes-orszaggyules/",
-   "n": "Index, Haon és Bahír, 2026. április 15. (szerda).",
-   "v2": "ok"
-  },
-  {
-   "q": "Melyik napon jelentette be Magyar Péter a Tisza-kormány első hét miniszterét, a frakció első ülése után?",
-   "a": [
-    "2026. április 20-án",
-    "2026. április 13-án",
-    "2026. április 15-én",
-    "2026. április 30-án"
-   ],
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/20/magyar-peter-tisza-sajtotajekoztato-frakcioules?oldal=2",
-   "n": "Telex, 444 és Infostart, 2026. április 20.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Ki nyerte a dombóvári (Tolna 2.) körzetet 2026-ban a Tisza színeiben – a leköszönő külügyminiszter névrokona?",
@@ -973,7 +669,8 @@
    "y": 2026,
    "s": "https://infostart.hu/belfold/2026/04/18/valasztas-2026-egyeni-korzetek-a-teljes-feldolgozottsagnal",
    "n": "Infostart teljes feldolgozottsági lista (NVI-adat): Szijjártó Gábor 46,58%, Csibi Krisztina 45,06%.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   }
  ],
  "tip": [
@@ -984,79 +681,8 @@
    "y": 2026,
    "s": "https://infostart.hu/belfold/2026/04/11/magyar-peter-a-tisza-kampanyzarojan",
    "n": "Infostart és MTI a kampányzáróról; az 1693-as kiváltságlevél közismert.",
-   "v2": "ok"
-  },
-  {
-   "q": "A Medián utolsó heti felmérése szerint a listás szavazatok hány százalékára számíthatott a Tisza 2026 áprilisában? (egy tizedesre)",
-   "v": 55.5,
-   "u": "%",
-   "y": 2026,
-   "s": "https://444.hu/2026/04/12/a-median-utolso-heten-keszult-felmerese-szerint-ketharmad-hataran-lehet-a-tisza",
-   "n": "444 és hvg (a Medián utolsó öt napos mérése).",
-   "v2": "ok"
-  },
-  {
-   "q": "A Medián utolsó heti felmérése szerint hány százalék volt a Fidesz–KDNP legvalószínűbb listás eredménye 2026 áprilisában? (egy tizedesre)",
-   "v": 37.9,
-   "u": "%",
-   "y": 2026,
-   "s": "https://444.hu/2026/04/12/a-median-utolso-heten-keszult-felmerese-szerint-ketharmad-hataran-lehet-a-tisza",
-   "n": "444 és hvg; a tényleges eredmény 38,61% lett (Telex).",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalék volt a részvétel 2026. április 12-én délelőtt 11 órakor? (egészre kerekítve)",
-   "v": 38,
-   "u": "%",
-   "y": 2026,
-   "s": "https://mti.hu/hirek/2026/04/12/valasztas-2026-reszveteli-arany-11-ora-3798-szazalek",
-   "n": "MTI és 444: 37,98%.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalék volt a részvétel 2022-ben ugyanekkor, délelőtt 11 órakor (amihez a 2026-os 38%-ot hasonlították)? (egészre kerekítve)",
-   "v": 26,
-   "u": "%",
-   "y": 2026,
-   "s": "https://444.hu/2026/04/12/fidesz-vs-tisza-a-valasztas-napja-percrol-percre?report=WyIyMDI2LTA0LTEyIDExOjI3OjI4Il0%3D",
-   "n": "444: 2022-ben 11 órakor 25,77% volt; Origo is rekordról írt.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalék volt a részvétel 2026. április 12-én 18.30-kor? (egy tizedesre)",
-   "v": 77.8,
-   "u": "%",
-   "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/04/12/orszaggyulesi-valasztasok-elo-kozvetites-reszveteli-eredmenyek-szavazas-magyar-peter-orban-viktor/valasztas-2026-voks-nvi-reszveteli-adatok-1830/",
-   "n": "Economx (NVI) és 168.hu („közel 80% urnazárás előtt”).",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány szavazat volt a különbség a keszthelyi körzetben 2026. április 12-én éjjel, ami miatt újraszámlálást rendeltek el?",
-   "v": 59,
-   "u": "szavazat",
-   "y": 2026,
-   "s": "https://hvg.hu/itthon/20260413_keszthely-zala-megye-kettes-valasztokerulet-ujraszamlalas-varga-balazs-nagy-balint-tisza-part-fidesz",
-   "n": "hvg, Zaol és Telex.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány szavazattal vezetett a fideszes Süli János a paksi körzetben a választás éjszakáján, mielőtt a teljes számlálás megfordította az eredményt?",
-   "v": 138,
-   "u": "szavazat",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/13/valasztas-2026-reszveteli-legek-legszorosabb-eredmenyek-legnagyobb-nyertesek",
-   "n": "Telex „legek” és a 444/Economx végeredménye.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány szavazattal nyert végül Cseh Tamás (Tisza) a paksi körzetben 2026-ban?",
-   "v": 893,
-   "u": "szavazat",
-   "y": 2026,
-   "s": "https://444.hu/valasztas/orszaggyulesi-valasztas-2026/oevk/tolna-03",
-   "n": "444: 20 880 a 19 987 ellen; Economx április 17.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány év után nem indult Lázár János 2026-ban egyéni jelöltként a hódmezővásárhelyi körzetben?",
@@ -1065,25 +691,8 @@
    "y": 2026,
    "s": "https://magyarnarancs.hu/belpol/lazar-janos-mar-nem-indul-egyeni-kepviselojeloltkent-2026-ban-264721",
    "n": "Magyar Narancs és Szeretlek Magyarország.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalékot kapott Tuzson Bence a dunakeszi központú Pest 5. körzetben 2026-ban? (egészre kerekítve)",
-   "v": 31,
-   "u": "%",
-   "y": 2026,
-   "s": "https://www.economx.hu/belfold/2026/04/13/politikai-foldrenges-nagyagyuk-valasztas-2026/",
-   "n": "Economx és Telex: 31,18%.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalékot kapott Hankó Balázs a Pest 6. körzetben 2026-ban? (egészre kerekítve)",
-   "v": 33,
-   "u": "%",
-   "y": 2026,
-   "s": "https://index.hu/belfold/2026/04/13/valasztas2026-orszaggyulesi-valasztasok-fidesz-kdnp-orszaggyules-parlament-navracsics-tibor-tuzson-bence-hanko-balazs/",
-   "n": "Index és Telex: 33,22%.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "A 106 egyéni körzet hány százalékát nyerte meg a Fidesz 2022-ben – ehhez képest 2026-ban 10% alá esett? (egészre kerekítve)",
@@ -1092,7 +701,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/19/orszaggyulesi-valasztas-vegeredmeny-tisza-part-elsopro-gyozelem-fidesz",
    "n": "Telex; 2022-ben 87 körzetet nyert a 106-ból (valasztas.hu).",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány budapesti egyéni választókerületet nyert a Fidesz–KDNP 2026-ban?",
@@ -1101,7 +711,8 @@
    "y": 2026,
    "s": "https://hu.wikipedia.org/wiki/2026-os_magyarorsz%C3%A1gi_orsz%C3%A1ggy%C5%B1l%C3%A9si_v%C3%A1laszt%C3%A1s",
    "n": "Wikipédia és az Origo végeredmény-listája: mind a Tiszáé.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "unverified-kept"
   },
   {
    "q": "A levélben szavazók listás voksainak hány százalékát kapta a Fidesz–KDNP 2026-ban? (egészre kerekítve)",
@@ -1110,16 +721,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/16/84-szazalekot-kapott-a-fidesz-a-listakra-leadott-levelszavazatokban",
    "n": "Telex és további összesítések: 84,04%.",
-   "v2": "ok"
-  },
-  {
-   "q": "A levélben szavazók listás voksainak hány százalékát kapta a Tisza 2026-ban? (egészre kerekítve)",
-   "v": 14,
-   "u": "%",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/16/84-szazalekot-kapott-a-fidesz-a-listakra-leadott-levelszavazatokban",
-   "n": "Telex: 13,85%; más források 13,8%-ot írnak.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "2026. április hányadikán hirdették ki az országgyűlési választás (még nem jogerős) végeredményét?",
@@ -1128,25 +731,8 @@
    "y": 2026,
    "s": "https://hvg.hu/itthon/20260418_valasztas-vegeredmeny-tisza-141-fidesz-kdnp-52-mi-hazank-6-mandatum",
    "n": "hvg és Telex, 2026. április 18.",
-   "v2": "ok"
-  },
-  {
-   "q": "Orbán Viktor vereséget elismerő beszéde szerint nagyjából hány millió szavazó támogatását szerezte meg a Fidesz 2026-ban? (egy tizedesre)",
-   "v": 2.5,
-   "u": "millió",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/12/orban-viktor-tisza-part-gyozelem-beszed",
-   "n": "Telex és Economx.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány órán át kérdezhette a sajtó Magyar Pétert a 2026. április 13-i nemzetközi sajtótájékoztatón?",
-   "v": 3,
-   "u": "óra",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/13/nemzetkozi-sajtotajekoztot-tart-magyar-peter",
-   "n": "Telex és Hang.hu.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány miniszter nevét jelentette be Magyar Péter elsőként, 2026. április 20-án?",
@@ -1155,7 +741,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/04/20/ok-a-tisza-kormany-elsokent-bejelentett-miniszterei",
    "n": "444, Telex és Infostart.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány fős lett a KDNP frakciója a 2026-ban megválasztott Országgyűlésben?",
@@ -1164,16 +751,8 @@
    "y": 2026,
    "s": "https://444.hu/2026/05/09/gulyas-gergely-a-fidesz-normalis-ellenzekkent-fog-viselkedni",
    "n": "444 és Infostart: Fidesz 44, KDNP 8 fő.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány fős lett a Fidesz frakciója (a KDNP nélkül) a 2026-ban megválasztott Országgyűlésben?",
-   "v": 44,
-   "u": "fő",
-   "y": 2026,
-   "s": "https://444.hu/2026/05/09/gulyas-gergely-a-fidesz-normalis-ellenzekkent-fog-viselkedni",
-   "n": "444 és Infostart.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány százalékkal emelkedett a BUX a választás utáni első kereskedési napon, 2026. április 13-án? (egészre kerekítve)",
@@ -1182,16 +761,8 @@
    "y": 2026,
    "s": "https://www.vg.hu/penz-es-tokepiac/2026/04/forint-arfolyam-valasztasi-mamor-utan-megallt-szaguldas",
    "n": "VG és Privátbankár: +4,95%, történelmi csúcson zárt.",
-   "v2": "ok"
-  },
-  {
-   "q": "Hány százalék volt a részvétel Magyar Péter budapesti választókerületében, az ország legaktívabb körzetében 2026-ban? (egészre kerekítve)",
-   "v": 86,
-   "u": "%",
-   "y": 2026,
-   "s": "https://telex.hu/belfold/2026/04/13/valasztas-2026-reszveteli-legek-legszorosabb-eredmenyek-legnagyobb-nyertesek",
-   "n": "Telex: 85,64%.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   },
   {
    "q": "Hány százalék volt az addigi részvételi rekord (2002, második forduló), amelyet 2026-ban megdöntöttek? (egészre kerekítve)",
@@ -1200,7 +771,8 @@
    "y": 2026,
    "s": "https://telex.hu/belfold/2026/04/19/orszaggyulesi-valasztas-vegeredmeny-tisza-part-elsopro-gyozelem-fidesz",
    "n": "Telex: 73,51%; valasztas.hu archívum.",
-   "v2": "ok"
+   "v2": "ok",
+   "v3": "ok"
   }
  ]
 }

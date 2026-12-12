@@ -63,9 +63,11 @@ def artist_ok(target_alts, got):
 
 BAD = [  # (regex a cím+album normalizált szövegére, büntetés)
     (r'\bkaraoke\b|\bin the style of\b|\bmade famous\b|\boriginally performed\b|\btribute\b|\bkidz bop\b|\blullaby\b', 1000),
+    (r'\bdolgozzatok fel\b|\bfeldolgozas\w*|\bcover\w*\b', 1000),
+    (r'\bremake\b|\b(19|20)\d\d (eb )?(video )?(edit|version|verzio|mix)\b|\bvideo edit\b', 50),
     (r'\blive\b|\bunplugged\b|\bkoncert\b|\bconcert\b|\belo\b|\bmtv\b|\bon stage\b', 60),
     (r'\bre recorded\b|\brerecorded\b|\btaylor s version\b|\bnew version\b|\b20\d\d version\b|\buj verzio\b', 50),
-    (r'\bremix\b|\brmx\b|\bclub mix\b|\bextended mix\b|\bdub\b|\bsped up\b|\bslowed\b|\bnightcore\b', 40),
+    (r'\bremix\b|\batomix\b|\bdj tracks\b|\brmx\b|\bclub mix\b|\bextended mix\b|\bdub\b|\bsped up\b|\bslowed\b|\bnightcore\b', 40),
     (r'\bmedley\b|\bmegamix\b|\bmashup\b', 40),
     (r'\binstrumental\b|\bkaraoke version\b|\boff vocal\b|\bplayback\b', 30),
     (r'\bacoustic\b|\bakusztik\b|\bdemo\b|\bpiano version\b|\borchestral version\b|\bsymphonic\b|\bszimfonikus\b', 30),
