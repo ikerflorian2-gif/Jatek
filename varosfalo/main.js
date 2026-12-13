@@ -318,13 +318,14 @@ addEventListener('pointermove', (e) => {
   if (e.pointerId !== joy.id) return;
   let dx = e.clientX - joy.ox, dy = e.clientY - joy.oy;
   const l = Math.hypot(dx, dy), R = 56;
-  if (l > R * 1.6) { joy.ox += dx * (1 - R * 1.6 / l); joy.oy += dy * (1 - R * 1.6 / l); dx = e.clientX - joy.ox; dy = e.clientY - joy.oy; const j = $('joy'); j.style.left = joy.ox + 'px'; j.style.top = joy.oy + 'px'; }
   joy.dx = dx; joy.dy = dy;
   const kl = Math.min(R, Math.hypot(dx, dy)), a = Math.atan2(dy, dx);
   $('joy-knob').style.transform = `translate(${Math.cos(a) * kl}px, ${Math.sin(a) * kl}px)`;
 }, { passive: true });
 const joyEnd = (e) => { if (e.pointerId === joy.id) { joy.id = null; joy.on = false; $('joy').hidden = true; } };
 addEventListener('pointerup', joyEnd); addEventListener('pointercancel', joyEnd);
+// iOS: húzás közben se görgessen / rugózzon az oldal (a kör a helyén marad)
+document.addEventListener('touchmove', (e) => { if (state === 'play' && !(e.target.closest && e.target.closest('.overlay, .panel-scroll'))) e.preventDefault(); }, { passive: false });
 document.addEventListener('mouseleave', () => { mouse.on = false; });
 addEventListener('keydown', (e) => {
   if (e.target && e.target.tagName === 'INPUT') return;

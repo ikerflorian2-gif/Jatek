@@ -944,6 +944,8 @@
     const nearJoy = Math.hypot(x - joy.cx, y - joy.cy) < joy.r * 2.2 || (x < W * 0.55 && y > H * 0.45);
     if (nearJoy && joy.id == null) { joy.id = e.pointerId; joy.active = true; setJoy(x, y); }
   }, { passive: false });
+  // iOS: húzás közben se görgessen / rugózzon az oldal, így az irányító kör a helyén marad
+  document.addEventListener('touchmove', (e) => { if (!(e.target.closest && e.target.closest('.overlay'))) e.preventDefault(); }, { passive: false });
   window.addEventListener('pointermove', (e) => {
     if (state !== 'play') return;
     if (e.pointerId === joy.id) { setJoy(e.clientX, e.clientY); return; }

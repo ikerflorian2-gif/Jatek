@@ -948,6 +948,8 @@
       setJoy(x, y);
     }
   }, { passive: false });
+  // iOS: húzás közben se görgessen / rugózzon az oldal, így az irányító kör a helyén marad
+  document.addEventListener('touchmove', (e) => { if (!(e.target.closest && e.target.closest('.overlay'))) e.preventDefault(); }, { passive: false });
   window.addEventListener('pointermove', (e) => {
     if (state !== 'play') return;
     if (e.pointerId === joy.id) { setJoy(e.clientX, e.clientY); return; }
