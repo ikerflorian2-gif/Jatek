@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Torpedó</title>
+  <meta name="theme-color" content="#0F0F13">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-180.png">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="safe"></div>
+  <div id="app" class="phase-idle">
+    <header class="top">
+      <button class="icon-btn" id="menu-btn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      <div class="top-mid"><b id="title">Torpedó</b><small id="status">&nbsp;</small></div>
+      <button class="icon-btn" id="mute-btn" aria-label="Hang ki/be"></button>
+    </header>
+
+    <main class="stage">
+      <section class="slot-big" id="slot-big">
+        <div class="board-cap" id="cap-big">Ellenfél vizei</div>
+      </section>
+
+      <section class="side" id="side">
+        <div class="mini-wrap" id="slot-small">
+          <div class="board-cap small" id="cap-small">Saját flottád</div>
+        </div>
+        <div class="fleet-box">
+          <div class="fleet-h" id="fleet-h">Ellenfél flottája</div>
+          <ul class="fleet" id="fleet"></ul>
+          <button class="swap-btn" id="swap-btn">Saját tábla ⤢</button>
+        </div>
+      </section>
+
+      <section class="placer" id="placer">
+        <p class="hint" id="place-hint">Húzd a hajókat a táblára. Koppints egy lerakott hajóra a forgatáshoz.</p>
+        <div class="tray" id="tray"></div>
+        <div class="place-btns">
+          <button class="pbtn" id="rand-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Véletlen<span class="long"> elrendezés</span></span></button>
+          <button class="pbtn ghost" id="clear-btn" aria-label="Törlés">Törlés</button>
+          <button class="pbtn go" id="ready-btn" disabled>Kész</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-layer" id="toasts"></div>
+
+  <!-- kezdőképernyő -->
+  <div class="overlay" id="ov-start">
+    <div class="panel">
+      <div class="logo" id="logo"></div>
+      <h1 class="brand">Torpedó</h1>
+      <p class="sub">A klasszikus tengeri csata. Rejtsd el a flottádat, és süllyeszd el az ellenfélét elsőként!</p>
+      <button class="btn btn-secondary" id="continue-btn" hidden>Folytatás</button>
+      <button class="btn btn-primary" id="cpu-btn">Gép ellen</button>
+      <div class="opt-block">
+        <div class="opt-label">Gép nehézsége</div>
+        <div class="seg" id="seg-level"><button data-v="0">Könnyű</button><button data-v="1">Normál</button><button data-v="2">Nehéz</button></div>
+      </div>
+      <button class="btn btn-secondary" id="duo-btn">Ketten egy telefonon</button>
+      <button class="btn btn-online" id="online-btn">Online játék (két telefon)</button>
+      <div class="opts">
+        <div class="opt"><label for="t-again">Találat után újra lősz</label><button class="tgl" id="t-again" data-opt="again" aria-label="Találat után újra lősz"><i></i></button></div>
+        <div class="opt"><label for="t-touch">A hajók érintkezhetnek</label><button class="tgl" id="t-touch" data-opt="touch" aria-label="A hajók érintkezhetnek"><i></i></button></div>
+      </div>
+      <div class="links">
+        <button class="btn btn-link rules-open">Szabályok</button>
+        <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+      </div>
+      <div class="best" id="stats"></div>
+    </div>
+  </div>
+
+  <!-- ketten: nevek -->
+  <div class="overlay" id="ov-duo" hidden>
+    <div class="panel">
+      <p class="big">Ketten egy telefonon</p>
+      <p class="sub">Felváltva lőtök. Lövések között add át a telefont — a másik tábláját nem látod.</p>
+      <label class="fld"><span>1. játékos</span><input id="dn0" maxlength="14" autocomplete="off" placeholder="1. játékos"></label>
+      <label class="fld"><span>2. játékos</span><input id="dn1" maxlength="14" autocomplete="off" placeholder="2. játékos"></label>
+      <button class="btn btn-primary" id="duo-go">Indulás</button>
+      <button class="btn btn-link" id="duo-back">Vissza</button>
+    </div>
+  </div>
+
+  <!-- telefon átadása -->
+  <div class="overlay hide-ov" id="ov-hide" hidden>
+    <div class="panel">
+      <div class="pass-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/><path d="M4 24h7M8 20l4 4-4 4" /><path d="M44 24h-7M40 20l-4 4 4 4"/></svg></div>
+      <p class="big" id="hide-title">Add át a telefont</p>
+      <p class="sub" id="hide-sub"></p>
+      <div class="hide-log" id="hide-log"></div>
+      <button class="btn btn-primary" id="hide-go">Mehet</button>
+    </div>
+  </div>
+
+  <!-- szünet -->
+  <div class="overlay" id="ov-menu" hidden>
+    <div class="panel">
+      <p class="big">Szünet</p>
+      <p class="sub" id="menu-sub"></p>
+      <button class="btn btn-primary" id="resume-btn">Folytatás</button>
+      <button class="btn btn-secondary" id="sound-btn">Hang: be</button>
+      <button class="btn btn-secondary rules-open">Szabályok</button>
+      <button class="btn btn-secondary" id="newgame-btn">Új játék</button>
+      <button class="btn btn-secondary" id="leave-btn" hidden>Kilépés a szobából</button>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <!-- szabályok -->
+  <div class="overlay" id="ov-rules" hidden>
+    <div class="panel rules">
+      <p class="big">A torpedó szabályai</p>
+      <div class="rules-body">
+        <p><b>Cél:</b> elsüllyeszteni az ellenfél teljes flottáját, mielőtt ő a tiédet.</p>
+        <p><b>A tábla</b> 10×10-es: az oszlopok <b>A–J</b>, a sorok <b>1–10</b>. Mindkét játékosnak saját tengere van, az ellenfélét nem látja.</p>
+        <p><b>A flotta:</b> 1 <b>Anyahajó</b> (5 mező), 1 <b>Csatahajó</b> (4), 1 <b>Cirkáló</b> (3), 1 <b>Tengeralattjáró</b> (3) és 1 <b>Romboló</b> (2) — összesen 17 mező.</p>
+        <p><b>Elhelyezés:</b> a hajók vízszintesen vagy függőlegesen állnak, és <b>nem érhetnek egymáshoz</b>, átlósan sem (ez a beállításokban kikapcsolható). Húzd a hajókat a táblára, egy lerakott hajóra koppintva elforgatod — vagy kérj véletlen elrendezést.</p>
+        <p><b>Lövés:</b> koppints az ellenfél tábláján egy mezőre. Ha húzod az ujjad, a célkereszt követi; elengedéskor lősz. Az eredmény: <b>mellé</b> (víz), <b>talált</b>, vagy <b>elsüllyedt</b>, ha a hajó minden mezőjét eltalálták.</p>
+        <p><b>Süllyedés után</b> a hajó körüli mezőket a játék automatikusan vízként jelöli, hiszen ott nem lehet másik hajó.</p>
+        <p><b>Találat után újra lősz:</b> a gyakori magyar szabály szerint aki talált, még egyszer lőhet (kikapcsolható). Különben minden lövés után a másik jön.</p>
+        <p><b>Gép ellen</b> három szint van: a <b>Könnyű</b> vaktában lő, a <b>Normál</b> találat után a szomszédokat és a vonalat követi, a <b>Nehéz</b> pedig valószínűségeket számol, hol lehetnek még a hajóid.</p>
+        <p><b>Ketten egy telefonon:</b> minden kör után add át a telefont; a képernyő elrejti a táblákat, amíg a másik nem jelzi, hogy ő van soron.</p>
+        <p><b>Online:</b> mindenki a saját telefonján helyezi el a hajóit, és azok ott is maradnak — a másik csak a lövések eredményét kapja meg.</p>
+        <p><b>Tipp:</b> a hajók legalább 2 mező hosszúak, ezért keresésnél elég minden második mezőre lőni, sakktábla-mintában.</p>
+      </div>
+      <button class="btn btn-primary" id="rules-close">Értem</button>
+    </div>
+  </div>
+
+  <!-- vége -->
+  <div class="overlay" id="ov-end" hidden>
+    <div class="panel">
+      <p class="big" id="end-title">Győztél!</p>
+      <p class="sub" id="end-sub"></p>
+      <div class="result-grid" id="end-grid"></div>
+      <div class="end-board-cap" id="end-cap">Az ellenfél megmaradt hajói</div>
+      <div class="end-board" id="end-board"></div>
+      <button class="btn btn-primary" id="again-btn">Új játék</button>
+      <p class="sub" id="end-wait" hidden>A házigazda indíthat visszavágót.</p>
+      <div class="links">
+        <button class="btn btn-link" id="end-menu">Főmenü</button>
+        <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- online -->
+  <div class="overlay" id="ov-online" hidden>
+    <div class="panel">
+      <div id="onl-box"></div>
+      <a class="btn btn-link to-hub" href="../">‹ Játékok</a>
+    </div>
+  </div>
+
+  <!-- üzenet / ellenfél távol -->
+  <div class="overlay" id="ov-msg" hidden>
+    <div class="panel">
+      <p class="big" id="msg-title"></p>
+      <p class="sub" id="msg-sub"></p>
+      <button class="btn btn-primary" id="msg-ok">Rendben</button>
+      <button class="btn btn-secondary" id="msg-alt" hidden>Játék befejezése</button>
+    </div>
+  </div>
+
+  <script src="../vendor/mqtt.min.js"></script>
+  <script src="../vendor/qrcode.js"></script>
+  <script src="../anaconda/net.js?v=3"></script>
+  <script src="../shared/online.js?v=3"></script>
+  <script src="engine.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').catch(function () {});
+  </script>
+</body>
+</html>
